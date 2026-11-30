@@ -200,7 +200,9 @@ def request_crm_sync(db,cid):
     active=sorted(int(r['product_id']) for r in licenses if r['license_id'] and r['expiration']==c['paid_through'] and c['status']=='eligible'
                   and int(r['product_id']) in INDICATORS)
     fields=(c['membership_id'],c['whop_user_id'],c['buyer_email'],c['nt_email'] if c['verified'] else None,
-            c['status'],c['plan_id'],c['paid_through'],tuple(active))
+            c['status'],c['plan_id'],c['paid_through'],tuple(active),
+            # Bump when the CRM payload changes shape, so every contact re-syncs once.
+            'crm-v2-member-tag')
     fingerprint=hashlib.sha256(json.dumps(fields,sort_keys=True).encode()).hexdigest()
     old=db.execute('SELECT fingerprint FROM crm_sync WHERE customer_id=?',(cid,)).fetchone()
     if old and old['fingerprint']==fingerprint:return

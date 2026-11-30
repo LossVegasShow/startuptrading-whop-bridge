@@ -13,6 +13,16 @@ import lifecycle_emails
 
 API='https://services.leadconnectorhq.com'
 
+MEMBER_TAG='member'
+
+def member_tag_change(c):
+    '''Which way the GoHighLevel "member" tag should go for this customer.
+    Only this one tag is ever touched; other tags on the contact are left alone.
+    Workflows use it to stop "join" emails once someone is a paying member.'''
+    if c.get('status')=='eligible':return 'add'
+    if c.get('status') in ('ineligible','transferred'):return 'remove'
+    return None
+
 def crm_enabled(cfg):
     return bool(cfg.ghl_api_key and cfg.ghl_location_id)
 
@@ -73,6 +83,12 @@ async def sync_crm(cfg,cid):
         contact=content.get('contact') or {}
         contact_id=contact.get('id') or row['contact_id']
         if not contact_id:raise RuntimeError('GoHighLevel response missing contact ID')
+        change=member_tag_change(c)
+        if change:
+            async with httpx.AsyncClient(timeout=18) as client:
+                tag_resp=await client.request('POST' if change=='add' else 'DELETE',
+                    f'{API}/contacts/{contact_id}/tags',json={'tags':[MEMBER_TAG]},headers=headers)
+            if tag_resp.status_code not in (200,201):raise RuntimeError(f'GoHighLevel tag HTTP {tag_resp.status_code}')
         with connect(cfg) as db:
             # Compare-and-swap: an update that arrived during the API request remains pending.
             db.execute('''UPDATE crm_sync SET contact_id=?,synced_revision=?,

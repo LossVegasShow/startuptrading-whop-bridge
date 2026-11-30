@@ -59,3 +59,44 @@ def test_crm_contact_payload_minimal_and_guide_required(tmp_path):
     body=activation_message(c,cfg)
     assert all(name in body for name in INDICATORS.values())
     assert 'https://example.com/startuptrading/install' in body
+
+
+def test_member_tag_follows_membership_status(tmp_path, monkeypatch):
+    import asyncio
+    import customer_communications as cc
+    from customer_communications import member_tag_change, sync_crm
+    assert member_tag_change({'status': 'eligible'}) == 'add'
+    assert member_tag_change({'status': 'ineligible'}) == 'remove'
+    assert member_tag_change({'status': 'pending'}) is None
+
+    calls = []
+
+    class Resp:
+        def __init__(self, code, body=None):
+            self.status_code, self._body = code, body or {}
+        def json(self):
+            return self._body
+
+    class FakeClient:
+        def __init__(self, *a, **k): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): return False
+        async def request(self, method, url, json=None, headers=None):
+            calls.append((method, url, json))
+            if url.endswith('/tags'):
+                return Resp(200)
+            return Resp(200, {'contact': {'id': 'ct_1'}})
+
+    monkeypatch.setattr(cc.httpx, 'AsyncClient', FakeClient)
+    cfg = Config(db=str(tmp_path / 't.sqlite'), database_url='', require_database_url=False,
+                 ghl_api_key='k', ghl_location_id='loc')
+    with connect(cfg) as db:
+        db.execute("INSERT INTO customers(membership_id,buyer_email,status,verified,updated_at) VALUES('m1','a@b.co','eligible',0,1)")
+        request_crm_sync(db, 1)
+    assert asyncio.run(sync_crm(cfg, 1)) == 'synced'
+    assert calls[-1] == ('POST', 'https://services.leadconnectorhq.com/contacts/ct_1/tags', {'tags': ['member']})
+    with connect(cfg) as db:
+        db.execute("UPDATE customers SET status='ineligible' WHERE id=1")
+        request_crm_sync(db, 1)
+    assert asyncio.run(sync_crm(cfg, 1)) == 'synced'
+    assert calls[-1][0] == 'DELETE' and calls[-1][2] == {'tags': ['member']}
