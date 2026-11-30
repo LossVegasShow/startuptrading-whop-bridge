@@ -75,15 +75,13 @@ PAGES = {
                    'Free Futures Position Size Calculator | ES, NQ, MES, MNQ',
                    'Calculate futures contract size, ATR stops and estimated trade risk for ES, NQ, MES and MNQ. '
                    'Free prop firm risk planner. No sign-up required.'),
+    'indicators': ('indicators.html', 'indicators.html', 'indicators-embed.html',
+                   'Free ATR Indicator for NinjaTrader | Jack Gleason',
+                   'Get the free ATR Expansion Bar indicator and risk calculator Jack Gleason runs on his own '
+                   'NinjaTrader 8 charts to size every trade.'),
     'start': ('start.html', 'start.html', 'start-embed.html',
               'Jack Gleason: futures tools, trade room and free calculators',
               "Jack Gleason's NinjaTrader tools, trade room and free futures risk calculators in one place."),
-    'terms': ('terms.html', 'terms.html', 'terms-embed.html',
-              'Terms of Service | StartUpTrading',
-              'The terms for using startuptrading.com, the StartUpTrading membership and its trading tools.'),
-    'privacy': ('privacy.html', 'privacy.html', 'privacy-embed.html',
-                'Privacy Policy | StartUpTrading',
-                'What data StartUpTrading collects, why, who else handles it, and how to have it deleted.'),
 }
 
 
@@ -186,6 +184,7 @@ def render(cfg, name='sales'):
     values['nav'] = nav_html(cfg, name) + ('\n' + tape_html() if fx_on else '')
     values['tool_filters'], values['tool_cards'] = directory_html(cfg)
     values['subscribe'] = subscribe_html(cfg, name)
+    values['indicator_form'] = indicator_form_html(cfg, name)
     values['membership_note'] = membership_note_html(cfg)
     values['community_note'] = community_note_html(cfg, name)
     # Jack's hero portrait is embedded in the page itself (about 28 KB), so it shows
@@ -276,8 +275,7 @@ def social_meta(cfg, name, title, description):
 def canonical_url(cfg, name):
     """The one URL search engines should index for each page (members-only pages: none)."""
     return {'sales': cfg['site_url'] + '/', 'free_tools': cfg['free_tools_url'], 'tv_atr': cfg['tv_atr_page_url'],
-            'calculator': cfg['calculator_url'], 'terms': cfg.get('terms_url', ''),
-            'privacy': cfg.get('privacy_url', '')}.get(name, '')
+            'calculator': cfg['calculator_url'], 'indicators': cfg['free_indicator_url']}.get(name, '')
 
 
 def breadcrumbs(site, trail):
@@ -461,7 +459,7 @@ def directory_html(cfg):
 # The optional sign-up form's interest tag, per page. A new educational page gets
 # the form by adding {{subscribe}} to its template and, optionally, a row here
 # (pages not listed are tagged "education").
-SUBSCRIBE_INTEREST = {'tv_atr': 'tradingview', 'calculator': 'calculators', 'free_tools': 'free-tools'}
+SUBSCRIBE_INTEREST = {'tv_atr': 'tradingview', 'calculator': 'calculators', 'free_tools': 'free-tools', 'indicators': 'ninjatrader'}
 GHL_FORM_EMBED_JS = 'https://link.msgsndr.com/js/form_embed.js'
 
 
@@ -470,43 +468,56 @@ def ghl_form_id(url):
     return m.group(1) if m else ''
 
 
-def subscribe_html(cfg, name):
-    """Optional email sign-up: the GoHighLevel form, embedded inline. Never required
-    to use a tool. Omitted entirely until ghl_subscribe_form_url is set.
-
-    The form carries its own headline and description, so this block adds only a
-    short reassurance line. The iframe has no src in the HTML: tracking.js adds the
-    page, interest, first/latest touch and affiliate parameters, sets the src once,
-    then loads GoHighLevel's form_embed.js (which passes them to the form's hidden
-    fields and resizes the iframe). The noscript link keeps it usable without JS."""
-    url = cfg.get('ghl_subscribe_form_url', '')
+def ghl_form_iframe(url, name, interest, form_name, title, height=519):
+    """A GoHighLevel form, embedded inline. The iframe has no src in the HTML:
+    tracking.js adds the page, interest, first/latest touch and affiliate
+    parameters, sets the src once, then loads GoHighLevel's form_embed.js (which
+    passes them to the form's hidden fields and resizes the iframe). The noscript
+    link keeps it usable without JS. Empty when the URL has no form ID."""
     form_id = ghl_form_id(url)
     if not form_id:
         return ''
     e = lambda v: html.escape(str(v), quote=True)
-    interest = SUBSCRIBE_INTEREST.get(name, 'education')
     tool = ''
     m = re.search(r'data-tool-id="([^"]+)"', (SRC / PAGES[name][0]).read_text()) if name in PAGES else None
     if m:
         tool = m.group(1)
     base = url.split('?')[0]
     iframe_id = f'inline-{form_id}'
-    return (f'<section class="sut-section sut-alt sut-sub-section" id="subscribe" aria-label="Optional email updates">'
-            f'<div class="sut-wrap sut-sub">'
-            f'<p class="sut-sub-note"><span class="sut-eyebrow">Optional</span> '
-            f'Everything on this page works without an email.</p>'
-            f'<div class="sut-sub-frame">'
-            f'<iframe class="sut-sub-form" data-ghl-form data-sut-src="{e(base)}" '
+    return (f'<iframe class="sut-sub-form" data-ghl-form data-sut-src="{e(base)}" '
             f'data-source-page="{e(name)}" data-interest="{e(interest)}" data-tool-id="{e(tool)}" '
             f'id="{e(iframe_id)}" data-layout="{{\'id\':\'INLINE\'}}" data-trigger-type="alwaysShow" data-trigger-value="" '
             f'data-activation-type="alwaysActivated" data-activation-value="" '
             f'data-deactivation-type="neverDeactivate" data-deactivation-value="" '
-            f'data-form-name="Free tools updates" data-height="519" data-layout-iframe-id="{e(iframe_id)}" '
+            f'data-form-name="{e(form_name)}" data-height="{height}" data-layout-iframe-id="{e(iframe_id)}" '
             f'data-form-id="{e(form_id)}" data-cookie-consent="true" data-cookie-consent-provider="auto" '
-            f'title="Optional email updates"></iframe>'
+            f'title="{e(title)}"></iframe>'
             f'<noscript><a class="sut-btn sut-btn-ghost" href="{e(base)}?source_page={e(name)}&amp;interest={e(interest)}" '
-            f'target="_blank" rel="noopener">Open the sign-up form</a></noscript>'
-            f'</div></div></section>')
+            f'target="_blank" rel="noopener">Open the sign-up form</a></noscript>')
+
+
+def subscribe_html(cfg, name):
+    """Optional email sign-up: the GoHighLevel form, embedded inline. Never required
+    to use a tool. Omitted entirely until ghl_subscribe_form_url is set. The form
+    carries its own headline and description, so this block adds only a short
+    reassurance line."""
+    frame = ghl_form_iframe(cfg.get('ghl_subscribe_form_url', ''), name,
+                            SUBSCRIBE_INTEREST.get(name, 'education'), 'Free tools updates', 'Optional email updates')
+    if not frame:
+        return ''
+    return (f'<section class="sut-section sut-alt sut-sub-section" id="subscribe" aria-label="Optional email updates">'
+            f'<div class="sut-wrap sut-sub">'
+            f'<p class="sut-sub-note"><span class="sut-eyebrow">Optional</span> '
+            f'Everything on this page works without an email.</p>'
+            f'<div class="sut-sub-frame">{frame}</div></div></section>')
+
+
+def indicator_form_html(cfg, name):
+    """The free indicator's own GoHighLevel form (name and email). GoHighLevel
+    sends the download and runs the follow-up from the form's settings, as it did
+    on the old /indicators page."""
+    return ghl_form_iframe(cfg.get('indicator_form_url', ''), name, 'ninjatrader',
+                           'Free ATR indicator', 'Get the free ATR indicator', height=360)
 
 
 def hero_image_src(cfg):

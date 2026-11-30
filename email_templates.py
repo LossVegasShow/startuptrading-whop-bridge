@@ -5,12 +5,12 @@ Plain-text versions are always sent alongside these.
 """
 from html import escape
 
-BG = '#07090d'
-CARD = '#10151d'
-LINE = '#1f2733'
-TEXT = '#e8ecf2'
-MUTED = '#8a96a8'
-ACCENT = '#fa7b39'
+BG = '#050505'
+CARD = '#0f0f0f'
+LINE = '#2a2a2a'
+TEXT = '#ededeb'
+MUTED = '#8c8c88'
+ACCENT = '#ff6a1a'
 OK = '#3ddc97'
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
@@ -27,9 +27,9 @@ def _shell(preheader, body, support_email=''):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}">
 <tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="padding:0 4px 18px;font:700 13px {SANS};letter-spacing:.08em;color:{TEXT}">
-<span style="color:{ACCENT}">&#9646;</span> STARTUPTRADING</td></tr>
-<tr><td style="background:{CARD};border:1px solid {LINE};border-radius:10px;padding:32px 28px;font:15px/1.6 {SANS};color:{TEXT}">
+<tr><td style="padding:0 4px 18px;font:600 15px {SANS};color:{TEXT}">
+Jack Gleason <span style="color:#3a3a38">&nbsp;|&nbsp;</span> <span style="color:#b4b4b0;font-weight:500">StartUpTrading</span></td></tr>
+<tr><td style="background:{CARD};border:1px solid {LINE};border-radius:12px;padding:32px 28px;font:15px/1.6 {SANS};color:{TEXT}">
 {body}
 </td></tr>
 <tr><td style="padding:18px 4px 0;font:12.5px/1.6 {SANS};color:{MUTED}">{support}<br>
@@ -41,7 +41,7 @@ def code_email(code, support_email=''):
     digits = escape(str(code))
     body = f'''<p style="margin:0 0 6px;font:600 11.5px {MONO};letter-spacing:.08em;color:{ACCENT}">VERIFICATION CODE</p>
 <h1 style="margin:0 0 14px;font:650 22px/1.3 {SANS};color:{TEXT}">Your activation code</h1>
-<p style="margin:0 0 20px;color:#b4bdca">Enter this code on the StartUpTrading activation page.</p>
+<p style="margin:0 0 20px;color:#b4b4b0">Enter this code on the StartUpTrading activation page.</p>
 <div style="background:{BG};border:1px solid {LINE};border-radius:8px;padding:18px;text-align:center;
 font:700 32px {MONO};letter-spacing:.35em;color:{TEXT}">{digits}</div>
 <p style="margin:20px 0 0;font-size:13.5px;color:{MUTED}">The code expires in 10 minutes. If you didn't request it, you can ignore this email.</p>'''
@@ -53,35 +53,35 @@ def activation_email(nt_email, indicator_names, setup_url, discord_url='', suppo
         f'<tr><td style="padding:12px 14px;border-top:1px solid {LINE};font:600 14.5px {SANS};color:{TEXT}">{escape(n)}</td>'
         f'<td align="right" style="padding:12px 14px;border-top:1px solid {LINE};font:600 11.5px {MONO};color:{OK}">&#9679; ACTIVE</td></tr>'
         for n in indicator_names)
-    discord = (f'<a href="{escape(discord_url)}" style="display:inline-block;margin-left:8px;padding:13px 20px;border:1px solid #2c3644;'
-               f'border-radius:8px;color:{TEXT};font:600 14.5px {SANS};text-decoration:none">Join the Discord</a>'
+    discord = (f'<a href="{escape(discord_url)}" style="display:inline-block;margin-left:8px;padding:13px 20px;border:1px solid #2a2a2a;'
+               f'border-radius:999px;color:{TEXT};font:600 14.5px {SANS};text-decoration:none">Join the Discord</a>'
                if discord_url else '')
     body = f'''<p style="margin:0 0 6px;font:600 11.5px {MONO};letter-spacing:.08em;color:{OK}">&#10003; ACTIVATED</p>
 <h1 style="margin:0 0 14px;font:650 24px/1.25 {SANS};color:{TEXT}">Your indicators are ready.</h1>
-<p style="margin:0 0 20px;color:#b4bdca">Your StartUpTrading indicators are licensed to your NinjaTrader account
+<p style="margin:0 0 20px;color:#b4b4b0">Your StartUpTrading indicators are licensed to your NinjaTrader account
 <strong style="color:{TEXT}">{escape(nt_email)}</strong>.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG};border:1px solid {LINE};border-radius:8px;border-collapse:separate">
 <tr><td colspan="2" style="padding:10px 14px;font:600 11px {MONO};letter-spacing:.06em;color:{MUTED}">YOUR INDICATORS</td></tr>
 {rows}</table>
 <p style="margin:26px 0 8px;font:650 15px {SANS};color:{TEXT}">Finish setup in NinjaTrader</p>
-<ol style="margin:0 0 24px;padding-left:20px;color:#b4bdca">
+<ol style="margin:0 0 24px;padding-left:20px;color:#b4b4b0">
 <li style="margin-bottom:6px">Open NinjaTrader and sign in with {escape(nt_email)}.</li>
 <li style="margin-bottom:6px">Follow the install guide to import the indicators.</li>
 <li>Add them to a chart. If one doesn't show up, restart NinjaTrader once before contacting support.</li></ol>
-<a href="{escape(setup_url)}" style="display:inline-block;padding:13px 20px;background:{ACCENT};border-radius:8px;
-color:#160b04;font:600 14.5px {SANS};text-decoration:none">Open install guide &rarr;</a>{discord}
+<a href="{escape(setup_url)}" style="display:inline-block;padding:13px 20px;background:{ACCENT};border-radius:999px;
+color:#0a0a0a;font:600 14.5px {SANS};text-decoration:none">Open install guide &rarr;</a>{discord}
 <p style="margin:26px 0 0;font-size:13.5px;color:{MUTED}">Access stays active while your Whop membership is active.
 Please contact support before buying a second subscription if anything looks wrong.</p>'''
     return _shell('Your indicators are licensed to your NinjaTrader account.', body, support_email)
 
 
 def _button(url, label):
-    return (f'<a href="{escape(url)}" style="display:inline-block;padding:13px 20px;background:{ACCENT};border-radius:8px;'
-            f'color:#160b04;font:600 14.5px {SANS};text-decoration:none">{escape(label)} &rarr;</a>')
+    return (f'<a href="{escape(url)}" style="display:inline-block;padding:13px 20px;background:{ACCENT};border-radius:999px;'
+            f'color:#0a0a0a;font:600 14.5px {SANS};text-decoration:none">{escape(label)} &rarr;</a>')
 
 
 def _body(eyebrow, color, title, paragraphs, button=None):
-    ps = ''.join(f'<p style="margin:0 0 14px;color:#b4bdca">{p}</p>' for p in paragraphs)
+    ps = ''.join(f'<p style="margin:0 0 14px;color:#b4b4b0">{p}</p>' for p in paragraphs)
     return (f'<p style="margin:0 0 6px;font:600 11.5px {MONO};letter-spacing:.08em;color:{color}">{escape(eyebrow)}</p>'
             f'<h1 style="margin:0 0 16px;font:650 22px/1.3 {SANS};color:{TEXT}">{escape(title)}</h1>{ps}'
             + (f'<div style="margin-top:22px">{button}</div>' if button else ''))

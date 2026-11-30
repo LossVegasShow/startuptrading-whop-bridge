@@ -3,25 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#050505">
 <title>{% block title %}Activate your indicators{% endblock %} · StartUpTrading</title>
+<link rel="icon" type="image/svg+xml" href="/static/brand/favicon.svg">
+<link rel="apple-touch-icon" href="/static/brand/favicon-180.png">
 <link rel="stylesheet" href="/static/site.css">
 {% if analytics_gtm %}<script src="/static/gtm.js" data-gtm="{{ analytics_gtm }}"></script>{% endif %}
 </head>
 <body>
 <div class="shell{% block shell_class %}{% endblock %}">
   <header class="top">
-    <a class="brand" href="/" aria-label="StartUpTrading activation home">
-      {# Placeholder mark until the official logo file is supplied. #}
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-        <rect x="2" y="9" width="4" height="9" rx="1" fill="#fa7b39" opacity=".45"/>
-        <rect x="3.5" y="6" width="1" height="15" fill="#fa7b39" opacity=".45"/>
-        <rect x="9" y="5" width="4" height="10" rx="1" fill="#fa7b39" opacity=".7"/>
-        <rect x="10.5" y="2" width="1" height="16" fill="#fa7b39" opacity=".7"/>
-        <rect x="16" y="2" width="4" height="11" rx="1" fill="#fa7b39"/>
-        <rect x="17.5" y="0" width="1" height="16" fill="#fa7b39"/>
-      </svg>
-      STARTUPTRADING
+    <a class="brand" href="/" aria-label="StartUpTrading activation home"><b>Jack Gleason</b><i aria-hidden="true">|</i><span class="name2">StartUpTrading</span>
       <span class="sub">{% block brand_sub %}Member activation{% endblock %}</span>
     </a>
     <nav class="top-links" aria-label="Help">

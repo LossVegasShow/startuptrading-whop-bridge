@@ -36,10 +36,10 @@
   "annual_savings_pct": "58",
   "discord_name": "StartUpTrading Discord",
   "youtube_url": "",
-  "terms_url": "https://startuptrading.com/terms",
-  "privacy_url": "https://startuptrading.com/privacy",
+  "terms_url": "https://startuptrading.com/policies-terms",
+  "privacy_url": "",
   "start_url": "https://startuptrading.com/start",
-  "legal_updated": "November 30, 2026",
   "x_url": "https://x.com/jackgleason",
-  "x_handle": "@jackgleason"
+  "x_handle": "@jackgleason",
+  "indicator_form_url": "https://api.leadconnectorhq.com/widget/form/J32qFmAWcDuzhOg4hjVl"
 }
