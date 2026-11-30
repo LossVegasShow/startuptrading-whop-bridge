@@ -440,15 +440,15 @@ def directory_html(cfg):
         status = 'is-live' if t['status'] == 'available' else 'is-soon'
         extra = ''
         if ext:
-            extra = (f' <a class="sut-tool-ext" href="{e(ext)}" target="_blank" rel="noopener" data-outbound="tradingview" '
+            extra = (f'<a class="sut-tool-ext" href="{e(ext)}" target="_blank" rel="noopener" data-outbound="tradingview" '
                      f'data-tool-id="{e(t["id"])}">Open on TradingView ↗</a>')
         cards.append(
             f'<article class="sut-tool" data-categories="{" ".join(t["categories"])}" data-tool-id="{e(t["id"])}">'
             f'<div class="sut-tool-top"><span class="sut-tool-platform">{e(t["platform"])}</span>'
             f'<span class="sut-tool-status {status}">{e(t["status_label"])}</span></div>'
             f'<h3>{e(t["name"])}</h3><p>{e(t["summary"])}</p>'
-            f'<div class="sut-tool-actions"><a class="sut-btn sut-btn-ghost" href="{e(page)}">{e(t["cta"])} '
-            f'<span class="sut-arrow" aria-hidden="true">→</span></a>{extra}</div></article>')
+            f'<div class="sut-tool-actions">{extra}<a class="sut-btn sut-btn-ghost" href="{e(page)}">{e(t["cta"])} '
+            f'<span class="sut-arrow" aria-hidden="true">→</span></a></div></article>')
     empty = ''.join(
         f'<p class="sut-tool-empty" data-empty-for="{key}" hidden>{e(label)} resources are on the way. '
         + ('<a href="#subscribe">Get notified</a> when they land.' if cfg.get('ghl_subscribe_form_url') else 'Check back soon.')
@@ -539,10 +539,9 @@ def community_note_html(cfg, name):
             '<p class="sut-eyebrow muted">Free community</p>'
             '<h3>Talk risk with other futures traders.</h3>'
             '<p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. '
-            'Members get the live trade room and members-only channels on top.</p>'
+            'Members get the live trade room and members-only channels on top. Free, through Whop.</p>'
             f'<a class="sut-btn sut-btn-ghost" href="{e(url)}" target="_blank" rel="noopener" data-community-cta="{e(name)}">'
-            'Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a>'
-            '<p class="sut-fine">Free, through Whop.</p></div></aside>')
+            'Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a></div></aside>')
 
 
 def membership_note_html(cfg):

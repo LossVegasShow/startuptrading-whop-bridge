@@ -915,6 +915,9 @@
 }
 @media (max-width: 760px) { .sut .sut-ind-form { padding: 22px; } }
 .sut-ind-hero h1 { font-size: clamp(40px, 5.4vw, 76px); }
+/* Tool cards: the secondary link sits above the button so every card's button lines up at the bottom */
+.sut .sut-tool { display: flex; flex-direction: column; }
+.sut .sut-tool .sut-tool-actions { margin-top: auto; padding-top: 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
 
 </style>
 <div class="sut sut-fx" id="top" data-page="calculator" data-tool-id="futures-position-size-calculator">
@@ -1026,7 +1029,7 @@
       <li><a href="https://startuptrading.com/indicators"><b>ATR Expansion Bar Indicator</b><span>Jack's free ATR indicator for NinjaTrader&nbsp;8.</span></a></li>
       <li><a href="https://startuptrading.com/free-tools"><b>All free tools</b><span>Everything in one place, by platform.</span></a></li>
     </ul>
-    <div class="sut-notes"><aside class="sut-free sut-member-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Trade on NinjaTrader?</p><h3>The membership does this for you.</h3><p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, alongside the Trend Scanner &amp; Market Selector, Jack's trade room and masterclasses. Every new tool is included.</p><a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/" data-member-cta="free_page">See the membership <span class="sut-arrow" aria-hidden="true">→</span></a></div></aside><aside class="sut-free sut-community-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Free community</p><h3>Talk risk with other futures traders.</h3><p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. Members get the live trade room and members-only channels on top.</p><a class="sut-btn sut-btn-ghost" href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="calculator">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a><p class="sut-fine">Free, through Whop.</p></div></aside></div>
+    <div class="sut-notes"><aside class="sut-free sut-member-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Trade on NinjaTrader?</p><h3>The membership does this for you.</h3><p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, alongside the Trend Scanner &amp; Market Selector, Jack's trade room and masterclasses. Every new tool is included.</p><a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/" data-member-cta="free_page">See the membership <span class="sut-arrow" aria-hidden="true">→</span></a></div></aside><aside class="sut-free sut-community-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Free community</p><h3>Talk risk with other futures traders.</h3><p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. Members get the live trade room and members-only channels on top. Free, through Whop.</p><a class="sut-btn sut-btn-ghost" href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="calculator">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a></div></aside></div>
   </div>
 </section>
 
