@@ -1,15 +1,17 @@
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Archivo:wdth,wght@62..125,700..800&display=swap" rel="stylesheet">
 <style>
 /* StartUpTrading sales page. Every rule is scoped under .sut so the page can
    live inside a GoHighLevel Code element without fighting the builder's CSS. */
 .sut {
-  --bg: #07090d; --bg-2: #0b0e14; --surface: #10151d; --surface-2: #161c26;
-  --line: #1d2530; --line-2: #2a3441;
-  --text: #ecf0f5; --text-2: #b3bcc9; --muted: #7b8698;
-  --accent: #fa7b39; --accent-2: #ff925a; --accent-ink: #170b03; --accent-soft: rgba(250,123,57,.12);
+  /* Black and NinjaTrader-style orange. Greys are neutral, not blue. */
+  --bg: #050505; --bg-2: #0b0b0b; --surface: #0f0f0f; --surface-2: #171717;
+  --line: #1c1c1c; --line-2: #2a2a2a;
+  --text: #ededeb; --text-2: #b4b4b0; --muted: #8c8c88;
+  --accent: #ff6a1a; --accent-2: #ff8a47; --accent-ink: #0a0a0a; --accent-soft: rgba(255,106,26,.12);
   --up: #3ddc97; --down: #ff6b6b;
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display: "Archivo", "Arial Narrow", ui-sans-serif, sans-serif;
   /* Full-bleed even when GHL wraps the element in a fixed-width container. */
   position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
   background: var(--bg); color: var(--text);
@@ -54,14 +56,17 @@
 .sut .sut-btn-lg { min-height: 54px; padding: 0 26px; font-size: 16.5px; }
 .sut .sut-btn-block { width: 100%; }
 .sut .sut-btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
-.sut .sut-btn-ghost:hover { background: var(--surface-2); color: var(--text); border-color: #3b4757; }
+.sut .sut-btn-ghost:hover { background: var(--surface-2); color: var(--text); border-color: #3a3a38; }
 .sut .sut-arrow { transition: transform .15s ease; }
 .sut .sut-btn:hover .sut-arrow { transform: translateX(3px); }
 
 /* Nav */
-.sut-nav { position: sticky; top: 0; z-index: 20; background: rgba(7,9,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.sut-nav { position: sticky; top: 0; z-index: 20; background: rgba(5,5,5,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .sut-nav-in { display: flex; align-items: center; gap: 28px; height: 64px; }
-.sut .sut-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 700 14px var(--sans); letter-spacing: .08em; }
+.sut .sut-logo { display: inline-flex; align-items: baseline; gap: 10px; color: var(--text); text-decoration: none; font: 500 15px var(--sans); }
+.sut .sut-logo b { font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
+.sut .sut-logo i { font-style: normal; color: #5c5c5c; }
+.sut .sut-logo span { color: #a3a3a0; }
 .sut .sut-logo:hover { color: var(--text); }
 .sut-links { display: flex; gap: 26px; margin-left: auto; }
 .sut .sut-links a { color: var(--text-2); text-decoration: none; font-size: 14px; }
@@ -69,12 +74,6 @@
 
 /* Hero */
 .sut-hero { position: relative; padding: 84px 0 72px; border-bottom: 1px solid var(--line); isolation: isolate; }
-.sut-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
-  background-size: 56px 56px; background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(90% 80% at 70% 30%, #000 30%, transparent 85%); mask-image: radial-gradient(90% 80% at 70% 30%, #000 30%, transparent 85%);
-}
 .sut-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .sut-hero-copy h1 { margin: 22px 0 22px; }
 .sut-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -96,13 +95,13 @@
 /* Placeholders: obvious on purpose so nothing ships unreplaced. */
 .sut .sut-ph {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
-  padding: 24px; border: 1.5px dashed rgba(250,123,57,.45); border-radius: 10px; background: rgba(250,123,57,.04);
+  padding: 24px; border: 1.5px dashed rgba(255,106,26,.45); border-radius: 10px; background: rgba(255,106,26,.04);
 }
 .sut .sut-ph strong { font: 600 14px var(--mono); color: var(--accent); letter-spacing: .02em; }
 .sut .sut-ph small { font-size: 13px; color: var(--muted); max-width: 340px; line-height: 1.5; }
 .sut .sut-frame > .sut-ph { border: 0; border-radius: 0; }
-.sut .sut-ph-overlay { position: absolute; inset: 0; border: 0; border-radius: 0; background: linear-gradient(rgba(7,9,13,.35), rgba(7,9,13,.7)); }
-.sut-play { width: 62px; height: 62px; border-radius: 50%; background: var(--accent); position: relative; margin-bottom: 8px; box-shadow: 0 0 0 10px rgba(250,123,57,.15); }
+.sut .sut-ph-overlay { position: absolute; inset: 0; border: 0; border-radius: 0; background: linear-gradient(rgba(5,5,5,.35), rgba(5,5,5,.7)); }
+.sut-play { width: 62px; height: 62px; border-radius: 50%; background: var(--accent); position: relative; margin-bottom: 8px; box-shadow: 0 0 0 10px rgba(255,106,26,.15); }
 .sut-play::after { content: ""; position: absolute; left: 25px; top: 20px; border-left: 17px solid var(--accent-ink); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
 .sut .sut-ph-shot { aspect-ratio: 16 / 10; }
 .sut .sut-ph-tall { aspect-ratio: 4 / 5; }
@@ -160,7 +159,7 @@
 /* Pricing */
 .sut-price-grid { position: relative; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .sut-price-grid > .sut-price:only-of-type { grid-column: 1 / -1; max-width: 460px; }
-.sut-price { border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); padding: 32px; box-shadow: 0 0 0 1px rgba(250,123,57,.08), 0 40px 90px -50px rgba(250,123,57,.35); }
+.sut-price { border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); padding: 32px; box-shadow: 0 0 0 1px rgba(255,106,26,.08), 0 40px 90px -50px rgba(255,106,26,.35); }
 .sut-price-head { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .sut .sut-amount { margin-top: 12px; display: flex; align-items: baseline; gap: 6px; }
 .sut .sut-amount b { font: 600 60px/1 var(--sans); letter-spacing: -.05em; color: var(--text); font-feature-settings: "tnum"; }
@@ -225,7 +224,7 @@
 /* Exit-intent offer (desktop only, at most once a week; see app.js) */
 .sut-exit[hidden] { display: none; }
 .sut-exit { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
-.sut-exit-backdrop { position: absolute; inset: 0; background: rgba(4,6,9,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.sut-exit-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .sut-exit-card { position: relative; max-width: 480px; width: 100%; padding: 32px; border: 1px solid var(--line-2);
   border-radius: 14px; background: var(--surface); box-shadow: 0 40px 100px -30px rgba(0,0,0,.9); animation: sut-pop .18s ease-out; }
 @keyframes sut-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
@@ -250,10 +249,12 @@
 .sut-faq details p { padding: 0 40px 24px 0; color: var(--text-2); }
 
 /* Final CTA */
-.sut-final { padding: 120px 0; text-align: center; border-bottom: 1px solid var(--line);
-  background: radial-gradient(60% 80% at 50% 100%, rgba(250,123,57,.12), transparent 70%); }
-.sut-final-in { display: flex; flex-direction: column; align-items: center; }
-.sut-final h2 { font-size: clamp(32px, 4.6vw, 56px); max-width: 760px; }
+.sut-final { padding: 96px 0; background: var(--accent); color: var(--accent-ink); }
+.sut-final-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
+.sut .sut-final h2 { color: var(--accent-ink); max-width: 760px; }
+.sut-final-act { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.sut .sut-final .sut-fine { color: rgba(10,10,10,.78); }
+.sut .sut-final .sut-fine a { color: var(--accent-ink); }
 .sut-final .sut-lead { margin: 18px auto 32px; }
 
 /* Footer */
@@ -281,7 +282,7 @@
 .sut-next p { margin-top: 8px; color: var(--text-2); font-size: 15.5px; max-width: 640px; }
 .sut-next .sut-btn { margin-top: 18px; }
 .sut-next > li.is-done .sut-next-n { color: var(--up); }
-.sut-next > li.is-current { background: linear-gradient(90deg, var(--accent-soft), transparent 60%), var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+.sut-next > li.is-current { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
 .sut-next > li.is-current .sut-next-n { color: var(--accent); }
 .sut-done-chip { font: 600 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--up); background: rgba(61,220,151,.12); padding: 3px 8px; border-radius: 999px; }
 .sut-help { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
@@ -350,7 +351,7 @@
 .sut .sut-calc-card input:focus, .sut .sut-calc-card select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sut .sut-calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .sut .sut-calc-row[hidden] { display: none; }
-.sut .sut-calc-out { display: grid; gap: 4px; padding: 16px; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(250,123,57,.3); color: var(--text-2); font-size: 14px; }
+.sut .sut-calc-out { display: grid; gap: 4px; padding: 16px; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(255,106,26,.3); color: var(--text-2); font-size: 14px; }
 .sut .sut-calc-out b { color: var(--text); font-size: 22px; letter-spacing: -.02em; }
 .sut .sut-calc-out span { display: block; }
 .sut .sut-calc-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 32px; padding: 28px; border: 1px solid var(--line-2); border-radius: 14px; }
@@ -464,7 +465,7 @@
 
 /* Contract-spec ticker tape */
 .sut-tape { position: relative; display: flex; align-items: stretch; height: 38px; border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(250,123,57,.06), transparent 30%), var(--bg-2); overflow: hidden;
+  background: linear-gradient(90deg, rgba(255,106,26,.06), transparent 30%), var(--bg-2); overflow: hidden;
   font: 500 12px/1 var(--mono); }
 .sut-tape-label { flex: none; display: flex; align-items: center; padding: 0 16px; color: var(--accent); letter-spacing: .08em;
   text-transform: uppercase; border-right: 1px solid var(--line); background: var(--bg-2); position: relative; z-index: 1; }
@@ -487,48 +488,22 @@
   mask-image: linear-gradient(90deg, transparent 8%, rgba(0,0,0,.35) 38%, #000 62%); }
 .sut-fx-on .sut-hero-fx { opacity: 1; }
 .sut-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 70% at 18% 40%, rgba(7,9,13,.92), transparent 70%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
+  background: radial-gradient(60% 70% at 18% 40%, rgba(5,5,5,.92), transparent 70%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
 .sut-hero-glow { position: absolute; left: 50%; bottom: 0; width: 120%; height: 85%; transform: translateX(-50%); pointer-events: none; z-index: 0;
-  background: radial-gradient(50% 55% at 50% 45%, rgba(250,123,57,.30), rgba(250,123,57,.08) 45%, transparent 70%); filter: blur(8px); }
+  background: radial-gradient(50% 55% at 50% 45%, rgba(255,106,26,.30), rgba(255,106,26,.08) 45%, transparent 70%); filter: blur(8px); }
 .sut-js .sut-hero-glow { animation: sut-breathe 7s ease-in-out infinite; }
 @keyframes sut-breathe { 50% { opacity: .7; transform: translateX(-50%) scale(1.04); } }
 .sut-hero-jack { z-index: 1; }
 .sut-platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .sut .sut-plat { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 999px;
-  background: rgba(16,21,29,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 500 12.5px var(--sans); color: var(--text-2); }
+  background: rgba(15,15,15,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 500 12.5px var(--sans); color: var(--text-2); }
 .sut-plat svg { width: 14px; height: 14px; fill: var(--accent); }
-
-/* Depth: film grain + glass surfaces */
-.sut-fx .sut-hero, .sut-fx .sut-alt, .sut-fx .sut-final {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.sut-fx .sut-final { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(60% 80% at 50% 100%, rgba(250,123,57,.14), transparent 70%); }
-.sut-fx .sut-steps li, .sut-fx .sut-card, .sut-fx .sut-cred, .sut-fx .sut-demo-panel {
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), rgba(16,21,29,.72);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
-
-/* Buttons: soft glow */
-.sut-fx .sut-btn:not(.sut-btn-ghost) { box-shadow: 0 0 0 0 rgba(250,123,57,0), 0 8px 24px -12px rgba(250,123,57,.6); transition: background-color .15s ease, box-shadow .25s ease, transform .06s ease; }
-.sut-fx .sut-btn:not(.sut-btn-ghost):hover { box-shadow: 0 0 0 4px rgba(250,123,57,.16), 0 14px 34px -12px rgba(250,123,57,.75); }
-
-/* Pricing card: slow moving border light */
-@property --sut-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.sut-fx .sut-price { position: relative; }
-.sut-fx .sut-price::before { content: ""; position: absolute; inset: -1px; border-radius: 15px; padding: 1px; pointer-events: none;
-  background: conic-gradient(from var(--sut-a), transparent 0 62%, rgba(250,123,57,.85) 75%, rgba(255,186,140,.9) 79%, transparent 88% 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.sut-js .sut-price::before { animation: sut-orbit 9s linear infinite; }
-@keyframes sut-orbit { to { --sut-a: 360deg; } }
 
 /* Scroll reveal (only once JS is running, so no-JS sees everything) */
 .sut-js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
 .sut-js [data-reveal].is-in { opacity: 1; transform: none; }
 .sut-js .sut-day [data-reveal]:nth-child(2) { transition-delay: .08s; }
 .sut-js .sut-day [data-reveal]:nth-child(3) { transition-delay: .16s; }
-
-/* Steps: connected rail */
-.sut-fx .sut-steps { position: relative; }
-.sut-fx .sut-steps span { display: inline-flex; align-items: center; gap: 10px; }
-.sut-fx .sut-steps span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(250,123,57,.15), 0 0 14px rgba(250,123,57,.6); }
 
 /* Platform windows: illustration label, media, tool canvas */
 .sut .sut-win-tag { margin-left: auto; font: 500 10.5px var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase;
@@ -574,17 +549,17 @@
 .sut-demo-range output { color: var(--accent-2); font-weight: 600; font-size: 15px; }
 .sut .sut-demo-range input { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px; outline-offset: 6px;
   background: linear-gradient(90deg, var(--accent) 0 var(--fill, 16%), var(--line-2) var(--fill, 16%) 100%); }
-.sut-demo-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(250,123,57,.18); cursor: grab; }
-.sut-demo-range input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(250,123,57,.18); cursor: grab; }
+.sut-demo-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(255,106,26,.18); cursor: grab; }
+.sut-demo-range input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(255,106,26,.18); cursor: grab; }
 .sut-demo-out { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line); }
 .sut-demo-out > div { display: grid; gap: 4px; padding: 14px 12px; background: var(--bg-2); }
 .sut-demo-out span { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .sut-demo-out b { font-size: 19px; color: var(--text); font-weight: 600; letter-spacing: -.02em; }
-.sut-demo-out .is-key { background: linear-gradient(180deg, rgba(250,123,57,.16), rgba(250,123,57,.05)); }
+.sut-demo-out .is-key { background: linear-gradient(180deg, rgba(255,106,26,.16), rgba(255,106,26,.05)); }
 .sut-demo-out .is-key b { color: var(--accent-2); font-size: 26px; }
 .sut-demo.is-zero .sut-demo-out .is-key b { color: var(--down); }
 .sut-demo-blocks { display: flex; flex-wrap: wrap; gap: 5px; min-height: 22px; margin-top: 16px; align-items: center; }
-.sut-demo-blocks i { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow: 0 4px 12px -4px rgba(250,123,57,.7); animation: sut-pop .25s ease-out both; }
+.sut-demo-blocks i { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow: 0 4px 12px -4px rgba(255,106,26,.7); animation: sut-pop .25s ease-out both; }
 .sut-demo-blocks em { font: 600 12px var(--mono); font-style: normal; color: var(--accent-2); margin-left: 4px; }
 .sut .sut-demo-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
@@ -604,7 +579,7 @@
 .sut-cred { padding: 28px; }
 .sut-cred-top { display: flex; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .sut-mono-badge { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font: 700 19px var(--mono); color: var(--accent-ink);
-  background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 10px 30px -10px rgba(250,123,57,.7); }
+  background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 10px 30px -10px rgba(255,106,26,.7); }
 .sut-cred-top b { display: block; font-size: 19px; color: var(--text); letter-spacing: -.02em; }
 .sut-cred-top div span { color: var(--muted); font-size: 14px; }
 .sut-cred-list { margin: 8px 0 0; }
@@ -624,7 +599,7 @@
 @media (max-width: 980px) {
   .sut-demo { grid-template-columns: 1fr; gap: 32px; }
   .sut-hero-fx { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.6) 55%, #000); mask-image: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.6) 55%, #000); }
-  .sut-hero::after { background: linear-gradient(180deg, rgba(7,9,13,.75), transparent 60%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
+  .sut-hero::after { background: linear-gradient(180deg, rgba(5,5,5,.75), transparent 60%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
 }
 @media (max-width: 760px) {
   .sut-demo { margin-top: 64px; padding-top: 64px; }
@@ -641,18 +616,14 @@
 }
 
 /* ═══ Visual layer, site-wide ═══════════════════════════════════════════════ */
-/* Glass cards with a lift on hover: free tools, calculator, related links, member pages */
+/* Flat cards with a quiet border change on hover: free tools, calculator, related links, member pages */
 .sut-fx .sut-tool, .sut-fx .sut-calc-card, .sut-fx .sut-related a, .sut-fx .sut-next > li, .sut-fx .sut-help > div,
-.sut-fx .sut-downloads li, .sut-fx .sut-calc-cta, .sut-fx .sut-checkout {
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.008)), rgba(16,21,29,.74);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
-.sut-fx .sut-tool, .sut-fx .sut-related a { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-.sut-fx .sut-tool:hover, .sut-fx .sut-related a:hover { transform: translateY(-3px); border-color: rgba(250,123,57,.45);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 50px -28px rgba(250,123,57,.45); }
-.sut-fx .sut-next > li.is-current { background: linear-gradient(90deg, var(--accent-soft), transparent 60%), rgba(16,21,29,.74); }
-.sut-fx .sut-calc-out { background: linear-gradient(180deg, rgba(250,123,57,.16), rgba(250,123,57,.05)); box-shadow: 0 18px 40px -26px rgba(250,123,57,.6); }
-.sut-fx .sut-calc-out b { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent-2); }
-.sut-fx .sut-filter[aria-pressed="true"] { box-shadow: 0 0 0 3px rgba(250,123,57,.12), 0 8px 20px -12px rgba(250,123,57,.6); }
+.sut-fx .sut-downloads li, .sut-fx .sut-calc-cta, .sut-fx .sut-checkout { background: var(--bg-2); }
+.sut-fx .sut-tool, .sut-fx .sut-related a { transition: border-color .2s ease; }
+.sut-fx .sut-tool:hover, .sut-fx .sut-related a:hover { border-color: var(--accent); }
+.sut-fx .sut-next > li.is-current { background: var(--bg-2); box-shadow: inset 3px 0 0 var(--accent); }
+.sut-fx .sut-calc-out { background: var(--bg-2); border-color: var(--accent); }
+.sut-fx .sut-calc-out b { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); }
 .sut-fx .sut-calc-table tbody tr:hover td { background: rgba(255,255,255,.025); }
 
 /* Text-only heroes (free tools, calculator, TradingView, member pages): chart on the right */
@@ -677,9 +648,8 @@
 .sut-menu-sub { position: absolute; left: calc(100% + 6px); top: -6px; display: grid; width: 200px; padding: 6px; border: 1px solid var(--line-2);
   border-radius: 10px; background: var(--surface); box-shadow: 0 20px 40px -20px rgba(0,0,0,.8); font-weight: 500; }
 .sut-menu-sub em { font-style: normal; padding: 7px 10px; border-radius: 6px; color: var(--text-2); }
-.sut-menu-sub em.is-hot { color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 18px -8px rgba(250,123,57,.8); }
-.sut-js .sut-menu-sub em.is-hot { animation: sut-pulse-hot 2.6s ease-in-out infinite; }
-@keyframes sut-pulse-hot { 50% { box-shadow: 0 0 0 4px rgba(250,123,57,.2), 0 6px 18px -8px rgba(250,123,57,.8); } }
+.sut-menu-sub em.is-hot { color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 18px -8px rgba(255,106,26,.8); }
+@keyframes sut-pulse-hot { 50% { box-shadow: 0 0 0 4px rgba(255,106,26,.2), 0 6px 18px -8px rgba(255,106,26,.8); } }
 .sut-next .sut-frame { margin-top: 18px; }
 @media (max-width: 760px) {
   .sut-menu-drop { margin-left: 8px; width: 170px; font-size: 12px; }
@@ -699,13 +669,119 @@
 
 /* Hosted-checkout mode: what happens after Join (fills the checkout column) */
 .sut-after { border: 1px solid var(--line-2); border-radius: 14px; padding: 30px; background: var(--surface); }
-.sut-fx .sut-after { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.008)), rgba(16,21,29,.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.sut-fx .sut-after { background: var(--bg-2); }
 .sut-after h3 { margin: 14px 0 20px; }
 .sut-after ol { counter-reset: sut-after; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .sut-after li { counter-increment: sut-after; display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .sut-after li::before { content: "0" counter(sut-after); grid-row: 1 / span 2; font: 600 13px/24px var(--mono); color: var(--accent); }
 .sut-after li b { color: var(--text); font-weight: 600; }
 .sut-after li span { color: var(--text-2); font-size: 15px; }
+
+
+/* ── Black and orange redesign (Nov 2026) ─────────────────────────────────
+   Display headlines in condensed Archivo; Geist for everything you read. */
+.sut h1 { font-size: clamp(44px, 6.2vw, 88px); line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+.sut .sut-display { font-family: var(--display); font-stretch: 68%; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(44px, 5.8vw, 88px); line-height: .9; letter-spacing: -.005em; text-wrap: balance; }
+.sut .sut-final .sut-display { font-size: clamp(48px, 6.4vw, 104px); }
+.sut .sut-accent { color: var(--accent); }
+.sut .sut-eyebrow { letter-spacing: .04em; }
+.sut-wrap { max-width: 1280px; padding: 0 40px; }
+.sut-section { padding: 120px 0; }
+.sut-head { max-width: 860px; margin-bottom: 56px; }
+.sut-head .sut-display { margin: 18px 0 20px; }
+.sut .sut-btn { border-radius: 999px; }
+.sut .sut-btn-ink { background: var(--accent-ink); color: var(--text); }
+.sut .sut-btn-ink:hover { background: #1a1a1a; color: var(--text); }
+.sut-assure li::before { color: var(--accent); }
+
+/* Hero: Jack on the right, the Risk Card beside him */
+.sut-hero { padding: 72px 0 0; }
+.sut-hero-grid { align-items: end; }
+.sut-hero-copy { padding-bottom: 80px; }
+.sut-hero-portrait { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 560px; }
+.sut-hero-glow { position: absolute; inset: 14% 6% 0; background: radial-gradient(closest-side, rgba(255,106,26,.22), rgba(255,106,26,0) 75%); pointer-events: none; }
+.sut-hero-jack { position: relative; width: min(520px, 100%); height: auto; display: block; }
+.sut-riskcard { position: absolute; left: 0; bottom: 56px; width: 280px; z-index: 2; display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 20px; background: rgba(11,11,11,.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid var(--line-2); border-radius: 12px; }
+.sut-riskcard-top { display: flex; justify-content: space-between; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.sut-riskcard-top b { color: var(--accent); font-weight: 500; }
+.sut-riskcard-top em { font-style: normal; color: var(--muted); }
+.sut-riskcard-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sut-riskcard-row > span { display: flex; flex-direction: column; gap: 4px; font: 500 18px var(--mono); color: var(--text); }
+.sut-riskcard-row i { font: 400 11px var(--sans); font-style: normal; color: var(--muted); }
+.sut-riskcard-row .is-key { color: var(--accent); }
+.sut-riskcard-note { font-size: 11px; color: var(--muted); }
+.sut-hero-fx { opacity: .35; }
+
+/* The method: the live ATR demo is the section */
+.sut-method .sut-demo { margin-top: 0; }
+
+/* Tools: copy beside each illustration, no boxes around the copy */
+.sut-ind { padding: 56px 0; border-top: 1px solid var(--line); }
+.sut-ind-copy h3 { font-size: clamp(26px, 2.6vw, 34px); margin: 12px 0 14px; }
+.sut .sut-grow-line { margin-top: 24px; padding-top: 32px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 18px; max-width: 760px; }
+.sut .sut-grow-line b { color: var(--text); }
+
+/* Who built it */
+.sut-cred-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); margin: 0; }
+.sut-cred-list > div { padding: 28px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.sut-cred-list dt { font: 500 30px var(--mono); color: var(--text); letter-spacing: -.02em; }
+.sut-cred-list dd { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* Steps: open columns with a rule on top */
+.sut-steps { border: 0; border-radius: 0; gap: 40px; overflow: visible; }
+.sut-steps li { background: none; padding: 22px 0 0; border-top: 2px solid var(--line-2); }
+.sut-steps li:first-child { border-top-color: var(--accent); }
+.sut-steps li + li { border-left: 0; }
+.sut-steps h3 { font-size: 20px; }
+
+@media (max-width: 980px) {
+  .sut-hero-copy { padding-bottom: 0; }
+  .sut-hero-portrait { min-height: 0; }
+  .sut-riskcard { position: relative; left: auto; bottom: auto; width: 100%; max-width: 340px; margin-top: -40px; }
+  .sut-hero-portrait { flex-direction: column; align-items: center; }
+}
+@media (max-width: 760px) {
+  .sut-wrap { padding: 0 22px; }
+  .sut-section { padding: 80px 0; }
+  .sut-cred-list { grid-template-columns: 1fr 1fr; }
+  .sut-steps { gap: 28px; }
+}
+.sut .sut-logo { white-space: nowrap; }
+@media (max-width: 420px) { .sut .sut-logo { font-size: 14px; } .sut .sut-logo i { margin: 0 6px; } }
+/* Inner pages: the second headline line is the accent, the same as the pricing head */
+.sut h1 .sut-dim { color: var(--accent); }
+
+/* Link-in-bio page (/start): one narrow column of big tap targets */
+.sut-start { padding: 48px 0 64px; }
+.sut .sut-start-in { max-width: 560px; display: flex; flex-direction: column; gap: 18px; }
+.sut-start h1 { font-size: clamp(34px, 6vw, 48px); margin: 18px 0 0; }
+.sut-start .sut-lead { margin: 0; }
+.sut-start-links { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.sut .sut-start-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px;
+  border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg-2); color: var(--text); text-decoration: none;
+  transition: border-color .2s, transform .2s; }
+.sut .sut-start-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sut-start-link span { display: flex; flex-direction: column; gap: 4px; }
+.sut-start-link b { font-size: 17px; font-weight: 600; }
+.sut-start-link em { font-style: normal; font-size: 14px; color: var(--muted); }
+.sut-start-link i { font-style: normal; font-size: 18px; color: var(--accent); }
+.sut .sut-start-link.is-main { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+.sut .sut-start-link.is-main em, .sut .sut-start-link.is-main i { color: rgba(10,10,10,.72); }
+.sut .sut-start-link.is-main:hover { background: #FF8A47; }
+.sut-start-fine { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+/* Terms and privacy: one readable column */
+.sut-legal-hero h1 { font-size: clamp(40px, 6vw, 72px); }
+.sut .sut-legal > * { max-width: 760px; }
+.sut-legal p { margin: 0 0 14px; }
+.sut-legal h2 { font-size: 22px; margin: 44px 0 12px; }
+.sut-legal h2:first-child { margin-top: 0; }
+.sut-legal p, .sut-legal li { color: var(--text-2); font-size: 16px; line-height: 1.7; }
+.sut-legal ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.sut-legal b { color: var(--text); }
+.sut-legal a { color: var(--accent); }
 
 </style>
 <div class="sut sut-fx" id="top">
@@ -716,101 +792,53 @@
 
 <header class="sut-nav">
   <div class="sut-wrap sut-nav-in">
-    <a class="sut-logo" href="#top" aria-label="StartUpTrading home"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="9" width="4" height="9" rx="1" fill="#fa7b39" opacity=".45"/><rect x="3.5" y="6" width="1" height="15" fill="#fa7b39" opacity=".45"/><rect x="9" y="5" width="4" height="10" rx="1" fill="#fa7b39" opacity=".7"/><rect x="10.5" y="2" width="1" height="16" fill="#fa7b39" opacity=".7"/><rect x="16" y="2" width="4" height="11" rx="1" fill="#fa7b39"/><rect x="17.5" y="0" width="1" height="16" fill="#fa7b39"/></svg>STARTUPTRADING</a>
+    <a class="sut-logo" href="#top" aria-label="Jack Gleason, StartUpTrading home"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>
     <nav class="sut-links" aria-label="Main"><a href="#indicators">Technology</a><a href="https://startuptrading.com/free-tools">Free Tools</a><a href="#room">Education</a><a href="#room">Community</a><a href="#jack">About Jack</a></nav>
     <a class="sut-btn sut-btn-sm" href="https://whop.com/checkout/plan_qSXeS0xoDapGU/" data-checkout data-member-cta="nav">Become a Member</a>
   </div>
 </header>
-<div class="sut-tape" aria-label="Futures contract specifications"><div class="sut-tape-label">Contract specs</div><div class="sut-tape-track"><ul><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul><ul aria-hidden="true"><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul></div></div>
 
 <section class="sut-hero">
   <canvas class="sut-hero-fx" aria-hidden="true"></canvas>
   <div class="sut-wrap sut-hero-grid">
     <div class="sut-hero-copy">
-      <p class="sut-eyebrow"><span class="sut-live"></span>NinjaTrader 8 tools · Trade room · Masterclasses</p>
-      <h1>Jack's tools.<br>Your charts.<br><span class="sut-dim">Always evolving.</span></h1>
-      <p class="sut-lead">Real NinjaTrader&nbsp;8 tools Jack built to trade futures in his own account. Every new tool he releases is added to your membership and licensed to you automatically. Plus the trade room and his masterclasses.</p>
+      <p class="sut-eyebrow">ES · NQ · Live most weekday mornings</p>
+      <h1>Every trade starts with the risk.</h1>
+      <p class="sut-lead">Jack Gleason has traded futures since 2008. He sizes every trade from ATR, on real charts, with the NinjaTrader&nbsp;8 tools he built for his own account. The membership gets you those tools, his trade room and his masterclasses.</p>
       <div class="sut-cta-row">
         <a class="sut-btn sut-btn-lg" href="https://whop.com/checkout/plan_qSXeS0xoDapGU/" data-checkout data-member-cta="hero">Join for $99/month <span class="sut-arrow" aria-hidden="true">→</span></a>
-        <a class="sut-btn sut-btn-ghost sut-btn-lg" href="#indicators">See what's included</a>
+        <a class="sut-btn sut-btn-ghost sut-btn-lg" href="https://startuptrading.com/futures-position-size-calculator">Try the free calculator</a>
       </div>
       <ul class="sut-assure">
-        <li>Cancel anytime</li><li>Secure checkout by Whop</li><li>No NinjaTrader password needed</li>
+        <li>Cancel anytime</li><li>Secure checkout by Whop</li><li>Licensed in about 3 minutes</li>
       </ul>
-      <div class="sut-platforms" aria-label="Platforms">
-        <span class="sut-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13V3h2v8h10v2zM6 9l2.5-3 2 2L14 4v3l-3.5 4-2-2L6 12z"/></svg>Native NinjaTrader&nbsp;8 tools</span>
-        <span class="sut-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 5v6l-6 3.5L2 11V5zm0 2.3L4 6.1v3.8l4 2.3 4-2.3V6.1z"/></svg>Licensed automatically</span>
-        <span class="sut-plat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v2H2zm0 3h8v2H2zm0 3h12v2H2z"/></svg>Free tools on TradingView</span>
-      </div>
-      <p class="sut-hero-community">Not ready to join? <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="hero">Join our free Discord community <span aria-hidden="true">↗</span></a></p>
+      <p class="sut-hero-community">Not ready to join? <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="hero">Join the free Discord <span aria-hidden="true">↗</span></a></p>
     </div>
 
     <figure class="sut-hero-portrait">
       <span class="sut-hero-glow" aria-hidden="true"></span>
       <img class="sut-hero-jack" src="data:image/webp;base64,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" alt="Jack Gleason" width="541" height="630" fetchpriority="high">
+      <figcaption class="sut-riskcard">
+        <span class="sut-riskcard-top"><b>Risk card</b><em>MES · plan</em></span>
+        <span class="sut-riskcard-row"><span><i>Stop</i>12 pts</span><span><i>Size</i>3</span><span class="is-key"><i>Risk</i>$180</span></span>
+        <span class="sut-riskcard-note">Example plan. Results in ticks, never dollars.</span>
+      </figcaption>
     </figure>
   </div>
 </section>
 
-<section class="sut-strip" aria-label="What's included" data-reveal>
-  <div class="sut-wrap sut-strip-in">
-    <div><b>02</b><span>Pro NinjaTrader&nbsp;8 tools today</span></div>
-    <div><b>+</b><span>Every new tool, included</span></div>
-    <div><b>~3 min</b><span>Checkout to licensed</span></div>
-    <div><b>$0</b><span>Setup fees. Cancel anytime.</span></div>
-  </div>
-</section>
-
-<section class="sut-section" id="indicators">
+<section class="sut-section sut-method" id="method">
   <div class="sut-wrap">
     <div class="sut-head">
-      <p class="sut-eyebrow">01 · The tools</p>
-      <h2>Real tools. Not another chat room.</h2>
-      <p class="sut-lead">Which market, which way, how much risk. Each tool answers one.</p>
+      <p class="sut-eyebrow">01 / The method</p>
+      <h2 class="sut-display">Set the stop from the market. Let the stop set the size.</h2>
+      <p class="sut-lead">A fast market and a slow one should cost the same when the trade is wrong. Here is the math, live.</p>
     </div>
-
-    <article class="sut-ind">
-      <div class="sut-ind-copy">
-        <p class="sut-tag">#2071 · Trend Scanner &amp; Market Selector</p>
-        <h3>Trade what's moving.</h3>
-        <p>Market analysis that reads trend strength and direction across your whole watchlist, so you spend the session on developing opportunities, not on the chart you happened to open.</p>
-        <ul class="sut-ticks"><li>Trend direction and strength per market</li><li>Scans your whole watchlist</li><li>Bullish, neutral and bearish split for the session</li></ul>
-      </div>
-      <figure class="sut-frame sut-win" data-reveal>
-        <div class="sut-frame-bar"><span></span><span></span><span></span><em>NinjaTrader 8 · StartupTrading Scanner</em><i class="sut-win-tag">Illustration</i></div>
-        
-        <div class="sut-scan">
-          <div class="sut-scan-head"><span>Market</span><span>Direction</span><span>Trend strength</span></div>
-          <div class="sut-scan-row"><b>ES</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:72%"><i></i></span><span class="sut-scan-n">72</span></div>
-          <div class="sut-scan-row"><b>NQ</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:81%"><i></i></span><span class="sut-scan-n">81</span></div>
-          <div class="sut-scan-row"><b>CL</b><em class="is-bear">Bearish</em><span class="sut-meter is-bear" style="--v:64%"><i></i></span><span class="sut-scan-n">64</span></div>
-          <div class="sut-scan-row"><b>GC</b><em class="is-flat">Neutral</em><span class="sut-meter is-flat" style="--v:34%"><i></i></span><span class="sut-scan-n">34</span></div>
-          <div class="sut-scan-row"><b>RTY</b><em class="is-bear">Bearish</em><span class="sut-meter is-bear" style="--v:55%"><i></i></span><span class="sut-scan-n">55</span></div>
-          <div class="sut-scan-row"><b>YM</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:47%"><i></i></span><span class="sut-scan-n">47</span></div>
-          <div class="sut-scan-foot"><span>Session split</span><span class="sut-split"><i class="is-bull" style="flex:3"></i><i class="is-flat" style="flex:1"></i><i class="is-bear" style="flex:2"></i></span><span>3 · 1 · 2</span></div>
-        </div>
-      </figure>
-    </article>
-
-    <article class="sut-ind sut-ind-flip">
-      <div class="sut-ind-copy">
-        <p class="sut-tag">#2067 · ATR Order Automation</p>
-        <h3>Risk set. Orders placed.</h3>
-        <p>ATR Order Automation sets your position size from your dollar risk and the market's current ATR, then places your stop and target in NinjaTrader as you enter. Two contracts on a quiet day and two on a fast day stop being the same mistake.</p>
-        <ul class="sut-ticks"><li>Contracts set from your dollar risk</li><li>Stop and target placed automatically</li><li>Same dollar risk in fast and slow markets</li></ul>
-      </div>
-      <figure class="sut-frame sut-win" data-reveal>
-        <div class="sut-frame-bar"><span></span><span></span><span></span><em>NinjaTrader 8 · MES · SUT ATR Orders</em><i class="sut-win-tag">Illustration</i></div>
-        
-        <div class="sut-frame-body"><canvas class="sut-tool-fx" data-fx-chart="bracket" aria-label="Illustration: a long entry on MES with the stop 1.5 ATR below and the target at 2R, sized to $180 risk" role="img"></canvas><svg class="sut-candles" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true"><line class="dn" x1="5.0" x2="5.0" y1="261.6" y2="270.2"/><rect class="dn" x="2.2" y="266.3" width="5.6" height="1.8"/><line class="dn" x1="15.0" x2="15.0" y1="259.6" y2="273.0"/><rect class="dn" x="12.2" y="268.1" width="5.6" height="2.9"/><line class="up" x1="25.0" x2="25.0" y1="243.9" y2="280.5"/><rect class="up" x="22.2" y="247.8" width="5.6" height="23.2"/><line class="up" x1="35.0" x2="35.0" y1="236.8" y2="249.5"/><rect class="up" x="32.2" y="240.4" width="5.6" height="7.4"/><line class="dn" x1="45.0" x2="45.0" y1="232.6" y2="272.7"/><rect class="dn" x="42.2" y="240.4" width="5.6" height="27.6"/><line class="up" x1="55.0" x2="55.0" y1="240.5" y2="284.0"/><rect class="up" x="52.2" y="256.0" width="5.6" height="12.0"/><line class="dn" x1="65.0" x2="65.0" y1="251.7" y2="272.3"/><rect class="dn" x="62.2" y="256.0" width="5.6" height="13.5"/><line class="up" x1="75.0" x2="75.0" y1="262.7" y2="275.3"/><rect class="up" x="72.2" y="267.4" width="5.6" height="2.1"/><line class="up" x1="85.0" x2="85.0" y1="255.3" y2="273.5"/><rect class="up" x="82.2" y="258.9" width="5.6" height="8.5"/><line class="up" x1="95.0" x2="95.0" y1="219.5" y2="269.9"/><rect class="up" x="92.2" y="224.6" width="5.6" height="34.3"/><line class="dn" x1="105.0" x2="105.0" y1="217.8" y2="236.3"/><rect class="dn" x="102.2" y="224.6" width="5.6" height="8.5"/><line class="up" x1="115.0" x2="115.0" y1="226.4" y2="235.4"/><rect class="up" x="112.2" y="232.2" width="5.6" height="1.0"/><line class="dn" x1="125.0" x2="125.0" y1="223.4" y2="242.3"/><rect class="dn" x="122.2" y="232.2" width="5.6" height="5.3"/><line class="up" x1="135.0" x2="135.0" y1="204.9" y2="239.8"/><rect class="up" x="132.2" y="212.3" width="5.6" height="25.2"/><line class="up" x1="145.0" x2="145.0" y1="188.0" y2="212.8"/><rect class="up" x="142.2" y="201.6" width="5.6" height="10.7"/><line class="up" x1="155.0" x2="155.0" y1="156.4" y2="204.6"/><rect class="up" x="152.2" y="174.9" width="5.6" height="26.7"/><line class="up" x1="165.0" x2="165.0" y1="166.5" y2="179.4"/><rect class="up" x="162.2" y="173.9" width="5.6" height="1.0"/><line class="up" x1="175.0" x2="175.0" y1="158.8" y2="181.5"/><rect class="up" x="172.2" y="172.2" width="5.6" height="1.7"/><line class="up" x1="185.0" x2="185.0" y1="148.4" y2="185.4"/><rect class="up" x="182.2" y="157.1" width="5.6" height="15.1"/><line class="up" x1="195.0" x2="195.0" y1="146.5" y2="169.0"/><rect class="up" x="192.2" y="147.6" width="5.6" height="9.5"/><line class="up" x1="205.0" x2="205.0" y1="127.9" y2="151.8"/><rect class="up" x="202.2" y="133.5" width="5.6" height="14.1"/><line class="dn" x1="215.0" x2="215.0" y1="124.6" y2="158.6"/><rect class="dn" x="212.2" y="133.5" width="5.6" height="20.3"/><line class="up" x1="225.0" x2="225.0" y1="108.7" y2="167.1"/><rect class="up" x="222.2" y="127.3" width="5.6" height="26.5"/><line class="up" x1="235.0" x2="235.0" y1="106.8" y2="132.6"/><rect class="up" x="232.2" y="120.1" width="5.6" height="7.2"/><line class="dn" x1="245.0" x2="245.0" y1="97.0" y2="155.3"/><rect class="dn" x="242.2" y="120.1" width="5.6" height="31.9"/><line class="dn" x1="255.0" x2="255.0" y1="141.7" y2="171.6"/><rect class="dn" x="252.2" y="152.0" width="5.6" height="10.6"/><line class="up" x1="265.0" x2="265.0" y1="138.1" y2="164.9"/><rect class="up" x="262.2" y="139.6" width="5.6" height="23.0"/><line class="up" x1="275.0" x2="275.0" y1="114.2" y2="145.2"/><rect class="up" x="272.2" y="128.8" width="5.6" height="10.8"/><line class="up" x1="285.0" x2="285.0" y1="111.4" y2="143.1"/><rect class="up" x="282.2" y="116.4" width="5.6" height="12.4"/><line class="up" x1="295.0" x2="295.0" y1="81.3" y2="121.3"/><rect class="up" x="292.2" y="90.1" width="5.6" height="26.3"/><line class="dn" x1="305.0" x2="305.0" y1="84.3" y2="131.1"/><rect class="dn" x="302.2" y="90.1" width="5.6" height="33.3"/><line class="dn" x1="315.0" x2="315.0" y1="121.7" y2="163.0"/><rect class="dn" x="312.2" y="123.4" width="5.6" height="30.3"/><line class="dn" x1="325.0" x2="325.0" y1="138.9" y2="179.9"/><rect class="dn" x="322.2" y="153.7" width="5.6" height="21.1"/><line class="up" x1="335.0" x2="335.0" y1="171.7" y2="180.8"/><rect class="up" x="332.2" y="174.7" width="5.6" height="1.0"/><line class="up" x1="345.0" x2="345.0" y1="159.1" y2="180.8"/><rect class="up" x="342.2" y="169.6" width="5.6" height="5.1"/><line class="dn" x1="355.0" x2="355.0" y1="160.1" y2="174.6"/><rect class="dn" x="352.2" y="169.6" width="5.6" height="4.8"/><line class="dn" x1="365.0" x2="365.0" y1="165.7" y2="201.1"/><rect class="dn" x="362.2" y="174.4" width="5.6" height="13.2"/><line class="dn" x1="375.0" x2="375.0" y1="175.0" y2="194.2"/><rect class="dn" x="372.2" y="187.6" width="5.6" height="5.3"/><line class="up" x1="385.0" x2="385.0" y1="190.1" y2="205.8"/><rect class="up" x="382.2" y="192.8" width="5.6" height="1.0"/><line class="dn" x1="395.0" x2="395.0" y1="181.2" y2="220.3"/><rect class="dn" x="392.2" y="192.8" width="5.6" height="15.9"/><line class="dn" x1="405.0" x2="405.0" y1="202.9" y2="230.6"/><rect class="dn" x="402.2" y="208.7" width="5.6" height="11.6"/><line class="up" x1="415.0" x2="415.0" y1="198.5" y2="221.6"/><rect class="up" x="412.2" y="201.7" width="5.6" height="18.6"/><line class="up" x1="425.0" x2="425.0" y1="190.8" y2="203.3"/><rect class="up" x="422.2" y="196.0" width="5.6" height="5.7"/><line class="up" x1="435.0" x2="435.0" y1="182.9" y2="196.0"/><rect class="up" x="432.2" y="188.1" width="5.6" height="7.9"/><line class="up" x1="445.0" x2="445.0" y1="166.1" y2="206.5"/><rect class="up" x="442.2" y="171.2" width="5.6" height="16.9"/><line class="up" x1="455.0" x2="455.0" y1="158.5" y2="174.7"/><rect class="up" x="452.2" y="162.4" width="5.6" height="8.8"/><line class="up" x1="465.0" x2="465.0" y1="151.3" y2="165.5"/><rect class="up" x="462.2" y="159.8" width="5.6" height="2.6"/><line class="up" x1="475.0" x2="475.0" y1="133.1" y2="183.3"/><rect class="up" x="472.2" y="149.9" width="5.6" height="9.9"/><line class="dn" x1="485.0" x2="485.0" y1="147.6" y2="171.2"/><rect class="dn" x="482.2" y="149.9" width="5.6" height="17.7"/><line class="up" x1="495.0" x2="495.0" y1="156.4" y2="173.6"/><rect class="up" x="492.2" y="160.4" width="5.6" height="7.2"/><line class="up" x1="505.0" x2="505.0" y1="147.6" y2="182.6"/><rect class="up" x="502.2" y="152.3" width="5.6" height="8.1"/><line class="up" x1="515.0" x2="515.0" y1="137.9" y2="153.3"/><rect class="up" x="512.2" y="143.0" width="5.6" height="9.3"/><line class="dn" x1="525.0" x2="525.0" y1="142.4" y2="169.2"/><rect class="dn" x="522.2" y="143.0" width="5.6" height="1.2"/><line class="dn" x1="535.0" x2="535.0" y1="135.0" y2="161.0"/><rect class="dn" x="532.2" y="144.2" width="5.6" height="6.1"/><line class="up" x1="545.0" x2="545.0" y1="139.9" y2="158.1"/><rect class="up" x="542.2" y="148.7" width="5.6" height="1.6"/><line class="up" x1="555.0" x2="555.0" y1="102.9" y2="151.9"/><rect class="up" x="552.2" y="118.5" width="5.6" height="30.2"/><line class="dn" x1="565.0" x2="565.0" y1="112.8" y2="131.9"/><rect class="dn" x="562.2" y="118.5" width="5.6" height="3.4"/><line class="dn" x1="575.0" x2="575.0" y1="111.9" y2="181.4"/><rect class="dn" x="572.2" y="121.9" width="5.6" height="46.2"/><line class="up" x1="585.0" x2="585.0" y1="139.1" y2="169.8"/><rect class="up" x="582.2" y="152.8" width="5.6" height="15.3"/><line class="up" x1="595.0" x2="595.0" y1="126.7" y2="154.5"/><rect class="up" x="592.2" y="128.0" width="5.6" height="24.8"/><line class="up" x1="605.0" x2="605.0" y1="109.3" y2="128.8"/><rect class="up" x="602.2" y="110.6" width="5.6" height="17.4"/><line class="up" x1="615.0" x2="615.0" y1="70.0" y2="113.3"/><rect class="up" x="612.2" y="79.6" width="5.6" height="31.0"/><line class="up" x1="625.0" x2="625.0" y1="16.0" y2="88.0"/><rect class="up" x="622.2" y="26.5" width="5.6" height="53.1"/><line class="dn" x1="635.0" x2="635.0" y1="25.3" y2="35.0"/><rect class="dn" x="632.2" y="26.5" width="5.6" height="2.0"/></svg></div>
-      </figure>
-    </article>
-
     <div class="sut-demo" data-atr-demo data-reveal>
       <div class="sut-demo-copy">
-        <p class="sut-eyebrow">Try the method</p>
+        <p class="sut-eyebrow">Try it: drag ATR</p>
         <h3>Same risk. Fast market or slow.</h3>
-        <p>Set your risk and drag ATR. The stop sits 1.5&nbsp;×&nbsp;ATR away and the contracts adjust, so a losing trade costs the same in a quiet market and a fast one. ATR Order Automation does this math on every entry.</p>
+        <p>The stop sits 1.5&nbsp;×&nbsp;ATR away and the size adjusts, so a losing trade costs the same either way. ATR Order Automation does this on every entry.</p>
       </div>
       <div class="sut-demo-panel">
         <div class="sut-demo-ctl">
@@ -832,27 +860,61 @@
       </div>
     </div>
 
-    <div class="sut-head sut-grow">
-      <p class="sut-eyebrow">Always evolving</p>
-      <h3>Every new tool. Included.</h3>
-      <p class="sut-lead">When Jack builds a new tool for his own trading, it's added to the membership and licensed to your NinjaTrader automatically. No extra purchase.</p>
-    </div>
   </div>
 </section>
 
-<section class="sut-section sut-alt" id="room">
+<section class="sut-section sut-alt" id="indicators">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">02 / The tools</p>
+      <h2 class="sut-display">Two tools. One rule.</h2>
+    </div>
+
+    <article class="sut-ind">
+      <div class="sut-ind-copy">
+        <p class="sut-tag">Before the open</p>
+        <h3>Trend Scanner &amp; Market Selector</h3>
+        <p>Trend strength and direction for every market on your watchlist, so the session starts on what is moving.</p>
+      </div>
+      <figure class="sut-frame sut-win" data-reveal>
+        <div class="sut-frame-bar"><span></span><span></span><span></span><em>NinjaTrader 8 · StartupTrading Scanner</em><i class="sut-win-tag">Illustration</i></div>
+        
+        <div class="sut-scan">
+          <div class="sut-scan-head"><span>Market</span><span>Direction</span><span>Trend strength</span></div>
+          <div class="sut-scan-row"><b>ES</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:72%"><i></i></span><span class="sut-scan-n">72</span></div>
+          <div class="sut-scan-row"><b>NQ</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:81%"><i></i></span><span class="sut-scan-n">81</span></div>
+          <div class="sut-scan-row"><b>CL</b><em class="is-bear">Bearish</em><span class="sut-meter is-bear" style="--v:64%"><i></i></span><span class="sut-scan-n">64</span></div>
+          <div class="sut-scan-row"><b>GC</b><em class="is-flat">Neutral</em><span class="sut-meter is-flat" style="--v:34%"><i></i></span><span class="sut-scan-n">34</span></div>
+          <div class="sut-scan-row"><b>RTY</b><em class="is-bear">Bearish</em><span class="sut-meter is-bear" style="--v:55%"><i></i></span><span class="sut-scan-n">55</span></div>
+          <div class="sut-scan-row"><b>YM</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:47%"><i></i></span><span class="sut-scan-n">47</span></div>
+          <div class="sut-scan-foot"><span>Session split</span><span class="sut-split"><i class="is-bull" style="flex:3"></i><i class="is-flat" style="flex:1"></i><i class="is-bear" style="flex:2"></i></span><span>3 · 1 · 2</span></div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="sut-ind sut-ind-flip">
+      <div class="sut-ind-copy">
+        <p class="sut-tag">On the entry</p>
+        <h3>ATR Order Automation</h3>
+        <p>Sizes the position from your dollar risk and the market's ATR, then places your stop and target in NinjaTrader as you enter.</p>
+      </div>
+      <figure class="sut-frame sut-win" data-reveal>
+        <div class="sut-frame-bar"><span></span><span></span><span></span><em>NinjaTrader 8 · MES · SUT ATR Orders</em><i class="sut-win-tag">Illustration</i></div>
+        
+        <div class="sut-frame-body"><canvas class="sut-tool-fx" data-fx-chart="bracket" aria-label="Illustration: a long entry on MES with the stop 1.5 ATR below and the target at 2R, sized to $180 risk" role="img"></canvas><svg class="sut-candles" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true"><line class="dn" x1="5.0" x2="5.0" y1="261.6" y2="270.2"/><rect class="dn" x="2.2" y="266.3" width="5.6" height="1.8"/><line class="dn" x1="15.0" x2="15.0" y1="259.6" y2="273.0"/><rect class="dn" x="12.2" y="268.1" width="5.6" height="2.9"/><line class="up" x1="25.0" x2="25.0" y1="243.9" y2="280.5"/><rect class="up" x="22.2" y="247.8" width="5.6" height="23.2"/><line class="up" x1="35.0" x2="35.0" y1="236.8" y2="249.5"/><rect class="up" x="32.2" y="240.4" width="5.6" height="7.4"/><line class="dn" x1="45.0" x2="45.0" y1="232.6" y2="272.7"/><rect class="dn" x="42.2" y="240.4" width="5.6" height="27.6"/><line class="up" x1="55.0" x2="55.0" y1="240.5" y2="284.0"/><rect class="up" x="52.2" y="256.0" width="5.6" height="12.0"/><line class="dn" x1="65.0" x2="65.0" y1="251.7" y2="272.3"/><rect class="dn" x="62.2" y="256.0" width="5.6" height="13.5"/><line class="up" x1="75.0" x2="75.0" y1="262.7" y2="275.3"/><rect class="up" x="72.2" y="267.4" width="5.6" height="2.1"/><line class="up" x1="85.0" x2="85.0" y1="255.3" y2="273.5"/><rect class="up" x="82.2" y="258.9" width="5.6" height="8.5"/><line class="up" x1="95.0" x2="95.0" y1="219.5" y2="269.9"/><rect class="up" x="92.2" y="224.6" width="5.6" height="34.3"/><line class="dn" x1="105.0" x2="105.0" y1="217.8" y2="236.3"/><rect class="dn" x="102.2" y="224.6" width="5.6" height="8.5"/><line class="up" x1="115.0" x2="115.0" y1="226.4" y2="235.4"/><rect class="up" x="112.2" y="232.2" width="5.6" height="1.0"/><line class="dn" x1="125.0" x2="125.0" y1="223.4" y2="242.3"/><rect class="dn" x="122.2" y="232.2" width="5.6" height="5.3"/><line class="up" x1="135.0" x2="135.0" y1="204.9" y2="239.8"/><rect class="up" x="132.2" y="212.3" width="5.6" height="25.2"/><line class="up" x1="145.0" x2="145.0" y1="188.0" y2="212.8"/><rect class="up" x="142.2" y="201.6" width="5.6" height="10.7"/><line class="up" x1="155.0" x2="155.0" y1="156.4" y2="204.6"/><rect class="up" x="152.2" y="174.9" width="5.6" height="26.7"/><line class="up" x1="165.0" x2="165.0" y1="166.5" y2="179.4"/><rect class="up" x="162.2" y="173.9" width="5.6" height="1.0"/><line class="up" x1="175.0" x2="175.0" y1="158.8" y2="181.5"/><rect class="up" x="172.2" y="172.2" width="5.6" height="1.7"/><line class="up" x1="185.0" x2="185.0" y1="148.4" y2="185.4"/><rect class="up" x="182.2" y="157.1" width="5.6" height="15.1"/><line class="up" x1="195.0" x2="195.0" y1="146.5" y2="169.0"/><rect class="up" x="192.2" y="147.6" width="5.6" height="9.5"/><line class="up" x1="205.0" x2="205.0" y1="127.9" y2="151.8"/><rect class="up" x="202.2" y="133.5" width="5.6" height="14.1"/><line class="dn" x1="215.0" x2="215.0" y1="124.6" y2="158.6"/><rect class="dn" x="212.2" y="133.5" width="5.6" height="20.3"/><line class="up" x1="225.0" x2="225.0" y1="108.7" y2="167.1"/><rect class="up" x="222.2" y="127.3" width="5.6" height="26.5"/><line class="up" x1="235.0" x2="235.0" y1="106.8" y2="132.6"/><rect class="up" x="232.2" y="120.1" width="5.6" height="7.2"/><line class="dn" x1="245.0" x2="245.0" y1="97.0" y2="155.3"/><rect class="dn" x="242.2" y="120.1" width="5.6" height="31.9"/><line class="dn" x1="255.0" x2="255.0" y1="141.7" y2="171.6"/><rect class="dn" x="252.2" y="152.0" width="5.6" height="10.6"/><line class="up" x1="265.0" x2="265.0" y1="138.1" y2="164.9"/><rect class="up" x="262.2" y="139.6" width="5.6" height="23.0"/><line class="up" x1="275.0" x2="275.0" y1="114.2" y2="145.2"/><rect class="up" x="272.2" y="128.8" width="5.6" height="10.8"/><line class="up" x1="285.0" x2="285.0" y1="111.4" y2="143.1"/><rect class="up" x="282.2" y="116.4" width="5.6" height="12.4"/><line class="up" x1="295.0" x2="295.0" y1="81.3" y2="121.3"/><rect class="up" x="292.2" y="90.1" width="5.6" height="26.3"/><line class="dn" x1="305.0" x2="305.0" y1="84.3" y2="131.1"/><rect class="dn" x="302.2" y="90.1" width="5.6" height="33.3"/><line class="dn" x1="315.0" x2="315.0" y1="121.7" y2="163.0"/><rect class="dn" x="312.2" y="123.4" width="5.6" height="30.3"/><line class="dn" x1="325.0" x2="325.0" y1="138.9" y2="179.9"/><rect class="dn" x="322.2" y="153.7" width="5.6" height="21.1"/><line class="up" x1="335.0" x2="335.0" y1="171.7" y2="180.8"/><rect class="up" x="332.2" y="174.7" width="5.6" height="1.0"/><line class="up" x1="345.0" x2="345.0" y1="159.1" y2="180.8"/><rect class="up" x="342.2" y="169.6" width="5.6" height="5.1"/><line class="dn" x1="355.0" x2="355.0" y1="160.1" y2="174.6"/><rect class="dn" x="352.2" y="169.6" width="5.6" height="4.8"/><line class="dn" x1="365.0" x2="365.0" y1="165.7" y2="201.1"/><rect class="dn" x="362.2" y="174.4" width="5.6" height="13.2"/><line class="dn" x1="375.0" x2="375.0" y1="175.0" y2="194.2"/><rect class="dn" x="372.2" y="187.6" width="5.6" height="5.3"/><line class="up" x1="385.0" x2="385.0" y1="190.1" y2="205.8"/><rect class="up" x="382.2" y="192.8" width="5.6" height="1.0"/><line class="dn" x1="395.0" x2="395.0" y1="181.2" y2="220.3"/><rect class="dn" x="392.2" y="192.8" width="5.6" height="15.9"/><line class="dn" x1="405.0" x2="405.0" y1="202.9" y2="230.6"/><rect class="dn" x="402.2" y="208.7" width="5.6" height="11.6"/><line class="up" x1="415.0" x2="415.0" y1="198.5" y2="221.6"/><rect class="up" x="412.2" y="201.7" width="5.6" height="18.6"/><line class="up" x1="425.0" x2="425.0" y1="190.8" y2="203.3"/><rect class="up" x="422.2" y="196.0" width="5.6" height="5.7"/><line class="up" x1="435.0" x2="435.0" y1="182.9" y2="196.0"/><rect class="up" x="432.2" y="188.1" width="5.6" height="7.9"/><line class="up" x1="445.0" x2="445.0" y1="166.1" y2="206.5"/><rect class="up" x="442.2" y="171.2" width="5.6" height="16.9"/><line class="up" x1="455.0" x2="455.0" y1="158.5" y2="174.7"/><rect class="up" x="452.2" y="162.4" width="5.6" height="8.8"/><line class="up" x1="465.0" x2="465.0" y1="151.3" y2="165.5"/><rect class="up" x="462.2" y="159.8" width="5.6" height="2.6"/><line class="up" x1="475.0" x2="475.0" y1="133.1" y2="183.3"/><rect class="up" x="472.2" y="149.9" width="5.6" height="9.9"/><line class="dn" x1="485.0" x2="485.0" y1="147.6" y2="171.2"/><rect class="dn" x="482.2" y="149.9" width="5.6" height="17.7"/><line class="up" x1="495.0" x2="495.0" y1="156.4" y2="173.6"/><rect class="up" x="492.2" y="160.4" width="5.6" height="7.2"/><line class="up" x1="505.0" x2="505.0" y1="147.6" y2="182.6"/><rect class="up" x="502.2" y="152.3" width="5.6" height="8.1"/><line class="up" x1="515.0" x2="515.0" y1="137.9" y2="153.3"/><rect class="up" x="512.2" y="143.0" width="5.6" height="9.3"/><line class="dn" x1="525.0" x2="525.0" y1="142.4" y2="169.2"/><rect class="dn" x="522.2" y="143.0" width="5.6" height="1.2"/><line class="dn" x1="535.0" x2="535.0" y1="135.0" y2="161.0"/><rect class="dn" x="532.2" y="144.2" width="5.6" height="6.1"/><line class="up" x1="545.0" x2="545.0" y1="139.9" y2="158.1"/><rect class="up" x="542.2" y="148.7" width="5.6" height="1.6"/><line class="up" x1="555.0" x2="555.0" y1="102.9" y2="151.9"/><rect class="up" x="552.2" y="118.5" width="5.6" height="30.2"/><line class="dn" x1="565.0" x2="565.0" y1="112.8" y2="131.9"/><rect class="dn" x="562.2" y="118.5" width="5.6" height="3.4"/><line class="dn" x1="575.0" x2="575.0" y1="111.9" y2="181.4"/><rect class="dn" x="572.2" y="121.9" width="5.6" height="46.2"/><line class="up" x1="585.0" x2="585.0" y1="139.1" y2="169.8"/><rect class="up" x="582.2" y="152.8" width="5.6" height="15.3"/><line class="up" x1="595.0" x2="595.0" y1="126.7" y2="154.5"/><rect class="up" x="592.2" y="128.0" width="5.6" height="24.8"/><line class="up" x1="605.0" x2="605.0" y1="109.3" y2="128.8"/><rect class="up" x="602.2" y="110.6" width="5.6" height="17.4"/><line class="up" x1="615.0" x2="615.0" y1="70.0" y2="113.3"/><rect class="up" x="612.2" y="79.6" width="5.6" height="31.0"/><line class="up" x1="625.0" x2="625.0" y1="16.0" y2="88.0"/><rect class="up" x="622.2" y="26.5" width="5.6" height="53.1"/><line class="dn" x1="635.0" x2="635.0" y1="25.3" y2="35.0"/><rect class="dn" x="632.2" y="26.5" width="5.6" height="2.0"/></svg></div>
+      </figure>
+    </article>
+
+    <p class="sut-grow-line"><b>Every new tool, included.</b> When Jack builds one for his own trading, it is licensed to every member's NinjaTrader automatically.</p>
+  </div>
+</section>
+
+<section class="sut-section" id="room">
   <div class="sut-wrap sut-room">
     <div>
-      <p class="sut-eyebrow">02 · Community &amp; education</p>
-      <h2>Learn how Jack trades it.</h2>
-      <p class="sut-lead">The members-only trade room in the StartUpTrading Discord and Jack's masterclasses: his reads, his methodology, and traders using the same tools.</p>
-      <ul class="sut-list">
-        <li><b>Direct line to Jack</b><span>Ask about setups and how he uses each tool.</span></li>
-        <li><b>Masterclasses &amp; trading education</b><span>The methodology, market structure and strategies behind the technology.</span></li>
-        <li><b>Members-only channels</b><span>Exchange ideas with futures traders using the same tools as you.</span></li>
-        <li><b>Setup help</b><span>Stuck installing? The community and support have you covered.</span></li>
-        <li><b>Discord tools, in development</b><span>Custom bots and utilities for your daily workflow, released to members as they're ready.</span></li>
-      </ul>
+      <p class="sut-eyebrow">03 / The trade room</p>
+      <h2 class="sut-display">Watch the tools work, live.</h2>
+      <p class="sut-lead">Jack's reads and screen share during the session, his masterclasses, and traders running the same tools in the StartUpTrading Discord.</p>
     </div>
     <figure class="sut-frame sut-win sut-server" data-reveal>
       <div class="sut-frame-bar"><span></span><span></span><span></span><em>StartUpTrading Discord</em><i class="sut-win-tag">Channel preview</i></div>
@@ -874,51 +936,29 @@
   </div>
 </section>
 
-<section class="sut-section" id="jack">
+<section class="sut-section sut-alt" id="jack">
   <div class="sut-wrap sut-jack">
-    <figure class="sut-frame sut-cred" data-reveal>
-      <div class="sut-cred-top"><span class="sut-mono-badge" aria-hidden="true">JG</span><div><b>Jack Gleason</b><span>Futures trader · Tool builder</span></div></div>
-      <dl class="sut-cred-list">
-        <div><dt>2008</dt><dd>Started trading</dd></div>
-        <div><dt>2012</dt><dd>Hosted his own show on tastytrade</dd></div>
-        <div><dt>Prop</dt><dd>Traded at a proprietary trading firm</dd></div>
-        <div><dt>Series 56</dt><dd>Licensed</dd></div>
-        <div><dt>Live</dt><dd>Trades on NinjaTrader Live, several times a week</dd></div>
-      </dl>
-    </figure>
     <div>
-      <p class="sut-eyebrow">03 · Who's behind it</p>
-      <h2>Built by traders, for traders.</h2>
-      <div class="sut-bio" data-reveal>
-        <p>Jack Gleason has traded since 2008. He hosted his own show on tastytrade from 2012, later traded at a proprietary firm, and holds a Series 56 license. Today he trades futures live on NinjaTrader Live, NinjaTrader's YouTube show, several times a week.</p>
-        <p>Everything he builds starts with one rule: set the stop from ATR, then size the position so a fast market and a slow market risk the same dollars when the trade is wrong. The StartUpTrading tools are the ones he built to do that in his own account, and members get each new one as he releases it.</p>
-      </div>
+      <p class="sut-eyebrow">04 / Who built it</p>
+      <h2 class="sut-display">A trader first. Then a tool builder.</h2>
+      <p class="sut-lead">Jack lost his first $5,000 not knowing how big a trade should be. Every tool he has built since answers that question. He trades ES and NQ live and shows the losing trades too.</p>
       
     </div>
+    <dl class="sut-cred-list" data-reveal>
+      <div><dt>2008</dt><dd>First trade</dd></div>
+      <div><dt>2012</dt><dd>His own show on tastytrade</dd></div>
+      <div><dt>Series 56</dt><dd>Earned at a proprietary trading firm</dd></div>
+      <div><dt>NT Live</dt><dd>Trades on NinjaTrader's live show</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="sut-section sut-alt" id="how">
-  <div class="sut-wrap">
-    <div class="sut-head">
-      <p class="sut-eyebrow">04 · How it works</p>
-      <h2>Join once. Grow with it.</h2>
-      <p class="sut-lead">Tools, education and community in one membership, connected straight to your NinjaTrader. About three minutes from checkout to charts.</p>
-    </div>
-    <ol class="sut-steps" data-reveal>
-      <li><span>STEP 01</span><h3>Join on Whop</h3><p>Secure checkout. Your members-only Discord channels and masterclass access are granted automatically.</p></li>
-      <li><span>STEP 02</span><h3>Connect NinjaTrader</h3><p>Sign in on our activation page and confirm your NinjaTrader email with a 6-digit code. No account? Create a free one in two minutes.</p></li>
-      <li><span>STEP 03</span><h3>Add them to a chart</h3><p>Your tools are licensed to your account. Follow the install guide and add them to a chart. New tools arrive the same way.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sut-section" id="pricing">
+<section class="sut-section sut-alt" id="pricing">
   <div class="sut-wrap">
     <div class="sut-head sut-price-intro">
-      <p class="sut-eyebrow">05 · Pricing</p>
-      <h2>One plan. Everything included.</h2>
-      <p class="sut-lead">No tiers. No upsells. No setup fees. Both plans renew automatically until you cancel in Whop, and you keep access to the end of the paid period.</p>
+      <p class="sut-eyebrow">05 / Pricing</p>
+      <h2 class="sut-display">$99 a month.<br><span class="sut-accent">Everything.</span></h2>
+      <p class="sut-lead">Or $495 a year. No tiers, no setup fees. Cancel anytime in Whop and keep access to the end of the period you paid for.</p>
     </div>
 
     <div class="sut-price-grid">
@@ -1000,50 +1040,32 @@
   </div>
 </section>
 
-<section class="sut-section sut-alt" id="voices">
-  <div class="sut-wrap">
-    <div class="sut-head">
-      <p class="sut-eyebrow">06 · Inside the membership</p>
-      <h2>Built into your trading day.</h2>
-    </div>
-    <div class="sut-quotes sut-day">
-      <div class="sut-card" data-reveal><span class="sut-card-k">Before the open</span><h3>Pick the market.</h3><p>The Trend Scanner ranks your watchlist by trend strength and direction, so you start on what's moving.</p></div>
-      <div class="sut-card" data-reveal><span class="sut-card-k">On the entry</span><h3>Risk set for you.</h3><p>ATR Order Automation sizes the position from your dollar risk and places the stop and target as you enter.</p></div>
-      <div class="sut-card" data-reveal><span class="sut-card-k">After the close</span><h3>Learn the why.</h3><p>The trade room, chart reviews and Jack's masterclasses on the methodology behind the tools.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="sut-section" id="faq">
   <div class="sut-wrap sut-faq-grid">
     <div>
-      <p class="sut-eyebrow">07 · Questions</p>
-      <h2>Before you join.</h2>
+      <h2 class="sut-display">Before you join.</h2>
       <p class="sut-lead">Something else? Email <a href="mailto:support@startuptrading.com">support@startuptrading.com</a>.</p>
     </div>
     <div class="sut-faq" data-reveal>
-      <details><summary>What do I need to use the tools?</summary><p>NinjaTrader 8 on a Windows computer and a NinjaTrader account. The account is free to create if you don't have one yet.</p></details>
-      <details><summary>I already have NinjaTrader. Does that work?</summary><p>Yes. After you join, you enter the email on your existing NinjaTrader account and the tools are licensed to it. It can be different from the email you use on Whop.</p></details>
-      <details><summary>How fast do I get access?</summary><p>Discord and masterclass access are granted at checkout. Your tools are licensed as soon as you confirm your NinjaTrader email on the activation page, which takes about three minutes.</p></details>
-      <details><summary>Do new tools cost extra?</summary><p>No. When Jack releases a new tool, it's added to the membership and licensed to every active member's NinjaTrader account through the same activation platform. No separate purchase.</p></details>
+      <details><summary>What do I need to use the tools?</summary><p>NinjaTrader 8 on a Windows computer and a NinjaTrader account, which is free to create. Your existing account works too.</p></details>
       <details><summary>Do you need my NinjaTrader password?</summary><p>Never. We only need the email address on your account, confirmed with a one-time code.</p></details>
-      <details><summary>Is there an annual plan?</summary><p>Yes: $495 a year, which works out to $41.25 a month (about 58% less than paying monthly). Same tools, same Discord and masterclass access. Both plans renew automatically until you cancel. Pick "Annual" in the pricing section and check out right there.</p></details>
-      <details><summary>I already bought ATR Order Automation or the Trend Scanner. Can I join?</summary><p>Yes. You keep the license you bought; the membership never changes or removes it. When you join, the tools you don't own yet are licensed to the same NinjaTrader account, and you get the Discord, the masterclasses and everything else.</p></details>
-      <details><summary>Is there a free community?</summary><p>Yes. The <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="faq">free StartUpTrading Discord community</a> has help with Jack's free tools, market talk and announcements. Members get the live trade room, masterclasses and members-only channels on top. Joining is free through Whop.</p></details>
-      <details><summary>What happens if I cancel?</summary><p>You keep everything until the end of the period you've paid for. After that, the tools deactivate and the members-only Discord channels and masterclasses close. You can rejoin anytime and they come back, or stay in touch through the free Discord community.</p></details>
-      <details><summary>Can I try something before I pay?</summary><p>Yes. Jack's ATR Expansion Bar Indicator is free. <a href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=not_ready&amp;utm_content=faq" data-free="faq">Get it here</a>, use it on your charts, and join when you want the full toolkit and the trade room.</p></details>
-      <details><summary>Is any of this financial advice?</summary><p>No. They're analysis and order-management tools, and the room and masterclasses are for education and discussion. They support your trading process; you make your own trading decisions, and your results depend on them and on the market.</p></details>
+      <details><summary>Do new tools cost extra?</summary><p>No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically.</p></details>
+      <details><summary>I already bought ATR Order Automation or the Trend Scanner. Can I join?</summary><p>Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account.</p></details>
+      <details><summary>What happens if I cancel?</summary><p>You keep everything to the end of the period you've paid for. Then the tools deactivate and the members-only channels and masterclasses close. Rejoin anytime.</p></details>
+      <details><summary>Is there a free community?</summary><p>Yes. The <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="faq">free StartUpTrading Discord</a> has help with Jack's free tools, market talk and announcements. Members get the live trade room and masterclasses on top.</p></details>
+      <details><summary>Can I try something before I pay?</summary><p>Yes. Jack's ATR Expansion Bar Indicator is free. <a href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=not_ready&amp;utm_content=faq" data-free="faq">Get it here</a>, use it on your charts, and join when you want the full toolkit.</p></details>
+      <details><summary>Is any of this financial advice?</summary><p>No. They're analysis and order-management tools, and the room and masterclasses are for education. You make your own trading decisions, and your results depend on them and on the market.</p></details>
     </div>
   </div>
 </section>
 
 <section class="sut-final">
   <div class="sut-wrap sut-final-in" data-reveal>
-    <h2>Trade with Jack's tools.</h2>
-    <p class="sut-lead">$99/month or $495/year. Every new tool included. Cancel anytime.</p>
-    <a class="sut-btn sut-btn-lg" href="https://whop.com/checkout/plan_qSXeS0xoDapGU/" data-checkout data-member-cta="final">Join StartUpTrading <span class="sut-arrow" aria-hidden="true">→</span></a>
-    <p class="sut-fine">Already a member? <a href="https://activate.startuptrading.com/">Activate your trading tools</a>. Not ready? <a href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=not_ready&amp;utm_content=final" data-free="final">Start with the free ATR Expansion Bar Indicator</a>.</p>
-    <p class="sut-fine">Futures trading involves substantial risk of loss. Our tools and education are designed to support your trading process, not to replace your own judgement. STARTUPTRADING · Every move shapes your future.</p>
+    <h2 class="sut-display">Trade with Jack's tools.</h2>
+    <div class="sut-final-act">
+      <a class="sut-btn sut-btn-lg sut-btn-ink" href="https://whop.com/checkout/plan_qSXeS0xoDapGU/" data-checkout data-member-cta="final">Join StartUpTrading <span class="sut-arrow" aria-hidden="true">→</span></a>
+      <p class="sut-fine">Already a member? <a href="https://activate.startuptrading.com/">Activate your trading tools</a>. Not ready? <a href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=not_ready&amp;utm_content=final" data-free="final">Start with the free ATR Expansion Bar Indicator</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -1066,14 +1088,14 @@
 <footer class="sut-foot">
   <div class="sut-wrap">
     <div class="sut-foot-top">
-      <span class="sut-logo">STARTUPTRADING</span>
+      <span class="sut-logo"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></span>
       <nav aria-label="Footer">
         <a href="https://startuptrading.com/free-tools">Free tools</a>
         <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
         <a href="https://activate.startuptrading.com/">Member activation</a>
         <a href="mailto:support@startuptrading.com">Support</a>
-        
-        
+        <a href="https://startuptrading.com/terms">Terms</a>
+        <a href="https://startuptrading.com/privacy">Privacy</a>
       </nav>
     </div>
     <div class="sut-risk">
@@ -1087,7 +1109,10 @@
 
 </div>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://startuptrading.com/#org","name":"StartUpTrading","url":"https://startuptrading.com/"},{"@type":"WebSite","@id":"https://startuptrading.com/#site","name":"StartUpTrading","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"}},{"@type":"SoftwareApplication","name":"StartUpTrading membership","applicationCategory":"FinanceApplication","operatingSystem":"Windows (NinjaTrader 8)","description":"Proprietary NinjaTrader 8 tools (ATR Order Automation and Trend Scanner & Market Selector) licensed automatically to the member's NinjaTrader account, every new tool as it is released, a members-only trade room and masterclasses.","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"},"offers":[{"@type":"Offer","name":"Monthly membership","price":"99","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"99","priceCurrency":"USD","billingDuration":1,"unitCode":"MON"}},{"@type":"Offer","name":"Annual membership","price":"495","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"495","priceCurrency":"USD","billingDuration":1,"unitCode":"ANN"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to use the tools?","acceptedAnswer":{"@type":"Answer","text":"NinjaTrader 8 on a Windows computer and a NinjaTrader account. The account is free to create if you don't have one yet."}},{"@type":"Question","name":"I already have NinjaTrader. Does that work?","acceptedAnswer":{"@type":"Answer","text":"Yes. After you join, you enter the email on your existing NinjaTrader account and the tools are licensed to it. It can be different from the email you use on Whop."}},{"@type":"Question","name":"How fast do I get access?","acceptedAnswer":{"@type":"Answer","text":"Discord and masterclass access are granted at checkout. Your tools are licensed as soon as you confirm your NinjaTrader email on the activation page, which takes about three minutes."}},{"@type":"Question","name":"Do new tools cost extra?","acceptedAnswer":{"@type":"Answer","text":"No. When Jack releases a new tool, it's added to the membership and licensed to every active member's NinjaTrader account through the same activation platform. No separate purchase."}},{"@type":"Question","name":"Do you need my NinjaTrader password?","acceptedAnswer":{"@type":"Answer","text":"Never. We only need the email address on your account, confirmed with a one-time code."}},{"@type":"Question","name":"Is there an annual plan?","acceptedAnswer":{"@type":"Answer","text":"Yes: $495 a year, which works out to $41.25 a month (about 58% less than paying monthly). Same tools, same Discord and masterclass access. Both plans renew automatically until you cancel. Pick \"Annual\" in the pricing section and check out right there."}},{"@type":"Question","name":"I already bought ATR Order Automation or the Trend Scanner. Can I join?","acceptedAnswer":{"@type":"Answer","text":"Yes. You keep the license you bought; the membership never changes or removes it. When you join, the tools you don't own yet are licensed to the same NinjaTrader account, and you get the Discord, the masterclasses and everything else."}},{"@type":"Question","name":"Is there a free community?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free StartUpTrading Discord community has help with Jack's free tools, market talk and announcements. Members get the live trade room, masterclasses and members-only channels on top. Joining is free through Whop."}},{"@type":"Question","name":"What happens if I cancel?","acceptedAnswer":{"@type":"Answer","text":"You keep everything until the end of the period you've paid for. After that, the tools deactivate and the members-only Discord channels and masterclasses close. You can rejoin anytime and they come back, or stay in touch through the free Discord community."}},{"@type":"Question","name":"Can I try something before I pay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Jack's ATR Expansion Bar Indicator is free. Get it here , use it on your charts, and join when you want the full toolkit and the trade room."}},{"@type":"Question","name":"Is any of this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. They're analysis and order-management tools, and the room and masterclasses are for education and discussion. They support your trading process; you make your own trading decisions, and your results depend on them and on the market."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://startuptrading.com/#org","name":"StartUpTrading","url":"https://startuptrading.com/"},{"@type":"WebSite","@id":"https://startuptrading.com/#site","name":"StartUpTrading","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"}},{"@type":"SoftwareApplication","name":"StartUpTrading membership","applicationCategory":"FinanceApplication","operatingSystem":"Windows (NinjaTrader 8)","description":"Proprietary NinjaTrader 8 tools (ATR Order Automation and Trend Scanner & Market Selector) licensed automatically to the member's NinjaTrader account, every new tool as it is released, a members-only trade room and masterclasses.","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"},"offers":[{"@type":"Offer","name":"Monthly membership","price":"99","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"99","priceCurrency":"USD","billingDuration":1,"unitCode":"MON"}},{"@type":"Offer","name":"Annual membership","price":"495","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"495","priceCurrency":"USD","billingDuration":1,"unitCode":"ANN"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to use the tools?","acceptedAnswer":{"@type":"Answer","text":"NinjaTrader 8 on a Windows computer and a NinjaTrader account, which is free to create. Your existing account works too."}},{"@type":"Question","name":"Do you need my NinjaTrader password?","acceptedAnswer":{"@type":"Answer","text":"Never. We only need the email address on your account, confirmed with a one-time code."}},{"@type":"Question","name":"Do new tools cost extra?","acceptedAnswer":{"@type":"Answer","text":"No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically."}},{"@type":"Question","name":"I already bought ATR Order Automation or the Trend Scanner. Can I join?","acceptedAnswer":{"@type":"Answer","text":"Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account."}},{"@type":"Question","name":"What happens if I cancel?","acceptedAnswer":{"@type":"Answer","text":"You keep everything to the end of the period you've paid for. Then the tools deactivate and the members-only channels and masterclasses close. Rejoin anytime."}},{"@type":"Question","name":"Is there a free community?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free StartUpTrading Discord has help with Jack's free tools, market talk and announcements. Members get the live trade room and masterclasses on top."}},{"@type":"Question","name":"Can I try something before I pay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Jack's ATR Expansion Bar Indicator is free. Get it here , use it on your charts, and join when you want the full toolkit."}},{"@type":"Question","name":"Is any of this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. They're analysis and order-management tools, and the room and masterclasses are for education. You make your own trading decisions, and your results depend on them and on the market."}}]}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script>
 /* Whop affiliate attribution.
    Affiliates share startuptrading.com/?a=THEIR_CODE (or any startuptrading.com
@@ -1889,7 +1914,7 @@ function sutSizerHeight(data, iframeId) {
     return opened;
   };
 
-  var COL = { up: '61,220,151', dn: '255,107,107', acc: '250,123,57', txt: '179,188,201', mut: '123,134,152' };
+  var COL = { up: '61,220,151', dn: '255,107,107', acc: '255,106,26', txt: '180,180,176', mut: '140,140,136' };
   var rgba = function (c, a) { return 'rgba(' + c + ',' + a + ')'; };
 
   function Chart(canvas, opts) {
@@ -2065,6 +2090,65 @@ function sutSizerHeight(data, iframeId) {
   // After the page (and Jack's portrait) has loaded, so the effect never delays it.
   var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 60); })(start, { timeout: 800 }); };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+
+(function () {
+  // Motion layer (GSAP + ScrollTrigger + SplitText, loaded from the CDN by build.py).
+  // Decorative only: every element is fully visible before this runs, and nothing
+  // here touches checkout, attribution or tracking. If GSAP didn't load, or the
+  // visitor prefers reduced motion, the page simply stays static.
+  var root = document.querySelector('.sut.sut-fx');
+  var g = window.gsap;
+  if (!root || !g) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ST = window.ScrollTrigger, Split = window.SplitText;
+  if (ST) g.registerPlugin(ST);
+  if (Split) g.registerPlugin(Split);
+
+  function lines(el) {
+    // Split a headline into masked lines so each slides up from behind its own edge.
+    if (!Split) return [el];
+    try { return new Split(el, { type: 'lines', mask: 'lines', linesClass: 'sut-line' }).lines; } catch (e) { return [el]; }
+  }
+
+  function run() {
+    // Hero: headline rises line by line, then the copy, then Jack and the Risk Card.
+    var hero = root.querySelector('.sut-hero, .sut-calc-hero, .sut-welcome');
+    if (hero) {
+      var h1 = hero.querySelector('h1');
+      var tl = g.timeline({ defaults: { ease: 'power3.out' } });
+      if (h1) tl.from(lines(h1), { yPercent: 105, duration: 0.9, stagger: 0.08 });
+      var rest = hero.querySelectorAll('.sut-eyebrow, .sut-lead, .sut-cta-row, .sut-assure, .sut-hero-community');
+      if (rest.length) tl.from(rest, { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.06 }, '-=0.55');
+      var jack = hero.querySelector('.sut-hero-jack');
+      if (jack) tl.from(jack, { autoAlpha: 0, y: 36, duration: 1 }, 0.15);
+      var card = hero.querySelector('.sut-riskcard');
+      if (card) tl.from(card, { autoAlpha: 0, x: -24, duration: 0.7 }, '-=0.5');
+      // Jack drifts slightly slower than the page as you scroll past the hero.
+      if (ST && jack) {
+        g.to(jack, { yPercent: -5, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      }
+    }
+
+    if (!ST) return;
+    // Section headlines: the same line-by-line rise, once, as they come into view.
+    root.querySelectorAll('.sut-display').forEach(function (h) {
+      if (hero && hero.contains(h)) return;
+      g.from(lines(h), { yPercent: 105, duration: 0.85, stagger: 0.08, ease: 'power3.out',
+        scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    });
+    // Credentials count in as they appear: the years and labels are real text,
+    // only their entrance moves.
+    root.querySelectorAll('.sut-cred-list > div').forEach(function (d, i) {
+      g.from(d, { autoAlpha: 0, y: 18, duration: 0.6, delay: i * 0.06, ease: 'power2.out',
+        scrollTrigger: { trigger: d, start: 'top 92%', once: true } });
+    });
+  }
+
+  // Split only after the fonts are in, so lines break where they will finally sit.
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(run, run);
 })();
 
 </script>

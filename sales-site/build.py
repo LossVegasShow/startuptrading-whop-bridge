@@ -31,7 +31,13 @@ DIST = HERE / 'dist'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700'
-         '&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">')
+         '&family=Geist+Mono:wght@400;500;600&family=Archivo:wdth,wght@62..125,700..800&display=swap" rel="stylesheet">')
+
+# Motion layer: GSAP (free for commercial use, including SplitText) from a pinned CDN
+# build. motion.js checks it loaded, so the page is complete without it.
+GSAP_VERSION = '3.13.0'
+GSAP_SCRIPTS = tuple(f'https://cdn.jsdelivr.net/npm/gsap@{GSAP_VERSION}/dist/{f}.min.js'
+                     for f in ('gsap', 'ScrollTrigger', 'SplitText'))
 
 
 # Whop's embedded-checkout loader (from the @whop/checkout package, v0.7.0).
@@ -61,6 +67,15 @@ PAGES = {
                    'Free Futures Position Size Calculator | ES, NQ, MES, MNQ',
                    'Calculate futures contract size, ATR stops and estimated trade risk for ES, NQ, MES and MNQ. '
                    'Free prop firm risk planner. No sign-up required.'),
+    'start': ('start.html', 'start.html', 'start-embed.html',
+              'Jack Gleason | StartUpTrading links',
+              "Jack Gleason's NinjaTrader tools, trade room and free futures risk calculators in one place."),
+    'terms': ('terms.html', 'terms.html', 'terms-embed.html',
+              'Terms of Service | StartUpTrading',
+              'The terms for using startuptrading.com, the StartUpTrading membership and its trading tools.'),
+    'privacy': ('privacy.html', 'privacy.html', 'privacy-embed.html',
+                'Privacy Policy | StartUpTrading',
+                'What data StartUpTrading collects, why, who else handles it, and how to have it deleted.'),
 }
 
 
@@ -142,7 +157,7 @@ def render(cfg, name='sales'):
     # affiliate.js runs first: it sets window.SUT_AFFILIATE for app.js.
     # fx.js: the visual layer for every page (ticker, live hero chart, reveals), when design_fx is on.
     fx_on = str(cfg.get('design_fx', '')).lower() == 'true'
-    js = '\n'.join((SRC / f).read_text() for f in ('affiliate.js', 'tracking.js', 'app.js') + (('fx.js',) if fx_on else ()))
+    js = '\n'.join((SRC / f).read_text() for f in ('affiliate.js', 'tracking.js', 'app.js') + (('fx.js', 'motion.js') if fx_on else ()))
     cfg = dict(cfg)
     cfg['design_fx'] = 'true' if fx_on else ''
     # Plan IDs come from the checkout URLs so there is a single source of truth.
@@ -160,7 +175,7 @@ def render(cfg, name='sales'):
     values['candles'] = candles()
     values['scanner_media'] = media_html(cfg.get('scanner_media_url', ''), 'Trend Scanner & Market Selector in NinjaTrader 8')
     values['atr_media'] = media_html(cfg.get('atr_media_url', ''), 'ATR Order Automation placing ATR-based brackets in NinjaTrader 8')
-    values['nav'] = nav_html(cfg, name) + ('\n' + tape_html() if fx_on else '')
+    values['nav'] = nav_html(cfg, name)
     values['tool_filters'], values['tool_cards'] = directory_html(cfg)
     values['subscribe'] = subscribe_html(cfg, name)
     values['membership_note'] = membership_note_html(cfg)
@@ -179,6 +194,9 @@ def render(cfg, name='sales'):
     for place in FREE_PLACEMENTS:
         values[f'free_url_{place}'] = html.escape(tagged(cfg['free_indicator_url'], place), quote=True) if cfg.get('free_indicator_url') else ''
     # The free calculator is its own campaign, so its free-indicator signups are counted separately.
+    # The link-in-bio page is its own campaign too.
+    values['free_url_start'] = html.escape(tagged(cfg['free_indicator_url'], 'start', campaign='link_in_bio'),
+                                           quote=True) if cfg.get('free_indicator_url') else ''
     values['free_url_calc'] = html.escape(tagged(cfg['free_indicator_url'], 'calculator', campaign='calculator'),
                                           quote=True) if cfg.get('free_indicator_url') else ''
 
@@ -201,25 +219,24 @@ def render(cfg, name='sales'):
         # One visual system on every page: the root class switches the styles on and
         # every hero gets the live chart backdrop (drawn by fx.js after load).
         body = body.replace('<div class="sut" id="top"', '<div class="sut sut-fx" id="top"', 1)
-        if 'class="sut-tape"' not in body and '</header>' in body:     # pages with their own header
-            body = body.replace('</header>', '</header>\n' + tape_html(), 1)
         body = re.sub(r'(<section class="sut-hero[^"]*">)', r'\1\n  <canvas class="sut-hero-fx" aria-hidden="true"></canvas>', body, count=1)
     ld = structured_data(name, cfg, body)
     if ld:
         body += '\n<script type="application/ld+json">' + ld + '</script>'
     has_checkout = '<div data-whop-checkout-plan-id=' in body
     loader = f'<script async defer src="{WHOP_LOADER}"></script>\n' if has_checkout else ''
-    embed = f'{FONTS}\n<style>\n{css}\n</style>\n{body}\n<script>\n{js}\n</script>\n{loader}'
+    motion = ''.join(f'<script src="{u}"></script>\n' for u in GSAP_SCRIPTS) if fx_on else ''
+    embed = f'{FONTS}\n<style>\n{css}\n</style>\n{body}\n{motion}<script>\n{js}\n</script>\n{loader}'
     full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{html.escape(title)}</title>\n'
             + (f'<link rel="canonical" href="{html.escape(canonical_url(cfg, name), quote=True)}">\n'
                if canonical_url(cfg, name) else '') +
             f'<meta name="description" content="{html.escape(description.replace("{price_monthly}", cfg["price_monthly"]), quote=True)}">\n'
-            + ('<meta name="robots" content="noindex">\n' if name in ('welcome', 'setup') else '') +
+            + ('<meta name="robots" content="noindex">\n' if name in ('welcome', 'setup', 'start') else '') +
             social_meta(cfg, name, title, description) +
-            '<meta name="theme-color" content="#07090d">\n'
-            '<style>html,body{margin:0;background:#07090d}</style>\n'
+            '<meta name="theme-color" content="#050505">\n'
+            '<style>html,body{margin:0;background:#050505}</style>\n'
             f'</head>\n<body>\n{embed}</body>\n</html>\n')
     return embed, full
 
@@ -243,7 +260,8 @@ def social_meta(cfg, name, title, description):
 def canonical_url(cfg, name):
     """The one URL search engines should index for each page (members-only pages: none)."""
     return {'sales': cfg['site_url'] + '/', 'free_tools': cfg['free_tools_url'], 'tv_atr': cfg['tv_atr_page_url'],
-            'calculator': cfg['calculator_url']}.get(name, '')
+            'calculator': cfg['calculator_url'], 'terms': cfg.get('terms_url', ''),
+            'privacy': cfg.get('privacy_url', '')}.get(name, '')
 
 
 def breadcrumbs(site, trail):
@@ -371,9 +389,8 @@ def nav_html(cfg, name):
     else:
         cta = ''
     home = '#top' if on_sales else cfg['site_url'] + '/'
-    logo = ('<a class="sut-logo" href="' + e(home) + '" aria-label="StartUpTrading home">'
-            '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="9" width="4" height="9" rx="1" fill="#fa7b39" opacity=".45"/><rect x="3.5" y="6" width="1" height="15" fill="#fa7b39" opacity=".45"/><rect x="9" y="5" width="4" height="10" rx="1" fill="#fa7b39" opacity=".7"/><rect x="10.5" y="2" width="1" height="16" fill="#fa7b39" opacity=".7"/><rect x="16" y="2" width="4" height="11" rx="1" fill="#fa7b39"/><rect x="17.5" y="0" width="1" height="16" fill="#fa7b39"/></svg>'
-            'STARTUPTRADING</a>')
+    logo = ('<a class="sut-logo" href="' + e(home) + '" aria-label="Jack Gleason, StartUpTrading home">'
+            '<b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>')
     return (f'<header class="sut-nav">\n  <div class="sut-wrap sut-nav-in">\n    {logo}\n'
             f'    <nav class="sut-links" aria-label="Main">{items}</nav>\n    {cta}\n  </div>\n</header>')
 

@@ -1,0 +1,32 @@
+<div class="sut" id="top" data-page="start">
+<!-- Link-in-bio page (GHL path /start): the one link on Jack's Instagram, X, TikTok
+     and YouTube profiles. Built by sales-site/build.py; edit src/, not dist/. -->
+
+<section class="sut-hero sut-start">
+  <div class="sut-wrap sut-start-in">
+    <a class="sut-logo" href="{{site_url}}/" aria-label="Jack Gleason, StartUpTrading home"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>
+    <h1>Futures trader since 2008.<br><span class="sut-dim">Risk first, every trade.</span></h1>
+    <p class="sut-lead">The tools I built for my own NinjaTrader charts, my live trade room, and free calculators you can use today.</p>
+
+    <nav class="sut-start-links" aria-label="Links">
+      <a class="sut-start-link is-main" href="{{cta_href}}"{{cta_attr}} data-member-cta="start">
+        <span><b>Join the membership</b><em>Every tool, the trade room and masterclasses. ${{price_monthly}}/month.</em></span><i aria-hidden="true">→</i></a>
+      <a class="sut-start-link" href="{{calculator_url}}">
+        <span><b>Free position size calculator</b><em>Contracts from your risk and stop. No sign-up.</em></span><i aria-hidden="true">→</i></a>
+      <!--if:tv_atr_page_url--><a class="sut-start-link" href="{{tv_atr_page_url}}">
+        <span><b>Free risk planner for TradingView</b><em>ATR stop and size on any TradingView chart.</em></span><i aria-hidden="true">→</i></a><!--endif:tv_atr_page_url-->
+      <!--if:free_indicator_url--><a class="sut-start-link" href="{{free_url_start}}" data-free="start">
+        <span><b>Free {{free_indicator_name}}</b><em>For NinjaTrader 8. No card needed.</em></span><i aria-hidden="true">→</i></a><!--endif:free_indicator_url-->
+      <!--if:community_join_url--><a class="sut-start-link" href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="start">
+        <span><b>Free Discord community</b><em>Market talk and help with the free tools.</em></span><i aria-hidden="true">↗</i></a><!--endif:community_join_url-->
+      <!--if:youtube_url--><a class="sut-start-link" href="{{youtube_url}}" target="_blank" rel="noopener">
+        <span><b>YouTube</b><em>Trade recaps and lessons.</em></span><i aria-hidden="true">↗</i></a><!--endif:youtube_url-->
+      <a class="sut-start-link" href="{{free_tools_url}}">
+        <span><b>All free tools</b><em>Calculators, indicators and guides.</em></span><i aria-hidden="true">→</i></a>
+    </nav>
+    <p class="sut-start-fine">Futures trading involves substantial risk of loss. Tools and education only, not financial advice.</p>
+  </div>
+</section>
+
+<!--include:_footer.html-->
+</div>

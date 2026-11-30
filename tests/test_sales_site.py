@@ -182,7 +182,7 @@ def test_not_ready_free_offer():
         assert f'utm_content={place}' in href
     # The paid offer stays the main action: free links are never the primary button
     # in the hero or the nav.
-    hero = embed.split('class="sut-strip"')[0]
+    hero = embed.split('id="method"')[0]
     assert 'data-free' not in hero
     assert 'Free' in embed and 'Membership' in embed       # comparison table
 

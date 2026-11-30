@@ -36,6 +36,8 @@
   "annual_savings_pct": "58",
   "discord_name": "StartUpTrading Discord",
   "youtube_url": "",
-  "terms_url": "",
-  "privacy_url": ""
+  "terms_url": "https://startuptrading.com/terms",
+  "privacy_url": "https://startuptrading.com/privacy",
+  "start_url": "https://startuptrading.com/start",
+  "legal_updated": "November 30, 2026"
 }

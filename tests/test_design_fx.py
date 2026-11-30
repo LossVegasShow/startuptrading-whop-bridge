@@ -23,13 +23,13 @@ def test_one_visual_system_on_every_page_and_switchable():
     for page in PAGES:
         on = render(page)
         assert 'class="sut sut-fx"' in on and on.count('<canvas class="sut-hero-fx"') == 1, page
-        assert on.count('class="sut-tape"') == 1 and 'Market.prototype' in on, page
+        assert 'Market.prototype' in on and 'gsap@' in on and 'matchMedia' in on, page
         off = render(page, design_fx='')
         assert 'class="sut sut-fx"' not in off and '<canvas class="sut-hero-fx"' not in off, page
-        assert 'class="sut-tape"' not in off and 'Market.prototype' not in off, page
+        assert 'Market.prototype' not in off and 'gsap@' not in off, page
     on, off = render(), render(design_fx='')
     # Checkout, tracking and the approved hero copy are identical either way.
-    for marker in ('data-whop-checkout-plan-id', 'data-member-cta="hero"', "Jack's tools.<br>Your charts.", 'sutAttribution'):
+    for marker in ('data-whop-checkout-plan-id', 'data-member-cta="hero"', "Every trade starts with the risk.", 'sutAttribution'):
         assert marker in on and marker in off
 
 

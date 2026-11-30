@@ -120,7 +120,7 @@
     return opened;
   };
 
-  var COL = { up: '61,220,151', dn: '255,107,107', acc: '250,123,57', txt: '179,188,201', mut: '123,134,152' };
+  var COL = { up: '61,220,151', dn: '255,107,107', acc: '255,106,26', txt: '180,180,176', mut: '140,140,136' };
   var rgba = function (c, a) { return 'rgba(' + c + ',' + a + ')'; };
 
   function Chart(canvas, opts) {

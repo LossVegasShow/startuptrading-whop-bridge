@@ -12,22 +12,24 @@
 <meta property="og:title" content="Free TradingView Futures Position Size &amp; Risk Indicator">
 <meta property="og:description" content="Free TradingView indicator for ATR position sizing, prop firm drawdown planning, micro futures comparison and visual trade risk management.">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#07090d">
-<style>html,body{margin:0;background:#07090d}</style>
+<meta name="theme-color" content="#050505">
+<style>html,body{margin:0;background:#050505}</style>
 </head>
 <body>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Archivo:wdth,wght@62..125,700..800&display=swap" rel="stylesheet">
 <style>
 /* StartUpTrading sales page. Every rule is scoped under .sut so the page can
    live inside a GoHighLevel Code element without fighting the builder's CSS. */
 .sut {
-  --bg: #07090d; --bg-2: #0b0e14; --surface: #10151d; --surface-2: #161c26;
-  --line: #1d2530; --line-2: #2a3441;
-  --text: #ecf0f5; --text-2: #b3bcc9; --muted: #7b8698;
-  --accent: #fa7b39; --accent-2: #ff925a; --accent-ink: #170b03; --accent-soft: rgba(250,123,57,.12);
+  /* Black and NinjaTrader-style orange. Greys are neutral, not blue. */
+  --bg: #050505; --bg-2: #0b0b0b; --surface: #0f0f0f; --surface-2: #171717;
+  --line: #1c1c1c; --line-2: #2a2a2a;
+  --text: #ededeb; --text-2: #b4b4b0; --muted: #8c8c88;
+  --accent: #ff6a1a; --accent-2: #ff8a47; --accent-ink: #0a0a0a; --accent-soft: rgba(255,106,26,.12);
   --up: #3ddc97; --down: #ff6b6b;
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --display: "Archivo", "Arial Narrow", ui-sans-serif, sans-serif;
   /* Full-bleed even when GHL wraps the element in a fixed-width container. */
   position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
   background: var(--bg); color: var(--text);
@@ -72,14 +74,17 @@
 .sut .sut-btn-lg { min-height: 54px; padding: 0 26px; font-size: 16.5px; }
 .sut .sut-btn-block { width: 100%; }
 .sut .sut-btn-ghost { background: transparent; color: var(--text); border-color: var(--line-2); }
-.sut .sut-btn-ghost:hover { background: var(--surface-2); color: var(--text); border-color: #3b4757; }
+.sut .sut-btn-ghost:hover { background: var(--surface-2); color: var(--text); border-color: #3a3a38; }
 .sut .sut-arrow { transition: transform .15s ease; }
 .sut .sut-btn:hover .sut-arrow { transform: translateX(3px); }
 
 /* Nav */
-.sut-nav { position: sticky; top: 0; z-index: 20; background: rgba(7,9,13,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.sut-nav { position: sticky; top: 0; z-index: 20; background: rgba(5,5,5,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .sut-nav-in { display: flex; align-items: center; gap: 28px; height: 64px; }
-.sut .sut-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 700 14px var(--sans); letter-spacing: .08em; }
+.sut .sut-logo { display: inline-flex; align-items: baseline; gap: 10px; color: var(--text); text-decoration: none; font: 500 15px var(--sans); }
+.sut .sut-logo b { font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
+.sut .sut-logo i { font-style: normal; color: #5c5c5c; }
+.sut .sut-logo span { color: #a3a3a0; }
 .sut .sut-logo:hover { color: var(--text); }
 .sut-links { display: flex; gap: 26px; margin-left: auto; }
 .sut .sut-links a { color: var(--text-2); text-decoration: none; font-size: 14px; }
@@ -87,12 +92,6 @@
 
 /* Hero */
 .sut-hero { position: relative; padding: 84px 0 72px; border-bottom: 1px solid var(--line); isolation: isolate; }
-.sut-hero::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
-  background-size: 56px 56px; background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(90% 80% at 70% 30%, #000 30%, transparent 85%); mask-image: radial-gradient(90% 80% at 70% 30%, #000 30%, transparent 85%);
-}
 .sut-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .sut-hero-copy h1 { margin: 22px 0 22px; }
 .sut-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -114,13 +113,13 @@
 /* Placeholders: obvious on purpose so nothing ships unreplaced. */
 .sut .sut-ph {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center;
-  padding: 24px; border: 1.5px dashed rgba(250,123,57,.45); border-radius: 10px; background: rgba(250,123,57,.04);
+  padding: 24px; border: 1.5px dashed rgba(255,106,26,.45); border-radius: 10px; background: rgba(255,106,26,.04);
 }
 .sut .sut-ph strong { font: 600 14px var(--mono); color: var(--accent); letter-spacing: .02em; }
 .sut .sut-ph small { font-size: 13px; color: var(--muted); max-width: 340px; line-height: 1.5; }
 .sut .sut-frame > .sut-ph { border: 0; border-radius: 0; }
-.sut .sut-ph-overlay { position: absolute; inset: 0; border: 0; border-radius: 0; background: linear-gradient(rgba(7,9,13,.35), rgba(7,9,13,.7)); }
-.sut-play { width: 62px; height: 62px; border-radius: 50%; background: var(--accent); position: relative; margin-bottom: 8px; box-shadow: 0 0 0 10px rgba(250,123,57,.15); }
+.sut .sut-ph-overlay { position: absolute; inset: 0; border: 0; border-radius: 0; background: linear-gradient(rgba(5,5,5,.35), rgba(5,5,5,.7)); }
+.sut-play { width: 62px; height: 62px; border-radius: 50%; background: var(--accent); position: relative; margin-bottom: 8px; box-shadow: 0 0 0 10px rgba(255,106,26,.15); }
 .sut-play::after { content: ""; position: absolute; left: 25px; top: 20px; border-left: 17px solid var(--accent-ink); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
 .sut .sut-ph-shot { aspect-ratio: 16 / 10; }
 .sut .sut-ph-tall { aspect-ratio: 4 / 5; }
@@ -178,7 +177,7 @@
 /* Pricing */
 .sut-price-grid { position: relative; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .sut-price-grid > .sut-price:only-of-type { grid-column: 1 / -1; max-width: 460px; }
-.sut-price { border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); padding: 32px; box-shadow: 0 0 0 1px rgba(250,123,57,.08), 0 40px 90px -50px rgba(250,123,57,.35); }
+.sut-price { border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); padding: 32px; box-shadow: 0 0 0 1px rgba(255,106,26,.08), 0 40px 90px -50px rgba(255,106,26,.35); }
 .sut-price-head { padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .sut .sut-amount { margin-top: 12px; display: flex; align-items: baseline; gap: 6px; }
 .sut .sut-amount b { font: 600 60px/1 var(--sans); letter-spacing: -.05em; color: var(--text); font-feature-settings: "tnum"; }
@@ -243,7 +242,7 @@
 /* Exit-intent offer (desktop only, at most once a week; see app.js) */
 .sut-exit[hidden] { display: none; }
 .sut-exit { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; }
-.sut-exit-backdrop { position: absolute; inset: 0; background: rgba(4,6,9,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.sut-exit-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .sut-exit-card { position: relative; max-width: 480px; width: 100%; padding: 32px; border: 1px solid var(--line-2);
   border-radius: 14px; background: var(--surface); box-shadow: 0 40px 100px -30px rgba(0,0,0,.9); animation: sut-pop .18s ease-out; }
 @keyframes sut-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
@@ -268,10 +267,12 @@
 .sut-faq details p { padding: 0 40px 24px 0; color: var(--text-2); }
 
 /* Final CTA */
-.sut-final { padding: 120px 0; text-align: center; border-bottom: 1px solid var(--line);
-  background: radial-gradient(60% 80% at 50% 100%, rgba(250,123,57,.12), transparent 70%); }
-.sut-final-in { display: flex; flex-direction: column; align-items: center; }
-.sut-final h2 { font-size: clamp(32px, 4.6vw, 56px); max-width: 760px; }
+.sut-final { padding: 96px 0; background: var(--accent); color: var(--accent-ink); }
+.sut-final-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
+.sut .sut-final h2 { color: var(--accent-ink); max-width: 760px; }
+.sut-final-act { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.sut .sut-final .sut-fine { color: rgba(10,10,10,.78); }
+.sut .sut-final .sut-fine a { color: var(--accent-ink); }
 .sut-final .sut-lead { margin: 18px auto 32px; }
 
 /* Footer */
@@ -299,7 +300,7 @@
 .sut-next p { margin-top: 8px; color: var(--text-2); font-size: 15.5px; max-width: 640px; }
 .sut-next .sut-btn { margin-top: 18px; }
 .sut-next > li.is-done .sut-next-n { color: var(--up); }
-.sut-next > li.is-current { background: linear-gradient(90deg, var(--accent-soft), transparent 60%), var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+.sut-next > li.is-current { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
 .sut-next > li.is-current .sut-next-n { color: var(--accent); }
 .sut-done-chip { font: 600 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--up); background: rgba(61,220,151,.12); padding: 3px 8px; border-radius: 999px; }
 .sut-help { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
@@ -368,7 +369,7 @@
 .sut .sut-calc-card input:focus, .sut .sut-calc-card select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sut .sut-calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .sut .sut-calc-row[hidden] { display: none; }
-.sut .sut-calc-out { display: grid; gap: 4px; padding: 16px; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(250,123,57,.3); color: var(--text-2); font-size: 14px; }
+.sut .sut-calc-out { display: grid; gap: 4px; padding: 16px; border-radius: 10px; background: var(--accent-soft); border: 1px solid rgba(255,106,26,.3); color: var(--text-2); font-size: 14px; }
 .sut .sut-calc-out b { color: var(--text); font-size: 22px; letter-spacing: -.02em; }
 .sut .sut-calc-out span { display: block; }
 .sut .sut-calc-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 32px; padding: 28px; border: 1px solid var(--line-2); border-radius: 14px; }
@@ -482,7 +483,7 @@
 
 /* Contract-spec ticker tape */
 .sut-tape { position: relative; display: flex; align-items: stretch; height: 38px; border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(250,123,57,.06), transparent 30%), var(--bg-2); overflow: hidden;
+  background: linear-gradient(90deg, rgba(255,106,26,.06), transparent 30%), var(--bg-2); overflow: hidden;
   font: 500 12px/1 var(--mono); }
 .sut-tape-label { flex: none; display: flex; align-items: center; padding: 0 16px; color: var(--accent); letter-spacing: .08em;
   text-transform: uppercase; border-right: 1px solid var(--line); background: var(--bg-2); position: relative; z-index: 1; }
@@ -505,48 +506,22 @@
   mask-image: linear-gradient(90deg, transparent 8%, rgba(0,0,0,.35) 38%, #000 62%); }
 .sut-fx-on .sut-hero-fx { opacity: 1; }
 .sut-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 70% at 18% 40%, rgba(7,9,13,.92), transparent 70%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
+  background: radial-gradient(60% 70% at 18% 40%, rgba(5,5,5,.92), transparent 70%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
 .sut-hero-glow { position: absolute; left: 50%; bottom: 0; width: 120%; height: 85%; transform: translateX(-50%); pointer-events: none; z-index: 0;
-  background: radial-gradient(50% 55% at 50% 45%, rgba(250,123,57,.30), rgba(250,123,57,.08) 45%, transparent 70%); filter: blur(8px); }
+  background: radial-gradient(50% 55% at 50% 45%, rgba(255,106,26,.30), rgba(255,106,26,.08) 45%, transparent 70%); filter: blur(8px); }
 .sut-js .sut-hero-glow { animation: sut-breathe 7s ease-in-out infinite; }
 @keyframes sut-breathe { 50% { opacity: .7; transform: translateX(-50%) scale(1.04); } }
 .sut-hero-jack { z-index: 1; }
 .sut-platforms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .sut .sut-plat { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 999px;
-  background: rgba(16,21,29,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 500 12.5px var(--sans); color: var(--text-2); }
+  background: rgba(15,15,15,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font: 500 12.5px var(--sans); color: var(--text-2); }
 .sut-plat svg { width: 14px; height: 14px; fill: var(--accent); }
-
-/* Depth: film grain + glass surfaces */
-.sut-fx .sut-hero, .sut-fx .sut-alt, .sut-fx .sut-final {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.sut-fx .sut-final { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(60% 80% at 50% 100%, rgba(250,123,57,.14), transparent 70%); }
-.sut-fx .sut-steps li, .sut-fx .sut-card, .sut-fx .sut-cred, .sut-fx .sut-demo-panel {
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), rgba(16,21,29,.72);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
-
-/* Buttons: soft glow */
-.sut-fx .sut-btn:not(.sut-btn-ghost) { box-shadow: 0 0 0 0 rgba(250,123,57,0), 0 8px 24px -12px rgba(250,123,57,.6); transition: background-color .15s ease, box-shadow .25s ease, transform .06s ease; }
-.sut-fx .sut-btn:not(.sut-btn-ghost):hover { box-shadow: 0 0 0 4px rgba(250,123,57,.16), 0 14px 34px -12px rgba(250,123,57,.75); }
-
-/* Pricing card: slow moving border light */
-@property --sut-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.sut-fx .sut-price { position: relative; }
-.sut-fx .sut-price::before { content: ""; position: absolute; inset: -1px; border-radius: 15px; padding: 1px; pointer-events: none;
-  background: conic-gradient(from var(--sut-a), transparent 0 62%, rgba(250,123,57,.85) 75%, rgba(255,186,140,.9) 79%, transparent 88% 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-.sut-js .sut-price::before { animation: sut-orbit 9s linear infinite; }
-@keyframes sut-orbit { to { --sut-a: 360deg; } }
 
 /* Scroll reveal (only once JS is running, so no-JS sees everything) */
 .sut-js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
 .sut-js [data-reveal].is-in { opacity: 1; transform: none; }
 .sut-js .sut-day [data-reveal]:nth-child(2) { transition-delay: .08s; }
 .sut-js .sut-day [data-reveal]:nth-child(3) { transition-delay: .16s; }
-
-/* Steps: connected rail */
-.sut-fx .sut-steps { position: relative; }
-.sut-fx .sut-steps span { display: inline-flex; align-items: center; gap: 10px; }
-.sut-fx .sut-steps span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(250,123,57,.15), 0 0 14px rgba(250,123,57,.6); }
 
 /* Platform windows: illustration label, media, tool canvas */
 .sut .sut-win-tag { margin-left: auto; font: 500 10.5px var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase;
@@ -592,17 +567,17 @@
 .sut-demo-range output { color: var(--accent-2); font-weight: 600; font-size: 15px; }
 .sut .sut-demo-range input { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px; outline-offset: 6px;
   background: linear-gradient(90deg, var(--accent) 0 var(--fill, 16%), var(--line-2) var(--fill, 16%) 100%); }
-.sut-demo-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(250,123,57,.18); cursor: grab; }
-.sut-demo-range input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(250,123,57,.18); cursor: grab; }
+.sut-demo-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(255,106,26,.18); cursor: grab; }
+.sut-demo-range input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--text); border: 4px solid var(--accent); box-shadow: 0 0 0 6px rgba(255,106,26,.18); cursor: grab; }
 .sut-demo-out { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line); }
 .sut-demo-out > div { display: grid; gap: 4px; padding: 14px 12px; background: var(--bg-2); }
 .sut-demo-out span { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .sut-demo-out b { font-size: 19px; color: var(--text); font-weight: 600; letter-spacing: -.02em; }
-.sut-demo-out .is-key { background: linear-gradient(180deg, rgba(250,123,57,.16), rgba(250,123,57,.05)); }
+.sut-demo-out .is-key { background: linear-gradient(180deg, rgba(255,106,26,.16), rgba(255,106,26,.05)); }
 .sut-demo-out .is-key b { color: var(--accent-2); font-size: 26px; }
 .sut-demo.is-zero .sut-demo-out .is-key b { color: var(--down); }
 .sut-demo-blocks { display: flex; flex-wrap: wrap; gap: 5px; min-height: 22px; margin-top: 16px; align-items: center; }
-.sut-demo-blocks i { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow: 0 4px 12px -4px rgba(250,123,57,.7); animation: sut-pop .25s ease-out both; }
+.sut-demo-blocks i { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow: 0 4px 12px -4px rgba(255,106,26,.7); animation: sut-pop .25s ease-out both; }
 .sut-demo-blocks em { font: 600 12px var(--mono); font-style: normal; color: var(--accent-2); margin-left: 4px; }
 .sut .sut-demo-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
@@ -622,7 +597,7 @@
 .sut-cred { padding: 28px; }
 .sut-cred-top { display: flex; align-items: center; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .sut-mono-badge { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font: 700 19px var(--mono); color: var(--accent-ink);
-  background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 10px 30px -10px rgba(250,123,57,.7); }
+  background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 10px 30px -10px rgba(255,106,26,.7); }
 .sut-cred-top b { display: block; font-size: 19px; color: var(--text); letter-spacing: -.02em; }
 .sut-cred-top div span { color: var(--muted); font-size: 14px; }
 .sut-cred-list { margin: 8px 0 0; }
@@ -642,7 +617,7 @@
 @media (max-width: 980px) {
   .sut-demo { grid-template-columns: 1fr; gap: 32px; }
   .sut-hero-fx { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.6) 55%, #000); mask-image: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.6) 55%, #000); }
-  .sut-hero::after { background: linear-gradient(180deg, rgba(7,9,13,.75), transparent 60%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
+  .sut-hero::after { background: linear-gradient(180deg, rgba(5,5,5,.75), transparent 60%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
 }
 @media (max-width: 760px) {
   .sut-demo { margin-top: 64px; padding-top: 64px; }
@@ -659,18 +634,14 @@
 }
 
 /* ═══ Visual layer, site-wide ═══════════════════════════════════════════════ */
-/* Glass cards with a lift on hover: free tools, calculator, related links, member pages */
+/* Flat cards with a quiet border change on hover: free tools, calculator, related links, member pages */
 .sut-fx .sut-tool, .sut-fx .sut-calc-card, .sut-fx .sut-related a, .sut-fx .sut-next > li, .sut-fx .sut-help > div,
-.sut-fx .sut-downloads li, .sut-fx .sut-calc-cta, .sut-fx .sut-checkout {
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.008)), rgba(16,21,29,.74);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
-.sut-fx .sut-tool, .sut-fx .sut-related a { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-.sut-fx .sut-tool:hover, .sut-fx .sut-related a:hover { transform: translateY(-3px); border-color: rgba(250,123,57,.45);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 50px -28px rgba(250,123,57,.45); }
-.sut-fx .sut-next > li.is-current { background: linear-gradient(90deg, var(--accent-soft), transparent 60%), rgba(16,21,29,.74); }
-.sut-fx .sut-calc-out { background: linear-gradient(180deg, rgba(250,123,57,.16), rgba(250,123,57,.05)); box-shadow: 0 18px 40px -26px rgba(250,123,57,.6); }
-.sut-fx .sut-calc-out b { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent-2); }
-.sut-fx .sut-filter[aria-pressed="true"] { box-shadow: 0 0 0 3px rgba(250,123,57,.12), 0 8px 20px -12px rgba(250,123,57,.6); }
+.sut-fx .sut-downloads li, .sut-fx .sut-calc-cta, .sut-fx .sut-checkout { background: var(--bg-2); }
+.sut-fx .sut-tool, .sut-fx .sut-related a { transition: border-color .2s ease; }
+.sut-fx .sut-tool:hover, .sut-fx .sut-related a:hover { border-color: var(--accent); }
+.sut-fx .sut-next > li.is-current { background: var(--bg-2); box-shadow: inset 3px 0 0 var(--accent); }
+.sut-fx .sut-calc-out { background: var(--bg-2); border-color: var(--accent); }
+.sut-fx .sut-calc-out b { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--accent); }
 .sut-fx .sut-calc-table tbody tr:hover td { background: rgba(255,255,255,.025); }
 
 /* Text-only heroes (free tools, calculator, TradingView, member pages): chart on the right */
@@ -695,9 +666,8 @@
 .sut-menu-sub { position: absolute; left: calc(100% + 6px); top: -6px; display: grid; width: 200px; padding: 6px; border: 1px solid var(--line-2);
   border-radius: 10px; background: var(--surface); box-shadow: 0 20px 40px -20px rgba(0,0,0,.8); font-weight: 500; }
 .sut-menu-sub em { font-style: normal; padding: 7px 10px; border-radius: 6px; color: var(--text-2); }
-.sut-menu-sub em.is-hot { color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 18px -8px rgba(250,123,57,.8); }
-.sut-js .sut-menu-sub em.is-hot { animation: sut-pulse-hot 2.6s ease-in-out infinite; }
-@keyframes sut-pulse-hot { 50% { box-shadow: 0 0 0 4px rgba(250,123,57,.2), 0 6px 18px -8px rgba(250,123,57,.8); } }
+.sut-menu-sub em.is-hot { color: var(--accent-ink); background: var(--accent); box-shadow: 0 6px 18px -8px rgba(255,106,26,.8); }
+@keyframes sut-pulse-hot { 50% { box-shadow: 0 0 0 4px rgba(255,106,26,.2), 0 6px 18px -8px rgba(255,106,26,.8); } }
 .sut-next .sut-frame { margin-top: 18px; }
 @media (max-width: 760px) {
   .sut-menu-drop { margin-left: 8px; width: 170px; font-size: 12px; }
@@ -717,13 +687,119 @@
 
 /* Hosted-checkout mode: what happens after Join (fills the checkout column) */
 .sut-after { border: 1px solid var(--line-2); border-radius: 14px; padding: 30px; background: var(--surface); }
-.sut-fx .sut-after { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.008)), rgba(16,21,29,.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.sut-fx .sut-after { background: var(--bg-2); }
 .sut-after h3 { margin: 14px 0 20px; }
 .sut-after ol { counter-reset: sut-after; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .sut-after li { counter-increment: sut-after; display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .sut-after li::before { content: "0" counter(sut-after); grid-row: 1 / span 2; font: 600 13px/24px var(--mono); color: var(--accent); }
 .sut-after li b { color: var(--text); font-weight: 600; }
 .sut-after li span { color: var(--text-2); font-size: 15px; }
+
+
+/* ── Black and orange redesign (Nov 2026) ─────────────────────────────────
+   Display headlines in condensed Archivo; Geist for everything you read. */
+.sut h1 { font-size: clamp(44px, 6.2vw, 88px); line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+.sut .sut-display { font-family: var(--display); font-stretch: 68%; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(44px, 5.8vw, 88px); line-height: .9; letter-spacing: -.005em; text-wrap: balance; }
+.sut .sut-final .sut-display { font-size: clamp(48px, 6.4vw, 104px); }
+.sut .sut-accent { color: var(--accent); }
+.sut .sut-eyebrow { letter-spacing: .04em; }
+.sut-wrap { max-width: 1280px; padding: 0 40px; }
+.sut-section { padding: 120px 0; }
+.sut-head { max-width: 860px; margin-bottom: 56px; }
+.sut-head .sut-display { margin: 18px 0 20px; }
+.sut .sut-btn { border-radius: 999px; }
+.sut .sut-btn-ink { background: var(--accent-ink); color: var(--text); }
+.sut .sut-btn-ink:hover { background: #1a1a1a; color: var(--text); }
+.sut-assure li::before { color: var(--accent); }
+
+/* Hero: Jack on the right, the Risk Card beside him */
+.sut-hero { padding: 72px 0 0; }
+.sut-hero-grid { align-items: end; }
+.sut-hero-copy { padding-bottom: 80px; }
+.sut-hero-portrait { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 560px; }
+.sut-hero-glow { position: absolute; inset: 14% 6% 0; background: radial-gradient(closest-side, rgba(255,106,26,.22), rgba(255,106,26,0) 75%); pointer-events: none; }
+.sut-hero-jack { position: relative; width: min(520px, 100%); height: auto; display: block; }
+.sut-riskcard { position: absolute; left: 0; bottom: 56px; width: 280px; z-index: 2; display: flex; flex-direction: column; gap: 12px;
+  padding: 18px 20px; background: rgba(11,11,11,.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid var(--line-2); border-radius: 12px; }
+.sut-riskcard-top { display: flex; justify-content: space-between; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.sut-riskcard-top b { color: var(--accent); font-weight: 500; }
+.sut-riskcard-top em { font-style: normal; color: var(--muted); }
+.sut-riskcard-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sut-riskcard-row > span { display: flex; flex-direction: column; gap: 4px; font: 500 18px var(--mono); color: var(--text); }
+.sut-riskcard-row i { font: 400 11px var(--sans); font-style: normal; color: var(--muted); }
+.sut-riskcard-row .is-key { color: var(--accent); }
+.sut-riskcard-note { font-size: 11px; color: var(--muted); }
+.sut-hero-fx { opacity: .35; }
+
+/* The method: the live ATR demo is the section */
+.sut-method .sut-demo { margin-top: 0; }
+
+/* Tools: copy beside each illustration, no boxes around the copy */
+.sut-ind { padding: 56px 0; border-top: 1px solid var(--line); }
+.sut-ind-copy h3 { font-size: clamp(26px, 2.6vw, 34px); margin: 12px 0 14px; }
+.sut .sut-grow-line { margin-top: 24px; padding-top: 32px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 18px; max-width: 760px; }
+.sut .sut-grow-line b { color: var(--text); }
+
+/* Who built it */
+.sut-cred-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); margin: 0; }
+.sut-cred-list > div { padding: 28px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.sut-cred-list dt { font: 500 30px var(--mono); color: var(--text); letter-spacing: -.02em; }
+.sut-cred-list dd { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* Steps: open columns with a rule on top */
+.sut-steps { border: 0; border-radius: 0; gap: 40px; overflow: visible; }
+.sut-steps li { background: none; padding: 22px 0 0; border-top: 2px solid var(--line-2); }
+.sut-steps li:first-child { border-top-color: var(--accent); }
+.sut-steps li + li { border-left: 0; }
+.sut-steps h3 { font-size: 20px; }
+
+@media (max-width: 980px) {
+  .sut-hero-copy { padding-bottom: 0; }
+  .sut-hero-portrait { min-height: 0; }
+  .sut-riskcard { position: relative; left: auto; bottom: auto; width: 100%; max-width: 340px; margin-top: -40px; }
+  .sut-hero-portrait { flex-direction: column; align-items: center; }
+}
+@media (max-width: 760px) {
+  .sut-wrap { padding: 0 22px; }
+  .sut-section { padding: 80px 0; }
+  .sut-cred-list { grid-template-columns: 1fr 1fr; }
+  .sut-steps { gap: 28px; }
+}
+.sut .sut-logo { white-space: nowrap; }
+@media (max-width: 420px) { .sut .sut-logo { font-size: 14px; } .sut .sut-logo i { margin: 0 6px; } }
+/* Inner pages: the second headline line is the accent, the same as the pricing head */
+.sut h1 .sut-dim { color: var(--accent); }
+
+/* Link-in-bio page (/start): one narrow column of big tap targets */
+.sut-start { padding: 48px 0 64px; }
+.sut .sut-start-in { max-width: 560px; display: flex; flex-direction: column; gap: 18px; }
+.sut-start h1 { font-size: clamp(34px, 6vw, 48px); margin: 18px 0 0; }
+.sut-start .sut-lead { margin: 0; }
+.sut-start-links { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.sut .sut-start-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px;
+  border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg-2); color: var(--text); text-decoration: none;
+  transition: border-color .2s, transform .2s; }
+.sut .sut-start-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sut-start-link span { display: flex; flex-direction: column; gap: 4px; }
+.sut-start-link b { font-size: 17px; font-weight: 600; }
+.sut-start-link em { font-style: normal; font-size: 14px; color: var(--muted); }
+.sut-start-link i { font-style: normal; font-size: 18px; color: var(--accent); }
+.sut .sut-start-link.is-main { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+.sut .sut-start-link.is-main em, .sut .sut-start-link.is-main i { color: rgba(10,10,10,.72); }
+.sut .sut-start-link.is-main:hover { background: #FF8A47; }
+.sut-start-fine { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+/* Terms and privacy: one readable column */
+.sut-legal-hero h1 { font-size: clamp(40px, 6vw, 72px); }
+.sut .sut-legal > * { max-width: 760px; }
+.sut-legal p { margin: 0 0 14px; }
+.sut-legal h2 { font-size: 22px; margin: 44px 0 12px; }
+.sut-legal h2:first-child { margin-top: 0; }
+.sut-legal p, .sut-legal li { color: var(--text-2); font-size: 16px; line-height: 1.7; }
+.sut-legal ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.sut-legal b { color: var(--text); }
+.sut-legal a { color: var(--accent); }
 
 </style>
 <div class="sut sut-fx" id="top" data-page="tv_atr" data-tool-id="atr-position-size-planner">
@@ -733,12 +809,11 @@
 
 <header class="sut-nav">
   <div class="sut-wrap sut-nav-in">
-    <a class="sut-logo" href="https://startuptrading.com/" aria-label="StartUpTrading home"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="9" width="4" height="9" rx="1" fill="#fa7b39" opacity=".45"/><rect x="3.5" y="6" width="1" height="15" fill="#fa7b39" opacity=".45"/><rect x="9" y="5" width="4" height="10" rx="1" fill="#fa7b39" opacity=".7"/><rect x="10.5" y="2" width="1" height="16" fill="#fa7b39" opacity=".7"/><rect x="16" y="2" width="4" height="11" rx="1" fill="#fa7b39"/><rect x="17.5" y="0" width="1" height="16" fill="#fa7b39"/></svg>STARTUPTRADING</a>
+    <a class="sut-logo" href="https://startuptrading.com/" aria-label="Jack Gleason, StartUpTrading home"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>
     <nav class="sut-links" aria-label="Main"><a href="https://startuptrading.com/#indicators">Technology</a><a href="https://startuptrading.com/free-tools">Free Tools</a><a href="https://startuptrading.com/#room">Education</a><a href="https://startuptrading.com/#room">Community</a><a href="https://startuptrading.com/#jack">About Jack</a></nav>
     <a class="sut-btn sut-btn-sm" href="https://startuptrading.com/#pricing" data-member-cta="nav">Become a Member</a>
   </div>
 </header>
-<div class="sut-tape" aria-label="Futures contract specifications"><div class="sut-tape-label">Contract specs</div><div class="sut-tape-track"><ul><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul><ul aria-hidden="true"><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul></div></div>
 
 <section class="sut-hero sut-welcome">
   <canvas class="sut-hero-fx" aria-hidden="true"></canvas>
@@ -755,7 +830,7 @@
   <div class="sut-wrap">
     <div class="sut-head">
       <p class="sut-eyebrow">The method</p>
-      <h2>Risk first. Stop second. Size last.</h2>
+      <h2 class="sut-display">Risk first. Stop second. Size last.</h2>
       <p class="sut-lead">Most traders pick a size, then squeeze the stop to fit it. The planner works the other way round.</p>
     </div>
     <ol class="sut-steps">
@@ -770,7 +845,7 @@
   <div class="sut-wrap sut-faq-grid">
     <div>
       <p class="sut-eyebrow">Worked examples</p>
-      <h2>Same risk. Different markets.</h2>
+      <h2 class="sut-display">Same risk. Different markets.</h2>
       <p class="sut-lead">Illustrations of the arithmetic, not live market data or a trade recommendation.</p>
     </div>
     <div class="sut-calc-how">
@@ -785,7 +860,7 @@
   <div class="sut-wrap">
     <div class="sut-head">
       <p class="sut-eyebrow">On your chart</p>
-      <h2>What the planner shows.</h2>
+      <h2 class="sut-display">What the planner shows.</h2>
     </div>
     <div class="sut-room">
       <ul class="sut-list">
@@ -810,7 +885,7 @@
   <div class="sut-wrap sut-faq-grid">
     <div>
       <p class="sut-eyebrow">Install</p>
-      <h2>Add it in under a minute.</h2>
+      <h2 class="sut-display">Add it in under a minute.</h2>
       <p class="sut-lead">A free TradingView account is enough. Works on the web, desktop and mobile apps.</p>
     </div>
     <ol class="sut-next">
@@ -825,7 +900,7 @@
   <div class="sut-wrap sut-faq-grid">
     <div>
       <p class="sut-eyebrow">Know the limits</p>
-      <h2>What it doesn't do.</h2>
+      <h2 class="sut-display">What it doesn't do.</h2>
     </div>
     <div class="sut-faq">
       <details><summary>It isn't a signal</summary><p>The planner sizes a trade you've already decided to consider. It doesn't say when, where or which way to trade.</p></details>
@@ -843,7 +918,7 @@
   <div class="sut-wrap">
     <div class="sut-head">
       <p class="sut-eyebrow">Related free resources</p>
-      <h2>Keep going.</h2>
+      <h2 class="sut-display">Keep going.</h2>
     </div>
     <ul class="sut-related">
       <li><a href="https://startuptrading.com/futures-position-size-calculator"><b>Futures Position Size Calculator</b><span>The same math in your browser, plus a prop-firm risk planner.</span></a></li>
@@ -860,14 +935,14 @@
 <footer class="sut-foot">
   <div class="sut-wrap">
     <div class="sut-foot-top">
-      <span class="sut-logo">STARTUPTRADING</span>
+      <span class="sut-logo"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></span>
       <nav aria-label="Footer">
         <a href="https://startuptrading.com/free-tools">Free tools</a>
         <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
         <a href="https://activate.startuptrading.com/">Member activation</a>
         <a href="mailto:support@startuptrading.com">Support</a>
-        
-        
+        <a href="https://startuptrading.com/terms">Terms</a>
+        <a href="https://startuptrading.com/privacy">Privacy</a>
       </nav>
     </div>
     <div class="sut-risk">
@@ -882,6 +957,9 @@
 </div>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://startuptrading.com/#org","name":"StartUpTrading","url":"https://startuptrading.com/"},{"@type":"SoftwareApplication","name":"StartUpTrading Futures Risk Planner","alternateName":"Futures Position Size Calculator - ATR & Prop Firm Risk","author":{"@type":"Person","name":"Jack Gleason"},"applicationCategory":"FinanceApplication","operatingSystem":"TradingView","description":"Free, open-source TradingView indicator for ATR position sizing, prop firm drawdown planning, standard-versus-micro futures comparison and visual trade risk planning.","url":"https://startuptrading.com/tradingview/atr-position-size-planner","publisher":{"@id":"https://startuptrading.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://www.tradingview.com/script/ZBt4abLo-Futures-Position-Size-Calculator-ATR-Prop-Firm-Risk/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://startuptrading.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://startuptrading.com/free-tools"},{"@type":"ListItem","position":3,"name":"Futures Risk Planner for TradingView","item":"https://startuptrading.com/tradingview/atr-position-size-planner"}]}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script>
 /* Whop affiliate attribution.
    Affiliates share startuptrading.com/?a=THEIR_CODE (or any startuptrading.com
@@ -1683,7 +1761,7 @@ function sutSizerHeight(data, iframeId) {
     return opened;
   };
 
-  var COL = { up: '61,220,151', dn: '255,107,107', acc: '250,123,57', txt: '179,188,201', mut: '123,134,152' };
+  var COL = { up: '61,220,151', dn: '255,107,107', acc: '255,106,26', txt: '180,180,176', mut: '140,140,136' };
   var rgba = function (c, a) { return 'rgba(' + c + ',' + a + ')'; };
 
   function Chart(canvas, opts) {
@@ -1859,6 +1937,65 @@ function sutSizerHeight(data, iframeId) {
   // After the page (and Jack's portrait) has loaded, so the effect never delays it.
   var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 60); })(start, { timeout: 800 }); };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+
+(function () {
+  // Motion layer (GSAP + ScrollTrigger + SplitText, loaded from the CDN by build.py).
+  // Decorative only: every element is fully visible before this runs, and nothing
+  // here touches checkout, attribution or tracking. If GSAP didn't load, or the
+  // visitor prefers reduced motion, the page simply stays static.
+  var root = document.querySelector('.sut.sut-fx');
+  var g = window.gsap;
+  if (!root || !g) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ST = window.ScrollTrigger, Split = window.SplitText;
+  if (ST) g.registerPlugin(ST);
+  if (Split) g.registerPlugin(Split);
+
+  function lines(el) {
+    // Split a headline into masked lines so each slides up from behind its own edge.
+    if (!Split) return [el];
+    try { return new Split(el, { type: 'lines', mask: 'lines', linesClass: 'sut-line' }).lines; } catch (e) { return [el]; }
+  }
+
+  function run() {
+    // Hero: headline rises line by line, then the copy, then Jack and the Risk Card.
+    var hero = root.querySelector('.sut-hero, .sut-calc-hero, .sut-welcome');
+    if (hero) {
+      var h1 = hero.querySelector('h1');
+      var tl = g.timeline({ defaults: { ease: 'power3.out' } });
+      if (h1) tl.from(lines(h1), { yPercent: 105, duration: 0.9, stagger: 0.08 });
+      var rest = hero.querySelectorAll('.sut-eyebrow, .sut-lead, .sut-cta-row, .sut-assure, .sut-hero-community');
+      if (rest.length) tl.from(rest, { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.06 }, '-=0.55');
+      var jack = hero.querySelector('.sut-hero-jack');
+      if (jack) tl.from(jack, { autoAlpha: 0, y: 36, duration: 1 }, 0.15);
+      var card = hero.querySelector('.sut-riskcard');
+      if (card) tl.from(card, { autoAlpha: 0, x: -24, duration: 0.7 }, '-=0.5');
+      // Jack drifts slightly slower than the page as you scroll past the hero.
+      if (ST && jack) {
+        g.to(jack, { yPercent: -5, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      }
+    }
+
+    if (!ST) return;
+    // Section headlines: the same line-by-line rise, once, as they come into view.
+    root.querySelectorAll('.sut-display').forEach(function (h) {
+      if (hero && hero.contains(h)) return;
+      g.from(lines(h), { yPercent: 105, duration: 0.85, stagger: 0.08, ease: 'power3.out',
+        scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    });
+    // Credentials count in as they appear: the years and labels are real text,
+    // only their entrance moves.
+    root.querySelectorAll('.sut-cred-list > div').forEach(function (d, i) {
+      g.from(d, { autoAlpha: 0, y: 18, duration: 0.6, delay: i * 0.06, ease: 'power2.out',
+        scrollTrigger: { trigger: d, start: 'top 92%', once: true } });
+    });
+  }
+
+  // Split only after the fonts are in, so lines break where they will finally sit.
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(run, run);
 })();
 
 </script>
