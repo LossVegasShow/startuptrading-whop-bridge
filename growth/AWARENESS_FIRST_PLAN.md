@@ -18,6 +18,7 @@ The SEO, tool pages and Risk Lab remain, at a smaller share.
 | "20 Years at the Screens" | ⏳ **Open.** Jack's stated start is 2008 (about 18 years). Use it only if Jack confirms 20 years; otherwise "From the Screens" or "Since 2008" |
 | AI video pipeline | ✅ **Retargeted as Jack's visual engine** (§1). The AI-voiced episode 001 is **on hold** (`"hold": true` in `video/uploads/001-how-many-contracts.json`) so nothing publishes to your channel in the meantime |
 | Collaborations | ✅ **The primary growth engine** (§2) |
+| Buy-intent "parasite SEO" | ⏳ **Proposed** (§10): long-tail trader questions (prop firm × account × instrument) answered on platforms Google and AI already trust (Medium, Substack, YouTube, Instagram, GitHub), each linking to a free tool. Drafts nightly; Jack approves before publishing |
 
 ## 1. Channel and AI automation setup
 
@@ -425,7 +426,85 @@ check of current guest policies.
 
 ---
 
-## 10. Guardrails (unchanged and non-negotiable)
+## 10. Buy-intent "parasite SEO": being found on Google and in AI answers (Borja Obeso's playbook)
+
+**Source:** [Borja Obeso (@borjafat, Distribb.io), "the buy-intent parasite SEO playbook"](https://x.com/borjafat/status/2084611086607601673). This section adapts it to StartUpTrading. His closing pitch is for Distribb, his own tool; we don't need it, because the pipeline in §1 and Claude can run this.
+
+**The idea in one paragraph:** startuptrading.com is too young to rank for anything competitive. Borja cites Ahrefs: of a million new URLs tracked for a year, only 1.74% reached Google's top 10, and 72.9% of top-10 pages are more than three years old. Instead of fighting that, publish on platforms Google and AI tools *already trust* (Medium, Substack, YouTube, Instagram, GitHub) and aim at **long-tail, buy-intent questions nobody has answered yet**. A trader asking "how many MES contracts on a Topstep 50K" isn't researching, they're about to act. These questions have low volume each, but there are thousands of them, and Jack's method answers them better than anyone. Every answer points to a free tool, which feeds §3. **It builds awareness of Jack among exactly the traders the membership serves.**
+
+### 10.1 Step 1: find the questions traders already ask (10 minutes)
+Google Search Console → **Performance** → **Add filter → Query → Custom regex** → paste:
+```
+^(who|what|where|when|why|how|which|can|do|does|is|are|should|will)\b
+```
+That shows the exact questions people already type to reach startuptrading.com. Export them: they seed the FAQs (§10.5) and confirm which topics convert. Also note the questions Jack gets in Discord, on NinjaTrader Live and in YouTube comments.
+
+### 10.2 Step 2: parent keywords (the trunk, 10–30)
+Too competitive to win alone; they're the base for the long-tail:
+`futures position size calculator` · `ATR stop loss calculator` · `how many contracts should I trade` · `prop firm drawdown calculator` · `how much to risk per trade futures` · `NinjaTrader position sizing indicator` · `ATR trailing stop NinjaTrader` · `Micro vs E-mini` · `best risk management for prop firm traders` · `<tool> alternative` (only for named, comparable tools, and only with accurate comparisons).
+
+### 10.3 Step 3: multiply by *who* and *where*
+Borja's formula is **parent keyword + who (the buyer) + where (their context)**. For futures traders:
+- **Who:** prop firm traders, funded-account traders, small-account traders, swing vs day traders, NinjaTrader users, TradingView users, traders coming from stocks or options.
+- **Where:** the prop firm and account size (e.g. Topstep 50K, Apex 100K, and other firms' plans), the instrument (MES, MNQ, MCL, MGC, ES, NQ, CL, GC), the session (RTH, overnight), the platform (NinjaTrader 8, TradingView).
+
+**Examples:** "how many MNQ contracts on an Apex 50K account" · "ATR stop for MCL in the overnight session" · "position size calculator for Topstep 150K" · "how much to risk per trade on a $50K prop account trading MES".
+
+Ten parents × ~8 buyer types × ~40 firm/account/instrument combinations is thousands of questions. **Generate the list once into a spreadsheet, then publish from it for months.** Order it so the highest-value combinations go first: the prop firm and account sizes most of the community trades, and the instruments Jack trades.
+
+**Accuracy rule:** prop firm rules (drawdown, daily loss limit, contract caps) change often. Every firm-specific piece must cite the firm's current rules page, carry the date checked, and be re-checked monthly. A wrong rule in a "how many contracts on X" article could cost someone their account.
+
+### 10.4 Step 4: accounts where AI looks
+Medium, Substack, YouTube, Instagram and GitHub (Borja's list), plus TradingView, which is already in this plan. You're not building a brand on these platforms, you're **renting their trust**.
+- **Medium and Substack:** Jack's articles. Substack can double as the public archive of "The Opening Bell with Jack" (H2).
+- **GitHub:** the free calculators as an open-source repo (Pine Script and Python), with a README explaining the ATR method. It's a community asset: traders star it, open issues and suggest instruments.
+- **YouTube and Instagram:** the short answer versions (§6, §7).
+- **One link in each piece** to the matching free tool, tagged `?utm_source=<platform>&utm_medium=parasite_seo&utm_campaign=<parent-keyword>`.
+
+### 10.5 Step 5: the format that gets ranked and quoted (SEO + GEO)
+Every piece:
+1. **A summary block at the top:** 3–5 sentences that still make sense if an AI quotes them alone.
+2. **The answer in the first paragraph,** before any background (e.g. "On a 50K account with a $250 risk budget and a 1.5 × ATR stop, that's N contracts when ATR is X").
+3. **An FAQ section** built from the real questions in §10.1.
+4. **One image,** with the keyword as the filename and alt text (a chart or the calculator output).
+5. **Links to Jack's earlier posts on the same platform.**
+6. **One statistic nobody else has.** Borja: "Generic advice does not get cited. A number does." Use StartUpTrading's own non-sensitive data:
+   - aggregated free-calculator usage from GA4, e.g. "the median risk per trade entered by 2,000 calculator users was $X"
+   - ATR tables computed from public market data, e.g. "the typical 14-day ATR of MNQ during RTH in November 2026"
+   - **Never** trading results, P&L or win rates (§11), and never invented numbers.
+
+### 10.6 Step 6: the nightly routine (automated, Jack-approved)
+Borja runs it fully automatically: one article per account per night. **Ours keeps Jack's review, because this is financial education:**
+- **Every night, the pipeline drafts** the next keyword's piece for each platform, in the §10.5 format, re-angled per platform rather than copied.
+- **Jack approves a batch** about twice a week, roughly 10 minutes per piece. Then it publishes: through the platform's API where one exists, and through Claude's browser use where not, provided that platform's terms allow automated posting.
+- **The tracking table** has one row per keyword, with a *unique* rule on the keyword so a crash can't double-post. It stores the status (`drafted` → `approved` → `published` / `failed`), the live URL, the platform and the date.
+- **Only statistics from our own data,** never invented ones. A failure log feeds the next run.
+
+**The two things that bite (from Borja's own run):**
+1. **"Published" isn't always published.** His automation reported success on a post that was still a private draft, because it built the URL from the editor page instead of waiting for the real one. **After each publish, open the URL logged out and confirm it's public** before counting it.
+2. **Don't let a failure burn the keyword.** If a run fails (a login problem, a timeout), the keyword goes back into the pool instead of being marked as used.
+
+**The prompt for the pipeline** (Borja's, adapted):
+> Build a nightly SEO routine for StartUpTrading. Generate a keyword universe from my parent keywords crossed with trader types and prop-firm/account/instrument/platform combinations, scored so the most commercial combinations come first. Each night, draft one original article per platform account, one keyword each, never repeating a keyword, and queue it for Jack's approval. Track every keyword in its own table with a unique constraint so a crash cannot double-post. Each article gets a quotable summary block, the answer in the first paragraph, an FAQ from my real Search Console questions, one generated image with the keyword as filename and alt text, internal links to earlier posts on the same account, a link to the matching free tool with UTM tags, and the risk disclosure. Cite statistics only from my own database, never invented ones, and never trading results. After publishing, confirm the URL is public while logged out before marking it published. If a run fails, return the keyword to the pool and log the failure for the next run.
+
+### 10.7 Time, measurement and the month-2 rule
+- **Jack's time:** about 1 hour a week of review. The rest is automated.
+- **Track monthly in §9:**
+  - `utm_medium=parasite_seo` sessions, by platform and parent keyword
+  - GA4 referrals from `chatgpt.com`, `perplexity.ai`, `gemini.google.com` and `copilot.microsoft.com`
+  - Search Console queries
+  - free-tool use and email sign-ups from these sessions
+  - **AI citations:** ask ChatGPT and Perplexity 20 target questions once a month, and count how many answers name Jack or StartUpTrading
+- **Month-2 rule:** keep the platforms and parent keywords that send traffic or citations, drop the rest, and double down on the formats that get cited, such as tables and worked examples.
+
+### 10.8 Rules for this channel
+- **Quality over volume:** Google's spam policies treat mass-produced, low-value pages ("scaled content abuse") as spam, and Medium and Substack remove it. Each piece must genuinely answer its question, with Jack's review. Start at about 3 pieces a week per platform, not dozens a night.
+- **Platform rules:** check each platform's terms on automated posting before using browser automation. Set canonical links where offered, and don't paste identical text across platforms.
+- **The §11 guardrails apply in full:** education only, no earnings or P&L claims, risk disclosure on every piece ("Educational content. Futures trading involves substantial risk of loss."), and disclosure of AI assistance where a platform requires it.
+
+---
+
+## 11. Guardrails (unchanged and non-negotiable)
 
 - **No earnings or P&L claims,** no "millionaire" or lifestyle framing, and no
   fabricated or hypothetical trading results.
