@@ -826,6 +826,38 @@
   .sut .sut-notes .sut-free { padding: 24px 20px; }
 }
 
+/* Pricing: one wide plan card (buy on the left, what's included on the right),
+   then the three steps after joining as an open row underneath */
+.sut .sut-price-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.sut .sut-price { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); padding: 0; background: var(--bg-2); }
+.sut .sut-price-buy { padding: 40px; border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.sut .sut-price-buy .sut-toggle { align-self: flex-start; }
+.sut .sut-price-buy .sut-btn { margin-top: 28px; }
+.sut .sut-price-buy .sut-fine { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+.sut .sut-price-incl { padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; }
+.sut .sut-price-incl .sut-ticks { margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+.sut .sut-price-incl .sut-ticks li { font-size: 16px; color: var(--text); }
+.sut .sut-after { border: 0; border-radius: 0; background: none; padding: 56px 0 0; }
+.sut .sut-after h3 { margin: 0 0 20px; font-size: 20px; }
+.sut .sut-after ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 0; }
+.sut .sut-after li { grid-template-columns: 1fr; padding: 20px 0 0; border-bottom: 0; border-top: 1px solid var(--line-2); gap: 6px; }
+.sut .sut-after li:first-child { border-top-color: var(--accent); }
+.sut .sut-after li::before { grid-row: auto; line-height: 1; margin-bottom: 6px; }
+@media (max-width: 980px) {
+  .sut .sut-price { grid-template-columns: 1fr; }
+  .sut .sut-price-buy { border-right: 0; border-bottom: 1px solid var(--line); }
+  .sut .sut-after ol { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 760px) {
+  .sut .sut-price-buy, .sut .sut-price-incl { padding: 24px; }
+  .sut .sut-price-incl .sut-ticks { grid-template-columns: 1fr; gap: 12px; }
+}
+.sut .sut-after li { align-content: start; }
+.sut .sut-price-buy .sut-toggle { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; }
+.sut .sut-price-buy .sut-toggle label { justify-content: center; text-align: center; }
+.sut .sut-price-incl .sut-ticks { align-items: start; }
+@media (max-width: 980px) { .sut .sut-after li { padding: 20px 0 24px; } }
+
 </style>
 <div class="sut sut-fx" id="top">
 <!-- StartUpTrading sales page. Built by sales-site/build.py; edit src/, not dist/.
@@ -909,7 +941,7 @@
   <div class="sut-wrap">
     <div class="sut-head">
       <p class="sut-eyebrow">The tools</p>
-      <h2 class="sut-display">The tools Jack trades with.</h2>
+      <h2 class="sut-display">Two tools. One rule.</h2>
     </div>
 
     <article class="sut-ind">
@@ -982,7 +1014,7 @@
   <div class="sut-wrap sut-jack">
     <div>
       <p class="sut-eyebrow">Who built it</p>
-      <h2 class="sut-display">Built by a trader who still trades.</h2>
+      <h2 class="sut-display">A trader first. Then a tool builder.</h2>
       <p class="sut-lead">Jack lost his first $5,000 not knowing how big a trade should be. Every tool he has built since answers that question. He trades ES and NQ live and shows the losing trades too.</p>
       
     </div>
@@ -999,7 +1031,7 @@
   <div class="sut-wrap">
     <div class="sut-head sut-price-intro">
       <p class="sut-eyebrow">Pricing</p>
-      <h2 class="sut-display">$99 a month<br><span class="sut-accent">for all of it.</span></h2>
+      <h2 class="sut-display">$99 a month.<br><span class="sut-accent">Everything.</span></h2>
       <p class="sut-lead">Or $495 a year. No tiers, no setup fees. Cancel anytime in Whop and keep access to the end of the period you paid for.</p>
     </div>
 
@@ -1010,6 +1042,7 @@
       <input class="sut-bill-in" type="radio" name="sut-billing" id="sut-bill-y">
 
       <div class="sut-price" data-reveal>
+        <div class="sut-price-buy">
         <div class="sut-toggle" role="group" aria-label="Billing period">
           <label for="sut-bill-m" class="sut-toggle-m">Monthly</label>
           <label for="sut-bill-y" class="sut-toggle-y">Annual <em>Save 58%</em></label>
@@ -1018,35 +1051,37 @@
           <span class="sut-tag">StartUpTrading membership</span>
           <p class="sut-amount sut-m"><b>$99</b><span>/month</span></p>
           <p class="sut-amount sut-y"><b>$495</b><span>/year</span></p>
-          <p class="sut-per sut-m">Billed monthly. Cancel anytime.</p>
+          <p class="sut-per sut-m">Billed monthly. Or $495 a year, about 58% less.</p>
           <p class="sut-per sut-y">Works out to $41.25/month, billed once a year.</p>
         </div>
-        <ul class="sut-ticks">
-          <li>ATR Order Automation</li>
-          <li>Trend Scanner &amp; Market Selector</li>
-          <li>Every new tool as it's released</li>
-          <li>Members-only trade room with Jack (StartUpTrading Discord)</li>
-          <li>Masterclasses &amp; trading education</li>
-          <li>Automatic licensing to your NinjaTrader account</li>
-        </ul>
         
         <a class="sut-btn sut-btn-lg sut-btn-block sut-m" href="https://whop.com/checkout/plan_qSXeS0xoDapGU/" data-checkout>Join monthly <span class="sut-arrow" aria-hidden="true">→</span></a>
         <a class="sut-btn sut-btn-lg sut-btn-block sut-y" href="https://whop.com/checkout/plan_B84PWlvXemyfX/" data-checkout data-plan="annual">Join annually <span class="sut-arrow" aria-hidden="true">→</span></a>
         
-        <p class="sut-fine sut-m">$99 billed monthly through Whop. Cancel anytime.</p>
-        <p class="sut-fine sut-y">$495 billed once a year through Whop. Cancel anytime; access runs to the end of the year you've paid for.</p>
+        <p class="sut-fine sut-m"><span class="sut-lock" aria-hidden="true"></span>Secure checkout by Whop. Cancel anytime.</p>
+        <p class="sut-fine sut-y"><span class="sut-lock" aria-hidden="true"></span>Secure checkout by Whop. Cancel anytime; access runs to the end of the year.</p>
+        </div>
+        <div class="sut-price-incl">
+          <p class="sut-tag">Included</p>
+          <ul class="sut-ticks">
+            <li>ATR Order Automation</li>
+            <li>Trend Scanner &amp; Market Selector</li>
+            <li>Every new tool as it's released</li>
+            <li>Members-only trade room with Jack (StartUpTrading Discord)</li>
+            <li>Masterclasses &amp; trading education</li>
+            <li>Automatic licensing to your NinjaTrader account</li>
+          </ul>
+        </div>
       </div>
 
       
       <div class="sut-after" data-reveal>
-        <span class="sut-tag"><span class="sut-lock" aria-hidden="true"></span>Secure checkout by Whop</span>
-        <h3>What happens when you join</h3>
+        <h3>After you join</h3>
         <ol>
           <li><b>Pay on Whop</b><span>Card or wallet on Whop's secure checkout. Your receipt and Discord access arrive straight away.</span></li>
           <li><b>Activate in about three minutes</b><span>You come back here, sign in and confirm your NinjaTrader email with a 6-digit code. No password needed.</span></li>
           <li><b>Trade with the tools</b><span>Download, import and add them to a chart. New tools are licensed to you automatically.</span></li>
         </ol>
-        <p class="sut-fine">Cancel anytime in Whop. You keep access to the end of the period you've paid for.</p>
       </div>
       
       
