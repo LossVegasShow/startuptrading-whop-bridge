@@ -28,7 +28,9 @@
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --display: "Archivo", "Arial Narrow", ui-sans-serif, sans-serif;
   /* Full-bleed even when GHL wraps the element in a fixed-width container. */
-  position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  /* 100vw includes the scrollbar; app.js measures it into --sut-sbw so there's no sideways scroll. */
+  position: relative; width: calc(100vw - var(--sut-sbw, 0px));
+  margin-left: calc(50% - 50vw + var(--sut-sbw, 0px) / 2); margin-right: calc(50% - 50vw + var(--sut-sbw, 0px) / 2);
   background: var(--bg); color: var(--text);
   font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-align: left;
   overflow-x: clip;
@@ -911,7 +913,7 @@
   <div class="sut-wrap sut-nav-in">
     <span class="sut-logo"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></span>
     <nav class="sut-links sut-links-always" aria-label="Help">
-      <a href="https://activate.startuptrading.com/">Activation status</a><a href="mailto:support@startuptrading.com">Support</a>
+      <a href="https://activate.startuptrading.com/">Activation status</a><a href="mailto:contact@startuptrading.com">Support</a>
     </nav>
   </div>
 </header>
@@ -988,7 +990,7 @@
     <div>
       <p class="sut-eyebrow">Troubleshooting</p>
       <h2 class="sut-display">Something not right?</h2>
-      <p class="sut-lead">Still stuck? Email <a href="mailto:support@startuptrading.com">support@startuptrading.com</a> with the email on your NinjaTrader account.</p>
+      <p class="sut-lead">Still stuck? Email <a href="mailto:contact@startuptrading.com">contact@startuptrading.com</a> with the email on your NinjaTrader account.</p>
     </div>
     <div class="sut-faq">
       <details><summary>A tool says it isn't licensed</summary><p>Restart NinjaTrader once. Then check you're signed in to NinjaTrader with the same email you confirmed during activation, and that <a href="https://activate.startuptrading.com/">your activation status</a> shows your tools as active.</p></details>
@@ -1009,7 +1011,7 @@
         <a href="https://startuptrading.com/free-tools">Free tools</a>
         
         <a href="https://activate.startuptrading.com/">Member activation</a>
-        <a href="mailto:support@startuptrading.com">Support</a>
+        <a href="mailto:contact@startuptrading.com">Support</a>
         <a href="https://startuptrading.com/policies-terms">Terms &amp; privacy</a>
         
       </nav>
@@ -1573,6 +1575,16 @@ function sutSizerHeight(data, iframeId) {
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
 })();
 
+(function () {
+  // Full-bleed layout: 100vw counts the vertical scrollbar, so measure it once and
+  // let the CSS subtract it (otherwise the page scrolls sideways by that width).
+  function sbw() {
+    var w = window.innerWidth - document.documentElement.clientWidth;
+    document.querySelectorAll('.sut').forEach(function (el) { el.style.setProperty('--sut-sbw', (w > 0 ? w : 0) + 'px'); });
+  }
+  sbw();
+  window.addEventListener('resize', sbw);
+})();
 (function () {
   // Forward UTM tags from this page's URL to every checkout link, so Whop can
   // attribute the sale to the campaign. The affiliate code comes from

@@ -6,7 +6,7 @@ BUSINESS_ID = 'biz_a1txPozoELC3Yc'
 PRODUCT_ID = 'prod_Nr8ggb93WCyC1'
 PLANS = {
     'plan_qSXeS0xoDapGU': 'Monthly · $99',
-    'plan_B84PWlvXemyfX': 'Annual · $495'
+    'plan_B84PWlvXemyfX': 'Annual · $900'
 }
 # The free community product (Discord "Community" role only). Verified against the
 # Whop API: plan_Nzi6M0goKvcWY belongs to prod_QB1IxeSU30Qm6. It is a SEPARATE

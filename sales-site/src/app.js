@@ -1,4 +1,14 @@
 (function () {
+  // Full-bleed layout: 100vw counts the vertical scrollbar, so measure it once and
+  // let the CSS subtract it (otherwise the page scrolls sideways by that width).
+  function sbw() {
+    var w = window.innerWidth - document.documentElement.clientWidth;
+    document.querySelectorAll('.sut').forEach(function (el) { el.style.setProperty('--sut-sbw', (w > 0 ? w : 0) + 'px'); });
+  }
+  sbw();
+  window.addEventListener('resize', sbw);
+})();
+(function () {
   // Forward UTM tags from this page's URL to every checkout link, so Whop can
   // attribute the sale to the campaign. The affiliate code comes from
   // affiliate.js (this visit's ?a=, or the one remembered from an earlier visit).

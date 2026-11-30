@@ -11,7 +11,9 @@
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --display: "Archivo", "Arial Narrow", ui-sans-serif, sans-serif;
   /* Full-bleed even when GHL wraps the element in a fixed-width container. */
-  position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  /* 100vw includes the scrollbar; app.js measures it into --sut-sbw so there's no sideways scroll. */
+  position: relative; width: calc(100vw - var(--sut-sbw, 0px));
+  margin-left: calc(50% - 50vw + var(--sut-sbw, 0px) / 2); margin-right: calc(50% - 50vw + var(--sut-sbw, 0px) / 2);
   background: var(--bg); color: var(--text);
   font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-align: left;
   overflow-x: clip;

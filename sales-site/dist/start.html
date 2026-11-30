@@ -28,7 +28,9 @@
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --display: "Archivo", "Arial Narrow", ui-sans-serif, sans-serif;
   /* Full-bleed even when GHL wraps the element in a fixed-width container. */
-  position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  /* 100vw includes the scrollbar; app.js measures it into --sut-sbw so there's no sideways scroll. */
+  position: relative; width: calc(100vw - var(--sut-sbw, 0px));
+  margin-left: calc(50% - 50vw + var(--sut-sbw, 0px) / 2); margin-right: calc(50% - 50vw + var(--sut-sbw, 0px) / 2);
   background: var(--bg); color: var(--text);
   font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-align: left;
   overflow-x: clip;
@@ -938,7 +940,7 @@
         <a href="https://startuptrading.com/free-tools">Free tools</a>
         <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
         <a href="https://activate.startuptrading.com/">Member activation</a>
-        <a href="mailto:support@startuptrading.com">Support</a>
+        <a href="mailto:contact@startuptrading.com">Support</a>
         <a href="https://startuptrading.com/policies-terms">Terms &amp; privacy</a>
         
       </nav>
@@ -1502,6 +1504,16 @@ function sutSizerHeight(data, iframeId) {
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
 })();
 
+(function () {
+  // Full-bleed layout: 100vw counts the vertical scrollbar, so measure it once and
+  // let the CSS subtract it (otherwise the page scrolls sideways by that width).
+  function sbw() {
+    var w = window.innerWidth - document.documentElement.clientWidth;
+    document.querySelectorAll('.sut').forEach(function (el) { el.style.setProperty('--sut-sbw', (w > 0 ? w : 0) + 'px'); });
+  }
+  sbw();
+  window.addEventListener('resize', sbw);
+})();
 (function () {
   // Forward UTM tags from this page's URL to every checkout link, so Whop can
   // attribute the sale to the campaign. The affiliate code comes from
