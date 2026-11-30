@@ -13,12 +13,14 @@ import lifecycle_emails
 
 API='https://services.leadconnectorhq.com'
 
-MEMBER_TAG='member'
+# Tags already used in GoHighLevel. Only these two are ever touched; other tags
+# on the contact are left alone. The "Member joined: stop Free ATR Nurture"
+# workflow listens for MEMBER_TAG so nobody gets "join" emails after joining.
+MEMBER_TAG='paid-member'
+FORMER_TAG='former-member'
 
 def member_tag_change(c):
-    '''Which way the GoHighLevel "member" tag should go for this customer.
-    Only this one tag is ever touched; other tags on the contact are left alone.
-    Workflows use it to stop "join" emails once someone is a paying member.'''
+    '''Which way the membership tags should go for this customer.'''
     if c.get('status')=='eligible':return 'add'
     if c.get('status') in ('ineligible','transferred'):return 'remove'
     return None
@@ -85,10 +87,12 @@ async def sync_crm(cfg,cid):
         if not contact_id:raise RuntimeError('GoHighLevel response missing contact ID')
         change=member_tag_change(c)
         if change:
+            # add: paid-member on, former-member off. remove: the reverse.
+            on,off=(MEMBER_TAG,FORMER_TAG) if change=='add' else (FORMER_TAG,MEMBER_TAG)
             async with httpx.AsyncClient(timeout=18) as client:
-                tag_resp=await client.request('POST' if change=='add' else 'DELETE',
-                    f'{API}/contacts/{contact_id}/tags',json={'tags':[MEMBER_TAG]},headers=headers)
-            if tag_resp.status_code not in (200,201):raise RuntimeError(f'GoHighLevel tag HTTP {tag_resp.status_code}')
+                for method,tag in (('POST',on),('DELETE',off)):
+                    tag_resp=await client.request(method,f'{API}/contacts/{contact_id}/tags',json={'tags':[tag]},headers=headers)
+                    if tag_resp.status_code not in (200,201):raise RuntimeError(f'GoHighLevel tag HTTP {tag_resp.status_code}')
         with connect(cfg) as db:
             # Compare-and-swap: an update that arrived during the API request remains pending.
             db.execute('''UPDATE crm_sync SET contact_id=?,synced_revision=?,

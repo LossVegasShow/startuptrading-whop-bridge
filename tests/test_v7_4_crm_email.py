@@ -94,9 +94,10 @@ def test_member_tag_follows_membership_status(tmp_path, monkeypatch):
         db.execute("INSERT INTO customers(membership_id,buyer_email,status,verified,updated_at) VALUES('m1','a@b.co','eligible',0,1)")
         request_crm_sync(db, 1)
     assert asyncio.run(sync_crm(cfg, 1)) == 'synced'
-    assert calls[-1] == ('POST', 'https://services.leadconnectorhq.com/contacts/ct_1/tags', {'tags': ['member']})
+    tag_url = 'https://services.leadconnectorhq.com/contacts/ct_1/tags'
+    assert calls[-2:] == [('POST', tag_url, {'tags': ['paid-member']}), ('DELETE', tag_url, {'tags': ['former-member']})]
     with connect(cfg) as db:
         db.execute("UPDATE customers SET status='ineligible' WHERE id=1")
         request_crm_sync(db, 1)
     assert asyncio.run(sync_crm(cfg, 1)) == 'synced'
-    assert calls[-1][0] == 'DELETE' and calls[-1][2] == {'tags': ['member']}
+    assert calls[-2:] == [('POST', tag_url, {'tags': ['former-member']}), ('DELETE', tag_url, {'tags': ['paid-member']})]
