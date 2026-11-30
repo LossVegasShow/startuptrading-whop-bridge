@@ -40,7 +40,6 @@
 
     <form class="sut-calc-card" id="sut-prop" autocomplete="off" onsubmit="return false" data-tool-use>
       <h2 class="sut-calc-h">Prop-firm risk planner</h2>
-      <p class="sut-fine">Enter your own firm's numbers. Rules differ between firms and change often, so check yours.</p>
       <div class="sut-calc-row">
         <label>Max drawdown ($)<input name="dd" type="number" inputmode="decimal" min="0" step="1" value="2500"></label>
         <label>Daily loss limit ($, optional)<input name="daily" type="number" inputmode="decimal" min="0" step="1" value=""></label>
@@ -48,6 +47,7 @@
       <label>Losing trades in a row you want to survive<input name="streak" type="number" inputmode="numeric" min="1" step="1" value="10"></label>
       <output class="sut-calc-out" id="sut-prop-out" aria-live="polite"></output>
       <button type="button" class="sut-btn sut-btn-ghost sut-btn-sm" id="sut-use-risk">Use this risk in the calculator ↑</button>
+      <p class="sut-fine sut-calc-note">Enter your own firm's numbers. Rules differ between firms and change often, so check yours.</p>
     </form>
   </div>
 
@@ -99,8 +99,7 @@
       <li><a href="{{free_indicator_url}}"><b>{{free_indicator_name}}</b><span>Jack's free ATR indicator for NinjaTrader&nbsp;8.</span></a></li>
       <li><a href="{{free_tools_url}}"><b>All free tools</b><span>Everything in one place, by platform.</span></a></li>
     </ul>
-    {{membership_note}}
-    {{community_note}}
+    <div class="sut-notes">{{membership_note}}{{community_note}}</div>
   </div>
 </section>
 

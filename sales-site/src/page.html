@@ -23,12 +23,10 @@
     </div>
 
     <figure class="sut-hero-portrait">
-      <span class="sut-hero-glow" aria-hidden="true"></span>
       <!--if:jack_hero_url--><img class="sut-hero-jack" src="{{jack_hero_src}}" alt="Jack Gleason" width="541" height="630" fetchpriority="high"><!--endif:jack_hero_url-->
       <figcaption class="sut-riskcard">
-        <span class="sut-riskcard-top"><b>Risk card</b><em>MES · plan</em></span>
-        <span class="sut-riskcard-row"><span><i>Stop</i>12 pts</span><span><i>Size</i>3</span><span class="is-key"><i>Risk</i>$180</span></span>
-        <span class="sut-riskcard-note">Example plan. Results in ticks, never dollars.</span>
+        <span class="sut-riskcard-label"><b>Risk card</b><em>MES · example</em></span>
+        <span><i>Stop</i>12 pts</span><span><i>Size</i>3</span><span class="is-key"><i>Risk</i>$180</span>
       </figcaption>
     </figure>
   </div>
@@ -37,14 +35,14 @@
 <section class="sut-section sut-method" id="method">
   <div class="sut-wrap">
     <div class="sut-head">
-      <p class="sut-eyebrow">01 / The method</p>
+      <p class="sut-eyebrow">The method</p>
       <h2 class="sut-display">Set the stop from the market. Let the stop set the size.</h2>
       <p class="sut-lead">A fast market and a slow one should cost the same when the trade is wrong. Here is the math, live.</p>
     </div>
     <div class="sut-demo" data-atr-demo data-reveal>
       <div class="sut-demo-copy">
         <p class="sut-eyebrow">Try it: drag ATR</p>
-        <h3>Same risk. Fast market or slow.</h3>
+        <h3>The same dollar risk in a fast market or a slow one.</h3>
         <p>The stop sits 1.5&nbsp;×&nbsp;ATR away and the size adjusts, so a losing trade costs the same either way. ATR Order Automation does this on every entry.</p>
       </div>
       <div class="sut-demo-panel">
@@ -73,8 +71,8 @@
 <section class="sut-section sut-alt" id="indicators">
   <div class="sut-wrap">
     <div class="sut-head">
-      <p class="sut-eyebrow">02 / The tools</p>
-      <h2 class="sut-display">Two tools. One rule.</h2>
+      <p class="sut-eyebrow">The tools</p>
+      <h2 class="sut-display">The tools Jack trades with.</h2>
     </div>
 
     <article class="sut-ind">
@@ -84,7 +82,7 @@
         <p>Trend strength and direction for every market on your watchlist, so the session starts on what is moving.</p>
       </div>
       <figure class="sut-frame sut-win" data-reveal>
-        <div class="sut-frame-bar"><span></span><span></span><span></span><em>NinjaTrader 8 · StartupTrading Scanner</em><i class="sut-win-tag">Illustration</i></div>
+        <div class="sut-frame-bar"><em>NinjaTrader 8 · StartupTrading Scanner</em><i class="sut-win-tag">Illustration</i></div>
         <!--if:scanner_media_url-->{{scanner_media}}<!--endif:scanner_media_url--><!--ifnot:scanner_media_url-->
         <div class="sut-scan">
           <div class="sut-scan-head"><span>Market</span><span>Direction</span><span>Trend strength</span></div>
@@ -106,7 +104,7 @@
         <p>Sizes the position from your dollar risk and the market's ATR, then places your stop and target in NinjaTrader as you enter.</p>
       </div>
       <figure class="sut-frame sut-win" data-reveal>
-        <div class="sut-frame-bar"><span></span><span></span><span></span><em>NinjaTrader 8 · MES · SUT ATR Orders</em><i class="sut-win-tag">Illustration</i></div>
+        <div class="sut-frame-bar"><em>NinjaTrader 8 · MES · SUT ATR Orders</em><i class="sut-win-tag">Illustration</i></div>
         <!--if:atr_media_url-->{{atr_media}}<!--endif:atr_media_url--><!--ifnot:atr_media_url-->
         <div class="sut-frame-body"><canvas class="sut-tool-fx" data-fx-chart="bracket" aria-label="Illustration: a long entry on MES with the stop 1.5 ATR below and the target at 2R, sized to $180 risk" role="img"></canvas>{{candles}}</div><!--endifnot:atr_media_url-->
       </figure>
@@ -119,12 +117,12 @@
 <section class="sut-section" id="room">
   <div class="sut-wrap sut-room">
     <div>
-      <p class="sut-eyebrow">03 / The trade room</p>
-      <h2 class="sut-display">Watch the tools work, live.</h2>
+      <p class="sut-eyebrow">The trade room</p>
+      <h2 class="sut-display">Watch him use them, live.</h2>
       <p class="sut-lead">Jack's reads and screen share during the session, his masterclasses, and traders running the same tools in the {{discord_name}}.</p>
     </div>
     <figure class="sut-frame sut-win sut-server" data-reveal>
-      <div class="sut-frame-bar"><span></span><span></span><span></span><em>{{discord_name}}</em><i class="sut-win-tag">Channel preview</i></div>
+      <div class="sut-frame-bar"><em>{{discord_name}}</em><i class="sut-win-tag">Channel preview</i></div>
       <div class="sut-server-body">
         <p class="sut-server-group">Members only</p>
         <ul>
@@ -146,8 +144,8 @@
 <section class="sut-section sut-alt" id="jack">
   <div class="sut-wrap sut-jack">
     <div>
-      <p class="sut-eyebrow">04 / Who built it</p>
-      <h2 class="sut-display">A trader first. Then a tool builder.</h2>
+      <p class="sut-eyebrow">Who built it</p>
+      <h2 class="sut-display">Built by a trader who still trades.</h2>
       <p class="sut-lead">Jack lost his first $5,000 not knowing how big a trade should be. Every tool he has built since answers that question. He trades ES and NQ live and shows the losing trades too.</p>
       <!--if:youtube_url--><p class="sut-yt"><a href="{{youtube_url}}" target="_blank" rel="noopener">Watch Jack trade on YouTube <span aria-hidden="true">↗</span></a></p><!--endif:youtube_url-->
     </div>
@@ -163,8 +161,8 @@
 <section class="sut-section sut-alt" id="pricing">
   <div class="sut-wrap">
     <div class="sut-head sut-price-intro">
-      <p class="sut-eyebrow">05 / Pricing</p>
-      <h2 class="sut-display">${{price_monthly}} a month.<br><span class="sut-accent">Everything.</span></h2>
+      <p class="sut-eyebrow">Pricing</p>
+      <h2 class="sut-display">${{price_monthly}} a month<br><span class="sut-accent">for all of it.</span></h2>
       <p class="sut-lead">Or ${{price_annual}} a year. No tiers, no setup fees. Cancel anytime in Whop and keep access to the end of the period you paid for.</p>
     </div>
 

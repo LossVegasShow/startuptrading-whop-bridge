@@ -11,7 +11,19 @@
 <meta property="og:url" content="https://startuptrading.com/terms">
 <meta property="og:title" content="Terms of Service | StartUpTrading">
 <meta property="og:description" content="The terms for using startuptrading.com, the StartUpTrading membership and its trading tools.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://activate.startuptrading.com/static/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jack Gleason, StartUpTrading">
+<meta name="twitter:image" content="https://activate.startuptrading.com/static/brand/og-image.jpg">
+<meta name="twitter:creator" content="@jackgleason">
+<meta name="twitter:site" content="@jackgleason">
+<meta name="twitter:title" content="Terms of Service | StartUpTrading">
+<meta name="twitter:description" content="The terms for using startuptrading.com, the StartUpTrading membership and its trading tools.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Crect x='30' y='10' width='4' height='44' rx='2' fill='%23FF6A1A'/%3E%3Crect x='22' y='20' width='20' height='24' rx='3' fill='%23FF6A1A'/%3E%3Crect x='12' y='49' width='40' height='3' rx='1.5' fill='%23EDEDEB' opacity='.55'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="https://activate.startuptrading.com/static/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="https://activate.startuptrading.com/static/brand/favicon-180.png">
 <meta name="theme-color" content="#050505">
 <style>html,body{margin:0;background:#050505}</style>
 </head>
@@ -483,7 +495,7 @@
 
 /* Contract-spec ticker tape */
 .sut-tape { position: relative; display: flex; align-items: stretch; height: 38px; border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(255,106,26,.06), transparent 30%), var(--bg-2); overflow: hidden;
+  background: var(--bg); overflow: hidden;
   font: 500 12px/1 var(--mono); }
 .sut-tape-label { flex: none; display: flex; align-items: center; padding: 0 16px; color: var(--accent); letter-spacing: .08em;
   text-transform: uppercase; border-right: 1px solid var(--line); background: var(--bg-2); position: relative; z-index: 1; }
@@ -720,16 +732,6 @@
 .sut-hero-portrait { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 560px; }
 .sut-hero-glow { position: absolute; inset: 14% 6% 0; background: radial-gradient(closest-side, rgba(255,106,26,.22), rgba(255,106,26,0) 75%); pointer-events: none; }
 .sut-hero-jack { position: relative; width: min(520px, 100%); height: auto; display: block; }
-.sut-riskcard { position: absolute; left: 0; bottom: 56px; width: 280px; z-index: 2; display: flex; flex-direction: column; gap: 12px;
-  padding: 18px 20px; background: rgba(11,11,11,.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid var(--line-2); border-radius: 12px; }
-.sut-riskcard-top { display: flex; justify-content: space-between; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.sut-riskcard-top b { color: var(--accent); font-weight: 500; }
-.sut-riskcard-top em { font-style: normal; color: var(--muted); }
-.sut-riskcard-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.sut-riskcard-row > span { display: flex; flex-direction: column; gap: 4px; font: 500 18px var(--mono); color: var(--text); }
-.sut-riskcard-row i { font: 400 11px var(--sans); font-style: normal; color: var(--muted); }
-.sut-riskcard-row .is-key { color: var(--accent); }
-.sut-riskcard-note { font-size: 11px; color: var(--muted); }
 .sut-hero-fx { opacity: .35; }
 
 /* The method: the live ATR demo is the section */
@@ -757,7 +759,6 @@
 @media (max-width: 980px) {
   .sut-hero-copy { padding-bottom: 0; }
   .sut-hero-portrait { min-height: 0; }
-  .sut-riskcard { position: relative; left: auto; bottom: auto; width: 100%; max-width: 340px; margin-top: -40px; }
   .sut-hero-portrait { flex-direction: column; align-items: center; }
 }
 @media (max-width: 760px) {
@@ -801,6 +802,60 @@
 .sut-legal b { color: var(--text); }
 .sut-legal a { color: var(--accent); }
 
+/* Risk Card: a stream-style lower third across the bottom of Jack's photo */
+.sut .sut-riskcard { position: absolute; left: 0; right: 0; bottom: 32px; z-index: 2; display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; background: #0a0a0a;
+  border: 1px solid var(--line-2); border-left: 3px solid var(--accent); }
+.sut-riskcard > span { display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; font: 500 18px var(--mono); color: var(--text);
+  border-left: 1px solid var(--line); }
+.sut-riskcard > span:first-child { border-left: 0; }
+.sut-riskcard i { font: 400 11px var(--sans); font-style: normal; color: var(--muted); }
+.sut-riskcard .is-key { color: var(--accent); }
+.sut-riskcard-label b { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.sut-riskcard-label em { font: 400 11px var(--mono); font-style: normal; color: var(--muted); }
+@media (max-width: 760px) { .sut-riskcard > span { padding: 10px 12px; font-size: 15px; } }
+
+/* No decoration for its own sake: flat surfaces, no glows, no glass, no pulsing */
+.sut .sut-live, .sut .sut-hero-glow { display: none; }
+.sut .sut-price { box-shadow: none; }
+.sut .sut-frame, .sut .sut-exit-card, .sut .sut-menu-drop, .sut .sut-menu-sub { box-shadow: none; }
+.sut .sut-frame-bar span { display: none; }
+.sut .sut-frame-bar em { margin-left: 0; }
+.sut .sut-play { box-shadow: none; }
+.sut .sut-plat { background: var(--bg-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sut .sut-mono-badge { background: var(--accent); box-shadow: none; }
+.sut .sut-demo-blocks i { background: var(--accent); box-shadow: none; }
+.sut .sut-demo-range input::-webkit-slider-thumb { box-shadow: none; }
+.sut .sut-demo-range input::-moz-range-thumb { box-shadow: none; }
+.sut .sut-menu-sub em.is-hot { box-shadow: none; animation: none; }
+.sut .sut-free, .sut .sut-tool-empty, .sut .sut-ph { border-style: solid; }
+.sut .sut-hero::after { background: linear-gradient(90deg, var(--bg) 30%, rgba(5,5,5,.6) 55%, transparent 80%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
+.sut h1 .sut-dim { color: var(--text); }
+
+/* Membership and community notes sit side by side instead of two half-empty full-width boxes */
+.sut .sut-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.sut .sut-notes .sut-free { display: flex; flex-direction: column; align-items: stretch; margin: 0; padding: 32px; gap: 0; }
+.sut .sut-notes .sut-free-copy { display: flex; flex-direction: column; height: 100%; }
+.sut .sut-notes .sut-free-copy .sut-btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 760px) { .sut .sut-notes { grid-template-columns: 1fr; } }
+
+/* Calculator: both cards the same height, results sit on the same baseline */
+.sut .sut-calc-grid { align-items: stretch; }
+.sut .sut-calc-card { display: flex; flex-direction: column; gap: 16px; }
+.sut .sut-calc-card .sut-calc-out { margin-top: auto; }
+.sut .sut-calc-note { margin: 0; }
+.sut .sut-notes .sut-free-copy { padding: 0; }
+.sut .sut-notes .sut-free-copy .sut-btn { margin-top: 20px; }
+.sut .sut-notes .sut-free-copy > h3 + p { flex: 1; }
+.sut .sut-notes .sut-free-copy > .sut-fine, .sut .sut-notes .sut-free-copy > .sut-btn + p { margin: 10px 0 -8px; }
+@media (max-width: 480px) {
+  .sut .sut-logo i, .sut .sut-logo span { display: none; }
+  .sut .sut-nav .sut-btn-sm { padding: 8px 14px; font-size: 13px; }
+  .sut-riskcard > span { padding: 10px 10px; font-size: 14px; white-space: nowrap; }
+  .sut-riskcard-label em { display: none; }
+  .sut .sut-notes .sut-free { padding: 24px 20px; }
+}
+
 </style>
 <div class="sut sut-fx" id="top" data-page="terms">
 <!-- Terms of service (GHL path /terms). Plain-language draft written from how the
@@ -813,13 +868,14 @@
     <a class="sut-btn sut-btn-sm" href="https://startuptrading.com/#pricing" data-member-cta="nav">Become a Member</a>
   </div>
 </header>
+<div class="sut-tape" aria-label="Futures contract specifications"><div class="sut-tape-label">Contract specs</div><div class="sut-tape-track"><ul><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul><ul aria-hidden="true"><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul></div></div>
 
 <section class="sut-hero sut-welcome sut-legal-hero">
   <canvas class="sut-hero-fx" aria-hidden="true"></canvas>
   <div class="sut-wrap sut-welcome-in">
     <p class="sut-eyebrow">Last updated November 30, 2026</p>
     <h1>Terms of service.</h1>
-    <p class="sut-lead">The rules for using startuptrading.com, the StartUpTrading membership and Jack Gleason's tools. Written to be read.</p>
+    <p class="sut-lead">The rules for using startuptrading.com, the StartUpTrading membership and Jack Gleason's tools.</p>
   </div>
 </section>
 

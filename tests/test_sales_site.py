@@ -295,7 +295,7 @@ def test_structured_data_matches_the_page():
     cfg, embed, _ = rendered()
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', embed, re.S).group(1))
     types = {g['@type']: g for g in ld['@graph']}
-    assert set(types) == {'Organization', 'WebSite', 'SoftwareApplication', 'FAQPage'}
+    assert set(types) == {'Organization', 'Person', 'WebSite', 'SoftwareApplication', 'FAQPage'}
     prices = sorted(o['price'] for o in types['SoftwareApplication']['offers'])
     assert prices == sorted([cfg['price_monthly'], cfg['price_annual']])
     questions = re.findall(r'<details><summary>(.*?)</summary>', embed)

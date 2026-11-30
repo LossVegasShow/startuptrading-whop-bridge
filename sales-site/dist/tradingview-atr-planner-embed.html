@@ -465,7 +465,7 @@
 
 /* Contract-spec ticker tape */
 .sut-tape { position: relative; display: flex; align-items: stretch; height: 38px; border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(255,106,26,.06), transparent 30%), var(--bg-2); overflow: hidden;
+  background: var(--bg); overflow: hidden;
   font: 500 12px/1 var(--mono); }
 .sut-tape-label { flex: none; display: flex; align-items: center; padding: 0 16px; color: var(--accent); letter-spacing: .08em;
   text-transform: uppercase; border-right: 1px solid var(--line); background: var(--bg-2); position: relative; z-index: 1; }
@@ -702,16 +702,6 @@
 .sut-hero-portrait { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 560px; }
 .sut-hero-glow { position: absolute; inset: 14% 6% 0; background: radial-gradient(closest-side, rgba(255,106,26,.22), rgba(255,106,26,0) 75%); pointer-events: none; }
 .sut-hero-jack { position: relative; width: min(520px, 100%); height: auto; display: block; }
-.sut-riskcard { position: absolute; left: 0; bottom: 56px; width: 280px; z-index: 2; display: flex; flex-direction: column; gap: 12px;
-  padding: 18px 20px; background: rgba(11,11,11,.92); box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 1px solid var(--line-2); border-radius: 12px; }
-.sut-riskcard-top { display: flex; justify-content: space-between; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.sut-riskcard-top b { color: var(--accent); font-weight: 500; }
-.sut-riskcard-top em { font-style: normal; color: var(--muted); }
-.sut-riskcard-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.sut-riskcard-row > span { display: flex; flex-direction: column; gap: 4px; font: 500 18px var(--mono); color: var(--text); }
-.sut-riskcard-row i { font: 400 11px var(--sans); font-style: normal; color: var(--muted); }
-.sut-riskcard-row .is-key { color: var(--accent); }
-.sut-riskcard-note { font-size: 11px; color: var(--muted); }
 .sut-hero-fx { opacity: .35; }
 
 /* The method: the live ATR demo is the section */
@@ -739,7 +729,6 @@
 @media (max-width: 980px) {
   .sut-hero-copy { padding-bottom: 0; }
   .sut-hero-portrait { min-height: 0; }
-  .sut-riskcard { position: relative; left: auto; bottom: auto; width: 100%; max-width: 340px; margin-top: -40px; }
   .sut-hero-portrait { flex-direction: column; align-items: center; }
 }
 @media (max-width: 760px) {
@@ -783,6 +772,60 @@
 .sut-legal b { color: var(--text); }
 .sut-legal a { color: var(--accent); }
 
+/* Risk Card: a stream-style lower third across the bottom of Jack's photo */
+.sut .sut-riskcard { position: absolute; left: 0; right: 0; bottom: 32px; z-index: 2; display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr)); align-items: center; background: #0a0a0a;
+  border: 1px solid var(--line-2); border-left: 3px solid var(--accent); }
+.sut-riskcard > span { display: flex; flex-direction: column; gap: 3px; padding: 12px 18px; font: 500 18px var(--mono); color: var(--text);
+  border-left: 1px solid var(--line); }
+.sut-riskcard > span:first-child { border-left: 0; }
+.sut-riskcard i { font: 400 11px var(--sans); font-style: normal; color: var(--muted); }
+.sut-riskcard .is-key { color: var(--accent); }
+.sut-riskcard-label b { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.sut-riskcard-label em { font: 400 11px var(--mono); font-style: normal; color: var(--muted); }
+@media (max-width: 760px) { .sut-riskcard > span { padding: 10px 12px; font-size: 15px; } }
+
+/* No decoration for its own sake: flat surfaces, no glows, no glass, no pulsing */
+.sut .sut-live, .sut .sut-hero-glow { display: none; }
+.sut .sut-price { box-shadow: none; }
+.sut .sut-frame, .sut .sut-exit-card, .sut .sut-menu-drop, .sut .sut-menu-sub { box-shadow: none; }
+.sut .sut-frame-bar span { display: none; }
+.sut .sut-frame-bar em { margin-left: 0; }
+.sut .sut-play { box-shadow: none; }
+.sut .sut-plat { background: var(--bg-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sut .sut-mono-badge { background: var(--accent); box-shadow: none; }
+.sut .sut-demo-blocks i { background: var(--accent); box-shadow: none; }
+.sut .sut-demo-range input::-webkit-slider-thumb { box-shadow: none; }
+.sut .sut-demo-range input::-moz-range-thumb { box-shadow: none; }
+.sut .sut-menu-sub em.is-hot { box-shadow: none; animation: none; }
+.sut .sut-free, .sut .sut-tool-empty, .sut .sut-ph { border-style: solid; }
+.sut .sut-hero::after { background: linear-gradient(90deg, var(--bg) 30%, rgba(5,5,5,.6) 55%, transparent 80%), linear-gradient(to top, var(--bg) 0, transparent 22%); }
+.sut h1 .sut-dim { color: var(--text); }
+
+/* Membership and community notes sit side by side instead of two half-empty full-width boxes */
+.sut .sut-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.sut .sut-notes .sut-free { display: flex; flex-direction: column; align-items: stretch; margin: 0; padding: 32px; gap: 0; }
+.sut .sut-notes .sut-free-copy { display: flex; flex-direction: column; height: 100%; }
+.sut .sut-notes .sut-free-copy .sut-btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 760px) { .sut .sut-notes { grid-template-columns: 1fr; } }
+
+/* Calculator: both cards the same height, results sit on the same baseline */
+.sut .sut-calc-grid { align-items: stretch; }
+.sut .sut-calc-card { display: flex; flex-direction: column; gap: 16px; }
+.sut .sut-calc-card .sut-calc-out { margin-top: auto; }
+.sut .sut-calc-note { margin: 0; }
+.sut .sut-notes .sut-free-copy { padding: 0; }
+.sut .sut-notes .sut-free-copy .sut-btn { margin-top: 20px; }
+.sut .sut-notes .sut-free-copy > h3 + p { flex: 1; }
+.sut .sut-notes .sut-free-copy > .sut-fine, .sut .sut-notes .sut-free-copy > .sut-btn + p { margin: 10px 0 -8px; }
+@media (max-width: 480px) {
+  .sut .sut-logo i, .sut .sut-logo span { display: none; }
+  .sut .sut-nav .sut-btn-sm { padding: 8px 14px; font-size: 13px; }
+  .sut-riskcard > span { padding: 10px 10px; font-size: 14px; white-space: nowrap; }
+  .sut-riskcard-label em { display: none; }
+  .sut .sut-notes .sut-free { padding: 24px 20px; }
+}
+
 </style>
 <div class="sut sut-fx" id="top" data-page="tv_atr" data-tool-id="atr-position-size-planner">
 <!-- Companion page for the free TradingView script (GHL path /tradingview/atr-position-size-planner).
@@ -796,11 +839,12 @@
     <a class="sut-btn sut-btn-sm" href="https://startuptrading.com/#pricing" data-member-cta="nav">Become a Member</a>
   </div>
 </header>
+<div class="sut-tape" aria-label="Futures contract specifications"><div class="sut-tape-label">Contract specs</div><div class="sut-tape-track"><ul><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul><ul aria-hidden="true"><li><b>ES</b><span>E-mini S&amp;P 500</span><em>tick 0.25 = $12.50</em><em>$50/pt</em></li><li><b>MES</b><span>Micro E-mini S&amp;P 500</span><em>tick 0.25 = $1.25</em><em>$5/pt</em></li><li><b>NQ</b><span>E-mini Nasdaq-100</span><em>tick 0.25 = $5.00</em><em>$20/pt</em></li><li><b>MNQ</b><span>Micro E-mini Nasdaq-100</span><em>tick 0.25 = $0.50</em><em>$2/pt</em></li><li><b>YM</b><span>E-mini Dow</span><em>tick 1 = $5.00</em><em>$5/pt</em></li><li><b>MYM</b><span>Micro E-mini Dow</span><em>tick 1 = $0.50</em><em>$0.50/pt</em></li><li><b>RTY</b><span>E-mini Russell 2000</span><em>tick 0.10 = $5.00</em><em>$50/pt</em></li><li><b>M2K</b><span>Micro E-mini Russell 2000</span><em>tick 0.10 = $0.50</em><em>$5/pt</em></li><li><b>CL</b><span>Crude Oil</span><em>tick 0.01 = $10.00</em><em>$1,000/pt</em></li><li><b>MCL</b><span>Micro Crude Oil</span><em>tick 0.01 = $1.00</em><em>$100/pt</em></li><li><b>GC</b><span>Gold</span><em>tick 0.10 = $10.00</em><em>$100/pt</em></li><li><b>MGC</b><span>Micro Gold</span><em>tick 0.10 = $1.00</em><em>$10/pt</em></li></ul></div></div>
 
 <section class="sut-hero sut-welcome">
   <canvas class="sut-hero-fx" aria-hidden="true"></canvas>
   <div class="sut-wrap sut-welcome-in">
-    <p class="sut-eyebrow"><span class="sut-live"></span>StartUpTrading Futures Risk Planner · free · open source</p>
+    <p class="sut-eyebrow">StartUpTrading Futures Risk Planner · free · open source</p>
     <h1>Free futures risk &amp;<br>position size indicator<br><span class="sut-dim">for TradingView.</span></h1>
     <p class="sut-lead">Set your risk. ATR places the stop. The panel shows how many futures contracts fit, rounded down, plus the micro alternative, on any TradingView chart.</p>
     <div class="sut-cta-row"><a class="sut-btn sut-btn-lg" href="https://www.tradingview.com/script/ZBt4abLo-Futures-Position-Size-Calculator-ATR-Prop-Firm-Risk/" target="_blank" rel="noopener" data-outbound="tradingview" data-tool-id="atr-position-size-planner">Open on TradingView ↗</a></div>
@@ -827,7 +871,7 @@
   <div class="sut-wrap sut-faq-grid">
     <div>
       <p class="sut-eyebrow">Worked examples</p>
-      <h2 class="sut-display">Same risk. Different markets.</h2>
+      <h2 class="sut-display">The same risk in three markets.</h2>
       <p class="sut-lead">Illustrations of the arithmetic, not live market data or a trade recommendation.</p>
     </div>
     <div class="sut-calc-how">
@@ -854,7 +898,7 @@
         <li><b>Your settings, your way</b><span>Adjustable text size, compact or full panel, costs per contract, higher-timeframe or closed-bar ATR, and alerts when the size changes or volatility expands.</span></li>
       </ul>
       <figure class="sut-frame sut-win">
-        <div class="sut-frame-bar"><span></span><span></span><span></span><em>TradingView · ES1! · 5m · Futures Risk Planner</em><i class="sut-win-tag">Illustration</i></div>
+        <div class="sut-frame-bar"><em>TradingView · ES1! · 5m · Futures Risk Planner</em><i class="sut-win-tag">Illustration</i></div>
         <div class="sut-frame-body sut-frame-tall"><canvas class="sut-tool-fx" data-fx-chart="bracket" data-market="ES" data-micro="MES" data-pv="50" data-risk="500" data-panel="true" role="img" aria-label="Illustration: the planner on an ES chart, with the stop 1.5 ATR from entry, a 2R target and the size panel"></canvas><svg class="sut-candles" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true"><line class="dn" x1="5.0" x2="5.0" y1="261.6" y2="270.2"/><rect class="dn" x="2.2" y="266.3" width="5.6" height="1.8"/><line class="dn" x1="15.0" x2="15.0" y1="259.6" y2="273.0"/><rect class="dn" x="12.2" y="268.1" width="5.6" height="2.9"/><line class="up" x1="25.0" x2="25.0" y1="243.9" y2="280.5"/><rect class="up" x="22.2" y="247.8" width="5.6" height="23.2"/><line class="up" x1="35.0" x2="35.0" y1="236.8" y2="249.5"/><rect class="up" x="32.2" y="240.4" width="5.6" height="7.4"/><line class="dn" x1="45.0" x2="45.0" y1="232.6" y2="272.7"/><rect class="dn" x="42.2" y="240.4" width="5.6" height="27.6"/><line class="up" x1="55.0" x2="55.0" y1="240.5" y2="284.0"/><rect class="up" x="52.2" y="256.0" width="5.6" height="12.0"/><line class="dn" x1="65.0" x2="65.0" y1="251.7" y2="272.3"/><rect class="dn" x="62.2" y="256.0" width="5.6" height="13.5"/><line class="up" x1="75.0" x2="75.0" y1="262.7" y2="275.3"/><rect class="up" x="72.2" y="267.4" width="5.6" height="2.1"/><line class="up" x1="85.0" x2="85.0" y1="255.3" y2="273.5"/><rect class="up" x="82.2" y="258.9" width="5.6" height="8.5"/><line class="up" x1="95.0" x2="95.0" y1="219.5" y2="269.9"/><rect class="up" x="92.2" y="224.6" width="5.6" height="34.3"/><line class="dn" x1="105.0" x2="105.0" y1="217.8" y2="236.3"/><rect class="dn" x="102.2" y="224.6" width="5.6" height="8.5"/><line class="up" x1="115.0" x2="115.0" y1="226.4" y2="235.4"/><rect class="up" x="112.2" y="232.2" width="5.6" height="1.0"/><line class="dn" x1="125.0" x2="125.0" y1="223.4" y2="242.3"/><rect class="dn" x="122.2" y="232.2" width="5.6" height="5.3"/><line class="up" x1="135.0" x2="135.0" y1="204.9" y2="239.8"/><rect class="up" x="132.2" y="212.3" width="5.6" height="25.2"/><line class="up" x1="145.0" x2="145.0" y1="188.0" y2="212.8"/><rect class="up" x="142.2" y="201.6" width="5.6" height="10.7"/><line class="up" x1="155.0" x2="155.0" y1="156.4" y2="204.6"/><rect class="up" x="152.2" y="174.9" width="5.6" height="26.7"/><line class="up" x1="165.0" x2="165.0" y1="166.5" y2="179.4"/><rect class="up" x="162.2" y="173.9" width="5.6" height="1.0"/><line class="up" x1="175.0" x2="175.0" y1="158.8" y2="181.5"/><rect class="up" x="172.2" y="172.2" width="5.6" height="1.7"/><line class="up" x1="185.0" x2="185.0" y1="148.4" y2="185.4"/><rect class="up" x="182.2" y="157.1" width="5.6" height="15.1"/><line class="up" x1="195.0" x2="195.0" y1="146.5" y2="169.0"/><rect class="up" x="192.2" y="147.6" width="5.6" height="9.5"/><line class="up" x1="205.0" x2="205.0" y1="127.9" y2="151.8"/><rect class="up" x="202.2" y="133.5" width="5.6" height="14.1"/><line class="dn" x1="215.0" x2="215.0" y1="124.6" y2="158.6"/><rect class="dn" x="212.2" y="133.5" width="5.6" height="20.3"/><line class="up" x1="225.0" x2="225.0" y1="108.7" y2="167.1"/><rect class="up" x="222.2" y="127.3" width="5.6" height="26.5"/><line class="up" x1="235.0" x2="235.0" y1="106.8" y2="132.6"/><rect class="up" x="232.2" y="120.1" width="5.6" height="7.2"/><line class="dn" x1="245.0" x2="245.0" y1="97.0" y2="155.3"/><rect class="dn" x="242.2" y="120.1" width="5.6" height="31.9"/><line class="dn" x1="255.0" x2="255.0" y1="141.7" y2="171.6"/><rect class="dn" x="252.2" y="152.0" width="5.6" height="10.6"/><line class="up" x1="265.0" x2="265.0" y1="138.1" y2="164.9"/><rect class="up" x="262.2" y="139.6" width="5.6" height="23.0"/><line class="up" x1="275.0" x2="275.0" y1="114.2" y2="145.2"/><rect class="up" x="272.2" y="128.8" width="5.6" height="10.8"/><line class="up" x1="285.0" x2="285.0" y1="111.4" y2="143.1"/><rect class="up" x="282.2" y="116.4" width="5.6" height="12.4"/><line class="up" x1="295.0" x2="295.0" y1="81.3" y2="121.3"/><rect class="up" x="292.2" y="90.1" width="5.6" height="26.3"/><line class="dn" x1="305.0" x2="305.0" y1="84.3" y2="131.1"/><rect class="dn" x="302.2" y="90.1" width="5.6" height="33.3"/><line class="dn" x1="315.0" x2="315.0" y1="121.7" y2="163.0"/><rect class="dn" x="312.2" y="123.4" width="5.6" height="30.3"/><line class="dn" x1="325.0" x2="325.0" y1="138.9" y2="179.9"/><rect class="dn" x="322.2" y="153.7" width="5.6" height="21.1"/><line class="up" x1="335.0" x2="335.0" y1="171.7" y2="180.8"/><rect class="up" x="332.2" y="174.7" width="5.6" height="1.0"/><line class="up" x1="345.0" x2="345.0" y1="159.1" y2="180.8"/><rect class="up" x="342.2" y="169.6" width="5.6" height="5.1"/><line class="dn" x1="355.0" x2="355.0" y1="160.1" y2="174.6"/><rect class="dn" x="352.2" y="169.6" width="5.6" height="4.8"/><line class="dn" x1="365.0" x2="365.0" y1="165.7" y2="201.1"/><rect class="dn" x="362.2" y="174.4" width="5.6" height="13.2"/><line class="dn" x1="375.0" x2="375.0" y1="175.0" y2="194.2"/><rect class="dn" x="372.2" y="187.6" width="5.6" height="5.3"/><line class="up" x1="385.0" x2="385.0" y1="190.1" y2="205.8"/><rect class="up" x="382.2" y="192.8" width="5.6" height="1.0"/><line class="dn" x1="395.0" x2="395.0" y1="181.2" y2="220.3"/><rect class="dn" x="392.2" y="192.8" width="5.6" height="15.9"/><line class="dn" x1="405.0" x2="405.0" y1="202.9" y2="230.6"/><rect class="dn" x="402.2" y="208.7" width="5.6" height="11.6"/><line class="up" x1="415.0" x2="415.0" y1="198.5" y2="221.6"/><rect class="up" x="412.2" y="201.7" width="5.6" height="18.6"/><line class="up" x1="425.0" x2="425.0" y1="190.8" y2="203.3"/><rect class="up" x="422.2" y="196.0" width="5.6" height="5.7"/><line class="up" x1="435.0" x2="435.0" y1="182.9" y2="196.0"/><rect class="up" x="432.2" y="188.1" width="5.6" height="7.9"/><line class="up" x1="445.0" x2="445.0" y1="166.1" y2="206.5"/><rect class="up" x="442.2" y="171.2" width="5.6" height="16.9"/><line class="up" x1="455.0" x2="455.0" y1="158.5" y2="174.7"/><rect class="up" x="452.2" y="162.4" width="5.6" height="8.8"/><line class="up" x1="465.0" x2="465.0" y1="151.3" y2="165.5"/><rect class="up" x="462.2" y="159.8" width="5.6" height="2.6"/><line class="up" x1="475.0" x2="475.0" y1="133.1" y2="183.3"/><rect class="up" x="472.2" y="149.9" width="5.6" height="9.9"/><line class="dn" x1="485.0" x2="485.0" y1="147.6" y2="171.2"/><rect class="dn" x="482.2" y="149.9" width="5.6" height="17.7"/><line class="up" x1="495.0" x2="495.0" y1="156.4" y2="173.6"/><rect class="up" x="492.2" y="160.4" width="5.6" height="7.2"/><line class="up" x1="505.0" x2="505.0" y1="147.6" y2="182.6"/><rect class="up" x="502.2" y="152.3" width="5.6" height="8.1"/><line class="up" x1="515.0" x2="515.0" y1="137.9" y2="153.3"/><rect class="up" x="512.2" y="143.0" width="5.6" height="9.3"/><line class="dn" x1="525.0" x2="525.0" y1="142.4" y2="169.2"/><rect class="dn" x="522.2" y="143.0" width="5.6" height="1.2"/><line class="dn" x1="535.0" x2="535.0" y1="135.0" y2="161.0"/><rect class="dn" x="532.2" y="144.2" width="5.6" height="6.1"/><line class="up" x1="545.0" x2="545.0" y1="139.9" y2="158.1"/><rect class="up" x="542.2" y="148.7" width="5.6" height="1.6"/><line class="up" x1="555.0" x2="555.0" y1="102.9" y2="151.9"/><rect class="up" x="552.2" y="118.5" width="5.6" height="30.2"/><line class="dn" x1="565.0" x2="565.0" y1="112.8" y2="131.9"/><rect class="dn" x="562.2" y="118.5" width="5.6" height="3.4"/><line class="dn" x1="575.0" x2="575.0" y1="111.9" y2="181.4"/><rect class="dn" x="572.2" y="121.9" width="5.6" height="46.2"/><line class="up" x1="585.0" x2="585.0" y1="139.1" y2="169.8"/><rect class="up" x="582.2" y="152.8" width="5.6" height="15.3"/><line class="up" x1="595.0" x2="595.0" y1="126.7" y2="154.5"/><rect class="up" x="592.2" y="128.0" width="5.6" height="24.8"/><line class="up" x1="605.0" x2="605.0" y1="109.3" y2="128.8"/><rect class="up" x="602.2" y="110.6" width="5.6" height="17.4"/><line class="up" x1="615.0" x2="615.0" y1="70.0" y2="113.3"/><rect class="up" x="612.2" y="79.6" width="5.6" height="31.0"/><line class="up" x1="625.0" x2="625.0" y1="16.0" y2="88.0"/><rect class="up" x="622.2" y="26.5" width="5.6" height="53.1"/><line class="dn" x1="635.0" x2="635.0" y1="25.3" y2="35.0"/><rect class="dn" x="632.2" y="26.5" width="5.6" height="2.0"/></svg></div>
       </figure>
     </div>
@@ -900,15 +944,14 @@
   <div class="sut-wrap">
     <div class="sut-head">
       <p class="sut-eyebrow">Related free resources</p>
-      <h2 class="sut-display">Keep going.</h2>
+      <h2 class="sut-display">More free tools.</h2>
     </div>
     <ul class="sut-related">
       <li><a href="https://startuptrading.com/futures-position-size-calculator"><b>Futures Position Size Calculator</b><span>The same math in your browser, plus a prop-firm risk planner.</span></a></li>
       <li><a href="https://startuptrading.com/indicators"><b>ATR Expansion Bar Indicator</b><span>Jack's free ATR indicator for NinjaTrader&nbsp;8.</span></a></li>
       <li><a href="https://startuptrading.com/free-tools"><b>All free tools</b><span>Everything in one place, by platform.</span></a></li>
     </ul>
-    <aside class="sut-free sut-member-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Trade on NinjaTrader?</p><h3>The membership does this for you.</h3><p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, alongside the Trend Scanner &amp; Market Selector, Jack's trade room and masterclasses. Every new tool is included.</p><a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/" data-member-cta="free_page">See the membership <span class="sut-arrow" aria-hidden="true">→</span></a></div></aside>
-    <aside class="sut-free sut-community-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Free community</p><h3>Talk risk with other futures traders.</h3><p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. Members get the live trade room and members-only channels on top.</p><a class="sut-btn sut-btn-ghost" href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="tv_atr">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a><p class="sut-fine">Free, through Whop.</p></div></aside>
+    <div class="sut-notes"><aside class="sut-free sut-member-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Trade on NinjaTrader?</p><h3>The membership does this for you.</h3><p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, alongside the Trend Scanner &amp; Market Selector, Jack's trade room and masterclasses. Every new tool is included.</p><a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/" data-member-cta="free_page">See the membership <span class="sut-arrow" aria-hidden="true">→</span></a></div></aside><aside class="sut-free sut-community-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Free community</p><h3>Talk risk with other futures traders.</h3><p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. Members get the live trade room and members-only channels on top.</p><a class="sut-btn sut-btn-ghost" href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="tv_atr">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a><p class="sut-fine">Free, through Whop.</p></div></aside></div>
   </div>
 </section>
 
@@ -938,7 +981,7 @@
 
 </div>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://startuptrading.com/#org","name":"StartUpTrading","url":"https://startuptrading.com/"},{"@type":"SoftwareApplication","name":"StartUpTrading Futures Risk Planner","alternateName":"Futures Position Size Calculator - ATR & Prop Firm Risk","author":{"@type":"Person","name":"Jack Gleason"},"applicationCategory":"FinanceApplication","operatingSystem":"TradingView","description":"Free, open-source TradingView indicator for ATR position sizing, prop firm drawdown planning, standard-versus-micro futures comparison and visual trade risk planning.","url":"https://startuptrading.com/tradingview/atr-position-size-planner","publisher":{"@id":"https://startuptrading.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://www.tradingview.com/script/ZBt4abLo-Futures-Position-Size-Calculator-ATR-Prop-Firm-Risk/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://startuptrading.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://startuptrading.com/free-tools"},{"@type":"ListItem","position":3,"name":"Futures Risk Planner for TradingView","item":"https://startuptrading.com/tradingview/atr-position-size-planner"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://startuptrading.com/#org","name":"StartUpTrading","url":"https://startuptrading.com/","sameAs":["https://x.com/jackgleason","https://www.tradingview.com/u/Jack_Gleason/"],"founder":{"@id":"https://startuptrading.com/#jack"}},{"@type":"SoftwareApplication","name":"StartUpTrading Futures Risk Planner","alternateName":"Futures Position Size Calculator - ATR & Prop Firm Risk","author":{"@type":"Person","name":"Jack Gleason"},"applicationCategory":"FinanceApplication","operatingSystem":"TradingView","description":"Free, open-source TradingView indicator for ATR position sizing, prop firm drawdown planning, standard-versus-micro futures comparison and visual trade risk planning.","url":"https://startuptrading.com/tradingview/atr-position-size-planner","publisher":{"@id":"https://startuptrading.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://www.tradingview.com/script/ZBt4abLo-Futures-Position-Size-Calculator-ATR-Prop-Firm-Risk/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://startuptrading.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://startuptrading.com/free-tools"},{"@type":"ListItem","position":3,"name":"Futures Risk Planner for TradingView","item":"https://startuptrading.com/tradingview/atr-position-size-planner"}]}]}</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>

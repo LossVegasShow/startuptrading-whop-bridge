@@ -35,6 +35,14 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 # Motion layer: GSAP (free for commercial use, including SplitText) from a pinned CDN
 # build. motion.js checks it loaded, so the page is complete without it.
+# Favicon: the SVG inline (works when you open dist/ pages), plus the hosted PNGs.
+# On GoHighLevel, upload brand/favicon-32.png as the site favicon in Settings.
+FAVICON_SVG = (HERE / 'brand' / 'favicon.svg').read_text().strip()
+FAVICON_TAGS = ('<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,'
+                + FAVICON_SVG.replace('"', "'").replace('#', '%23').replace('<', '%3C').replace('>', '%3E') + '">\n'
+                '<link rel="icon" type="image/png" sizes="32x32" href="https://activate.startuptrading.com/static/brand/favicon-32.png">\n'
+                '<link rel="apple-touch-icon" href="https://activate.startuptrading.com/static/brand/favicon-180.png">\n')
+
 GSAP_VERSION = '3.13.0'
 GSAP_SCRIPTS = tuple(f'https://cdn.jsdelivr.net/npm/gsap@{GSAP_VERSION}/dist/{f}.min.js'
                      for f in ('gsap', 'ScrollTrigger', 'SplitText'))
@@ -46,14 +54,14 @@ WHOP_LOADER = 'https://js.whop.com/static/checkout/loader.js'
 # name -> (source template, standalone file, embed file, <title>, description)
 PAGES = {
     'sales': ('page.html', 'index.html', 'ghl-embed.html',
-              'Futures Indicators for NinjaTrader 8 | StartUpTrading',
+              "Jack Gleason's NinjaTrader Futures Tools | StartUpTrading",
               "ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. "
               "Every new tool, Jack's trade room and masterclasses. ${price_monthly}/mo."),
     'welcome': ('welcome.html', 'welcome.html', 'welcome-embed.html',
-                'Welcome to StartUpTrading',
+                "You're in: activate your tools | StartUpTrading",
                 'Your StartUpTrading membership: next steps to activate your indicators.'),
     'setup': ('setup.html', 'setup.html', 'setup-embed.html',
-              'Install your StartUpTrading tools',
+              'Install your tools in NinjaTrader 8 | StartUpTrading',
               'How to download, import and add your StartUpTrading tools to NinjaTrader 8.'),
     'free_tools': ('free-tools.html', 'free-tools.html', 'free-tools-embed.html',
                    'Free Futures Trading Tools & Indicators | StartUpTrading',
@@ -68,7 +76,7 @@ PAGES = {
                    'Calculate futures contract size, ATR stops and estimated trade risk for ES, NQ, MES and MNQ. '
                    'Free prop firm risk planner. No sign-up required.'),
     'start': ('start.html', 'start.html', 'start-embed.html',
-              'Jack Gleason | StartUpTrading links',
+              'Jack Gleason: futures tools, trade room and free calculators',
               "Jack Gleason's NinjaTrader tools, trade room and free futures risk calculators in one place."),
     'terms': ('terms.html', 'terms.html', 'terms-embed.html',
               'Terms of Service | StartUpTrading',
@@ -175,7 +183,7 @@ def render(cfg, name='sales'):
     values['candles'] = candles()
     values['scanner_media'] = media_html(cfg.get('scanner_media_url', ''), 'Trend Scanner & Market Selector in NinjaTrader 8')
     values['atr_media'] = media_html(cfg.get('atr_media_url', ''), 'ATR Order Automation placing ATR-based brackets in NinjaTrader 8')
-    values['nav'] = nav_html(cfg, name)
+    values['nav'] = nav_html(cfg, name) + ('\n' + tape_html() if fx_on else '')
     values['tool_filters'], values['tool_cards'] = directory_html(cfg)
     values['subscribe'] = subscribe_html(cfg, name)
     values['membership_note'] = membership_note_html(cfg)
@@ -219,6 +227,8 @@ def render(cfg, name='sales'):
         # One visual system on every page: the root class switches the styles on and
         # every hero gets the live chart backdrop (drawn by fx.js after load).
         body = body.replace('<div class="sut" id="top"', '<div class="sut sut-fx" id="top"', 1)
+        if 'class="sut-tape"' not in body and '</header>' in body:     # pages with their own header
+            body = body.replace('</header>', '</header>\n' + tape_html(), 1)
         body = re.sub(r'(<section class="sut-hero[^"]*">)', r'\1\n  <canvas class="sut-hero-fx" aria-hidden="true"></canvas>', body, count=1)
     ld = structured_data(name, cfg, body)
     if ld:
@@ -235,6 +245,7 @@ def render(cfg, name='sales'):
             f'<meta name="description" content="{html.escape(description.replace("{price_monthly}", cfg["price_monthly"]), quote=True)}">\n'
             + ('<meta name="robots" content="noindex">\n' if name in ('welcome', 'setup', 'start') else '') +
             social_meta(cfg, name, title, description) +
+            FAVICON_TAGS +
             '<meta name="theme-color" content="#050505">\n'
             '<style>html,body{margin:0;background:#050505}</style>\n'
             f'</head>\n<body>\n{embed}</body>\n</html>\n')
@@ -253,7 +264,12 @@ def social_meta(cfg, name, title, description):
             ('property', 'og:url', url), ('property', 'og:title', title), ('property', 'og:description', desc),
             ('name', 'twitter:card', 'summary_large_image' if cfg.get('og_image_url') else 'summary')]
     if cfg.get('og_image_url'):
-        tags.append(('property', 'og:image', cfg['og_image_url']))
+        tags += [('property', 'og:image', cfg['og_image_url']), ('property', 'og:image:width', '1200'),
+                 ('property', 'og:image:height', '630'), ('property', 'og:image:alt', 'Jack Gleason, StartUpTrading'),
+                 ('name', 'twitter:image', cfg['og_image_url'])]
+    if cfg.get('x_handle'):
+        tags += [('name', 'twitter:creator', cfg['x_handle']), ('name', 'twitter:site', cfg['x_handle'])]
+    tags += [('name', 'twitter:title', title), ('name', 'twitter:description', desc)]
     return ''.join(f'<meta {a}="{k}" content="{e(v)}">\n' for a, k, v in tags)
 
 
@@ -280,8 +296,15 @@ def structured_data(name, cfg, body):
     config and copy as the page, so it can't drift from what visitors see."""
     site = cfg['site_url'].rstrip('/')
     org = {'@type': 'Organization', '@id': site + '/#org', 'name': 'StartUpTrading', 'url': site + '/'}
-    if cfg.get('youtube_url'):
-        org['sameAs'] = [cfg['youtube_url']]
+    same = [u for u in (cfg.get('youtube_url'), cfg.get('x_url'), cfg.get('tv_profile_url')) if u]
+    if same:
+        org['sameAs'] = same
+    jack = {'@type': 'Person', '@id': site + '/#jack', 'name': 'Jack Gleason', 'jobTitle': 'Futures trader',
+            'worksFor': {'@id': site + '/#org'}, 'url': site + '/'}
+    jack_same = [u for u in (cfg.get('x_url'), cfg.get('tv_profile_url')) if u]
+    if jack_same:
+        jack['sameAs'] = jack_same
+    org['founder'] = {'@id': site + '/#jack'}
     if name == 'sales':
         offers = [{'@type': 'Offer', 'name': label, 'price': price, 'priceCurrency': 'USD', 'url': site + '/#pricing',
                    'availability': 'https://schema.org/InStock',
@@ -297,7 +320,7 @@ def structured_data(name, cfg, body):
                'url': site + '/', 'publisher': {'@id': site + '/#org'}, 'offers': offers}
         faq = [{'@type': 'Question', 'name': _text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _text(a)}}
                for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', body, re.S)]
-        graph = [org, {'@type': 'WebSite', '@id': site + '/#site', 'name': 'StartUpTrading', 'url': site + '/',
+        graph = [org, jack, {'@type': 'WebSite', '@id': site + '/#site', 'name': 'StartUpTrading', 'url': site + '/',
                        'publisher': {'@id': site + '/#org'}}, app]
         if faq:
             graph.append({'@type': 'FAQPage', 'mainEntity': faq})
