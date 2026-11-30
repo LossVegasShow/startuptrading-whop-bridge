@@ -178,7 +178,7 @@ def test_signup_embed_is_ghl_inline_form_with_attribution_hooks(name, interest, 
     assert 'loading="lazy"' not in iframe
     # The form has its own headline and description: no second headline here.
     assert '<h2' not in section and '<h3' not in section
-    assert 'works without an email' in section and 'Optional' in section
+    assert 'works without an email' not in section
     # Usable without JavaScript.
     assert '<noscript>' in section and f'{FORM}?source_page={name}' in section
     # GoHighLevel's script is loaded by tracking.js, never twice from the markup.

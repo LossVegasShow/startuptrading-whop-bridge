@@ -85,6 +85,7 @@ def deliver_code(email,code):
                  'subject':f'{code} is your StartUpTrading activation code',
                  'text':f'Your StartUpTrading activation code is {code}. It expires in 10 minutes. If you did not request it, ignore this email.',
                  'html':email_templates.code_email(code,cfg.support_email)}
+        email_templates.with_reply_to(payload,cfg)
         try:
             with httpx.Client(timeout=12) as client:
                 response=client.post('https://api.resend.com/emails',json=payload,

@@ -134,3 +134,30 @@ def ended_email(rejoin_url, support_email=''):
                                   [escape(l) for l in lines], _button(rejoin_url, 'Rejoin StartUpTrading')),
                   support_email)
     return text, html
+
+
+def reply_to(cfg):
+    """Reply-To list for Resend payloads: REPLY_TO, else SUPPORT_EMAIL, else nothing."""
+    addr = (getattr(cfg, 'reply_to', '') or getattr(cfg, 'support_email', '') or '').strip()
+    return [addr] if addr and '@' in addr else []
+
+
+def with_reply_to(payload, cfg):
+    rt = reply_to(cfg)
+    if rt:
+        payload['reply_to'] = rt
+    return payload
+
+
+def winback_email(rejoin_url, support_email=''):
+    """Sent once, 10 days after access ended. Returns (text, html)."""
+    title = 'Quick question before you go'
+    lines = ["It's Jack. Your StartUpTrading membership ended a little while back, and I'd like to know why.",
+             "Was it the tools, the price, the timing, or just not the right fit for how you trade? Hit reply and "
+             "tell me in a sentence. I read every one, and it shapes what I build next.",
+             "If you want back in, rejoin with the same NinjaTrader account and your indicators come straight back."]
+    text = '\n\n'.join([title] + lines + [f'Rejoin: {rejoin_url}'] +
+                        ([f'Support: {support_email}'] if support_email else []))
+    html = _shell(lines[0], _body('FROM JACK', ACCENT, title, [escape(l) for l in lines],
+                                  _button(rejoin_url, 'Rejoin StartUpTrading')), support_email)
+    return text, html

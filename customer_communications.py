@@ -129,6 +129,7 @@ async def send_activation_email(cfg,cid):
         'text':activation_message(c,cfg),
         'html':email_templates.activation_email(c['nt_email'],list(INDICATORS.values()),cfg.indicator_setup_url,
                                                 cfg.discord_url,cfg.support_email)}
+    email_templates.with_reply_to(payload,cfg)
     try:
         async with httpx.AsyncClient(timeout=18) as client:
             resp=await client.post('https://api.resend.com/emails',headers=headers,json=payload)

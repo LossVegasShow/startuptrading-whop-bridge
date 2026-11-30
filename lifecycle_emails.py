@@ -4,6 +4,7 @@
   activation_reminder_2  72 h after, if still not activated
   access_ending          they cancelled but still have paid time left
   access_ended           an activated member's membership ended
+  win_back               10 days after access_ended, if they haven't rejoined
 
 The outbox gives each (customer, kind) at most one email, with retries and a
 Resend idempotency key. Every email is re-checked against the customer's
@@ -22,7 +23,8 @@ import email_templates
 from store import connect, customer, audit
 
 REMINDER_DELAYS = {'activation_reminder_1': 24 * 3600, 'activation_reminder_2': 72 * 3600}
-KINDS = tuple(REMINDER_DELAYS) + ('access_ending', 'access_ended')
+WIN_BACK_DELAY = 10 * 24 * 3600
+KINDS = tuple(REMINDER_DELAYS) + ('access_ending', 'access_ended', 'win_back')
 
 
 def _queue(db, cid, kind, email, due_at, now):
@@ -54,7 +56,7 @@ def on_reconcile(db, before, entitled, cancelling, now=None):
     if before.get('verified'):
         _cancel(db, cid, REMINDER_DELAYS, now)
     if entitled:
-        _cancel(db, cid, ('access_ended',), now)
+        _cancel(db, cid, ('access_ended', 'win_back'), now)
         if cancelling and before.get('verified'):
             _queue(db, cid, 'access_ending', email, now, now)
         elif not cancelling:
@@ -63,6 +65,7 @@ def on_reconcile(db, before, entitled, cancelling, now=None):
         _cancel(db, cid, ('access_ending',) + tuple(REMINDER_DELAYS), now)
         if before.get('status') == 'eligible' and before.get('verified'):
             _queue(db, cid, 'access_ended', email, now, now)
+            _queue(db, cid, 'win_back', email, now + WIN_BACK_DELAY, now)
 
 
 def still_applies(kind, c):
@@ -72,7 +75,7 @@ def still_applies(kind, c):
         return c['status'] == 'eligible' and not c['verified']
     if kind == 'access_ending':
         return c['status'] == 'eligible' and bool(c['verified'])
-    if kind == 'access_ended':
+    if kind in ('access_ended', 'win_back'):
         return c['status'] == 'ineligible'
     return False
 
@@ -102,6 +105,9 @@ def render(kind, c, cfg):
     if kind == 'access_ended':
         return ('Your StartUpTrading indicators have been switched off',
                 email_templates.ended_email(rejoin, support))
+    if kind == 'win_back':
+        return ('Quick question before you go',
+                email_templates.winback_email(rejoin, support))
     raise ValueError(kind)
 
 
@@ -190,7 +196,8 @@ async def send(cfg, cid, kind, post=None):
         if claimed.rowcount != 1:
             return 'not_due'
     subject, (text, html) = render(kind, c, cfg)
-    body = {'from': cfg.resend_from, 'to': [row['target_email']], 'subject': subject, 'text': text, 'html': html}
+    body = email_templates.with_reply_to(
+        {'from': cfg.resend_from, 'to': [row['target_email']], 'subject': subject, 'text': text, 'html': html}, cfg)
     headers = {'Authorization': 'Bearer ' + cfg.resend_api_key, 'Idempotency-Key': f'sut-{kind}-{cid}-v1'}
     try:
         if post:

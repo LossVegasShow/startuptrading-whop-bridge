@@ -499,16 +499,13 @@ def ghl_form_iframe(url, name, interest, form_name, title, height=519):
 def subscribe_html(cfg, name):
     """Optional email sign-up: the GoHighLevel form, embedded inline. Never required
     to use a tool. Omitted entirely until ghl_subscribe_form_url is set. The form
-    carries its own headline and description, so this block adds only a short
-    reassurance line."""
+    carries its own headline and description, so this block adds nothing else."""
     frame = ghl_form_iframe(cfg.get('ghl_subscribe_form_url', ''), name,
                             SUBSCRIBE_INTEREST.get(name, 'education'), 'Free tools updates', 'Optional email updates')
     if not frame:
         return ''
     return (f'<section class="sut-section sut-alt sut-sub-section" id="subscribe" aria-label="Optional email updates">'
             f'<div class="sut-wrap sut-sub">'
-            f'<p class="sut-sub-note"><span class="sut-eyebrow">Optional</span> '
-            f'Everything on this page works without an email.</p>'
             f'<div class="sut-sub-frame">{frame}</div></div></section>')
 
 

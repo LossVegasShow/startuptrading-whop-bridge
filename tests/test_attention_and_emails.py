@@ -335,3 +335,43 @@ def test_admin_plan_column_names_monthly_and_annual(cfg, monkeypatch):
         '/admin', auth=('admin', cfg.admin_password)).text
     row = lambda mid: html.split(mid, 1)[1].split('</tr>', 1)[0]
     assert '>Monthly<' in row('mem_month') and '>Annual<' in row('mem_year') and '>—<' in row('mem_none')
+
+
+def test_win_back_follows_access_ended_and_replies_go_to_support(cfg):
+    with connect(cfg) as db:
+        cid = add_customer(db, 'mem_wb', verified=1, nt='wb@nt.example')
+    eng = Engine(cfg)
+    eng.whop = FakeWhop()
+    eng.whop.status = 'expired'
+    asyncio.run(eng.reconcile(cid))
+    box = outbox(cfg, cid)
+    assert box['win_back']['status'] == 'pending'
+    assert box['win_back']['next_attempt_at'] >= NOW + lifecycle_emails.WIN_BACK_DELAY - 5
+    due_now(cfg, cid, 'win_back')
+    post = Outbox()
+    assert asyncio.run(lifecycle_emails.send(cfg, cid, 'win_back', post=post)) == 'sent'
+    body = post.sent[0][0]
+    assert body['subject'] == 'Quick question before you go'
+    assert body['reply_to'] == ['help@example.com']
+    assert 'https://startuptrading.com/join#pricing' in body['text']
+    assert '—' not in body['text'] and '–' not in body['text']
+
+
+def test_rejoining_cancels_the_win_back(cfg):
+    with connect(cfg) as db:
+        cid = add_customer(db, 'mem_wb2', verified=1, nt='wb2@nt.example')
+    eng = Engine(cfg)
+    eng.whop = FakeWhop()
+    eng.whop.status = 'expired'
+    asyncio.run(eng.reconcile(cid))
+    eng.whop.status = 'active'
+    asyncio.run(eng.reconcile(cid))
+    assert outbox(cfg, cid)['win_back']['status'] == 'cancelled'
+
+
+def test_reply_to_prefers_explicit_setting(cfg):
+    import email_templates
+    cfg.reply_to = 'jack@example.com'
+    assert email_templates.with_reply_to({}, cfg) == {'reply_to': ['jack@example.com']}
+    cfg.reply_to, cfg.support_email = '', ''
+    assert email_templates.with_reply_to({}, cfg) == {}
