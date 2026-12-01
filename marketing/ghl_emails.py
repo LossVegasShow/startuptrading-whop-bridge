@@ -141,8 +141,9 @@ def e2():
             + p('Before every session I answer three questions, in this order:')
             + box(step(1, 'Which way is it trending?', 'Up, down, or nowhere. "Nowhere" is an answer too.')
                   + step(2, 'How strong is that trend?', 'A weak trend means smaller targets and faster exits.')
-                  + step(3, 'Which market is cleanest today?', 'Whichever has the clearest direction. I trade the '
-                         'trend, not a favorite ticker, and not the one I traded yesterday.'), 'BEFORE THE FIRST TRADE')
+                  + step(3, 'Which market is cleanest today?', 'I always start with ES and NQ, since that\'s where most '
+                         'traders are. Then whatever else has the clearest direction. I trade the trend, not a '
+                         'favorite ticker.'), 'BEFORE THE FIRST TRADE')
             + p('I used to do this by flipping through charts. Now the Trend Scanner on my screen does it for every market '
                 'on my watchlist in one panel, and the ATR tool does the sizing from the last email in one click.')
             + p('That\'s the difference between the free indicator and what members run. The free one shows you the move. '
@@ -158,7 +159,7 @@ def e3():
     rows = (step(1, 'ATR Order Automation', 'One click: the size comes from your dollar risk, the stop goes off live ATR, '
                  'and the targets are on the chart before you\'re in.')
             + step(2, 'Trend Scanner &amp; Market Selector', 'Trend direction and strength for every market on your watchlist.')
-            + step(3, 'The Discord trade room', 'I trade live and explain the read as I go: direction, trend strength, then the market.')
+            + step(3, 'The Discord trade room', 'I go over ES and NQ every session, then whatever else is trending, and explain the read as I go.')
             + step(4, 'Masterclass and every new tool', 'The full course, plus every tool I build while you\'re a member.'))
     body = (p(f'Hey {FIRST},')
             + p('Here\'s everything on my screen when I trade, and what you get as a member:')
@@ -178,9 +179,9 @@ def e4():
     body = (p(f'Hey {FIRST},')
             + p('Tools are the easy part to explain. The part that teaches you more is watching someone use them '
                 'with real risk on the line.')
-            + p('I trade live in the members\' Discord. I don\'t marry one market: I read the direction and the trend '
-                'first, then trade whichever market is moving cleanest. You see that read, the setup as it forms, the size '
-                'and stop before I click, and the exit. Including the trades that don\'t work, because those are the ones '
+            + p('I trade live in the members\' Discord. I always go over ES and NQ, the markets most traders watch, then '
+                'whatever else is trending. I read direction and trend first and trade whichever is moving cleanest. You '
+                'see that read, the setup as it forms, the size and stop before I click, and the exit. Including the trades that don\'t work, because those are the ones '
                 'worth learning from.')
             + p(f'I show you my risk, not my profits. That\'s the whole room in one sentence.')
             + p('You can sit and watch, ask questions in the channel, or trade the same process on a sim account '

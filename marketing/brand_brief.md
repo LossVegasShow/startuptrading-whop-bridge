@@ -14,7 +14,8 @@ the next run. Anything NOT in this file must not be stated as fact.
 - Later hired by a proprietary trading firm; earned a Series 56 license.
 - Spoke at the Wealth365 Summit.
 - Trades direction and trend: reads which way markets are moving and how strongly, then trades
-  whichever futures market is trending cleanest. Not tied to ES and NQ. Trades live in the members'
+  whichever futures market is trending cleanest. Always goes over ES and NQ (the biggest markets) every
+  session, then other markets; he may review a market without trading it. Trades live in the members'
   Discord. Do not promise a fixed schedule ("every morning") or specific markets.
 - [TO CONFIRM WITH JACK] Exact years of experience and number of people taught.
   Until confirmed, say "trading futures since 2008" and do not quote a student
