@@ -148,7 +148,7 @@ def test_free_pages_offer_the_free_community():
         assert f'data-community-cta="{place}"' in sales, place
     # Free entry to the Discord; the trade room stays paid.
     assert 'Free Discord community</th><td class="yes">✓</td><td class="yes">✓</td>' in sales
-    assert 'Members-only trade room with Jack</th><td class="no">—</td><td class="yes">✓</td>' in sales
+    assert 'Members-only trade room with Jack</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td>' in sales
     assert 'Private Discord' not in sales
     for name in ('welcome', 'setup'):          # members' pages: already in the community
         assert 'data-community-cta' not in markup(b.render(cfg, name)[0]), name
