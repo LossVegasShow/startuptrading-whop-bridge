@@ -1077,10 +1077,15 @@ function sutSpec(sym) {
 function sutSize(sym, risk, stopPoints) {
   var s = sutSpec(sym);
   if (!s || !(risk > 0) || !(stopPoints > 0)) return null;
-  var perContract = stopPoints * s[2];
+  // A real stop sits on a tick, so round the stop out to the next whole tick
+  // (never in, which would understate the risk), then price it tick by tick.
+  var ticks = Math.ceil(stopPoints / s[3] - 1e-9);
+  var tickValue = Math.round(s[2] * s[3] * 1e6) / 1e6;
+  var perContract = Math.round(ticks * tickValue * 100) / 100;
   var n = Math.floor(risk / perContract + 1e-9);
-  return { contracts: n, perContract: perContract, actualRisk: n * perContract,
-           ticks: stopPoints / s[3], micro: n === 0 ? (SUT_MICRO[sym] || null) : null };
+  return { contracts: n, perContract: perContract, actualRisk: Math.round(n * perContract * 100) / 100,
+           ticks: ticks, stop: Math.round(ticks * s[3] * 1e6) / 1e6,
+           micro: n === 0 ? (SUT_MICRO[sym] || null) : null };
 }
 function sutProp(drawdown, daily, streak) {
   if (!(drawdown > 0) || !(streak >= 1)) return null;
@@ -1129,11 +1134,11 @@ function sutProp(drawdown, daily, streak) {
     calculated('position_size');
     if (r.contracts === 0) {
       out.innerHTML = '<b>0 contracts.</b> One ' + sel.value + ' risks ' + money(r.perContract) +
-        ' on this stop, more than your limit.' + (r.micro ? ' Try ' + r.micro + ', the micro contract.' : '');
+        ' on a ' + r.stop + '-point stop, more than your limit.' + (r.micro ? ' Try ' + r.micro + ', the micro contract.' : '');
       return;
     }
     out.innerHTML = '<b>' + r.contracts + ' contract' + (r.contracts > 1 ? 's' : '') + '</b> of ' + sel.value +
-      '<span>Stop ' + (Math.round(stop * 100) / 100) + ' points (' + Math.round(r.ticks) + ' ticks) · ' +
+      '<span>Stop ' + r.stop + ' points (' + r.ticks + ' ticks' + (Math.abs(r.stop - stop) > 1e-9 ? ', rounded out to the tick' : '') + ') · ' +
       money(r.perContract) + ' per contract · total risk ' + money(r.actualRisk) + '</span>';
   }
   var lastProp = null;
@@ -1904,7 +1909,8 @@ function sutSizerHeight(data, iframeId) {
     var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     var update = function () {
       var risk = Number(k('risk').value), pv = Number(k('pv').value), atr = Number(k('atr').value);
-      var stop = 1.5 * atr, per = stop * pv, n = Math.floor(risk / per + 1e-9);
+      // Stop on a whole tick (0.25 for these four), rounded out so the risk is never understated.
+      var stop = Math.ceil(1.5 * atr * 4 - 1e-9) / 4, per = stop * pv, n = Math.floor(risk / per + 1e-9);
       o('atr').textContent = atr.toFixed(2);
       o('stop').textContent = stop.toFixed(2) + ' pts';
       o('per').textContent = money(per);
@@ -1916,7 +1922,7 @@ function sutSizerHeight(data, iframeId) {
       o('blocks').innerHTML = blocks;
       o('note').textContent = n === 0
         ? 'One contract would risk ' + money(per) + ', more than your ' + money(risk) + ' budget. Skip the trade or size down to a micro.'
-        : 'Rounded down, so a loss never costs more than ' + money(risk) + '. Example only, not a recommendation.';
+        : 'Rounded down, so the planned loss stays within ' + money(risk) + ' (fills can slip past a stop). Example only, not a recommendation.';
       demo.classList.toggle('is-zero', n === 0);
       var pct = (atr - Number(k('atr').min)) / (Number(k('atr').max) - Number(k('atr').min)) * 100;
       k('atr').style.setProperty('--fill', pct + '%');

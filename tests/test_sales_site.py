@@ -239,11 +239,21 @@ def test_calculator_math(tmp_path):
     script.write_text(core + '''
 console.log(JSON.stringify([
   sutSize('ES', 1000, 6), sutSize('ES', 200, 6), sutSize('MES', 200, 6), sutSize('CL', 500, 0.25),
-  sutSize('ES', 0, 6), sutSize('XX', 100, 1), sutProp(2500, 0, 10), sutProp(2500, 400, 10), sutProp(0, 0, 10)
+  sutSize('ES', 0, 6), sutSize('XX', 100, 1), sutProp(2500, 0, 10), sutProp(2500, 400, 10), sutProp(0, 0, 10),
+  sutSize('ES', 1000, 6.3), sutSize('ZN', 500, 0.25), sutSize('6E', 300, 0.0021), sutSize('MNQ', 150, 37.5), sutSize('GC', 1000, 4.95)
 ]));''')
     out = json.loads(subprocess.run([node, str(script)], capture_output=True, text=True, check=True).stdout)
-    es, es_small, mes, cl, zero, unknown, prop, prop_daily, prop_bad = out
-    assert es == {'contracts': 3, 'perContract': 300, 'actualRisk': 900, 'ticks': 24, 'micro': None}
+    es, es_small, mes, cl, zero, unknown, prop, prop_daily, prop_bad, es_odd, zn, e6, mnq, gc = out
+    assert es == {'contracts': 3, 'perContract': 300, 'actualRisk': 900, 'ticks': 24, 'stop': 6, 'micro': None}
+    # Stops land on a whole tick, rounded out: 6.3 ES points is 26 ticks = 6.5 points.
+    assert es_odd['stop'] == 6.5 and es_odd['ticks'] == 26 and es_odd['perContract'] == 325 and es_odd['contracts'] == 3
+    # ZN tick is 1/64 point ($15.625): 0.25 points = 16 ticks = $250.
+    assert zn['ticks'] == 16 and zn['perContract'] == 250 and zn['contracts'] == 2
+    # 6E tick 0.00005 ($6.25): 0.0021 = 42 ticks = $262.50.
+    assert e6['ticks'] == 42 and e6['perContract'] == 262.5 and e6['contracts'] == 1
+    assert mnq['perContract'] == 75 and mnq['contracts'] == 2
+    # GC tick 0.1 ($10): 4.95 rounds out to 5.0 = $500.
+    assert gc['stop'] == 5 and gc['perContract'] == 500 and gc['contracts'] == 2
     assert es_small['contracts'] == 0 and es_small['micro'] == 'MES'
     assert mes['contracts'] == 6 and mes['actualRisk'] == 180
     assert cl['contracts'] == 2 and cl['actualRisk'] == 500   # never above the risk set
