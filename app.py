@@ -142,8 +142,12 @@ def render_error(request,key,status):
 async def event_worker():
     # One worker process only (Render Docker default is one Uvicorn worker).
     # Durable queued events and periodic reconciliation recover from missed webhooks.
+    # First pass a minute after startup, not a full interval later: a free Render
+    # instance can spin down before 15 idle minutes pass, so the work would never run.
+    first=True
     while True:
-        await asyncio.sleep(max(30,cfg.poll_seconds))
+        await asyncio.sleep(60 if first else max(30,cfg.poll_seconds))
+        first=False
         try:
             with connect(cfg) as db:
                 queue=[dict(r) for r in db.execute("SELECT * FROM webhook_events WHERE state IN ('queued','retry') ORDER BY received_at LIMIT 50")]
