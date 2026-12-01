@@ -371,3 +371,5 @@ th { color: var(--muted); font: 600 11.5px var(--mono); text-transform: uppercas
 .brand .name2 { color: var(--text-2); font-weight: 500; }
 .brand .sub { margin-left: 12px; }
 @media (max-width: 480px) { .brand i, .brand .name2 { display: none; } }
+
+.brand .sut-mark { width: 24px; height: 22px; margin-right: 4px; vertical-align: -5px; }

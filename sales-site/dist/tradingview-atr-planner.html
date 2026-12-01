@@ -21,7 +21,7 @@
 <meta name="twitter:site" content="@jackgleason">
 <meta name="twitter:title" content="Free TradingView Futures Position Size &amp; Risk Indicator">
 <meta name="twitter:description" content="Free TradingView indicator for ATR position sizing, prop firm drawdown planning, micro futures comparison and visual trade risk management.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Crect x='30' y='10' width='4' height='44' rx='2' fill='%23FF6A1A'/%3E%3Crect x='22' y='20' width='20' height='24' rx='3' fill='%23FF6A1A'/%3E%3Crect x='12' y='49' width='40' height='3' rx='1.5' fill='%23EDEDEB' opacity='.55'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23FF6A1A'/%3E%3Cg transform='translate(7.2 7.2) scale(0.7)'%3E%3Cpath d='M11 23 L17 16 C18.8 13.6 21 12 24 12 H38' fill='none' stroke='%23050505' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M37 25 L31 32 C29.2 34.4 27 36 24 36 H10' fill='none' stroke='%23050505' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="https://activate.startuptrading.com/static/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="https://activate.startuptrading.com/static/brand/favicon-180.png">
 <meta name="theme-color" content="#050505">
@@ -95,11 +95,12 @@
 /* Nav */
 .sut-nav { position: sticky; top: 0; z-index: 20; background: rgba(5,5,5,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .sut-nav-in { display: flex; align-items: center; gap: 28px; height: 64px; }
-.sut .sut-logo { display: inline-flex; align-items: baseline; gap: 10px; color: var(--text); text-decoration: none; font: 500 15px var(--sans); }
+.sut .sut-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 500 15px var(--sans); }
 .sut .sut-logo b { font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
 .sut .sut-logo i { font-style: normal; color: #5c5c5c; }
 .sut .sut-logo span { color: #a3a3a0; }
 .sut .sut-logo:hover { color: var(--text); }
+.sut .sut-logo .sut-mark { flex: none; width: 26px; height: 24px; margin-right: 2px; }
 .sut-links { display: flex; gap: 26px; margin-left: auto; }
 .sut .sut-links a { color: var(--text-2); text-decoration: none; font-size: 14px; }
 .sut .sut-links a:hover { color: var(--text); }
@@ -358,7 +359,6 @@
   .sut-exit-card { padding: 26px 20px; }
   .sut-checkout { padding: 18px 14px 14px; }
   .sut-final { padding: 84px 0; }
-  .sut-logo svg + * { display: none; }
 }
 @media (max-width: 400px) {
   .sut .sut-nav .sut-logo { font-size: 12.5px; letter-spacing: .06em; }
@@ -927,7 +927,7 @@
 
 <header class="sut-nav">
   <div class="sut-wrap sut-nav-in">
-    <a class="sut-logo" href="https://startuptrading.com/" aria-label="Jack Gleason, StartUpTrading home"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>
+    <a class="sut-logo" href="https://startuptrading.com/" aria-label="Jack Gleason, StartUpTrading home"><svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>
     <nav class="sut-links" aria-label="Main"><a href="https://startuptrading.com/#indicators">Technology</a><a href="https://startuptrading.com/free-tools">Free Tools</a><a href="https://startuptrading.com/#room">Education</a><a href="https://startuptrading.com/#room">Community</a><a href="https://startuptrading.com/#jack">About Jack</a></nav>
     <a class="sut-btn sut-btn-sm" href="https://startuptrading.com/#pricing" data-member-cta="nav">Become a Member</a>
   </div>
@@ -1053,7 +1053,7 @@
 <footer class="sut-foot">
   <div class="sut-wrap">
     <div class="sut-foot-top">
-      <span class="sut-logo"><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></span>
+      <span class="sut-logo"><svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></span>
       <nav aria-label="Footer">
         <a href="https://startuptrading.com/free-tools">Free tools</a>
         <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>

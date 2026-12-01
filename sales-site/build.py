@@ -411,7 +411,7 @@ def nav_html(cfg, name):
         cta = ''
     home = '#top' if on_sales else cfg['site_url'] + '/'
     logo = ('<a class="sut-logo" href="' + e(home) + '" aria-label="Jack Gleason, StartUpTrading home">'
-            '<b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>')
+            '<svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>')
     return (f'<header class="sut-nav">\n  <div class="sut-wrap sut-nav-in">\n    {logo}\n'
             f'    <nav class="sut-links" aria-label="Main">{items}</nav>\n    {cta}\n  </div>\n</header>')
 
