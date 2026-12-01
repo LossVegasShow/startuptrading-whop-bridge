@@ -67,7 +67,7 @@ could not find something, leave it out."""
 
 STRATEGIST = """Role: Content Strategist.
 Turn the research and metrics into one weekly theme and 5 content briefs. Each brief must be something Jack
-can capture during his normal live morning session, so that one stream feeds a week of posts. Spread briefs
+can capture during his normal live session, so that one stream feeds a week of posts. Spread briefs
 across the four pillars. Most calls to action should be the free indicator; at most two should be "join"."""
 
 WRITER = """Role: Copywriter.

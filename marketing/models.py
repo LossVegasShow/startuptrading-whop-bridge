@@ -27,8 +27,8 @@ class ContentBrief(BaseModel):
     pillar: Pillar
     angle: str = Field(description='The one idea this piece teaches.')
     record_this: str = Field(
-        description='What Jack needs to show or say on stream for this piece, e.g. "During the ES open, narrate how '
-                    'ATR Order Automation sets the stop".')
+        description='What Jack needs to show or say on stream for this piece, e.g. "When the scanner flags the cleanest trend, narrate '
+                    'how ATR Order Automation sets the stop".')
     channels: List[Channel]
     call_to_action: Literal['free_indicator', 'join']
 

@@ -17,7 +17,7 @@ Researcher ──► Strategist ──► Copywriter ──► Compliance ──
 |---|---|---|
 | Researcher | Searches the web for the week's indicator releases, trade-room offers, NinjaTrader news and the questions traders are asking. Every finding comes with its source link. | medium |
 | Analyst | Reads the CSV exports in `marketing/metrics/` and compares them with the targets. It's skipped when the folder is empty. | medium |
-| Strategist | Picks one theme and writes 5 briefs. Each brief says what Jack needs to show on his normal morning stream, so one session feeds the whole week. | high |
+| Strategist | Picks one theme and writes 5 briefs. Each brief says what Jack needs to show on his normal live stream, so one session feeds the whole week. | high |
 | Copywriter | Writes each brief as a YouTube title and description, a Shorts script, X posts and an email, in Jack's voice. | medium |
 | Compliance | An AI review against CFTC, NFA and FTC rules, plus fixed phrase rules in `compliance.py` that the AI can't overrule. It also adds the risk line to every piece. | high |
 
