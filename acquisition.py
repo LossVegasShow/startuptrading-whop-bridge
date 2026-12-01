@@ -348,7 +348,7 @@ def report(cfg, db, start=None, end=None, basis='first', channel='', campaign=''
                 last = max(paid, key=lambda p: p['paid_at'] or p['created_at'] or '')
                 amount = (last['usd_total'] if last['usd_total'] is not None else last['total'] or 0) - (last['refunded_amount'] or 0)
                 if amount > 0:
-                    totals['mrr'] += amount / 12 if 'B84PWlvXemyfX' in str(last['plan_id']) else amount
+                    totals['mrr'] += amount / 12 if str(last['plan_id']) in ('plan_7EUXOdpZt8yy6', 'plan_B84PWlvXemyfX') else amount
         elif pays or c['status'] == 'eligible':
             totals['promo_only'] += 1
         if c['verified']:

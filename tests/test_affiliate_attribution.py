@@ -96,7 +96,7 @@ def test_page_script_runs_affiliate_capture_before_the_checkout_code():
 def test_both_plans_get_the_code_and_keep_their_return_url():
     cfg, embed, _ = rendered(embed='true')
     mounts = re.findall(r'<div data-whop-checkout-plan-id="([^"]+)"([^>]*)>', embed)
-    assert {p for p, _ in mounts} == {'plan_qSXeS0xoDapGU', 'plan_B84PWlvXemyfX'}
+    assert {p for p, _ in mounts} == {'plan_qSXeS0xoDapGU', 'plan_7EUXOdpZt8yy6'}
     for _, attrs in mounts:
         assert f'data-whop-checkout-return-url="{cfg["thank_you_url"]}"' in attrs
     # The script sets the code on EVERY mount (a loop over all of them), nothing else.

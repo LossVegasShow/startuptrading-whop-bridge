@@ -27,7 +27,7 @@ There is **no replacement checkout or new paid product**. The existing StartUpTr
 Whop company ID: `biz_a1txPozoELC3Yc`  
 Whop product: `prod_Nr8ggb93WCyC1`  
 Monthly plan: `plan_qSXeS0xoDapGU`  
-Annual plan: `plan_B84PWlvXemyfX`
+Annual plan: `plan_7EUXOdpZt8yy6` ($990). Legacy annual `plan_B84PWlvXemyfX` ($495, no longer sold) is still accepted for existing members.
 
 ## Licensing safety and account paths
 

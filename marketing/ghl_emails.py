@@ -164,7 +164,7 @@ def e3():
     body = (p(f'Hey {FIRST},')
             + p('Here\'s everything on my screen when I trade, and what you get as a member:')
             + box(rows, 'STARTUPTRADING MEMBERSHIP')
-            + p(f'It\'s {strong("$99 a month")}, or $900 for the year. No tiers, no setup fees. The indicators license to your '
+            + p(f'It\'s {strong("$99 a month")}, or $990 for the year. No tiers, no setup fees. The indicators license to your '
                 f'NinjaTrader account automatically in about 3 minutes, and you can cancel anytime in Whop and keep access '
                 f'to the end of the period you paid for.')
             + button(utm(JOIN, c, 'e3'), 'See the membership')

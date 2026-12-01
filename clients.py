@@ -57,7 +57,7 @@ def normalize_membership(record):
 
 # Billing period each approved plan must report. A record whose
 # billing_period_days disagrees with its plan is never granted a rolling period.
-PLAN_PERIOD_DAYS = {'plan_qSXeS0xoDapGU': 30, 'plan_B84PWlvXemyfX': 365}
+PLAN_PERIOD_DAYS = {'plan_qSXeS0xoDapGU': 30, 'plan_7EUXOdpZt8yy6': 365, 'plan_B84PWlvXemyfX': 365}
 # Keep at least this much runway on a rolling period so a license is never
 # issued that lapses before the next reconcile can extend it.
 ROLLING_MIN_RUNWAY = dt.timedelta(days=2)

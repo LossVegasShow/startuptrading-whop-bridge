@@ -49,7 +49,8 @@ def test_annual_plan_uses_whops_canonical_id_and_matches_any_case():
     # Genuinely different plans still conflict.
     assert membership_plan_id({'variant_id': ANNUAL, 'plan': {'id': 'plan_qSXeS0xoDapGU'}}) is None
     cfg = json.loads((SITE / 'site.config.json').read_text())
-    assert ANNUAL in cfg['checkout_url_annual']
+    # The site sells the current $990 annual plan; the legacy $495 one stays accepted.
+    assert 'plan_7EUXOdpZt8yy6' in cfg['checkout_url_annual'] and 'plan_7EUXOdpZt8yy6' in PLANS
 
 
 # --- Community: never licensed, never a customer ------------------------------------------
@@ -207,3 +208,9 @@ def test_community_events_and_clean_parameters_in_browser(tmp_path):
     assert [e['event'] for e in out['joined']].count('community_join') == 1
     assert [e for e in out['joined'] if e['event'] == 'community_join'][0]['group_id'] == 'startuptrading_community'
     assert [e['event'] for e in out['joined_again']].count('community_join') == 0
+
+
+def test_current_990_annual_plan_is_licensed():
+    # Regression: a buyer on the live $990 annual plan was told "no active membership".
+    ent = membership_entitlement(paid('plan_7EUXOdpZt8yy6'))
+    assert ent and ent['plan_id'] == 'plan_7EUXOdpZt8yy6'

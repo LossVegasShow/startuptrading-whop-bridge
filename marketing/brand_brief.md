@@ -23,7 +23,7 @@ the next run. Anything NOT in this file must not be stated as fact.
 
 ## The offer
 
-- StartUpTrading membership: $99/month, or $900/year (about $75/month).
+- StartUpTrading membership: $99/month, or $990/year (about $82.50/month).
   Cancel anytime; access continues to the end of the paid period.
 - Includes two NinjaTrader 8 indicators, licensed automatically to the
   member's NinjaTrader account in about 3 minutes:
