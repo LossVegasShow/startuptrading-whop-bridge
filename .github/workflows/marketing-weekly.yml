@@ -41,6 +41,8 @@ jobs:
         if: env.skip != '1'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGENTS_URL: ${{ vars.AGENTS_URL || 'https://activate.startuptrading.com' }}
+          AGENTS_TOKEN: ${{ secrets.AGENTS_TOKEN }}
           BRIEFS: ${{ github.event.inputs.briefs || '5' }}
         run: python -m marketing --out marketing/out --metrics marketing/metrics --briefs "$BRIEFS" --prospects 10
       - name: Show the queue on the run page

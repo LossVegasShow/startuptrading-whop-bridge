@@ -26,6 +26,7 @@ import returning_member
 import attention
 import alerts
 import lifecycle_emails
+import agent_control
 from purchaser_intake import handle_queued_event, import_membership, failed_event_state
 from security import verify_webhook,hash_token,require_admin
 import customer_errors
@@ -886,6 +887,68 @@ async def admin_reminders_release(request:Request):
     return page(request,'result.html',result={'reminders_approved':n,'batch':batch,
         'when':'Each approved reminder sends at its scheduled time (already-due ones within RECONCILE_INTERVAL_SECONDS), '
                'and only while licensing is open for that member.'})
+
+# --- Agent control room -------------------------------------------------------------------
+def require_agents_token(request:Request):
+    tok=cfg.agents_token
+    if not tok:raise HTTPException(503,'Set AGENTS_TOKEN in Render first')
+    auth=request.headers.get('authorization','')
+    if not (auth.startswith('Bearer ') and hmac.compare_digest(auth[7:].encode(),tok.encode())):
+        raise HTTPException(401,'Invalid agent token')
+
+@app.get('/admin/agents',response_class=HTMLResponse)
+def admin_agents(request:Request,agent:str=''):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    with connect(cfg) as db:
+        depts,totals=agent_control.roster_view(db)
+        pending=agent_control.queue(db,'pending')
+        recent=agent_control.feed(db)
+        learned=agent_control.lessons(db,agent if agent_control.known(agent) else None)
+        n=agent_control.counts(db)
+    for it in pending:it['agent_name']=agent_control.BY_ID.get(it['agent_id'],{}).get('name',it['agent_id'])
+    return page(request,'admin_agents.html',depts=depts,totals=totals,pending=pending,feed=recent,lessons=learned,
+                counts=n,roster_size=len(agent_control.ROSTER),token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
+
+@app.get('/admin/agents/feed.json')
+def admin_agents_feed(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    with connect(cfg) as db:
+        events=agent_control.feed(db,15);n=agent_control.counts(db)
+    return JSONResponse({'counts':n,'feed':[{'at':e['at'],'agent':e['agent_name'],'type':e['type'],
+        'status':e.get('status'),'text':e.get('title') or e.get('summary') or ''} for e in events]})
+
+@app.post('/admin/agents/items/{item_id}')
+async def admin_agents_decide(request:Request,item_id:int):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    verdict={'approve':'approved','reject':'rejected'}.get(str(form.get('verdict','')))
+    if not verdict:raise HTTPException(400,'Choose approve or reject')
+    try:
+        with connect(cfg) as db:agent_control.decide(db,item_id,verdict,str(form.get('reason','')))
+    except LookupError:raise HTTPException(404,'No such item')
+    except ValueError as e:raise HTTPException(400,str(e))
+    return RedirectResponse('/admin/agents#queue',303)
+
+@app.post('/api/agents/runs')
+async def api_agents_run(request:Request):
+    """Agent runners post their output here; every item waits in the review queue."""
+    require_agents_token(request)
+    try:data=await request.json()
+    except Exception:raise HTTPException(400,'Send JSON')
+    items=data.get('items') or []
+    if not isinstance(items,list) or len(items)>200:raise HTTPException(400,'items must be a list of up to 200')
+    try:
+        with connect(cfg) as db:
+            run_id,n=agent_control.record_run(db,str(data.get('agent_id','')),data.get('summary',''),items,
+                                              str(data.get('status','done')))
+    except ValueError as e:raise HTTPException(400,str(e))
+    return JSONResponse({'run_id':run_id,'items':n})
+
+@app.get('/api/agents/lessons')
+def api_agents_lessons(request:Request,agent_id:str=''):
+    require_agents_token(request)
+    with connect(cfg) as db:rows=agent_control.lessons(db,agent_id or None,60)
+    return JSONResponse({'lessons':rows,'prompt':agent_control.lessons_prompt(rows)})
 
 def _day(v,default=None):
     try:return int(dt.datetime.strptime(v,'%Y-%m-%d').replace(tzinfo=dt.timezone.utc).timestamp()) if v else default

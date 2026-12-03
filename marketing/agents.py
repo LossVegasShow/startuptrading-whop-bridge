@@ -19,6 +19,10 @@ BRIEF_PATH = Path(__file__).with_name('brand_brief.md')
 WEB_SEARCH = {'type': 'web_search_20260209', 'name': 'web_search', 'max_uses': 8}
 
 
+# Lessons from the control room's review queue (see control_room.py); set once per run.
+LESSONS = ''
+
+
 class AgentError(RuntimeError):
     """An agent returned no usable output (refusal, truncation, or bad shape)."""
 
@@ -32,7 +36,7 @@ def _system(role):
     return [
         {'type': 'text', 'text': 'You are part of the in-house marketing team for StartUpTrading.\n\n' + brand_brief(),
          'cache_control': {'type': 'ephemeral'}},
-        {'type': 'text', 'text': role},
+        {'type': 'text', 'text': role + ('\n\n' + LESSONS if LESSONS else '')},
     ]
 
 

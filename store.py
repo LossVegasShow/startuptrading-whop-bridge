@@ -86,6 +86,15 @@ CREATE TABLE IF NOT EXISTS ga_events_sent (
   event_key TEXT PRIMARY KEY, sent_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS ga4_cache (
   cache_key TEXT PRIMARY KEY, body TEXT NOT NULL, fetched_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS agent_runs (
+  id INTEGER PRIMARY KEY, agent_id TEXT NOT NULL, status TEXT NOT NULL, summary TEXT, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS agent_items (
+  id INTEGER PRIMARY KEY, run_id INTEGER, agent_id TEXT NOT NULL, kind TEXT, title TEXT NOT NULL, body TEXT,
+  status TEXT NOT NULL, reason TEXT, decided_by TEXT, decided_at INTEGER, created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_agent_items_status ON agent_items(status);
+CREATE TABLE IF NOT EXISTS agent_lessons (
+  id INTEGER PRIMARY KEY, agent_id TEXT NOT NULL, verdict TEXT NOT NULL, lesson TEXT NOT NULL, item_title TEXT,
+  created_at INTEGER NOT NULL);
 '''
 
 # Persistent PostgreSQL is required for hosted customer storage. SQLite remains
@@ -136,7 +145,7 @@ class PostgresConnection:
         self.conn=conn
     def execute(self,sql,params=()):
         translated=postgres_sql(sql)
-        insert_id=bool(re.search(r'^INSERT INTO (customers|audit)\b',translated,re.I)) and 'RETURNING' not in translated.upper()
+        insert_id=bool(re.search(r'^INSERT INTO (customers|audit|agent_runs)\b',translated,re.I)) and 'RETURNING' not in translated.upper()
         if insert_id:translated+=' RETURNING id'
         with self.conn.cursor() as cursor:
             cursor.execute(translated,tuple(params))

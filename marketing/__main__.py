@@ -6,7 +6,7 @@ import argparse
 import os
 import sys
 
-from . import pipeline
+from . import control_room, pipeline
 
 
 def main(argv=None):
@@ -27,6 +27,7 @@ def main(argv=None):
 
     import anthropic  # imported here so the tests don't need the SDK installed
     client = anthropic.Anthropic(max_retries=4)
+    pipeline.agents.LESSONS = control_room.fetch_lessons()
     try:
         out, result = pipeline.run(client, args.out, args.metrics, max_briefs=args.briefs,
                                    outreach=args.prospects, contacted_path=args.contacted,
@@ -46,6 +47,9 @@ def main(argv=None):
     except pipeline.agents.AgentError as e:
         print(f'A planning step failed: {e}', file=sys.stderr)
         return 1
+    posted = control_room.report_weekly(result)
+    if control_room.configured():
+        print(f'Posted {posted} agent runs to the control room.')
     ready = sum(i['status'] == pipeline.READY for i in result['items'])
     print(f"Wrote {out}/queue.md: {ready} of {len(result['items'])} pieces ready for review, "
           f"{len(result['outreach'])} outreach items, {len(result['clips'])} clips.")

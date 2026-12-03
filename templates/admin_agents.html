@@ -1,0 +1,92 @@
+{% extends "_base.html" %}
+{% block title %}Agent control room{% endblock %}
+{% block brand_sub %}Operations{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">Agents · private</span>
+  <h1>Agent control room</h1>
+  <p class="lead">Every agent on the team, what it did last, and everything waiting for a yes or no. Nothing an agent
+    writes goes public until it is approved here. Each rejection needs a reason, and those reasons are fed back into
+    the agent's instructions on its next run, so the team gets better from your reviews.</p>
+  <p class="mk-nav"><a href="/admin">Operations</a> · <a href="/admin/marketing">Marketing</a> · <b>Agents</b> · <a href="/admin/campaign-links">Campaign links</a></p>
+</div>
+
+{% if not token_set %}
+<p class="notice"><b>Agents can't report in yet.</b> Set AGENTS_TOKEN in Render (any long random string), and the same value
+  as a GitHub Actions secret, so scheduled runs can post their work here.</p>
+{% endif %}
+
+<div class="cards ag-stats">
+  <div class="card"><span class="muted">Agents on the roster</span><h1>{{ roster_size }}</h1>
+    <span class="small"><span class="ag-dot live"></span>{{ totals.live }} live · <span class="ag-dot built"></span>{{ totals.built }} built · <span class="ag-dot planned"></span>{{ totals.planned }} planned</span></div>
+  <div class="card"><span class="muted">Waiting for review</span><h1 id="ag-pending">{{ counts.pending }}</h1></div>
+  <div class="card"><span class="muted">Approved</span><h1 id="ag-approved">{{ counts.approved }}</h1></div>
+  <div class="card"><span class="muted">Lessons learned</span><h1 id="ag-lessons">{{ counts.lessons }}</h1></div>
+</div>
+
+<section class="card ag-section" id="queue">
+  <div class="panel-head"><h2>Review queue</h2><span class="pill">{{ pending|length }} pending</span></div>
+  {% if pending %}
+  {% for it in pending %}
+  <details class="ag-item">
+    <summary><span class="mk-tag">{{ it.agent_name }}</span><b>{{ it.title }}</b><span class="muted small">{{ it.kind }} · {{ it.created_at|utc }}</span></summary>
+    <pre class="ag-body">{{ it.body }}</pre>
+    <form method="post" action="/admin/agents/items/{{ it.id }}" class="ag-decide">
+      <label for="r{{ it.id }}">Reason (required to reject, it becomes a lesson)</label>
+      <input id="r{{ it.id }}" name="reason" maxlength="500" placeholder="e.g. Too salesy, sounds like a promise of profit">
+      <div class="actions"><button name="verdict" value="approve">Approve</button><button class="secondary" name="verdict" value="reject">Reject</button></div>
+    </form>
+  </details>
+  {% endfor %}
+  {% else %}
+  <p class="muted">Nothing waiting. New work shows up here as soon as an agent finishes a run.</p>
+  {% endif %}
+</section>
+
+<div class="ag-split">
+  <section class="card ag-section">
+    <div class="panel-head"><h2>Live feed</h2><span class="pill" id="ag-live">Updating</span></div>
+    <ol class="ag-feed" id="ag-feed">
+      {% for e in feed %}
+      <li><span class="ag-when">{{ e.at|utc }}</span><b>{{ e.agent_name }}</b>
+        <span>{% if e.type == 'run' %}{{ e.summary or 'Finished a run' }}{% else %}{{ e.status|capitalize }}: {{ e.title }}{% endif %}</span></li>
+      {% else %}
+      <li class="muted">No activity yet.</li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section class="card ag-section">
+    <div class="panel-head"><h2>Lessons</h2><span class="pill">{{ lessons|length }}</span></div>
+    {% if lessons %}
+    <ul class="ag-lessons">
+      {% for l in lessons %}
+      <li class="{{ l.verdict }}"><span class="mk-tag">{{ by_id.get(l.agent_id, {}).get('name', l.agent_id) }}</span>
+        {{ 'Do more:' if l.verdict == 'good' else 'Avoid:' }} {{ l.lesson }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">Lessons appear after your first approvals and rejections.</p>
+    {% endif %}
+  </section>
+</div>
+
+<h2 class="ag-roster-title">The team</h2>
+{% for d in depts %}
+<section class="ag-dept">
+  <span class="eyebrow">{{ d.label }}</span>
+  <div class="ag-grid">
+    {% for a in d.agents %}
+    <a class="ag-card {{ a.status }}" href="/admin/agents?agent={{ a.id }}">
+      <div class="ag-card-head"><span class="ag-dot {{ a.status }}"></span><b>{{ a.name }}</b>
+        <span class="ag-status">{{ a.status }}</span></div>
+      <p>{{ a.does }}</p>
+      <div class="ag-meta"><span>{{ a.cadence }}</span><span>{{ 'Auto' if a.autonomy == 'auto' else 'Needs approval' }}</span>
+        {% if a.pending %}<span class="ag-pend">{{ a.pending }} to review</span>{% endif %}</div>
+      <div class="ag-last">{% if a.last_run %}Last run {{ a.last_run|utc }}{% else %}No runs yet{% endif %}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+<script src="/static/agents.js"></script>
+{% endblock %}

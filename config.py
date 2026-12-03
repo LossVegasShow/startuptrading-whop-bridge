@@ -94,6 +94,8 @@ class Config:
     ghl_custom_fields_json: str = os.getenv('GHL_CUSTOM_FIELDS_JSON','')
     indicator_setup_url: str = os.getenv('INDICATOR_SETUP_URL','')
     support_email: str = os.getenv('SUPPORT_EMAIL','')
+    # Shared secret the agent runners (GitHub Actions) use to post work to the control room.
+    agents_token: str = os.getenv('AGENTS_TOKEN','')
     # Where replies to app emails land. Defaults to SUPPORT_EMAIL.
     reply_to: str = os.getenv('REPLY_TO','')
     # Discord or Slack incoming-webhook URL for "needs attention" alerts.
