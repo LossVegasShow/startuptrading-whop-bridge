@@ -79,24 +79,24 @@ _ROSTER = [
     ('press-desk', 'Press Desk', 'reach', 'planned', 3, 'CPI, FOMC and jobs days, on request alerts', 'L0',
      'Journalist answers drafted within the hour.'),
     # Capture and Convert
-    ('dm-flow-keeper', 'DM Flow Keeper', 'capture', 'planned', 2, 'Daily check, monthly refresh', 'L2',
+    ('dm-flow-keeper', 'DM Flow Keeper', 'capture', 'built', 2, 'Daily check, monthly refresh', 'L2',
      'ManyChat keyword flows (SIZE, PROP, ATR, SCAN, CHALLENGE, UNLOCK) and conversion by keyword.'),
-    ('nurture-writer', 'Nurture Writer', 'capture', 'planned', 2, 'Weekly', 'L2',
+    ('nurture-writer', 'Nurture Writer', 'capture', 'built', 2, 'Weekly', 'L2',
      'The nurture sequence, the Friday "The Process" newsletter and challenge emails. Offers stay at L1.'),
-    ('discord-concierge', 'Discord Concierge', 'capture', 'planned', 2, 'Always on', 'L3 FAQ',
+    ('discord-concierge', 'Discord Concierge', 'capture', 'built', 2, 'Always on', 'L3 FAQ',
      'Free Discord FAQ, /size answers, the delayed room recap and the trial prompt after a member\'s 5th message.'),
     ('funnel-watch', 'Funnel Watch', 'capture', 'built', 1, 'Daily at 06:30 CT', 'L3',
      'A test run through /indicators, /join, checkout, trial and license, with an alert on any break.'),
     ('ads-operator', 'Ads Operator', 'capture', 'planned', 3, 'Weekly, from February', 'L0',
      'Ad sets from the top 3 organic clips, a budget proposal and cost per trial. Spend always needs a yes.'),
     # Retain and Expand
-    ('onboarding', 'Onboarding Agent', 'retain', 'planned', 2, 'A member or trial starts', 'L3',
+    ('onboarding', 'Onboarding Agent', 'retain', 'built', 2, 'A member or trial starts', 'L3',
      'The 5 steps: minute 0 welcome, hour 2 video, hour 24 nudge, day 3 invite, day 6 trial note.'),
-    ('support-desk', 'Support Desk', 'retain', 'planned', 2, 'A ticket or DM arrives', 'L2',
+    ('support-desk', 'Support Desk', 'retain', 'built', 2, 'A ticket or DM arrives', 'L2',
      'First answer on licensing and install, from the docs. Anything about money goes to a person.'),
-    ('churn-watch', 'Churn Watch', 'retain', 'planned', 2, 'Daily', 'L1',
+    ('churn-watch', 'Churn Watch', 'retain', 'built', 2, 'Daily', 'L1',
      'Members whose tools have not loaded in 7 days, each with a drafted personal note. Logs cancel reasons.'),
-    ('member-stories', 'Member Stories', 'retain', 'planned', 2, 'Monthly', 'L0',
+    ('member-stories', 'Member Stories', 'retain', 'built', 2, 'Monthly', 'L0',
      'Process-only member quotes with permission and disclosure, review requests, Trading Wrapped cards.'),
     ('affiliate-manager', 'Affiliate Manager', 'retain', 'planned', 3, 'Weekly', 'L1',
      'The affiliate kit, code tracking and a payout report. Affiliate posts go through the same review.'),
@@ -107,12 +107,12 @@ _ROSTER = [
      'Pass, rewrite or hold against the fixed phrase rules and an AI review. Risk line and call-to-action rules kept.'),
     ('fact-keeper', 'Fact Keeper', 'trust', 'built', 1, 'Every outbound item, weekly bio audit', 'L3 to block',
      'One verified bio everywhere, every claim checked against the brand brief, dated prop-firm rule checks.'),
-    ('brand-guardian', 'Brand Guardian', 'trust', 'planned', 2, 'Every visual', 'L3 to block',
+    ('brand-guardian', 'Brand Guardian', 'trust', 'built', 2, 'Every visual', 'L3 to block',
      'Template and palette check, Risk Card on trade clips, no dollar figures in thumbnails, the five production gates.'),
-    ('reputation-watch', 'Reputation Watch', 'trust', 'planned', 2, 'Weekly', 'L0',
+    ('reputation-watch', 'Reputation Watch', 'trust', 'built', 2, 'Weekly', 'L0',
      'Page-one results for Jack\'s name, reseller and complaint pages, takedown drafts. A person files.'),
     # Build
-    ('tool-builder', 'Tool Builder', 'build', 'planned', 2, 'Per ticket', 'L1',
+    ('tool-builder', 'Tool Builder', 'build', 'built', 2, 'Per ticket', 'L1',
      'Free tools as pull requests with tests: calculator pages, Drawdown Death Clock, Wrapped generator, /size bot.'),
     ('data-plumber', 'Data Plumber', 'build', 'built', 1, 'Nightly', 'L3',
      'Whop, GoHighLevel, ManyChat, YouTube Studio and licensing totals into the Analyst\'s folder. Never member names.'),
@@ -369,3 +369,83 @@ def save_upload(db, kind, day, mime, raw):
 def get_upload(db, kind, day):
     r = db.execute('SELECT mime, data, created_at FROM agent_uploads WHERE kind=? AND day=?', (kind, day)).fetchone()
     return dict(r) if r else None
+
+
+# --- Wave 2: the switch, tickets, churn candidates, onboarding cohort ----------------------
+import re as _re
+
+EMAIL_RX = _re.compile(r'[\w.+-]+@[\w-]+\.[\w.-]+')
+
+
+def wave2_enabled(db):
+    return get_setting(db, 'wave2_enabled', '0') == '1'
+
+
+def add_ticket(db, text, source='operator'):
+    text = (text or '').strip()
+    if not text:
+        raise ValueError('Paste the question first')
+    cur = db.execute('INSERT INTO agent_tickets (source, text, status, created_at) VALUES (?,?,?,?)',
+                     (source[:40], text[:8000], 'open', int(time.time())))
+    return cur.lastrowid
+
+
+def open_tickets(db, limit=25):
+    """Open tickets with email addresses removed: agents never see who asked."""
+    rows = db.execute("SELECT id, source, text, created_at FROM agent_tickets WHERE status='open' ORDER BY id LIMIT ?",
+                      (limit,))
+    return [dict(r) | {'text': EMAIL_RX.sub('[email removed]', r['text'])} for r in rows]
+
+
+def close_ticket(db, ticket_id):
+    db.execute("UPDATE agent_tickets SET status='drafted' WHERE id=?", (ticket_id,))
+
+
+def _first_seen(db):
+    return {r['customer_id']: r['t'] for r in db.execute(
+        'SELECT customer_id, MIN(COALESCE(first_at, captured_at)) AS t FROM customer_attribution '
+        'WHERE customer_id IS NOT NULL GROUP BY customer_id')}
+
+
+def churn_candidates(db, now=None, limit=50):
+    """Members who need a personal note. IDs and states only: no names, no emails."""
+    now = now or int(time.time())
+    seen = _first_seen(db)
+    out = []
+    for c in db.execute("SELECT id, status, verified, plan_id, paid_through, updated_at FROM customers "
+                        "WHERE status NOT IN ('transferred')"):
+        since = seen.get(c['id']) or c['updated_at'] or now
+        days = max(0, (now - int(since)) // 86400)
+        if c['status'] == 'eligible' and not c['verified'] and days >= 1:
+            reason = 'not_activated'
+        elif c['status'] in ('canceling', 'cancelling', 'access_ending'):
+            reason = 'cancelling'
+        else:
+            continue
+        out.append({'customer_id': c['id'], 'reason': reason, 'days_since_joined': days, 'plan_id': c['plan_id']})
+    return out[:limit]
+
+
+ONBOARDING_STEPS = [('welcome', 0), ('video', 2 * 3600), ('nudge', 24 * 3600), ('invite', 3 * 86400), ('trial_note', 6 * 86400)]
+
+
+def onboarding_cohort(db, now=None):
+    """How many paying members are at each of the plan's five onboarding steps (counts only)."""
+    now = now or int(time.time())
+    seen = _first_seen(db)
+    counts = {k: 0 for k, _ in ONBOARDING_STEPS}
+    activated_24h = joined_week = 0
+    for c in db.execute("SELECT id, verified, status, updated_at FROM customers WHERE status NOT IN ('transferred')"):
+        t = seen.get(c['id'])
+        if not t:
+            continue
+        age = now - int(t)
+        if age <= 7 * 86400:
+            joined_week += 1
+            if c['verified']:
+                activated_24h += 1  # approximation: verified at any point in the first week
+        for k, at in reversed(ONBOARDING_STEPS):
+            if age >= at and age < 7 * 86400:
+                counts[k] += 1
+                break
+    return {'at_step': counts, 'joined_last_7d': joined_week, 'activated_of_those': activated_24h}

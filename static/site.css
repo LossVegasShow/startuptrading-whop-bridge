@@ -420,3 +420,5 @@ th { color: var(--muted); font: 600 11.5px var(--mono); text-transform: uppercas
 .ag-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .ag-switch > div { display: flex; flex-direction: column; gap: 4px; }
 .ag-switch.paused { border-color: var(--warn); background: var(--warn-soft); }
+.ag-switch.off { border-style: dashed; }
+.ag-decide textarea { width: 100%; background: var(--bg-raise); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px; font: inherit; }

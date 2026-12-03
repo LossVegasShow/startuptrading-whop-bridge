@@ -106,3 +106,85 @@ class Brief(BaseModel):
     needs_a_person: List[str]
     numbers: List[str] = Field(description='Numbers worth knowing, only from the data given. Never estimate.')
     recommendation: str
+
+
+# ---- Wave 2 ------------------------------------------------------------------------------
+class DMFlow(BaseModel):
+    keyword: str
+    opener: str = Field(description='First DM after someone comments the keyword: thanks, what they get, the link line.')
+    follow_up: str = Field(description='Sent a day later if they opened the link: one tip and one question.')
+
+
+class DMFlows(BaseModel):
+    flows: List[DMFlow]
+
+
+class Newsletter(BaseModel):
+    subject: str = Field(description='Under 50 characters.')
+    preheader: str = Field(description='Under 90 characters.')
+    body: str = Field(description='"The Process": one market note, one lesson, one clip, the membership link at the end.')
+
+
+class FaqEntry(BaseModel):
+    id: str
+    q: str
+    a: str = Field(description='The answer, using only facts from the brand brief and the existing FAQ.')
+    keywords: List[str]
+
+
+class FaqUpdates(BaseModel):
+    entries: List[FaqEntry]
+    why: str
+
+
+class Email(BaseModel):
+    step: Literal['video', 'invite', 'trial_note']
+    subject: str
+    body: str
+
+
+class OnboardingEmails(BaseModel):
+    emails: List[Email]
+
+
+class SupportAnswer(BaseModel):
+    ticket_id: int
+    answer: str = Field(description='Answer from the FAQ and setup docs only. If the docs do not cover it, say a person '
+                                    'will follow up.')
+    confident: bool = Field(description='False if the docs do not clearly answer it.')
+
+
+class SupportAnswers(BaseModel):
+    answers: List[SupportAnswer]
+
+
+class WebResult(BaseModel):
+    url: str
+    title: str
+    kind: Literal['own', 'reseller', 'piracy', 'complaint', 'review', 'press', 'other']
+    note: str
+
+
+class ReputationReport(BaseModel):
+    results: List[WebResult]
+    takedowns: List[str] = Field(description='One drafted takedown or correction request per reseller or piracy page, '
+                                             'starting with its URL.')
+
+
+class ToolSpec(BaseModel):
+    name: str
+    slug: str
+    purpose: str
+    inputs: List[str]
+    math: str = Field(description='The exact formulas, with contract specs.')
+    html: str = Field(description='One self-contained HTML page: inline CSS and JS, no external requests, dark palette '
+                                  '#050505 / #171717 / #EDEDEB with accent #FF6A1A, the risk line in the footer.')
+    tests: List[str] = Field(description='Input and expected output pairs a person can check by hand.')
+
+
+class MemberStoriesKit(BaseModel):
+    review_request: str = Field(description='Short email asking members how the tools and room have helped their '
+                                            'process, never their results.')
+    permission_text: str = Field(description='What a member agrees to before a quote is used, with the disclosure.')
+    wrapped_card: str = Field(description='Copy for a Trading Wrapped card: process stats only (sessions, stops placed '
+                                          'before entry, trades sized from ATR). No P&L.')

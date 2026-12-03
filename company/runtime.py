@@ -25,11 +25,13 @@ from pathlib import Path
 from marketing import agents as mk
 from marketing import compliance, control_room
 
-from . import facts
+from . import brand, facts
 
 RUN_LOG_DIR = Path(__file__).resolve().parent.parent / 'company' / 'runs'
 # Kinds that never leave the building: no Trust check, no risk line needed.
-INTERNAL_KINDS = {'alert', 'brief', 'report', 'ticket', 'index', 'transcript'}
+INTERNAL_KINDS = {'alert', 'brief', 'report', 'ticket', 'index', 'transcript', 'faq-update', 'tool'}
+# One-to-one messages to a member: phrase rules and facts still apply, the marketing risk line doesn't.
+PRIVATE_KINDS = {'support-answer', 'churn-note', 'onboarding-email', 'dm-flow', 'takedown'}
 DEFAULT_MODEL = 'claude-sonnet-5-5'      # most desks; cheaper for a daily company
 DEEP_MODEL = mk.MODEL                     # strategy-grade work
 
@@ -100,6 +102,15 @@ class Ctx:
             return self.client is not None
         if need == 'control_room':
             return self._api is not None or control_room.configured()
+        if need == 'wave2':
+            if not self.has('control_room'):
+                return False
+            if not hasattr(self, '_wave2'):
+                try:
+                    self._wave2 = bool(self.api('GET', '/api/agents/status').get('wave2_enabled'))
+                except Exception:
+                    self._wave2 = False
+            return self._wave2
         return bool(self.env.get(need))
 
     def api(self, method, path, payload=None):
@@ -140,7 +151,10 @@ def trust_review(item):
         if h['severity'] == 'hold':
             held = True
         notes.append(f'Fact Keeper ({h["severity"]}): "{h["match"]}": {h["why"]}')
-    if not compliance.has_risk_line(text):
+    for h in brand.check(item):
+        held = True
+        notes.append(f'Brand Guardian: {h}')
+    if item.get('kind') not in PRIVATE_KINDS and not compliance.has_risk_line(text):
         held = True
         notes.append('Compliance: the risk line is missing.')
     return held, notes
@@ -167,7 +181,8 @@ def run_agent(agent_id, ctx, post=True):
     ctx.agent_id, ctx.calls, ctx.budget = agent_id, 0, spec.budget
     missing = [n for n in spec.needs if not ctx.has(n)]
     if missing:
-        result = Result('Skipped: waiting on ' + ', '.join(missing), status='skipped')
+        why = ['wave 2 switch (off until the launch gate)' if n == 'wave2' else n for n in missing]
+        result = Result('Skipped: waiting on ' + ', '.join(why), status='skipped')
     else:
         mk.LESSONS = control_room.fetch_lessons(agent_id=agent_id) if control_room.configured() else ''
         try:

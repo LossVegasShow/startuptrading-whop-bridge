@@ -7,17 +7,28 @@ report all of it.
 from ..models import Brief
 from ..runtime import Result, agent, run_agent
 
-DAILY = ['funnel-watch', 'comment-desk', 'listening-desk', 'stream-producer', 'publisher', 'ops-sentinel']
+DAILY = ['funnel-watch', 'comment-desk', 'listening-desk', 'stream-producer',
+         # wave 2 (each skips while the Wave 2 switch is off)
+         'onboarding', 'support-desk', 'churn-watch', 'dm-flow-keeper',
+         'publisher', 'ops-sentinel']
+DAILY_BY_WEEKDAY = {4: ['nurture-writer']}            # Friday: The Process newsletter
+DAILY_FIRST_OF_MONTH = ['member-stories']
 NIGHTLY = ['data-plumber', 'search-desk', 'publisher', 'ops-sentinel']
-WEEKLY_EXTRA = {6: ['fact-keeper']}   # Sunday night: the bio and page audit
+WEEKLY_EXTRA = {6: ['fact-keeper', 'brand-guardian', 'discord-concierge', 'reputation-watch', 'tool-builder']}  # Sunday
 
 
 def run_sequence(ctx, ids):
     return {aid: run_agent(aid, ctx) for aid in ids}
 
 
+def day_plan(ctx):
+    d = ctx.day()
+    extra = DAILY_BY_WEEKDAY.get(d.weekday(), []) + (DAILY_FIRST_OF_MONTH if d.day == 1 else [])
+    return DAILY[:-2] + extra + DAILY[-2:]
+
+
 def run_day(ctx):
-    results = run_sequence(ctx, DAILY)
+    results = run_sequence(ctx, day_plan(ctx))
     results['chief-of-staff'] = run_agent('chief-of-staff', ctx)
     return results
 

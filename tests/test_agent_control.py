@@ -39,9 +39,9 @@ def test_roster_is_complete_and_consistent():
     for a in agent_control.ROSTER:
         assert a['dept'] in depts and a['status'] in ('live', 'built', 'planned') and a['does']
         assert a['status'] != 'planned' or a['wave'] > 0
-    # 9 were built before the plan; wave 1 (12) is now built too.
-    assert sum(a['status'] == 'built' for a in agent_control.ROSTER) == 21
-    assert all(a['status'] == 'built' for a in agent_control.ROSTER if a['wave'] in (0, 1))
+    # 9 were built before the plan; waves 1 (12) and 2 (10) are now built too.
+    assert sum(a['status'] == 'built' for a in agent_control.ROSTER) == 31
+    assert all(a['status'] == 'built' for a in agent_control.ROSTER if a['wave'] in (0, 1, 2))
     assert [sum(a['wave'] == w for a in agent_control.ROSTER) for w in (1, 2, 3)] == [12, 10, 5]
     # Every agent the marketing run reports as must exist.
     for aid in ('researcher', 'strategist', 'copywriter', 'compliance', 'analyst', 'outreach', 'clip-desk'):

@@ -1,0 +1,6 @@
+slug,idea
+drawdown-death-clock,Drawdown Death Clock: how many max-size losses in a row end a prop evaluation at the trailing drawdown
+atr-stop-finder,ATR stop finder: stop distance in ticks from ATR and a multiple for any contract
+contract-switcher,Mini or micro: the contract that fits a dollar risk and a stop
+daily-loss-planner,Daily loss limit planner: trades per day before the limit at a chosen size
+session-plan-card,Pre-session plan card: market, direction read, stop in ticks, size and max trades, printable

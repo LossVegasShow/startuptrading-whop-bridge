@@ -102,6 +102,9 @@ CREATE TABLE IF NOT EXISTS agent_settings (
   key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS agent_snapshots (
   day TEXT PRIMARY KEY, data TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS agent_tickets (
+  id INTEGER PRIMARY KEY, source TEXT NOT NULL, text TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open',
+  created_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS agent_uploads (
   kind TEXT NOT NULL, day TEXT NOT NULL, mime TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER NOT NULL,
   PRIMARY KEY(kind, day));
@@ -155,7 +158,7 @@ class PostgresConnection:
         self.conn=conn
     def execute(self,sql,params=()):
         translated=postgres_sql(sql)
-        insert_id=bool(re.search(r'^INSERT INTO (customers|audit|agent_runs)\b',translated,re.I)) and 'RETURNING' not in translated.upper()
+        insert_id=bool(re.search(r'^INSERT INTO (customers|audit|agent_runs|agent_tickets)\b',translated,re.I)) and 'RETURNING' not in translated.upper()
         if insert_id:translated+=' RETURNING id'
         with self.conn.cursor() as cursor:
             cursor.execute(translated,tuple(params))

@@ -34,6 +34,30 @@ wrong prices, credentials not in the brand brief). A failing item is marked
 | Search Desk | nightly: 3 answer pages and a Lesson script from `marketing/keywords.csv` | API key |
 | Listening Desk | daily: up to 10 public questions with drafted replies (Jack posts) | API key |
 
+## Wave 2 (built, switched off)
+
+Capture, convert and retain. Every wave 2 agent needs the **Wave 2 switch** on the
+control room, which is off: the plan starts wave 2 after the membership launch
+gate and 10 clean trading days of wave 1. While it's off they record a skipped run.
+
+| Agent | Runs | Notes |
+|---|---|---|
+| DM Flow Keeper | daily link check; refresh on the 1st | CHALLENGE and UNLOCK have no destination page yet; conversion by keyword needs ManyChat |
+| Nurture Writer | Fridays | "The Process" newsletter, membership link once at the end |
+| Discord Concierge | `/size` and `/faq` live in Discord; FAQ updates on Sundays | answers come from `company/faq.json` and `company/sizing.py`; no bot process needed |
+| Onboarding Agent | daily counts | drafts the hour 2, day 3 and day 6 emails once; hour 24 is the live activation reminder |
+| Support Desk | daily | answers tickets pasted on the control room; emails stripped; money goes to a person |
+| Churn Watch | daily | not activated or cancelling; member numbers only, a person sends the note |
+| Brand Guardian | every visual (Trust key 3); Sunday template audit | 3-word thumbnails, no dollar figures, Risk Card on trade clips |
+| Reputation Watch | Sundays | page one for Jack's name; takedown drafts a person files |
+| Tool Builder | Sundays | next idea from `company/tool_ideas.csv`; a person reviews and merges |
+| Member Stories | 1st of the month | review request, permission text, Trading Wrapped copy |
+
+Discord setup (once): create an app in the Discord developer portal, set its
+Interactions Endpoint URL to `https://activate.startuptrading.com/discord/interactions`,
+put its Public Key in Render as `DISCORD_PUBLIC_KEY`, then run
+`scripts/discord_register_commands.py` on your computer with the app ID and bot token.
+
 Workflows: `company-daily`, `company-nightly`, `company-morning-scan`,
 `company-comments`, `company-stream-ended` in `.github/workflows/`.
 

@@ -84,6 +84,26 @@
   </form>
 </section>
 
+<section class="card ag-section" id="support">
+  <div class="panel-head"><h2>Support inbox</h2><span class="pill">{{ tickets_open }} open</span></div>
+  <p class="muted small">Paste a member's question (from email or a DM). The Support Desk drafts an answer from the docs. Email
+    addresses are stripped before any agent sees it, and anything about money is handed back to a person.</p>
+  <form method="post" action="/admin/agents/tickets" class="ag-decide">
+    <label for="ticket">Question</label>
+    <textarea id="ticket" name="text" rows="3" maxlength="8000" required></textarea>
+    <div class="actions"><button class="secondary">Add to the Support Desk</button></div>
+  </form>
+</section>
+
+<section class="card ag-switch{% if not wave2 %} off{% endif %}" id="wave2">
+  <div><b>Wave 2 is {{ 'on' if wave2 else 'off' }}</b>
+    <span class="muted small">Capture, convert and retain: DM flows, the newsletter, the Discord Concierge, onboarding,
+      support, churn notes, brand checks, reputation, tools and member stories. The plan switches this on after the
+      membership launch gate and 10 clean trading days of wave 1. Off means these agents record a skipped run.</span></div>
+  <form method="post" action="/admin/agents/wave2"><input type="hidden" name="enabled" value="{{ '0' if wave2 else '1' }}">
+    <button class="{{ 'secondary' if wave2 else '' }}">{{ 'Switch wave 2 off' if wave2 else 'Switch wave 2 on' }}</button></form>
+</section>
+
 <div class="ag-split">
   <section class="card ag-section">
     <div class="panel-head"><h2>Live feed</h2><span class="pill" id="ag-live">Updating</span></div>

@@ -908,10 +908,11 @@ def admin_agents(request:Request,agent:str=''):
         ready=agent_control.approved(db);recent_posts=agent_control.posts(db,limit=15)
         paused=agent_control.publishing_paused(db)
         scan=agent_control.get_upload(db,'morning-scan',_chicago_day())
+        wave2=agent_control.wave2_enabled(db);tickets_open=len(agent_control.open_tickets(db,200))
     for it in ready+pending:it['agent_name']=agent_control.BY_ID.get(it['agent_id'],{}).get('name',it['agent_id'])
     return page(request,'admin_agents.html',depts=depts,totals=totals,pending=pending,feed=recent,lessons=learned,
                 counts=n,roster_size=len(agent_control.ROSTER),levels=agent_control.LEVELS,held=agent_control.HELD,ready=ready,recent_posts=recent_posts,paused=paused,
-                scan_today=bool(scan),token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
+                scan_today=bool(scan),wave2=wave2,tickets_open=tickets_open,token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
 
 @app.get('/admin/agents/feed.json')
 def admin_agents_feed(request:Request):
@@ -1005,7 +1006,7 @@ def api_agents_status(request:Request):
     require_agents_token(request)
     with connect(cfg) as db:
         return JSONResponse({'publishing_paused':agent_control.publishing_paused(db),'counts':agent_control.counts(db),
-                             'day':_chicago_day()})
+                             'wave2_enabled':agent_control.wave2_enabled(db),'day':_chicago_day()})
 
 @app.get('/api/agents/items')
 def api_agents_items(request:Request,status:str='approved',agent_id:str=''):
@@ -1089,6 +1090,84 @@ async def api_agents_upload_post(request:Request,kind:str):
         with connect(cfg) as db:agent_control.save_upload(db,kind,_chicago_day(),request.headers.get('content-type','').split(';')[0].lower(),raw)
     except ValueError as e:raise HTTPException(400,str(e))
     return JSONResponse({'ok':True})
+
+# --- Agent control room: wave 2 ------------------------------------------------------------------
+@app.post('/admin/agents/wave2')
+async def admin_agents_wave2(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    with connect(cfg) as db:agent_control.set_setting(db,'wave2_enabled','1' if form.get('enabled')=='1' else '0')
+    return RedirectResponse('/admin/agents#wave2',303)
+
+@app.post('/admin/agents/tickets')
+async def admin_agents_ticket(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    try:
+        with connect(cfg) as db:agent_control.add_ticket(db,str(form.get('text','')),str(form.get('source','') or 'operator'))
+    except ValueError as e:raise HTTPException(400,str(e))
+    return RedirectResponse('/admin/agents#support',303)
+
+@app.get('/api/agents/tickets')
+def api_agents_tickets(request:Request):
+    require_agents_token(request)
+    with connect(cfg) as db:return JSONResponse({'tickets':agent_control.open_tickets(db)})
+
+@app.post('/api/agents/tickets/{ticket_id}/drafted')
+def api_agents_ticket_drafted(request:Request,ticket_id:int):
+    require_agents_token(request)
+    with connect(cfg) as db:agent_control.close_ticket(db,ticket_id)
+    return JSONResponse({'ok':True})
+
+@app.get('/api/agents/churn-candidates')
+def api_agents_churn(request:Request):
+    require_agents_token(request)
+    with connect(cfg) as db:return JSONResponse({'candidates':agent_control.churn_candidates(db)})
+
+@app.get('/api/agents/cohort')
+def api_agents_cohort(request:Request):
+    require_agents_token(request)
+    with connect(cfg) as db:return JSONResponse(agent_control.onboarding_cohort(db))
+
+# Discord slash commands (/size, /faq) over Discord's HTTP interactions: no bot process needed.
+def _discord_verified(request,raw):
+    key=cfg.discord_public_key
+    if not key:return False
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+        sig=bytes.fromhex(request.headers.get('x-signature-ed25519',''))
+        ts=request.headers.get('x-signature-timestamp','')
+        Ed25519PublicKey.from_public_bytes(bytes.fromhex(key)).verify(sig,ts.encode()+raw)
+        return True
+    except Exception:
+        return False
+
+def _discord_reply(text):
+    return JSONResponse({'type':4,'data':{'content':text[:1900],'flags':64,'allowed_mentions':{'parse':[]}}})
+
+@app.post('/discord/interactions')
+async def discord_interactions(request:Request):
+    if not cfg.discord_public_key:raise HTTPException(503,'Set DISCORD_PUBLIC_KEY first')
+    raw=await _small_body(request,64*1024)
+    if not _discord_verified(request,raw):raise HTTPException(401,'Invalid request signature')
+    try:body=json.loads(raw)
+    except (ValueError,UnicodeDecodeError):raise HTTPException(400,'Invalid JSON')
+    if body.get('type')==1:return JSONResponse({'type':1})
+    if body.get('type')!=2:raise HTTPException(400,'Unsupported interaction')
+    from company import faq as _faq, sizing as _sizing
+    data=body.get('data') or {};opts={o.get('name'):o.get('value') for o in data.get('options') or []}
+    name=data.get('name')
+    if name=='size':
+        try:
+            r=_sizing.size(opts.get('symbol'),opts.get('risk'),stop_ticks=opts.get('stop_ticks'),stop_points=opts.get('stop_points'))
+            return _discord_reply(_sizing.explain(r,opts.get('risk')))
+        except (ValueError,TypeError) as e:return _discord_reply(str(e))
+    if name=='faq':
+        q=str(opts.get('question') or '')
+        if _faq.is_money(q):return _discord_reply('Billing questions go to a person: email contact@startuptrading.com and we\'ll sort it out.')
+        e=_faq.best(q)
+        return _discord_reply(e['a'] if e else 'I don\'t have that one. Ask in the room, or email contact@startuptrading.com.')
+    return _discord_reply('Unknown command.')
 
 def _day(v,default=None):
     try:return int(dt.datetime.strptime(v,'%Y-%m-%d').replace(tzinfo=dt.timezone.utc).timestamp()) if v else default
