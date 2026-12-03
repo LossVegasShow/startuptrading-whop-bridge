@@ -905,9 +905,13 @@ def admin_agents(request:Request,agent:str=''):
         recent=agent_control.feed(db)
         learned=agent_control.lessons(db,agent if agent_control.known(agent) else None)
         n=agent_control.counts(db)
-    for it in pending:it['agent_name']=agent_control.BY_ID.get(it['agent_id'],{}).get('name',it['agent_id'])
+        ready=agent_control.approved(db);recent_posts=agent_control.posts(db,limit=15)
+        paused=agent_control.publishing_paused(db)
+        scan=agent_control.get_upload(db,'morning-scan',_chicago_day())
+    for it in ready+pending:it['agent_name']=agent_control.BY_ID.get(it['agent_id'],{}).get('name',it['agent_id'])
     return page(request,'admin_agents.html',depts=depts,totals=totals,pending=pending,feed=recent,lessons=learned,
-                counts=n,roster_size=len(agent_control.ROSTER),levels=agent_control.LEVELS,held=agent_control.HELD,token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
+                counts=n,roster_size=len(agent_control.ROSTER),levels=agent_control.LEVELS,held=agent_control.HELD,ready=ready,recent_posts=recent_posts,paused=paused,
+                scan_today=bool(scan),token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
 
 @app.get('/admin/agents/feed.json')
 def admin_agents_feed(request:Request):
@@ -949,6 +953,142 @@ def api_agents_lessons(request:Request,agent_id:str=''):
     require_agents_token(request)
     with connect(cfg) as db:rows=agent_control.lessons(db,agent_id or None,60)
     return JSONResponse({'lessons':rows,'prompt':agent_control.lessons_prompt(rows)})
+
+# --- Agent control room: wave 1 (publishing, stop switch, snapshots, uploads) -----------------------
+def _chicago_day(ts=None):
+    """Trading-day date in Chicago (UTC-6 standard; DST shifts by an hour, close enough for a daily key)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.fromtimestamp(ts or time.time(),ZoneInfo('America/Chicago')).date().isoformat()
+    except Exception:
+        return dt.datetime.utcfromtimestamp((ts or time.time())-6*3600).date().isoformat()
+
+async def _small_body(request,limit):
+    try:declared=int(request.headers.get('content-length','0'))
+    except ValueError:raise HTTPException(400,'Invalid Content-Length')
+    if declared>limit:raise HTTPException(413,'Too large')
+    raw=await request.body()
+    if len(raw)>limit:raise HTTPException(413,'Too large')
+    return raw
+
+@app.post('/admin/agents/items/{item_id}/posted')
+async def admin_agents_posted(request:Request,item_id:int):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    try:
+        with connect(cfg) as db:agent_control.mark_posted(db,item_id,str(form.get('url','')),str(form.get('channel','')))
+    except LookupError:raise HTTPException(404,'No such item')
+    except ValueError as e:raise HTTPException(400,str(e))
+    return RedirectResponse('/admin/agents#approved',303)
+
+@app.post('/admin/agents/pause')
+async def admin_agents_pause(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    with connect(cfg) as db:agent_control.set_setting(db,'publishing_paused','1' if form.get('paused')=='1' else '0')
+    return RedirectResponse('/admin/agents',303)
+
+@app.post('/admin/agents/morning-scan')
+async def admin_agents_morning_scan(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    f=form.get('image')
+    if not f or not hasattr(f,'read'):raise HTTPException(400,'Choose the screenshot first')
+    raw=await f.read()
+    try:
+        with connect(cfg) as db:agent_control.save_upload(db,'morning-scan',_chicago_day(),(f.content_type or '').lower(),raw)
+    except ValueError as e:raise HTTPException(400,str(e))
+    return RedirectResponse('/admin/agents#morning-scan',303)
+
+@app.get('/api/agents/status')
+def api_agents_status(request:Request):
+    require_agents_token(request)
+    with connect(cfg) as db:
+        return JSONResponse({'publishing_paused':agent_control.publishing_paused(db),'counts':agent_control.counts(db),
+                             'day':_chicago_day()})
+
+@app.get('/api/agents/items')
+def api_agents_items(request:Request,status:str='approved',agent_id:str=''):
+    require_agents_token(request)
+    if status not in agent_control.STATUSES:raise HTTPException(400,'Unknown status')
+    with connect(cfg) as db:
+        rows=agent_control.approved(db,agent_id or None) if status=='approved' else agent_control.queue(db,status)
+        if agent_id and status!='approved':rows=[r for r in rows if r['agent_id']==agent_id]
+    return JSONResponse({'items':rows})
+
+@app.post('/api/agents/items/{item_id}/posted')
+async def api_agents_posted(request:Request,item_id:int):
+    require_agents_token(request)
+    try:data=json.loads(await _small_body(request,8192))
+    except (ValueError,UnicodeDecodeError):raise HTTPException(400,'Send JSON')
+    try:
+        with connect(cfg) as db:
+            if agent_control.publishing_paused(db):raise HTTPException(423,'Publishing is paused')
+            agent_control.mark_posted(db,item_id,str(data.get('url','')),str(data.get('channel','')),'publisher')
+    except LookupError:raise HTTPException(404,'No such item')
+    except ValueError as e:raise HTTPException(400,str(e))
+    return JSONResponse({'ok':True})
+
+@app.get('/api/agents/posts')
+def api_agents_posts(request:Request,unchecked:int=0):
+    require_agents_token(request)
+    with connect(cfg) as db:return JSONResponse({'posts':agent_control.posts(db,bool(unchecked))})
+
+@app.post('/api/agents/posts/{item_id}/checked')
+async def api_agents_post_checked(request:Request,item_id:int):
+    require_agents_token(request)
+    try:data=json.loads(await _small_body(request,1024))
+    except (ValueError,UnicodeDecodeError):raise HTTPException(400,'Send JSON')
+    with connect(cfg) as db:agent_control.mark_checked(db,item_id,bool(data.get('public')))
+    return JSONResponse({'ok':True})
+
+@app.get('/api/agents/latest')
+def api_agents_latest(request:Request,agent_id:str):
+    require_agents_token(request)
+    if not agent_control.known(agent_id):raise HTTPException(400,'Unknown agent')
+    with connect(cfg) as db:return JSONResponse(agent_control.latest(db,agent_id))
+
+@app.get('/api/agents/runs')
+def api_agents_runs(request:Request,hours:int=24,status:str=''):
+    require_agents_token(request)
+    since=int(time.time())-max(1,min(hours,24*14))*3600
+    with connect(cfg) as db:return JSONResponse({'runs':agent_control.runs_since(db,since,status or None)})
+
+@app.post('/api/agents/snapshot')
+async def api_agents_snapshot(request:Request):
+    """Data Plumber: store today's aggregate totals (counts and sums only)."""
+    require_agents_token(request)
+    raw=await _small_body(request,8192)
+    try:extras=(json.loads(raw) if raw else {}).get('extras') or {}
+    except (ValueError,UnicodeDecodeError,AttributeError):raise HTTPException(400,'Send JSON')
+    yt=extras.get('youtube') if isinstance(extras,dict) else None
+    with connect(cfg) as db:
+        data=agent_control.compute_totals(db);day=_chicago_day()
+        if isinstance(yt,dict):data['youtube']={k:int(yt[k]) for k in ('subscriberCount','viewCount','videoCount') if isinstance(yt.get(k),int)}
+        agent_control.store_snapshot(db,day,data)
+    return JSONResponse({'day':day,'data':data})
+
+@app.get('/api/agents/snapshots')
+def api_agents_snapshots(request:Request,days:int=14):
+    require_agents_token(request)
+    with connect(cfg) as db:return JSONResponse({'snapshots':agent_control.snapshots(db,max(1,min(days,90)))})
+
+@app.get('/api/agents/uploads/{kind}')
+def api_agents_upload_get(request:Request,kind:str,day:str=''):
+    require_agents_token(request)
+    with connect(cfg) as db:row=agent_control.get_upload(db,kind,day or _chicago_day())
+    if not row:raise HTTPException(404,'Nothing uploaded for that day')
+    return JSONResponse(row)
+
+@app.post('/api/agents/uploads/{kind}')
+async def api_agents_upload_post(request:Request,kind:str):
+    """Raw image body with its Content-Type, for a phone shortcut."""
+    require_agents_token(request)
+    raw=await _small_body(request,agent_control.MAX_UPLOAD)
+    try:
+        with connect(cfg) as db:agent_control.save_upload(db,kind,_chicago_day(),request.headers.get('content-type','').split(';')[0].lower(),raw)
+    except ValueError as e:raise HTTPException(400,str(e))
+    return JSONResponse({'ok':True})
 
 def _day(v,default=None):
     try:return int(dt.datetime.strptime(v,'%Y-%m-%d').replace(tzinfo=dt.timezone.utc).timestamp()) if v else default

@@ -1,0 +1,57 @@
+name: company-stream-ended
+
+# When a stream ends: Transcript Runner pulls the transcript, the Clip Desk picks moments, the Stream Producer packages the replay.
+# Part of the agent company (company/README.md). Every desk drafts into the control room
+# at /admin/agents; nothing is posted without a person's approval. Desks whose keys are
+# missing record a "skipped" run instead of failing. Times are UTC: 6:00 CT is 12:00 UTC in
+# winter (CST) and 11:00 UTC in summer (CDT); these are set for winter.
+on:
+  schedule:
+    - cron: '23 17 * * 1-5'  # 11:23 CT, after the morning stream
+    - cron: '23 20 * * 1-5'  # 2:23 pm CT, in case captions were late
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: 'The stream video ID (leave empty to use the latest finished live)'
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: company-stream-ended
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r marketing/requirements.txt youtube-transcript-api
+      - name: Run the agents
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGENTS_URL: ${{ vars.AGENTS_URL || 'https://activate.startuptrading.com' }}
+          AGENTS_TOKEN: ${{ secrets.AGENTS_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          OPS_ALERT_WEBHOOK: ${{ secrets.OPS_ALERT_WEBHOOK }}
+          GITHUB_TOKEN: ${{ github.token }}
+          STREAM_VIDEO_ID: ${{ github.event.inputs.video_id || '' }}
+        run: |
+          python -m company run transcript-runner
+          python -m company run clip-desk
+          STREAM_MODE=replay python -m company run stream-producer
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-stream-ended-${{ github.run_number }}
+          path: company/runs/
+          retention-days: 30
+          if-no-files-found: ignore

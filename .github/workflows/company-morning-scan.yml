@@ -1,0 +1,48 @@
+name: company-morning-scan
+
+# Reads the Market Selector screenshot uploaded at /admin/agents and drafts the 7:45 CT Morning Scan.
+# Part of the agent company (company/README.md). Every desk drafts into the control room
+# at /admin/agents; nothing is posted without a person's approval. Desks whose keys are
+# missing record a "skipped" run instead of failing. Times are UTC: 6:00 CT is 12:00 UTC in
+# winter (CST) and 11:00 UTC in summer (CDT); these are set for winter.
+on:
+  schedule:
+    - cron: '36 13 * * 1-5'  # 07:36 CT on trading days
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: company-morning-scan
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r marketing/requirements.txt
+      - name: Run the agents
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AGENTS_URL: ${{ vars.AGENTS_URL || 'https://activate.startuptrading.com' }}
+          AGENTS_TOKEN: ${{ secrets.AGENTS_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          OPS_ALERT_WEBHOOK: ${{ secrets.OPS_ALERT_WEBHOOK }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m company run morning-scan
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-morning-scan-${{ github.run_number }}
+          path: company/runs/
+          retention-days: 30
+          if-no-files-found: ignore

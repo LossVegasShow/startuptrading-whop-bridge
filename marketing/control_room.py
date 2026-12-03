@@ -12,6 +12,7 @@ files. Standard library only.
 import json
 import os
 import urllib.error
+import urllib.parse
 import urllib.request
 
 TIMEOUT = 20
@@ -37,12 +38,20 @@ def _call(method, path, payload=None, opener=urllib.request.urlopen):
         return json.loads(r.read().decode())
 
 
-def fetch_lessons(opener=urllib.request.urlopen):
+def api(method, path, payload=None, opener=urllib.request.urlopen):
+    """Call the control room API. Raises urllib/OS errors; callers decide whether that's fatal."""
+    if not configured():
+        raise RuntimeError('AGENTS_URL and AGENTS_TOKEN are not set')
+    return _call(method, path, payload, opener=opener)
+
+
+def fetch_lessons(opener=urllib.request.urlopen, agent_id=''):
     """The lessons block for system prompts, or '' if unavailable."""
     if not configured():
         return ''
     try:
-        return _call('GET', '/api/agents/lessons', opener=opener).get('prompt', '')
+        q = f'?agent_id={urllib.parse.quote(agent_id)}' if agent_id else ''
+        return _call('GET', '/api/agents/lessons' + q, opener=opener).get('prompt', '')
     except (urllib.error.URLError, OSError, ValueError):
         return ''
 

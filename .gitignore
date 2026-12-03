@@ -9,3 +9,5 @@ marketing/out/
 # Proprietary indicator files: never commit (the repository is public).
 downloads/
 *.zip
+company/runs/
+marketing/transcripts/.today/

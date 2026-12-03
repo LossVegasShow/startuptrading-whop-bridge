@@ -1,0 +1,108 @@
+"""Structured outputs for the wave 1 agents."""
+from typing import List, Literal
+
+from pydantic import BaseModel, Field
+
+
+class Segment(BaseModel):
+    minute: int = Field(description='Planned start, in minutes from the top of the stream.')
+    title: str
+    what_jack_shows: str
+
+
+class StreamPackage(BaseModel):
+    title: str = Field(description='YouTube live title built around one lesson, under 70 characters. No dollar figures.')
+    description: str = Field(description='YouTube description: the lesson, what viewers will see, the free tool link line.')
+    thumbnail_words: str = Field(description='At most 3 words for the thumbnail. Never a dollar figure.')
+    lesson: str = Field(description='The one thing this stream teaches.')
+    segments: List[Segment]
+    free_tool: Literal['position-size calculator', 'prop-firm planner', 'ATR Expansion Bar indicator',
+                       'TradingView ATR planner']
+    discord_note: str = Field(description='Two lines for Discord announcing the stream and its lesson.')
+    x_post: str = Field(description='Under 240 characters announcing the stream.')
+
+
+class Chapter(BaseModel):
+    timestamp: str = Field(description='h:mm:ss or m:ss, taken from the transcript.')
+    label: str
+
+
+class ReplayPackage(BaseModel):
+    title: str = Field(description='Replay retitle around the clearest lesson, under 70 characters.')
+    chapters: List[Chapter]
+    description: str
+    best_moment: str = Field(description='The single strongest teaching moment, with its timestamp.')
+
+
+class MarketRead(BaseModel):
+    market: str
+    direction: Literal['up', 'down', 'sideways', 'unclear']
+    strength: str = Field(description='As shown on the screenshot, e.g. a score or "strong". Never invent a number.')
+
+
+class MorningScan(BaseModel):
+    readable: bool = Field(description='False if the screenshot is not a Market Selector scan or is unreadable.')
+    markets: List[MarketRead]
+    x_post: str = Field(description='Under 260 characters: which markets lead the trend read this morning. No calls, '
+                                    'no entries, no targets.')
+    card_text: str = Field(description='Short text for the Morning Scan card: up to 5 lines.')
+
+
+class CommentReply(BaseModel):
+    comment_id: str
+    reply: str = Field(description='Reply in Jack\'s voice, one to three sentences. Empty string to skip this comment.')
+    skip_reason: str = Field(description='Why it was skipped (spam, abuse, distress, asks for a trade call), or empty.')
+    question_for_lesson: str = Field(description='If the comment asks a good teaching question, restate it. Else empty.')
+
+
+class CommentReplies(BaseModel):
+    replies: List[CommentReply]
+
+
+class CommunityPost(BaseModel):
+    text: str
+    kind: Literal['poll', 'question', 'tip', 'behind the scenes']
+
+
+class CommunityPosts(BaseModel):
+    posts: List[CommunityPost]
+
+
+class AnswerPage(BaseModel):
+    keyword: str
+    title: str = Field(description='Page title answering the search directly.')
+    slug: str
+    meta_description: str = Field(description='Under 155 characters.')
+    body_markdown: str = Field(description='600 to 1,000 words. Answers the question in the first paragraph, includes one '
+                                           'worked example with real contract specs, then points to the free tool.')
+    worked_example: str = Field(description='The worked example on its own, one paragraph.')
+    free_tool: str
+
+
+class SearchNight(BaseModel):
+    pages: List[AnswerPage]
+    youtube_title: str
+    youtube_script: str = Field(description='A 4 to 6 minute Lesson script answering one of tonight\'s searches.')
+
+
+class PublicQuestion(BaseModel):
+    url: str = Field(description='Where the question was asked. Must be a real page found by search.')
+    platform: str
+    question: str
+    distress: bool = Field(description='True if the person describes large losses, debt or distress.')
+    reply: str = Field(description='Helpful reply in Jack\'s voice that answers the question on its own.')
+    tool_link: str = Field(description='A free tool link only if it directly answers the question, and never when '
+                                       'distress is true. Else empty.')
+
+
+class ListeningSweep(BaseModel):
+    questions: List[PublicQuestion]
+    pain_points: List[str] = Field(description='The recurring problems behind today\'s questions, most common first.')
+
+
+class Brief(BaseModel):
+    headline: str = Field(description='The one thing the operator should know this morning.')
+    today: List[str] = Field(description='What happens today and who does it, in order.')
+    needs_a_person: List[str]
+    numbers: List[str] = Field(description='Numbers worth knowing, only from the data given. Never estimate.')
+    recommendation: str

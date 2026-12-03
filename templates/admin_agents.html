@@ -16,6 +16,13 @@
   as a GitHub Actions secret, so scheduled runs can post their work here.</p>
 {% endif %}
 
+<section class="card ag-switch{% if paused %} paused{% endif %}">
+  <div><b>{{ 'Publishing is paused' if paused else 'Publishing is on' }}</b>
+    <span class="muted small">{{ 'Agents keep drafting. Nothing is posted, by agents or the Publisher, until you turn it back on.' if paused else 'Only items you approve are posted. Use the stop switch on news days, outages or after a miss.' }}</span></div>
+  <form method="post" action="/admin/agents/pause"><input type="hidden" name="paused" value="{{ '0' if paused else '1' }}">
+    <button class="{{ '' if paused else 'secondary' }}">{{ 'Resume publishing' if paused else 'Pause all publishing' }}</button></form>
+</section>
+
 <div class="cards ag-stats">
   <div class="card"><span class="muted">Agents on the roster</span><h1>{{ roster_size }}</h1>
     <span class="small">{% if totals.live %}<span class="ag-dot live"></span>{{ totals.live }} live · {% endif %}<span class="ag-dot built"></span>{{ totals.built }} built · <span class="ag-dot planned"></span>{{ totals.planned }} to build</span></div>
@@ -41,6 +48,40 @@
   {% else %}
   <p class="muted">Nothing waiting. New work shows up here as soon as an agent finishes a run.</p>
   {% endif %}
+</section>
+
+<section class="card ag-section" id="approved">
+  <div class="panel-head"><h2>Approved, ready to post</h2><span class="pill">{{ ready|length }}</span></div>
+  <p class="muted small">No channel accounts are connected to the Publisher yet, so a person posts these by hand. Paste the live link
+    when it's up: the Publisher checks it is public and the Analyst tracks it.</p>
+  {% for it in ready %}
+  <details class="ag-item">
+    <summary><span class="mk-tag">{{ it.agent_name }}</span><b>{{ it.title }}</b><span class="muted small">{{ it.kind }}</span></summary>
+    <pre class="ag-body">{{ it.body }}</pre>
+    <form method="post" action="/admin/agents/items/{{ it.id }}/posted" class="ag-decide">
+      <label for="u{{ it.id }}">Live link</label>
+      <input id="u{{ it.id }}" name="url" type="url" required placeholder="https://">
+      <div class="actions"><button>Mark posted</button></div>
+    </form>
+  </details>
+  {% else %}
+  <p class="muted">Nothing approved is waiting to go out.</p>
+  {% endfor %}
+  {% if recent_posts %}
+  <div class="scroll"><table><tr><th>Posted</th><th>Item</th><th>Link</th><th>Public check</th></tr>
+    {% for p in recent_posts %}<tr><td>{{ p.posted_at|utc }}</td><td>{{ p.title }}</td><td><a href="{{ p.url }}" rel="noopener" target="_blank">open</a></td>
+      <td>{{ 'Waiting' if p.checked_at is none else ('Public' if p.public else 'Not public') }}</td></tr>{% endfor %}
+  </table></div>
+  {% endif %}
+</section>
+
+<section class="card ag-section" id="morning-scan">
+  <div class="panel-head"><h2>Morning Scan screenshot</h2><span class="pill">{{ 'Today: received' if scan_today else 'Today: waiting' }}</span></div>
+  <p class="muted small">Drop Jack's Market Selector screenshot here by 7:30 CT. The Morning Scan Poster reads it and drafts the 7:45 post.</p>
+  <form method="post" action="/admin/agents/morning-scan" enctype="multipart/form-data" class="inline-form">
+    <input type="file" name="image" accept="image/png,image/jpeg,image/webp" required>
+    <button class="secondary">Upload</button>
+  </form>
 </section>
 
 <div class="ag-split">

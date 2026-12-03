@@ -40,9 +40,9 @@ def _system(role):
     ]
 
 
-def _ask(client, role, prompt, output_format, effort='medium', tools=None, max_turns=4):
+def _ask(client, role, prompt, output_format, effort='medium', tools=None, max_turns=4, model=None):
     messages = [{'role': 'user', 'content': prompt}]
-    kwargs = dict(model=MODEL, max_tokens=MAX_TOKENS, system=_system(role),
+    kwargs = dict(model=model or MODEL, max_tokens=MAX_TOKENS, system=_system(role),
                   output_config={'effort': effort}, output_format=output_format)
     if tools:
         kwargs['tools'] = tools

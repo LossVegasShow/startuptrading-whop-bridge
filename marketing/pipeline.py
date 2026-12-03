@@ -58,7 +58,21 @@ def read_metrics(metrics_dir):
     for f in sorted(d.iterdir()):
         if f.suffix.lower() in ('.csv', '.txt', '.md') and f.is_file() and not f.name.upper().startswith('README'):
             parts.append(f'--- {f.name} ---\n' + f.read_text(encoding='utf-8', errors='replace')[:20000])
+    snaps = _snapshots()
+    if snaps:
+        parts.append('--- Daily totals from the Data Plumber (aggregates only) ---\n' + snaps)
     return '\n\n'.join(parts)
+
+
+def _snapshots():
+    from . import control_room
+    if not control_room.configured():
+        return ''
+    try:
+        rows = control_room.api('GET', '/api/agents/snapshots?days=14')['snapshots']
+    except Exception:
+        return ''
+    return '\n'.join(f"{r['day']}: {json.dumps(r['data'], sort_keys=True)}" for r in rows)
 
 
 def run(client, out_root, metrics_dir=None, today=None, max_briefs=5, outreach=0, contacted_path=None,

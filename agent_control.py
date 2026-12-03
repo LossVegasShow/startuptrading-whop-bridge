@@ -38,7 +38,7 @@ LEVELS = [
 # wave 0 = already in the repository.
 _ROSTER = [
     # Command
-    ('chief-of-staff', 'Chief of Staff', 'command', 'planned', 1, '06:00 CT daily, then on every event', 'L3',
+    ('chief-of-staff', 'Chief of Staff', 'command', 'built', 1, '06:00 CT daily, then on every event', 'L3',
      'Starts each desk in order, routes held items into this one queue, writes the run log and a morning brief.'),
     ('strategist', 'Strategist', 'command', 'built', 0, 'Sunday 5:17 pm ET, short daily replan', 'L3 internal',
      'The weekly theme, 5 briefs and Jack\'s "record this" list.'),
@@ -46,14 +46,14 @@ _ROSTER = [
      'Sourced findings on rival tools, room offers and trader questions. Feeds the keyword table.'),
     ('analyst', 'Analyst', 'command', 'built', 0, 'Daily pull, Monday report', 'L3 internal',
      'Scoreboard by stage, flags the weakest stage and opens a fix ticket. 48-hour review of every upload and the Friday decision.'),
-    ('ops-sentinel', 'Ops Sentinel', 'command', 'planned', 1, 'Every run', 'L3',
+    ('ops-sentinel', 'Ops Sentinel', 'command', 'built', 1, 'Every run', 'L3',
      'Watches workflow runs, the Render app and model spend. Retries, pauses or alerts the operator.'),
     # Studio
-    ('stream-producer', 'Stream Producer', 'studio', 'planned', 1, '24 hours before each stream, again after', 'L2',
+    ('stream-producer', 'Stream Producer', 'studio', 'built', 1, '24 hours before each stream, again after', 'L2',
      'Schedules the stream with a lesson title, thumbnail and description. Chapters and retitles the replay.'),
-    ('morning-scan', 'Morning Scan Poster', 'studio', 'planned', 1, 'Jack\'s screenshot lands at 7:30 CT', 'L2',
+    ('morning-scan', 'Morning Scan Poster', 'studio', 'built', 1, 'Jack\'s screenshot lands at 7:30 CT', 'L2',
      'Turns the Market Selector screenshot into the Morning Scan post for 7:45 CT.'),
-    ('transcript-runner', 'Transcript Runner', 'studio', 'planned', 1, 'Stream ends', 'L3',
+    ('transcript-runner', 'Transcript Runner', 'studio', 'built', 1, 'Stream ends', 'L3',
      'Puts the transcript and recording in the clip folder with no hand-off.'),
     ('clip-desk', 'Clip Desk', 'studio', 'built', 0, 'Transcript arrives', 'L2',
      '4 to 6 moments with timestamps, hooks and captions in English and Spanish. Next: cut and reframe the files itself.'),
@@ -66,15 +66,15 @@ _ROSTER = [
     ('localizer', 'Localizer', 'studio', 'planned', 3, 'Weekly, top Shorts', 'L1',
      'Spanish captions and dubs of things Jack actually said.'),
     # Reach
-    ('publisher', 'Publisher', 'reach', 'planned', 1, 'An item is approved, or its lane is automatic', 'Follows the lane',
+    ('publisher', 'Publisher', 'reach', 'built', 1, 'An item is approved, or its lane is automatic', 'Follows the lane',
      'Posts through official APIs to YouTube, X, Instagram, TikTok and GoHighLevel email. Logs the live URL and checks it is public.'),
     ('outreach', 'Outreach Desk', 'reach', 'built', 0, 'Weekly, 10 pitches', 'L1',
      'The main growth engine: collaboration targets by tier, a personal pitch each, a vanity link per appearance, follow-ups.'),
-    ('comment-desk', 'Comment Desk', 'reach', 'planned', 1, 'Each upload, then hourly', 'L1',
+    ('comment-desk', 'Comment Desk', 'reach', 'built', 1, 'Each upload, then hourly', 'L1',
      'Drafts replies to YouTube comments in the first hour, three community posts a week, top chat questions for the next Lesson.'),
-    ('listening-desk', 'Listening Desk', 'reach', 'planned', 1, 'Daily', 'L0',
+    ('listening-desk', 'Listening Desk', 'reach', 'built', 1, 'Daily', 'L0',
      'Up to 10 public questions with a reply drafted in Jack\'s voice, and a weekly pain-point index. Jack posts.'),
-    ('search-desk', 'Search Desk', 'reach', 'planned', 1, 'Nightly', 'L0',
+    ('search-desk', 'Search Desk', 'reach', 'built', 1, 'Nightly', 'L0',
      '3 buy-intent answer pages and one YouTube script, each URL checked logged out.'),
     ('press-desk', 'Press Desk', 'reach', 'planned', 3, 'CPI, FOMC and jobs days, on request alerts', 'L0',
      'Journalist answers drafted within the hour.'),
@@ -85,7 +85,7 @@ _ROSTER = [
      'The nurture sequence, the Friday "The Process" newsletter and challenge emails. Offers stay at L1.'),
     ('discord-concierge', 'Discord Concierge', 'capture', 'planned', 2, 'Always on', 'L3 FAQ',
      'Free Discord FAQ, /size answers, the delayed room recap and the trial prompt after a member\'s 5th message.'),
-    ('funnel-watch', 'Funnel Watch', 'capture', 'planned', 1, 'Daily at 06:30 CT', 'L3',
+    ('funnel-watch', 'Funnel Watch', 'capture', 'built', 1, 'Daily at 06:30 CT', 'L3',
      'A test run through /indicators, /join, checkout, trial and license, with an alert on any break.'),
     ('ads-operator', 'Ads Operator', 'capture', 'planned', 3, 'Weekly, from February', 'L0',
      'Ad sets from the top 3 organic clips, a budget proposal and cost per trial. Spend always needs a yes.'),
@@ -105,7 +105,7 @@ _ROSTER = [
     # Trust
     ('compliance', 'Compliance', 'trust', 'built', 0, 'Every outbound item', 'L3 to block',
      'Pass, rewrite or hold against the fixed phrase rules and an AI review. Risk line and call-to-action rules kept.'),
-    ('fact-keeper', 'Fact Keeper', 'trust', 'planned', 1, 'Every outbound item, weekly bio audit', 'L3 to block',
+    ('fact-keeper', 'Fact Keeper', 'trust', 'built', 1, 'Every outbound item, weekly bio audit', 'L3 to block',
      'One verified bio everywhere, every claim checked against the brand brief, dated prop-firm rule checks.'),
     ('brand-guardian', 'Brand Guardian', 'trust', 'planned', 2, 'Every visual', 'L3 to block',
      'Template and palette check, Risk Card on trade clips, no dollar figures in thumbnails, the five production gates.'),
@@ -114,7 +114,7 @@ _ROSTER = [
     # Build
     ('tool-builder', 'Tool Builder', 'build', 'planned', 2, 'Per ticket', 'L1',
      'Free tools as pull requests with tests: calculator pages, Drawdown Death Clock, Wrapped generator, /size bot.'),
-    ('data-plumber', 'Data Plumber', 'build', 'planned', 1, 'Nightly', 'L3',
+    ('data-plumber', 'Data Plumber', 'build', 'built', 1, 'Nightly', 'L3',
      'Whop, GoHighLevel, ManyChat, YouTube Studio and licensing totals into the Analyst\'s folder. Never member names.'),
 ]
 
@@ -123,7 +123,7 @@ HELD = [('Sponsor Desk', 'Sponsors with a rate card'), ('Cohort Coordinator', 'A
 
 ROSTER = [dict(zip(('id', 'name', 'dept', 'status', 'wave', 'cadence', 'ceiling', 'does'), a)) for a in _ROSTER]
 BY_ID = {a['id']: a for a in ROSTER}
-STATUSES = ('pending', 'approved', 'rejected')
+STATUSES = ('pending', 'approved', 'rejected', 'posted')
 MAX_BODY = 60_000
 
 
@@ -237,3 +237,135 @@ def lessons_prompt(rows):
     lines += [f'- Do more of this: {r["lesson"]} (approved: "{r["item_title"]}")' for r in good[:15]]
     lines += [f'- Avoid this: {r["lesson"]} (rejected: "{r["item_title"]}")' for r in bad[:15]]
     return '\n'.join(lines)
+
+
+# --- Publishing, settings, snapshots and uploads (wave 1) ------------------------------------
+
+def approved(db, agent_id=None, limit=100):
+    """Approved items not yet posted: the Publisher's work list."""
+    if agent_id:
+        rows = db.execute("SELECT * FROM agent_items WHERE status='approved' AND agent_id=? ORDER BY id LIMIT ?",
+                          (agent_id, limit))
+    else:
+        rows = db.execute("SELECT * FROM agent_items WHERE status='approved' ORDER BY id LIMIT ?", (limit,))
+    return [dict(r) for r in rows]
+
+
+def mark_posted(db, item_id, url, channel='', who='operator'):
+    """Record where an approved item went live. Only approved items can be posted."""
+    url = (url or '').strip()
+    if not url.startswith('https://'):
+        raise ValueError('Give the live https:// link')
+    row = db.execute('SELECT status FROM agent_items WHERE id=?', (item_id,)).fetchone()
+    if not row:
+        raise LookupError('No such item')
+    if row['status'] != 'approved':
+        raise ValueError('Only approved items can be marked posted')
+    now = int(time.time())
+    db.execute("UPDATE agent_items SET status='posted' WHERE id=?", (item_id,))
+    db.execute('INSERT INTO agent_posts (item_id, url, channel, posted_by, posted_at) VALUES (?,?,?,?,?)',
+               (item_id, url[:500], str(channel)[:40], who[:80], now))
+
+
+def posts(db, unchecked_only=False, limit=100):
+    q = ('SELECT p.*, i.title, i.agent_id FROM agent_posts p JOIN agent_items i ON i.id=p.item_id '
+         + ('WHERE p.checked_at IS NULL ' if unchecked_only else '') + 'ORDER BY p.posted_at DESC LIMIT ?')
+    return [dict(r) for r in db.execute(q, (limit,))]
+
+
+def mark_checked(db, item_id, public):
+    db.execute('UPDATE agent_posts SET checked_at=?, public=? WHERE item_id=?', (int(time.time()), 1 if public else 0, item_id))
+
+
+def get_setting(db, key, default=''):
+    r = db.execute('SELECT value FROM agent_settings WHERE key=?', (key,)).fetchone()
+    return r['value'] if r else default
+
+
+def set_setting(db, key, value):
+    now = int(time.time())
+    if db.execute('SELECT 1 FROM agent_settings WHERE key=?', (key,)).fetchone():
+        db.execute('UPDATE agent_settings SET value=?, updated_at=? WHERE key=?', (str(value), now, key))
+    else:
+        db.execute('INSERT INTO agent_settings (key, value, updated_at) VALUES (?,?,?)', (key, str(value), now))
+
+
+def publishing_paused(db):
+    """The one stop switch: pauses all publishing while drafting continues."""
+    return get_setting(db, 'publishing_paused', '0') == '1'
+
+
+def latest(db, agent_id, limit=30):
+    """The agent's last run and its recent item titles (so agents don't repeat themselves)."""
+    run = db.execute('SELECT * FROM agent_runs WHERE agent_id=? ORDER BY id DESC LIMIT 1', (agent_id,)).fetchone()
+    titles = [r['title'] for r in db.execute('SELECT title FROM agent_items WHERE agent_id=? ORDER BY id DESC LIMIT ?',
+                                              (agent_id, limit))]
+    return {'run': dict(run) if run else None, 'titles': titles}
+
+
+def runs_since(db, since, status=None):
+    if status:
+        rows = db.execute('SELECT * FROM agent_runs WHERE created_at>=? AND status=? ORDER BY id DESC', (since, status))
+    else:
+        rows = db.execute('SELECT * FROM agent_runs WHERE created_at>=? ORDER BY id DESC', (since,))
+    return [dict(r) for r in rows]
+
+
+def compute_totals(db, now=None):
+    """Aggregate numbers only: counts and sums, never names or emails."""
+    now = now or int(time.time())
+    day = 86400
+
+    def by(sql, args=()):
+        return {str(r['k']): r['n'] for r in db.execute(sql, args)}
+
+    week_iso = time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(now - 7 * day))
+    pay = db.execute("SELECT COUNT(*) AS n, COALESCE(SUM(COALESCE(usd_total,total)),0) AS usd FROM payments "
+                     "WHERE status='paid' AND total>0 AND paid_at>=?", (week_iso,)).fetchone()
+    return {
+        'members_by_status': by('SELECT status AS k, COUNT(*) AS n FROM customers GROUP BY status'),
+        'members_by_plan': by("SELECT COALESCE(plan_id,'unknown') AS k, COUNT(*) AS n FROM customers "
+                              "WHERE status NOT IN ('transferred','expired','revoked') GROUP BY plan_id"),
+        'verified_accounts': db.execute('SELECT COUNT(*) AS n FROM customers WHERE verified=1').fetchone()['n'],
+        'licenses_by_state': by('SELECT state AS k, COUNT(*) AS n FROM licenses GROUP BY state'),
+        'community_by_status': by('SELECT status AS k, COUNT(*) AS n FROM community_members GROUP BY status'),
+        'payments_7d': pay['n'],
+        'revenue_7d_usd': round(float(pay['usd'] or 0), 2),
+    }
+
+
+def store_snapshot(db, day, data):
+    blob = json.dumps(data, sort_keys=True)
+    if db.execute('SELECT 1 FROM agent_snapshots WHERE day=?', (day,)).fetchone():
+        db.execute('UPDATE agent_snapshots SET data=?, created_at=? WHERE day=?', (blob, int(time.time()), day))
+    else:
+        db.execute('INSERT INTO agent_snapshots (day, data, created_at) VALUES (?,?,?)', (day, blob, int(time.time())))
+
+
+def snapshots(db, limit=30):
+    return [{'day': r['day'], 'data': json.loads(r['data'])}
+            for r in db.execute('SELECT * FROM agent_snapshots ORDER BY day DESC LIMIT ?', (limit,))]
+
+
+UPLOAD_KINDS = {'morning-scan'}
+UPLOAD_MIMES = {'image/png', 'image/jpeg', 'image/webp'}
+MAX_UPLOAD = 4_000_000
+
+
+def save_upload(db, kind, day, mime, raw):
+    import base64
+    if kind not in UPLOAD_KINDS:
+        raise ValueError('Unknown upload kind')
+    if mime not in UPLOAD_MIMES:
+        raise ValueError('Upload a PNG, JPEG or WebP image')
+    if not raw or len(raw) > MAX_UPLOAD:
+        raise ValueError('Image must be under 4 MB')
+    data = base64.b64encode(raw).decode()
+    db.execute('DELETE FROM agent_uploads WHERE kind=? AND day=?', (kind, day))
+    db.execute('INSERT INTO agent_uploads (kind, day, mime, data, created_at) VALUES (?,?,?,?,?)',
+               (kind, day, mime, data, int(time.time())))
+
+
+def get_upload(db, kind, day):
+    r = db.execute('SELECT mime, data, created_at FROM agent_uploads WHERE kind=? AND day=?', (kind, day)).fetchone()
+    return dict(r) if r else None

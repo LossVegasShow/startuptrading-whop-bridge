@@ -1,0 +1,21 @@
+keyword,intent,tool
+how many contracts should i trade,sizing a futures position,position-size calculator
+futures position size calculator,sizing a futures position,position-size calculator
+how to size es futures trades,sizing ES,position-size calculator
+mes vs es position size,choosing a contract size,position-size calculator
+how much to risk per trade futures,risk per trade,position-size calculator
+atr stop loss futures,placing a stop from volatility,ATR Expansion Bar indicator
+how to use atr for stop loss,placing a stop from volatility,ATR Expansion Bar indicator
+atr position sizing,sizing from ATR,TradingView ATR planner
+trailing drawdown explained,prop-firm survival,prop-firm planner
+how to pass a prop firm evaluation without blowing the drawdown,prop-firm survival,prop-firm planner
+how many contracts for a 50k prop account,prop-firm sizing,prop-firm planner
+daily loss limit prop firm how to size,prop-firm sizing,prop-firm planner
+nq position size calculator,sizing NQ,position-size calculator
+mnq vs nq which should i trade,choosing a contract size,position-size calculator
+e-nano futures explained,small accounts,position-size calculator
+how to read trend strength futures,reading direction and trend,ATR Expansion Bar indicator
+range expansion bar indicator ninjatrader,finding expansion bars,ATR Expansion Bar indicator
+free ninjatrader 8 atr indicator,free NinjaTrader tools,ATR Expansion Bar indicator
+tradingview futures risk calculator,sizing on TradingView,TradingView ATR planner
+how to set stop loss before entry futures,process before the entry,position-size calculator

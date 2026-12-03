@@ -95,6 +95,16 @@ CREATE INDEX IF NOT EXISTS idx_agent_items_status ON agent_items(status);
 CREATE TABLE IF NOT EXISTS agent_lessons (
   id INTEGER PRIMARY KEY, agent_id TEXT NOT NULL, verdict TEXT NOT NULL, lesson TEXT NOT NULL, item_title TEXT,
   created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS agent_posts (
+  item_id INTEGER PRIMARY KEY, url TEXT NOT NULL, channel TEXT, posted_by TEXT, posted_at INTEGER NOT NULL,
+  checked_at INTEGER, public INTEGER);
+CREATE TABLE IF NOT EXISTS agent_settings (
+  key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS agent_snapshots (
+  day TEXT PRIMARY KEY, data TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS agent_uploads (
+  kind TEXT NOT NULL, day TEXT NOT NULL, mime TEXT NOT NULL, data TEXT NOT NULL, created_at INTEGER NOT NULL,
+  PRIMARY KEY(kind, day));
 '''
 
 # Persistent PostgreSQL is required for hosted customer storage. SQLite remains

@@ -417,3 +417,6 @@ th { color: var(--muted); font: 600 11.5px var(--mono); text-transform: uppercas
 .ag-rung p { color: var(--text-2); font-size: 13px; margin: 6px 0 0; line-height: 1.4; }
 .ag-held { margin-top: 28px; }
 @media (max-width: 860px) { .ag-ladder { grid-template-columns: 1fr 1fr; } }
+.ag-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.ag-switch > div { display: flex; flex-direction: column; gap: 4px; }
+.ag-switch.paused { border-color: var(--warn); background: var(--warn-soft); }
