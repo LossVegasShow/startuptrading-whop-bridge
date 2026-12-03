@@ -85,7 +85,7 @@ def items(tc, agent_id=None, status='pending'):
 
 # --- runtime and Trust -----------------------------------------------------------------------
 def test_every_wave1_agent_is_registered_and_on_the_roster():
-    wave1 = {a['id'] for a in agent_control.ROSTER if a['wave'] in (1, 2)}
+    wave1 = {a['id'] for a in agent_control.ROSTER if a['wave'] >= 1}
     assert wave1 <= set(REGISTRY), wave1 - set(REGISTRY)
     assert set(REGISTRY) <= set(agent_control.BY_ID)
 

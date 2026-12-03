@@ -120,7 +120,7 @@ def onboarding(ctx):
 
 @agent('support-desk', needs=('wave2', 'model', 'control_room'), budget=1, schedule='when a ticket arrives')
 def support_desk(ctx):
-    tickets = ctx.api('GET', '/api/agents/tickets')['tickets']
+    tickets = ctx.api('GET', '/api/agents/tickets?source=support')['tickets']
     if not tickets:
         raise Skip('No open tickets')
     money = [t for t in tickets if faq.is_money(t['text'])]

@@ -909,10 +909,11 @@ def admin_agents(request:Request,agent:str=''):
         paused=agent_control.publishing_paused(db)
         scan=agent_control.get_upload(db,'morning-scan',_chicago_day())
         wave2=agent_control.wave2_enabled(db);tickets_open=len(agent_control.open_tickets(db,200))
+        wave3=agent_control.wave3_enabled(db);ads_ok=agent_control.ads_cleared(db)
     for it in ready+pending:it['agent_name']=agent_control.BY_ID.get(it['agent_id'],{}).get('name',it['agent_id'])
     return page(request,'admin_agents.html',depts=depts,totals=totals,pending=pending,feed=recent,lessons=learned,
                 counts=n,roster_size=len(agent_control.ROSTER),levels=agent_control.LEVELS,held=agent_control.HELD,ready=ready,recent_posts=recent_posts,paused=paused,
-                scan_today=bool(scan),wave2=wave2,tickets_open=tickets_open,token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
+                scan_today=bool(scan),wave2=wave2,tickets_open=tickets_open,wave3=wave3,ads_ok=ads_ok,token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
 
 @app.get('/admin/agents/feed.json')
 def admin_agents_feed(request:Request):
@@ -1006,7 +1007,8 @@ def api_agents_status(request:Request):
     require_agents_token(request)
     with connect(cfg) as db:
         return JSONResponse({'publishing_paused':agent_control.publishing_paused(db),'counts':agent_control.counts(db),
-                             'wave2_enabled':agent_control.wave2_enabled(db),'day':_chicago_day()})
+                             'wave2_enabled':agent_control.wave2_enabled(db),'wave3_enabled':agent_control.wave3_enabled(db),
+                             'ads_cleared':agent_control.ads_cleared(db),'day':_chicago_day()})
 
 @app.get('/api/agents/items')
 def api_agents_items(request:Request,status:str='approved',agent_id:str=''):
@@ -1104,20 +1106,36 @@ async def admin_agents_ticket(request:Request):
     require_admin(request,cfg.admin_password,cfg.public_base_url)
     form=await request.form()
     try:
-        with connect(cfg) as db:agent_control.add_ticket(db,str(form.get('text','')),str(form.get('source','') or 'operator'))
+        with connect(cfg) as db:agent_control.add_ticket(db,str(form.get('text','')),str(form.get('source','') or 'support'))
     except ValueError as e:raise HTTPException(400,str(e))
     return RedirectResponse('/admin/agents#support',303)
 
 @app.get('/api/agents/tickets')
 def api_agents_tickets(request:Request):
     require_agents_token(request)
-    with connect(cfg) as db:return JSONResponse({'tickets':agent_control.open_tickets(db)})
+    source=request.query_params.get('source') or None
+    if source and source not in agent_control.TICKET_SOURCES:raise HTTPException(400,'Unknown source')
+    with connect(cfg) as db:return JSONResponse({'tickets':agent_control.open_tickets(db,source=source)})
 
 @app.post('/api/agents/tickets/{ticket_id}/drafted')
 def api_agents_ticket_drafted(request:Request,ticket_id:int):
     require_agents_token(request)
     with connect(cfg) as db:agent_control.close_ticket(db,ticket_id)
     return JSONResponse({'ok':True})
+
+@app.post('/admin/agents/wave3')
+async def admin_agents_wave3(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    key={'wave3':'wave3_enabled','ads':'ads_attorney_cleared'}.get(str(form.get('setting','')))
+    if not key:raise HTTPException(400,'Unknown setting')
+    with connect(cfg) as db:agent_control.set_setting(db,key,'1' if form.get('enabled')=='1' else '0')
+    return RedirectResponse('/admin/agents#wave3',303)
+
+@app.get('/api/agents/affiliates')
+def api_agents_affiliates(request:Request,days:int=30):
+    require_agents_token(request)
+    with connect(cfg) as db:return JSONResponse({'affiliates':agent_control.affiliate_report(db,days=max(1,min(days,92)))})
 
 @app.get('/api/agents/churn-candidates')
 def api_agents_churn(request:Request):

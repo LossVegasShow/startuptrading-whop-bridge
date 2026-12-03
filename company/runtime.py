@@ -29,11 +29,19 @@ from . import brand, facts
 
 RUN_LOG_DIR = Path(__file__).resolve().parent.parent / 'company' / 'runs'
 # Kinds that never leave the building: no Trust check, no risk line needed.
-INTERNAL_KINDS = {'alert', 'brief', 'report', 'ticket', 'index', 'transcript', 'faq-update', 'tool'}
+INTERNAL_KINDS = {'alert', 'brief', 'report', 'ticket', 'index', 'transcript', 'faq-update', 'tool', 'screening',
+                  'payout'}
 # One-to-one messages to a member: phrase rules and facts still apply, the marketing risk line doesn't.
-PRIVATE_KINDS = {'support-answer', 'churn-note', 'onboarding-email', 'dm-flow', 'takedown'}
+PRIVATE_KINDS = {'support-answer', 'churn-note', 'onboarding-email', 'dm-flow', 'takedown', 'mentorship-reply',
+                 'press-answer', 'affiliate-email'}
 DEFAULT_MODEL = 'claude-sonnet-5-5'      # most desks; cheaper for a daily company
 DEEP_MODEL = mk.MODEL                     # strategy-grade work
+
+
+# Switches on the control room that an agent can require.
+GATES = {'wave2': 'wave2_enabled', 'wave3': 'wave3_enabled', 'ads_cleared': 'ads_cleared'}
+GATE_LABELS = {'wave2': 'wave 2 switch (off until the launch gate)', 'wave3': 'wave 3 switch (off until February)',
+               'ads_cleared': 'the attorney review of ads'}
 
 
 class BudgetExceeded(RuntimeError):
@@ -102,15 +110,15 @@ class Ctx:
             return self.client is not None
         if need == 'control_room':
             return self._api is not None or control_room.configured()
-        if need == 'wave2':
+        if need in GATES:
             if not self.has('control_room'):
                 return False
-            if not hasattr(self, '_wave2'):
+            if not hasattr(self, '_status'):
                 try:
-                    self._wave2 = bool(self.api('GET', '/api/agents/status').get('wave2_enabled'))
+                    self._status = self.api('GET', '/api/agents/status')
                 except Exception:
-                    self._wave2 = False
-            return self._wave2
+                    self._status = {}
+            return bool(self._status.get(GATES[need]))
         return bool(self.env.get(need))
 
     def api(self, method, path, payload=None):
@@ -181,7 +189,7 @@ def run_agent(agent_id, ctx, post=True):
     ctx.agent_id, ctx.calls, ctx.budget = agent_id, 0, spec.budget
     missing = [n for n in spec.needs if not ctx.has(n)]
     if missing:
-        why = ['wave 2 switch (off until the launch gate)' if n == 'wave2' else n for n in missing]
+        why = [GATE_LABELS.get(n, n) for n in missing]
         result = Result('Skipped: waiting on ' + ', '.join(why), status='skipped')
     else:
         mk.LESSONS = control_room.fetch_lessons(agent_id=agent_id) if control_room.configured() else ''

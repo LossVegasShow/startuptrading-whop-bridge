@@ -86,10 +86,13 @@
 
 <section class="card ag-section" id="support">
   <div class="panel-head"><h2>Support inbox</h2><span class="pill">{{ tickets_open }} open</span></div>
-  <p class="muted small">Paste a member's question (from email or a DM). The Support Desk drafts an answer from the docs. Email
-    addresses are stripped before any agent sees it, and anything about money is handed back to a person.</p>
+  <p class="muted small">Paste a member's question, a mentorship application or a journalist's request. The right desk drafts
+    a reply. Email addresses are stripped before any agent sees it, and anything about money is handed back to a person.</p>
   <form method="post" action="/admin/agents/tickets" class="ag-decide">
-    <label for="ticket">Question</label>
+    <label for="ticket-source">Goes to</label>
+    <select id="ticket-source" name="source"><option value="support">Support Desk (member question)</option>
+      <option value="mentorship">Mentorship Intake (application)</option><option value="press">Press Desk (journalist request)</option></select>
+    <label for="ticket">Text</label>
     <textarea id="ticket" name="text" rows="3" maxlength="8000" required></textarea>
     <div class="actions"><button class="secondary">Add to the Support Desk</button></div>
   </form>
@@ -102,6 +105,19 @@
       membership launch gate and 10 clean trading days of wave 1. Off means these agents record a skipped run.</span></div>
   <form method="post" action="/admin/agents/wave2"><input type="hidden" name="enabled" value="{{ '0' if wave2 else '1' }}">
     <button class="{{ 'secondary' if wave2 else '' }}">{{ 'Switch wave 2 off' if wave2 else 'Switch wave 2 on' }}</button></form>
+</section>
+
+<section class="card ag-switch{% if not wave3 %} off{% endif %}" id="wave3">
+  <div><b>Wave 3 is {{ 'on' if wave3 else 'off' }}{% if wave3 %} · ads {{ 'cleared' if ads_ok else 'not cleared' }}{% endif %}</b>
+    <span class="muted small">Money and outside voices: ads, affiliates, mentorship, Spanish versions, press. The plan starts
+      wave 3 in February. Paid ads also need the attorney review: mark it cleared only once it's done. Every ad budget still
+      needs a yes, and a person pays affiliates.</span></div>
+  <div class="actions">
+    <form method="post" action="/admin/agents/wave3"><input type="hidden" name="setting" value="wave3"><input type="hidden" name="enabled" value="{{ '0' if wave3 else '1' }}">
+      <button class="{{ 'secondary' if wave3 else '' }}">{{ 'Switch wave 3 off' if wave3 else 'Switch wave 3 on' }}</button></form>
+    <form method="post" action="/admin/agents/wave3"><input type="hidden" name="setting" value="ads"><input type="hidden" name="enabled" value="{{ '0' if ads_ok else '1' }}">
+      <button class="secondary">{{ 'Mark ads not cleared' if ads_ok else 'Attorney review done' }}</button></form>
+  </div>
 </section>
 
 <div class="ag-split">

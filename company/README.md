@@ -58,8 +58,22 @@ Interactions Endpoint URL to `https://activate.startuptrading.com/discord/intera
 put its Public Key in Render as `DISCORD_PUBLIC_KEY`, then run
 `scripts/discord_register_commands.py` on your computer with the app ID and bot token.
 
+## Wave 3 (built, switched off)
+
+Money and outside voices. Every wave 3 agent needs the **Wave 3 switch** (off; the
+plan starts wave 3 in February). Paid ads also need **Attorney review done** on the
+control room, and no ad runs before 1 Feb 2027.
+
+| Agent | Runs | Notes |
+|---|---|---|
+| Ads Operator | Mondays from February | 3 ad sets from posted clips, $30 to $50 a day each, pointing to free tools; every budget needs a yes; cost per trial needs the ad account connected |
+| Affiliate Manager | Mondays | payout report by code at `AFFILIATE_RATE` (default 30%), a person pays; monthly kit with the disclosure line |
+| Mentorship Intake | daily | applications pasted on the control room; screening, questions and a reply with `MENTORSHIP_BOOKING_URL` |
+| Localizer | Sundays | Spanish title, hook and caption for newly posted clips; no dubs until a voice tool and Jack's sign-off |
+| Press Desk | 8:47 am and 1:47 pm CT on weekdays | only on CPI, jobs and FOMC days (`company/econ_calendar.csv`, re-check each December) and after the release time; journalist requests pasted on the control room |
+
 Workflows: `company-daily`, `company-nightly`, `company-morning-scan`,
-`company-comments`, `company-stream-ended` in `.github/workflows/`.
+`company-comments`, `company-stream-ended`, `company-press` in `.github/workflows/`.
 
 ## Setup (GitHub → Settings → Secrets and variables → Actions)
 

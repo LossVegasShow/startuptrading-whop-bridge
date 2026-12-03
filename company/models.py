@@ -188,3 +188,64 @@ class MemberStoriesKit(BaseModel):
     permission_text: str = Field(description='What a member agrees to before a quote is used, with the disclosure.')
     wrapped_card: str = Field(description='Copy for a Trading Wrapped card: process stats only (sessions, stops placed '
                                           'before entry, trades sized from ATR). No P&L.')
+
+
+# ---- Wave 3 ------------------------------------------------------------------------------
+class AdSet(BaseModel):
+    clip_title: str = Field(description='Which organic clip this ad runs.')
+    headline: str = Field(description='Under 40 characters. No results, no urgency.')
+    primary_text: str = Field(description='Under 125 characters. Points to a free tool, never the paid membership.')
+    audience: str = Field(description='Interests and placements, e.g. futures trading, NinjaTrader, prop firms.')
+    daily_budget_usd: int = Field(description='Between 30 and 50.')
+
+
+class AdPlan(BaseModel):
+    ad_sets: List[AdSet]
+    test: str = Field(description='The one thing this week\'s ads test, and how we will know.')
+
+
+class AffiliateKit(BaseModel):
+    intro_email: str = Field(description='Email to affiliates: what to share and the rules (risk line, no results, '
+                                         'disclose the affiliate link).')
+    posts: List[str] = Field(description='Three ready-to-post captions for affiliates, each ending with the disclosure '
+                                         '"I may earn a commission if you join through my link."')
+
+
+class Screening(BaseModel):
+    ticket_id: int
+    summary: str = Field(description='Who they are and what they want from mentorship, in two sentences.')
+    fit: Literal['good', 'maybe', 'not now']
+    why: str
+    questions: List[str] = Field(description='What to ask on the call.')
+    reply: str = Field(description='Reply to the applicant: thanks, next step. Never promise outcomes.')
+
+
+class Screenings(BaseModel):
+    screenings: List[Screening]
+
+
+class LocalizedClip(BaseModel):
+    source_title: str
+    title_es: str
+    hook_es: str
+    caption_es: str = Field(description='Natural Latin American Spanish. Translate only what Jack said; add nothing.')
+
+
+class Localized(BaseModel):
+    clips: List[LocalizedClip]
+
+
+class PressNote(BaseModel):
+    event: str
+    quotes: List[str] = Field(description='Two or three short quotable lines from Jack about managing risk around this '
+                                          'release: sizing, stops, volatility. No predictions, no direction, no trades.')
+    pitch: str = Field(description='A short email offering Jack as a source on trader risk around the release.')
+
+
+class PressAnswer(BaseModel):
+    ticket_id: int
+    answer: str = Field(description='Answer to the journalist\'s question in Jack\'s voice. Facts only from the brand brief.')
+
+
+class PressAnswers(BaseModel):
+    answers: List[PressAnswer]

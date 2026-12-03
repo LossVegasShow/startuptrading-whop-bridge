@@ -10,11 +10,15 @@ from ..runtime import Result, agent, run_agent
 DAILY = ['funnel-watch', 'comment-desk', 'listening-desk', 'stream-producer',
          # wave 2 (each skips while the Wave 2 switch is off)
          'onboarding', 'support-desk', 'churn-watch', 'dm-flow-keeper',
+         # wave 3 (skips while the Wave 3 switch is off)
+         'mentorship-intake',
          'publisher', 'ops-sentinel']
-DAILY_BY_WEEKDAY = {4: ['nurture-writer']}            # Friday: The Process newsletter
+DAILY_BY_WEEKDAY = {0: ['ads-operator', 'affiliate-manager'],   # Monday
+                    4: ['nurture-writer']}                     # Friday: The Process newsletter
 DAILY_FIRST_OF_MONTH = ['member-stories']
 NIGHTLY = ['data-plumber', 'search-desk', 'publisher', 'ops-sentinel']
-WEEKLY_EXTRA = {6: ['fact-keeper', 'brand-guardian', 'discord-concierge', 'reputation-watch', 'tool-builder']}  # Sunday
+WEEKLY_EXTRA = {6: ['fact-keeper', 'brand-guardian', 'discord-concierge', 'reputation-watch', 'tool-builder',
+                    'localizer']}  # Sunday
 
 
 def run_sequence(ctx, ids):

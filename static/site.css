@@ -422,3 +422,5 @@ th { color: var(--muted); font: 600 11.5px var(--mono); text-transform: uppercas
 .ag-switch.paused { border-color: var(--warn); background: var(--warn-soft); }
 .ag-switch.off { border-style: dashed; }
 .ag-decide textarea { width: 100%; background: var(--bg-raise); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px; font: inherit; }
+.ag-decide select { width: 100%; background: var(--bg-raise); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px; font: inherit; margin-bottom: 8px; }
+.ag-switch .actions { display: flex; gap: 8px; flex-wrap: wrap; }

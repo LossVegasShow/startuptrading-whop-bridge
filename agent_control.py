@@ -63,7 +63,7 @@ _ROSTER = [
      'Titles, descriptions, Shorts scripts, X posts and emails, with facts only from the brand brief.'),
     ('video-engine', 'Video Engine', 'studio', 'built', 0, 'Per approved script', 'L1',
      'Chart and formula segments for Jack\'s videos, plus captions, chapters, thumbnails and scheduled private uploads.'),
-    ('localizer', 'Localizer', 'studio', 'planned', 3, 'Weekly, top Shorts', 'L1',
+    ('localizer', 'Localizer', 'studio', 'built', 3, 'Weekly, top Shorts', 'L1',
      'Spanish captions and dubs of things Jack actually said.'),
     # Reach
     ('publisher', 'Publisher', 'reach', 'built', 1, 'An item is approved, or its lane is automatic', 'Follows the lane',
@@ -76,7 +76,7 @@ _ROSTER = [
      'Up to 10 public questions with a reply drafted in Jack\'s voice, and a weekly pain-point index. Jack posts.'),
     ('search-desk', 'Search Desk', 'reach', 'built', 1, 'Nightly', 'L0',
      '3 buy-intent answer pages and one YouTube script, each URL checked logged out.'),
-    ('press-desk', 'Press Desk', 'reach', 'planned', 3, 'CPI, FOMC and jobs days, on request alerts', 'L0',
+    ('press-desk', 'Press Desk', 'reach', 'built', 3, 'CPI, FOMC and jobs days, on request alerts', 'L0',
      'Journalist answers drafted within the hour.'),
     # Capture and Convert
     ('dm-flow-keeper', 'DM Flow Keeper', 'capture', 'built', 2, 'Daily check, monthly refresh', 'L2',
@@ -87,7 +87,7 @@ _ROSTER = [
      'Free Discord FAQ, /size answers, the delayed room recap and the trial prompt after a member\'s 5th message.'),
     ('funnel-watch', 'Funnel Watch', 'capture', 'built', 1, 'Daily at 06:30 CT', 'L3',
      'A test run through /indicators, /join, checkout, trial and license, with an alert on any break.'),
-    ('ads-operator', 'Ads Operator', 'capture', 'planned', 3, 'Weekly, from February', 'L0',
+    ('ads-operator', 'Ads Operator', 'capture', 'built', 3, 'Weekly, from February', 'L0',
      'Ad sets from the top 3 organic clips, a budget proposal and cost per trial. Spend always needs a yes.'),
     # Retain and Expand
     ('onboarding', 'Onboarding Agent', 'retain', 'built', 2, 'A member or trial starts', 'L3',
@@ -98,9 +98,9 @@ _ROSTER = [
      'Members whose tools have not loaded in 7 days, each with a drafted personal note. Logs cancel reasons.'),
     ('member-stories', 'Member Stories', 'retain', 'built', 2, 'Monthly', 'L0',
      'Process-only member quotes with permission and disclosure, review requests, Trading Wrapped cards.'),
-    ('affiliate-manager', 'Affiliate Manager', 'retain', 'planned', 3, 'Weekly', 'L1',
+    ('affiliate-manager', 'Affiliate Manager', 'retain', 'built', 3, 'Weekly', 'L1',
      'The affiliate kit, code tracking and a payout report. Affiliate posts go through the same review.'),
-    ('mentorship-intake', 'Mentorship Intake', 'retain', 'planned', 3, 'An application arrives', 'L1',
+    ('mentorship-intake', 'Mentorship Intake', 'retain', 'built', 3, 'An application arrives', 'L1',
      'Screening summary, calendar slot and reminders. A person closes.'),
     # Trust
     ('compliance', 'Compliance', 'trust', 'built', 0, 'Every outbound item', 'L3 to block',
@@ -381,19 +381,26 @@ def wave2_enabled(db):
     return get_setting(db, 'wave2_enabled', '0') == '1'
 
 
-def add_ticket(db, text, source='operator'):
+def add_ticket(db, text, source='support'):
     text = (text or '').strip()
     if not text:
         raise ValueError('Paste the question first')
     cur = db.execute('INSERT INTO agent_tickets (source, text, status, created_at) VALUES (?,?,?,?)',
-                     (source[:40], text[:8000], 'open', int(time.time())))
+                     (source if source in TICKET_SOURCES else 'support', text[:8000], 'open', int(time.time())))
     return cur.lastrowid
 
 
-def open_tickets(db, limit=25):
+TICKET_SOURCES = ('support', 'mentorship', 'press')
+
+
+def open_tickets(db, limit=25, source=None):
     """Open tickets with email addresses removed: agents never see who asked."""
-    rows = db.execute("SELECT id, source, text, created_at FROM agent_tickets WHERE status='open' ORDER BY id LIMIT ?",
-                      (limit,))
+    if source:
+        rows = db.execute("SELECT id, source, text, created_at FROM agent_tickets WHERE status='open' AND source=? "
+                          "ORDER BY id LIMIT ?", (source, limit))
+    else:
+        rows = db.execute("SELECT id, source, text, created_at FROM agent_tickets WHERE status='open' ORDER BY id LIMIT ?",
+                          (limit,))
     return [dict(r) | {'text': EMAIL_RX.sub('[email removed]', r['text'])} for r in rows]
 
 
@@ -449,3 +456,29 @@ def onboarding_cohort(db, now=None):
                 counts[k] += 1
                 break
     return {'at_step': counts, 'joined_last_7d': joined_week, 'activated_of_those': activated_24h}
+
+
+# --- Wave 3 ----------------------------------------------------------------------------------
+def wave3_enabled(db):
+    return get_setting(db, 'wave3_enabled', '0') == '1'
+
+
+def ads_cleared(db):
+    """Paid ads need the attorney review recorded first (the plan's gate for wave 3 ads)."""
+    return get_setting(db, 'ads_attorney_cleared', '0') == '1'
+
+
+def affiliate_report(db, now=None, days=30):
+    """Per affiliate code: referred members and paid revenue in the window. Codes only, no member data."""
+    now = now or int(time.time())
+    since = time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(now - days * 86400))
+    out = {}
+    for r in db.execute("SELECT affiliate, membership_id FROM customer_attribution WHERE affiliate IS NOT NULL AND affiliate<>''"):
+        a = out.setdefault(r['affiliate'], {'affiliate': r['affiliate'], 'members': 0, 'payments': 0, 'revenue_usd': 0.0})
+        a['members'] += 1
+        p = db.execute("SELECT COUNT(*) AS n, COALESCE(SUM(COALESCE(usd_total,total) - COALESCE(refunded_amount,0)),0) AS usd "
+                       "FROM payments WHERE membership_id=? AND status='paid' AND total>0 AND paid_at>=?",
+                       (r['membership_id'], since)).fetchone()
+        a['payments'] += p['n']
+        a['revenue_usd'] = round(a['revenue_usd'] + float(p['usd'] or 0), 2)
+    return sorted(out.values(), key=lambda a: -a['revenue_usd'])
