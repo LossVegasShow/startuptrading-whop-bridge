@@ -18,7 +18,7 @@
 
 <div class="cards ag-stats">
   <div class="card"><span class="muted">Agents on the roster</span><h1>{{ roster_size }}</h1>
-    <span class="small"><span class="ag-dot live"></span>{{ totals.live }} live · <span class="ag-dot built"></span>{{ totals.built }} built · <span class="ag-dot planned"></span>{{ totals.planned }} planned</span></div>
+    <span class="small">{% if totals.live %}<span class="ag-dot live"></span>{{ totals.live }} live · {% endif %}<span class="ag-dot built"></span>{{ totals.built }} built · <span class="ag-dot planned"></span>{{ totals.planned }} to build</span></div>
   <div class="card"><span class="muted">Waiting for review</span><h1 id="ag-pending">{{ counts.pending }}</h1></div>
   <div class="card"><span class="muted">Approved</span><h1 id="ag-approved">{{ counts.approved }}</h1></div>
   <div class="card"><span class="muted">Lessons learned</span><h1 id="ag-lessons">{{ counts.lessons }}</h1></div>
@@ -70,17 +70,33 @@
   </section>
 </div>
 
-<h2 class="ag-roster-title">The team</h2>
+<h2 class="ag-roster-title">The company</h2>
+<p class="muted">{{ roster_size }} agents in {{ depts|length }} departments, from the Autonomous Growth Agency Plan. Built agents run as soon as
+  their key is connected. The rest are built in three waves: wave 1 makes the swarm daily, wave 2 captures, converts and
+  retains, wave 3 adds money and outside voices.</p>
+
+<section class="card ag-section">
+  <div class="panel-head"><h2>Autonomy ladder</h2><span class="pill">Every lane starts at L0</span></div>
+  <div class="ag-ladder">
+    {% for code, name, what in levels %}
+    <div class="ag-rung"><b>{{ code }}</b><span>{{ name }}</span><p>{{ what }}</p></div>
+    {% endfor %}
+  </div>
+  <p class="muted small">A lane moves up one level after 20 items in a row are approved with no edits. One public miss of the three rules
+    (no profits, no calls, the risk line on everything) drops it back to L0. Pitches, money, legal statements and new claims in
+    Jack's voice never go past L1. The ceiling on each card is the highest a lane can ever reach.</p>
+</section>
+
 {% for d in depts %}
 <section class="ag-dept">
-  <span class="eyebrow">{{ d.label }}</span>
+  <span class="eyebrow">{{ d.label }} · {{ d.stage }}</span>
   <div class="ag-grid">
     {% for a in d.agents %}
     <a class="ag-card {{ a.status }}" href="/admin/agents?agent={{ a.id }}">
       <div class="ag-card-head"><span class="ag-dot {{ a.status }}"></span><b>{{ a.name }}</b>
         <span class="ag-status">{{ a.status }}</span></div>
       <p>{{ a.does }}</p>
-      <div class="ag-meta"><span>{{ a.cadence }}</span><span>{{ 'Auto' if a.autonomy == 'auto' else 'Needs approval' }}</span>
+      <div class="ag-meta"><span>{{ a.cadence }}</span><span>Ceiling {{ a.ceiling }}</span>{% if a.wave %}<span>Wave {{ a.wave }}</span>{% endif %}
         {% if a.pending %}<span class="ag-pend">{{ a.pending }} to review</span>{% endif %}</div>
       <div class="ag-last">{% if a.last_run %}Last run {{ a.last_run|utc }}{% else %}No runs yet{% endif %}</div>
     </a>
@@ -88,5 +104,7 @@
   </div>
 </section>
 {% endfor %}
+<p class="muted small ag-held">Held back until stage 3 (about 5,000 subscribers and 2,000 emails), not counted in the {{ roster_size }}:
+  {% for name, what in held %}<b>{{ name }}</b> ({{ what|lower }}){{ ', ' if not loop.last else '.' }}{% endfor %}</p>
 <script src="/static/agents.js"></script>
 {% endblock %}

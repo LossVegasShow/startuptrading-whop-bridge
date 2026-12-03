@@ -1,105 +1,127 @@
 """Agent control room: the roster, the review queue and what the agents learn.
 
-Every agent's work lands here as a queue item. A person approves or rejects it,
-with a reason. Each decision becomes a lesson that the agent reads before its
-next run, so the team learns what Jack and the operators want before it is ever
-allowed to act on its own.
+The roster is the Autonomous Growth Agency Plan (30 Nov 2026): 36 agents in seven
+departments, each tied to a funnel stage. Every agent's work lands here as a
+queue item. A person approves or rejects it, with a reason. Each decision becomes
+a lesson the agent reads before its next run.
 
 Status of each agent:
-  live     runs on a schedule and sends work to this queue
-  built    the code exists but it's waiting on a key or an account to be connected
-  planned  on the roster, not built yet
-Autonomy:
-  review   every output waits for approval (the default for everything public)
-  auto     acts without approval (only for safe, internal work)
+  live     runs on its trigger and sends work to this queue
+  built    the code exists but is idle until its key or account is connected
+  planned  in the plan, not built yet (wave 1, 2 or 3)
+Ceiling is the highest autonomy level a lane can ever reach (the plan's ladder):
+  L0 a person posts · L1 one-tap approval · L2 posts and is sampled · L3 automatic
+Every lane starts at L0 and moves up one level after 20 approvals in a row with
+no edits; one public miss of the three rules drops it back to L0.
 """
 import json
 import time
 
 DEPARTMENTS = [
-    ('command', 'Command'),
-    ('research', 'Research & strategy'),
-    ('content', 'Content studio'),
-    ('channels', 'Channels'),
-    ('growth', 'Growth & outreach'),
-    ('members', 'Members & community'),
+    ('command', 'Command', 'Runs the day'),
+    ('studio', 'Studio', 'Attention: make it'),
+    ('reach', 'Reach', 'Attention: get it seen'),
+    ('capture', 'Capture and Convert', 'Leads, trials, paid'),
+    ('retain', 'Retain and Expand', 'Activation, churn, annual'),
+    ('trust', 'Trust', 'Two keys before anything goes public'),
+    ('build', 'Build', 'Tools and data'),
 ]
 
-# (id, name, department, status, cadence, autonomy, what it does)
+LEVELS = [
+    ('L0', 'Draft', 'The agent writes it and queues it. A person approves and posts by hand.'),
+    ('L1', 'One tap', 'The agent posts through an official API after a yes.'),
+    ('L2', 'Sampled', 'The agent posts once Trust passes it. A person reviews a weekly sample.'),
+    ('L3', 'Automatic', 'Runs with no review. A person reads the run log.'),
+]
+
+# (id, name, department, status, wave, trigger, ceiling, what it ships)
+# wave 0 = already in the repository.
 _ROSTER = [
     # Command
-    ('chief-of-staff', 'Chief of Staff', 'command', 'planned', 'Daily', 'review',
-     'Reads every agent\'s output and the numbers, routes work between agents, and writes the owner a daily brief with one recommendation.'),
-    ('compliance', 'Compliance', 'command', 'built', 'Every piece', 'review',
-     'Checks every public piece against CFTC, NFA and FTC rules plus fixed phrase rules it can\'t overrule, and adds the risk line.'),
-    ('analyst', 'Analyst', 'command', 'built', 'Weekly', 'auto',
-     'Reads sales, signups, views and churn, compares them with targets and flags what is working and what isn\'t.'),
-    # Research & strategy
-    ('researcher', 'Market Researcher', 'research', 'built', 'Weekly', 'auto',
-     'Searches the web for indicator releases, trade-room offers, NinjaTrader news and what traders are asking, with sources.'),
-    ('strategist', 'Strategist', 'research', 'built', 'Weekly', 'review',
-     'Picks the week\'s theme and writes the briefs, including what Jack should show on stream so one session feeds the week.'),
-    ('competitor-watch', 'Competitor Watch', 'research', 'planned', 'Weekly', 'auto',
-     'Tracks competing trading educators and indicator sellers: offers, prices, launches and complaints.'),
-    ('trend-scout', 'Trend Scout', 'research', 'planned', 'Daily', 'auto',
-     'Finds rising formats, sounds and topics on YouTube, TikTok, Instagram and X that fit Jack.'),
-    # Content studio
-    ('copywriter', 'Copywriter', 'content', 'built', 'Weekly', 'review',
-     'Writes each brief as a YouTube title and description, Shorts script, X posts and an email, in Jack\'s voice.'),
-    ('lessons-writer', 'Lessons Writer', 'content', 'built', 'Weekly', 'review',
-     'Turns Jack\'s method into weekly YouTube lesson scripts.'),
-    ('video-producer', 'Video Producer', 'content', 'built', 'Per episode', 'review',
-     'Builds the narrated explainer videos (charts, captions, voice) and prepares them for upload.'),
-    ('clip-scout', 'Clip Scout', 'content', 'built', 'Weekly', 'review',
-     'Reads stream transcripts and picks the best 30 to 60 second moments, with hooks and captions in English and Spanish.'),
-    ('stream-cutter', 'Stream Cutter', 'content', 'planned', 'After each stream', 'review',
-     'Cuts clips from the stream recording itself, starting at trigger phrases like "today\'s lesson".'),
-    ('thumbnail-designer', 'Thumbnail Designer', 'content', 'planned', 'Per video', 'review',
-     'Makes on-brand thumbnails and cover images in the black and orange style.'),
-    ('newsletter-editor', 'Newsletter Editor', 'content', 'planned', 'Weekly', 'review',
-     'Writes the weekly subscriber email: a market note, one lesson, one clip and the membership link.'),
-    # Channels (one per platform)
-    ('youtube', 'YouTube Manager', 'channels', 'built', 'Daily', 'review',
-     'Schedules long videos and Shorts with titles, chapters, captions, thumbnails and the AI disclosure.'),
-    ('tiktok', 'TikTok Manager', 'channels', 'planned', 'Daily', 'review',
-     'Posts approved clips to TikTok with captions and hashtags, and reports what performs.'),
-    ('instagram', 'Instagram Manager', 'channels', 'planned', 'Daily', 'review',
-     'Posts Reels, carousels and stories from approved clips and lessons.'),
-    ('x', 'X Manager', 'channels', 'planned', 'Daily', 'review',
-     'Posts approved threads and clips to Jack\'s X account and drafts replies to mentions.'),
-    ('facebook', 'Facebook Manager', 'channels', 'planned', 'Weekly', 'review',
-     'Posts approved clips and lessons to the Facebook page and groups.'),
-    ('tradingview', 'TradingView Publisher', 'channels', 'planned', 'Weekly', 'review',
-     'Drafts TradingView ideas and educational posts that link back to the free tools.'),
-    ('reddit', 'Reddit Drafts', 'channels', 'planned', 'Weekly', 'review',
-     'Drafts helpful answers for trading subreddits. A person posts them by hand: no Reddit API use.'),
-    ('seo-writer', 'SEO Writer', 'channels', 'planned', 'Weekly', 'review',
-     'Writes search pages and guides around the free calculator, ATR and position sizing.'),
-    ('email', 'Email Sequences', 'channels', 'live', 'Always on', 'auto',
-     'Sends the free indicator delivery email, the 5-email nurture and the subscriber welcome through GoHighLevel.'),
-    # Growth & outreach
-    ('outreach', 'Outreach', 'growth', 'built', 'Weekly', 'review',
-     'Finds podcasts, prop firms, Discords, newsletters and channels that fit Jack and drafts a pitch and follow-up for each.'),
-    ('listening', 'Listening Desk', 'growth', 'planned', 'Daily', 'review',
-     'Finds traders asking for help in public and drafts a useful reply for Jack. Never automated DMs.'),
-    ('collab-booker', 'Collab Booker', 'growth', 'planned', 'Weekly', 'review',
-     'Follows up on pitches, books guest spots and prepares Jack\'s guest kit for each one.'),
-    ('affiliate-manager', 'Affiliate Manager', 'growth', 'planned', 'Weekly', 'review',
-     'Recruits and supports affiliates and tracks their referrals.'),
-    ('ads-buyer', 'Ads Buyer', 'growth', 'planned', 'Paused', 'review',
-     'Will run and tune paid ads. Off until there is revenue to spend.'),
-    # Members & community
-    ('licensing', 'Licensing', 'members', 'live', 'Always on', 'auto',
-     'Checks Whop memberships and licenses the indicators to each member\'s NinjaTrader account.'),
-    ('retention', 'Retention', 'members', 'live', 'Always on', 'auto',
-     'Sends activation reminders, membership-ended and win-back emails.'),
-    ('support', 'Support Triage', 'members', 'planned', 'Hourly', 'review',
-     'Reads Whop and email support messages, answers the common ones and escalates the rest.'),
-    ('discord-manager', 'Discord Manager', 'members', 'planned', 'Daily', 'review',
-     'Welcomes new members, answers FAQs, posts session recaps and keeps the right roles on the right people.'),
+    ('chief-of-staff', 'Chief of Staff', 'command', 'planned', 1, '06:00 CT daily, then on every event', 'L3',
+     'Starts each desk in order, routes held items into this one queue, writes the run log and a morning brief.'),
+    ('strategist', 'Strategist', 'command', 'built', 0, 'Sunday 5:17 pm ET, short daily replan', 'L3 internal',
+     'The weekly theme, 5 briefs and Jack\'s "record this" list.'),
+    ('researcher', 'Researcher', 'command', 'built', 0, 'Weekly, plus a daily question sweep', 'L3 internal',
+     'Sourced findings on rival tools, room offers and trader questions. Feeds the keyword table.'),
+    ('analyst', 'Analyst', 'command', 'built', 0, 'Daily pull, Monday report', 'L3 internal',
+     'Scoreboard by stage, flags the weakest stage and opens a fix ticket. 48-hour review of every upload and the Friday decision.'),
+    ('ops-sentinel', 'Ops Sentinel', 'command', 'planned', 1, 'Every run', 'L3',
+     'Watches workflow runs, the Render app and model spend. Retries, pauses or alerts the operator.'),
+    # Studio
+    ('stream-producer', 'Stream Producer', 'studio', 'planned', 1, '24 hours before each stream, again after', 'L2',
+     'Schedules the stream with a lesson title, thumbnail and description. Chapters and retitles the replay.'),
+    ('morning-scan', 'Morning Scan Poster', 'studio', 'planned', 1, 'Jack\'s screenshot lands at 7:30 CT', 'L2',
+     'Turns the Market Selector screenshot into the Morning Scan post for 7:45 CT.'),
+    ('transcript-runner', 'Transcript Runner', 'studio', 'planned', 1, 'Stream ends', 'L3',
+     'Puts the transcript and recording in the clip folder with no hand-off.'),
+    ('clip-desk', 'Clip Desk', 'studio', 'built', 0, 'Transcript arrives', 'L2',
+     '4 to 6 moments with timestamps, hooks and captions in English and Spanish. Next: cut and reframe the files itself.'),
+    ('lesson-desk', 'Lesson Desk', 'studio', 'built', 0, 'Sunday 5:47 pm ET', 'L1',
+     '2 Lesson packages a week: brief, beat sheet and publish sheet. Jack fills the facts.'),
+    ('copywriter', 'Copywriter', 'studio', 'built', 0, 'Per brief', 'L2',
+     'Titles, descriptions, Shorts scripts, X posts and emails, with facts only from the brand brief.'),
+    ('video-engine', 'Video Engine', 'studio', 'built', 0, 'Per approved script', 'L1',
+     'Chart and formula segments for Jack\'s videos, plus captions, chapters, thumbnails and scheduled private uploads.'),
+    ('localizer', 'Localizer', 'studio', 'planned', 3, 'Weekly, top Shorts', 'L1',
+     'Spanish captions and dubs of things Jack actually said.'),
+    # Reach
+    ('publisher', 'Publisher', 'reach', 'planned', 1, 'An item is approved, or its lane is automatic', 'Follows the lane',
+     'Posts through official APIs to YouTube, X, Instagram, TikTok and GoHighLevel email. Logs the live URL and checks it is public.'),
+    ('outreach', 'Outreach Desk', 'reach', 'built', 0, 'Weekly, 10 pitches', 'L1',
+     'The main growth engine: collaboration targets by tier, a personal pitch each, a vanity link per appearance, follow-ups.'),
+    ('comment-desk', 'Comment Desk', 'reach', 'planned', 1, 'Each upload, then hourly', 'L1',
+     'Drafts replies to YouTube comments in the first hour, three community posts a week, top chat questions for the next Lesson.'),
+    ('listening-desk', 'Listening Desk', 'reach', 'planned', 1, 'Daily', 'L0',
+     'Up to 10 public questions with a reply drafted in Jack\'s voice, and a weekly pain-point index. Jack posts.'),
+    ('search-desk', 'Search Desk', 'reach', 'planned', 1, 'Nightly', 'L0',
+     '3 buy-intent answer pages and one YouTube script, each URL checked logged out.'),
+    ('press-desk', 'Press Desk', 'reach', 'planned', 3, 'CPI, FOMC and jobs days, on request alerts', 'L0',
+     'Journalist answers drafted within the hour.'),
+    # Capture and Convert
+    ('dm-flow-keeper', 'DM Flow Keeper', 'capture', 'planned', 2, 'Daily check, monthly refresh', 'L2',
+     'ManyChat keyword flows (SIZE, PROP, ATR, SCAN, CHALLENGE, UNLOCK) and conversion by keyword.'),
+    ('nurture-writer', 'Nurture Writer', 'capture', 'planned', 2, 'Weekly', 'L2',
+     'The nurture sequence, the Friday "The Process" newsletter and challenge emails. Offers stay at L1.'),
+    ('discord-concierge', 'Discord Concierge', 'capture', 'planned', 2, 'Always on', 'L3 FAQ',
+     'Free Discord FAQ, /size answers, the delayed room recap and the trial prompt after a member\'s 5th message.'),
+    ('funnel-watch', 'Funnel Watch', 'capture', 'planned', 1, 'Daily at 06:30 CT', 'L3',
+     'A test run through /indicators, /join, checkout, trial and license, with an alert on any break.'),
+    ('ads-operator', 'Ads Operator', 'capture', 'planned', 3, 'Weekly, from February', 'L0',
+     'Ad sets from the top 3 organic clips, a budget proposal and cost per trial. Spend always needs a yes.'),
+    # Retain and Expand
+    ('onboarding', 'Onboarding Agent', 'retain', 'planned', 2, 'A member or trial starts', 'L3',
+     'The 5 steps: minute 0 welcome, hour 2 video, hour 24 nudge, day 3 invite, day 6 trial note.'),
+    ('support-desk', 'Support Desk', 'retain', 'planned', 2, 'A ticket or DM arrives', 'L2',
+     'First answer on licensing and install, from the docs. Anything about money goes to a person.'),
+    ('churn-watch', 'Churn Watch', 'retain', 'planned', 2, 'Daily', 'L1',
+     'Members whose tools have not loaded in 7 days, each with a drafted personal note. Logs cancel reasons.'),
+    ('member-stories', 'Member Stories', 'retain', 'planned', 2, 'Monthly', 'L0',
+     'Process-only member quotes with permission and disclosure, review requests, Trading Wrapped cards.'),
+    ('affiliate-manager', 'Affiliate Manager', 'retain', 'planned', 3, 'Weekly', 'L1',
+     'The affiliate kit, code tracking and a payout report. Affiliate posts go through the same review.'),
+    ('mentorship-intake', 'Mentorship Intake', 'retain', 'planned', 3, 'An application arrives', 'L1',
+     'Screening summary, calendar slot and reminders. A person closes.'),
+    # Trust
+    ('compliance', 'Compliance', 'trust', 'built', 0, 'Every outbound item', 'L3 to block',
+     'Pass, rewrite or hold against the fixed phrase rules and an AI review. Risk line and call-to-action rules kept.'),
+    ('fact-keeper', 'Fact Keeper', 'trust', 'planned', 1, 'Every outbound item, weekly bio audit', 'L3 to block',
+     'One verified bio everywhere, every claim checked against the brand brief, dated prop-firm rule checks.'),
+    ('brand-guardian', 'Brand Guardian', 'trust', 'planned', 2, 'Every visual', 'L3 to block',
+     'Template and palette check, Risk Card on trade clips, no dollar figures in thumbnails, the five production gates.'),
+    ('reputation-watch', 'Reputation Watch', 'trust', 'planned', 2, 'Weekly', 'L0',
+     'Page-one results for Jack\'s name, reseller and complaint pages, takedown drafts. A person files.'),
+    # Build
+    ('tool-builder', 'Tool Builder', 'build', 'planned', 2, 'Per ticket', 'L1',
+     'Free tools as pull requests with tests: calculator pages, Drawdown Death Clock, Wrapped generator, /size bot.'),
+    ('data-plumber', 'Data Plumber', 'build', 'planned', 1, 'Nightly', 'L3',
+     'Whop, GoHighLevel, ManyChat, YouTube Studio and licensing totals into the Analyst\'s folder. Never member names.'),
 ]
 
-ROSTER = [dict(zip(('id', 'name', 'dept', 'status', 'cadence', 'autonomy', 'does'), a)) for a in _ROSTER]
+# Held back until stage 3 (5,000+ subscribers, 2,000+ emails). Not counted in the 36.
+HELD = [('Sponsor Desk', 'Sponsors with a rate card'), ('Cohort Coordinator', 'A live cohort course')]
+
+ROSTER = [dict(zip(('id', 'name', 'dept', 'status', 'wave', 'cadence', 'ceiling', 'does'), a)) for a in _ROSTER]
 BY_ID = {a['id']: a for a in ROSTER}
 STATUSES = ('pending', 'approved', 'rejected')
 MAX_BODY = 60_000
@@ -197,10 +219,10 @@ def roster_view(db):
     for r in db.execute("SELECT agent_id, COUNT(*) AS n FROM agent_items WHERE status='pending' GROUP BY agent_id"):
         pending[r['agent_id']] = r['n']
     depts = []
-    for key, label in DEPARTMENTS:
+    for key, label, stage in DEPARTMENTS:
         members = [a | {'last_run': last.get(a['id']), 'pending': pending.get(a['id'], 0)}
                    for a in ROSTER if a['dept'] == key]
-        depts.append({'key': key, 'label': label, 'agents': members})
+        depts.append({'key': key, 'label': label, 'stage': stage, 'agents': members})
     totals = {s: sum(a['status'] == s for a in ROSTER) for s in ('live', 'built', 'planned')}
     return depts, totals
 

@@ -32,14 +32,18 @@ def bearer(t=TOK):
 
 def test_roster_is_complete_and_consistent():
     ids = [a['id'] for a in agent_control.ROSTER]
-    assert len(ids) == len(set(ids)) >= 30
-    depts = {k for k, _ in agent_control.DEPARTMENTS}
+    # The plan: 36 agents in 7 departments, 9 already built, 27 new across three waves.
+    assert len(ids) == len(set(ids)) == 36
+    depts = {k for k, _, _ in agent_control.DEPARTMENTS}
+    assert len(depts) == 7
     for a in agent_control.ROSTER:
-        assert a['dept'] in depts and a['status'] in ('live', 'built', 'planned')
-        assert a['autonomy'] in ('review', 'auto') and a['does']
-    # Every social channel has its own agent.
-    for ch in ('youtube', 'tiktok', 'instagram', 'x', 'facebook', 'reddit'):
-        assert ch in agent_control.BY_ID
+        assert a['dept'] in depts and a['status'] in ('live', 'built', 'planned') and a['does']
+        assert (a['wave'] == 0) == (a['status'] != 'planned')
+    assert sum(a['status'] == 'built' for a in agent_control.ROSTER) == 9
+    assert [sum(a['wave'] == w for a in agent_control.ROSTER) for w in (1, 2, 3)] == [12, 10, 5]
+    # Every agent the marketing run reports as must exist.
+    for aid in ('researcher', 'strategist', 'copywriter', 'compliance', 'analyst', 'outreach', 'clip-desk'):
+        assert aid in agent_control.BY_ID
 
 
 def test_roster_copy_has_no_dashes():
@@ -71,7 +75,8 @@ def test_full_review_loop(client):
 
     page = client.get('/admin/agents', auth=('admin', PW))
     assert page.status_code == 200
-    assert 'Pack A' in page.text and 'Agent control room' in page.text and 'Copywriter' in page.text
+    assert 'Pack A' in page.text and 'Agent control room' in page.text and 'Chief of Staff' in page.text
+    assert 'Sampled' in page.text and 'Sponsor Desk' in page.text
 
     with web.connect(web.cfg) as db:
         a, b = [i['id'] for i in agent_control.queue(db)][::-1]

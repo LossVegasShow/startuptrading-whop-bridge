@@ -95,7 +95,7 @@ def report_weekly(result, opener=urllib.request.urlopen):
             {'kind': 'pitch', 'title': str(o.get('name') or o.get('prospect', {}).get('name') or 'Outreach pitch'),
              'body': o} for o in result['outreach'] if o.get('status') != 'failed'], opener=opener)
     if result.get('clips'):
-        ok += post_run('clip-scout', f"{len(result['clips'])} clip picks", [
+        ok += post_run('clip-desk', f"{len(result['clips'])} clip picks", [
             {'kind': 'clip', 'title': str(c.get('title') or c.get('name') or 'Clip'), 'body': c}
             for c in result['clips'] if c.get('status') != 'failed'], opener=opener)
     return ok

@@ -907,7 +907,7 @@ def admin_agents(request:Request,agent:str=''):
         n=agent_control.counts(db)
     for it in pending:it['agent_name']=agent_control.BY_ID.get(it['agent_id'],{}).get('name',it['agent_id'])
     return page(request,'admin_agents.html',depts=depts,totals=totals,pending=pending,feed=recent,lessons=learned,
-                counts=n,roster_size=len(agent_control.ROSTER),token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
+                counts=n,roster_size=len(agent_control.ROSTER),levels=agent_control.LEVELS,held=agent_control.HELD,token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
 
 @app.get('/admin/agents/feed.json')
 def admin_agents_feed(request:Request):

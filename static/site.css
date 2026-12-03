@@ -410,3 +410,10 @@ th { color: var(--muted); font: 600 11.5px var(--mono); text-transform: uppercas
 .ag-meta .ag-pend { color: var(--accent); border-color: var(--accent); }
 .ag-last { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
 @media (max-width: 860px) { .ag-split { grid-template-columns: 1fr; } }
+.ag-ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 6px 0 12px; }
+.ag-rung { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg-raise); }
+.ag-rung b { font-family: var(--mono); color: var(--accent); margin-right: 8px; }
+.ag-rung span { font-weight: 600; }
+.ag-rung p { color: var(--text-2); font-size: 13px; margin: 6px 0 0; line-height: 1.4; }
+.ag-held { margin-top: 28px; }
+@media (max-width: 860px) { .ag-ladder { grid-template-columns: 1fr 1fr; } }
