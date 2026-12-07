@@ -31,6 +31,21 @@
   <div class="card"><span class="muted">Lessons learned</span><h1 id="ag-lessons">{{ counts.lessons }}</h1></div>
 </div>
 
+<section class="card ag-section" id="clock">
+  <div class="panel-head"><h2>Schedule</h2><span class="pill">{{ 'Clock running' if clock.configured else 'Clock off' }}</span></div>
+  {% if not clock.configured %}
+  <p class="notice"><b>The clock is off.</b> Add GITHUB_DISPATCH_TOKEN in Render (a fine-grained GitHub token for this repository with
+    Actions read and write). Until then no agent job starts on its own.</p>
+  {% endif %}
+  <p class="muted small">The app starts each job on Chicago time (daylight saving included). A job missed by more than 45 minutes is
+    skipped, not run late. Every start shows in the live feed.</p>
+  <div class="scroll"><table><tr><th>Job</th><th>When</th><th>Next</th><th>Last</th></tr>
+    {% for r in clock.rows %}<tr><td><b>{{ r.job }}</b><br><span class="muted small">{{ r.what }}</span></td><td>{{ r.when }}</td>
+      <td>{{ r.next.strftime('%a %d %b %H:%M CT') if r.next else '' }}</td>
+      <td>{% if r.last %}{{ r.last.at[5:16].replace('T',' ') }} CT · {{ r.last.outcome }}{% else %}<span class="muted">Not yet</span>{% endif %}</td></tr>{% endfor %}
+  </table></div>
+</section>
+
 <section class="card ag-section" id="queue">
   <div class="panel-head"><h2>Review queue</h2><span class="pill">{{ pending|length }} pending</span></div>
   {% if pending %}

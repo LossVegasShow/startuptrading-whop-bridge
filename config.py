@@ -97,6 +97,9 @@ class Config:
     # Shared secret the agent runners (GitHub Actions) use to post work to the control room.
     agents_token: str = os.getenv('AGENTS_TOKEN','')
     discord_public_key: str = os.getenv('DISCORD_PUBLIC_KEY','')
+    # The agent company's clock (scheduler.py): starts the GitHub workflows on time.
+    github_dispatch_token: str = os.getenv('GITHUB_DISPATCH_TOKEN','')
+    github_repo: str = os.getenv('GITHUB_REPO','LossVegasShow/startuptrading-whop-bridge')
     # Where replies to app emails land. Defaults to SUPPORT_EMAIL.
     reply_to: str = os.getenv('REPLY_TO','')
     # Discord or Slack incoming-webhook URL for "needs attention" alerts.

@@ -1,13 +1,11 @@
 name: company-comments
 
 # Comment Desk: replies to new YouTube comments, hourly through the trading day.
-# Part of the agent company (company/README.md). Every desk drafts into the control room
+# Started on time by the app's clock (scheduler.py) through workflow_dispatch; GitHub's own
+# cron ran hours late, so there is no schedule here. Part of the agent company (company/README.md). Every desk drafts into the control room
 # at /admin/agents; nothing is posted without a person's approval. Desks whose keys are
-# missing record a "skipped" run instead of failing. Times are UTC: 6:00 CT is 12:00 UTC in
-# winter (CST) and 11:00 UTC in summer (CDT); these are set for winter.
+# missing record a "skipped" run instead of failing.
 on:
-  schedule:
-    - cron: '41 13-23 * * 1-5'
   workflow_dispatch:
 
 permissions:

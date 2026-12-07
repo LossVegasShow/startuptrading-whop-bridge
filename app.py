@@ -181,12 +181,23 @@ async def event_worker():
             await alerts.notify(cfg,lambda:connect(cfg),issues)
         except Exception: pass
 
+async def agent_clock():
+    """Starts the agent company's GitHub workflows on time (see scheduler.py). Checks every minute."""
+    import scheduler
+    while True:
+        await asyncio.sleep(60)
+        if not cfg.github_dispatch_token:continue
+        try:await asyncio.to_thread(scheduler.tick,lambda:connect(cfg),cfg.github_repo,cfg.github_dispatch_token)
+        except Exception:pass
+
 @asynccontextmanager
 async def lifespan(app):
     with connect(cfg):pass
     task=asyncio.create_task(event_worker()) if cfg.run_reconciler else None
+    clock=asyncio.create_task(agent_clock())
     yield
     if task:task.cancel()
+    clock.cancel()
 
 app=FastAPI(title='StartUpTrading Licensing Bridge',docs_url=None,redoc_url=None,lifespan=lifespan)
 app.mount('/static',StaticFiles(directory=str(ROOT/'static')),name='static')
@@ -910,10 +921,12 @@ def admin_agents(request:Request,agent:str=''):
         scan=agent_control.get_upload(db,'morning-scan',_chicago_day())
         wave2=agent_control.wave2_enabled(db);tickets_open=len(agent_control.open_tickets(db,200))
         wave3=agent_control.wave3_enabled(db);ads_ok=agent_control.ads_cleared(db)
+        import scheduler
+        clock=scheduler.status(db,configured=bool(cfg.github_dispatch_token))
     for it in ready+pending:it['agent_name']=agent_control.BY_ID.get(it['agent_id'],{}).get('name',it['agent_id'])
     return page(request,'admin_agents.html',depts=depts,totals=totals,pending=pending,feed=recent,lessons=learned,
                 counts=n,roster_size=len(agent_control.ROSTER),levels=agent_control.LEVELS,held=agent_control.HELD,ready=ready,recent_posts=recent_posts,paused=paused,
-                scan_today=bool(scan),wave2=wave2,tickets_open=tickets_open,wave3=wave3,ads_ok=ads_ok,token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
+                scan_today=bool(scan),wave2=wave2,tickets_open=tickets_open,wave3=wave3,ads_ok=ads_ok,clock=clock,token_set=bool(cfg.agents_token),by_id=agent_control.BY_ID)
 
 @app.get('/admin/agents/feed.json')
 def admin_agents_feed(request:Request):
@@ -1092,6 +1105,15 @@ async def api_agents_upload_post(request:Request,kind:str):
         with connect(cfg) as db:agent_control.save_upload(db,kind,_chicago_day(),request.headers.get('content-type','').split(';')[0].lower(),raw)
     except ValueError as e:raise HTTPException(400,str(e))
     return JSONResponse({'ok':True})
+
+@app.post('/api/agents/tick')
+async def api_agents_tick(request:Request):
+    """Run the clock now (for an outside keep-alive pinger that can send a token)."""
+    require_agents_token(request)
+    if not cfg.github_dispatch_token:raise HTTPException(503,'Set GITHUB_DISPATCH_TOKEN first')
+    import scheduler
+    done=await asyncio.to_thread(scheduler.tick,lambda:connect(cfg),cfg.github_repo,cfg.github_dispatch_token)
+    return JSONResponse({'started':[{'job':j,'slot':a.isoformat(),'outcome':o} for j,a,o in done]})
 
 # --- Agent control room: wave 2 ------------------------------------------------------------------
 @app.post('/admin/agents/wave2')

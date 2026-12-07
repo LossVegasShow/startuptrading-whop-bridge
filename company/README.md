@@ -75,6 +75,21 @@ control room, and no ad runs before 1 Feb 2027.
 Workflows: `company-daily`, `company-nightly`, `company-morning-scan`,
 `company-comments`, `company-stream-ended`, `company-press` in `.github/workflows/`.
 
+## The clock
+
+GitHub's own cron ran these jobs hours late or skipped them, so the workflows have no
+schedule. The activation app starts them on Chicago time through GitHub's
+workflow_dispatch API (`scheduler.py`): daylight saving included, each slot claimed once
+in the database, and a slot missed by more than 45 minutes is skipped, never run late.
+The control room's Schedule card shows the next and last start of every job, and every
+start appears in the live feed.
+
+It needs, in Render:
+- `GITHUB_DISPATCH_TOKEN`: a fine-grained GitHub token for this repository only, with
+  Actions: read and write.
+- The app awake at slot time. On the free plan, point a free uptime monitor at
+  `https://activate.startuptrading.com/health` every 5 minutes, or move to the paid plan.
+
 ## Setup (GitHub → Settings → Secrets and variables → Actions)
 
 Secrets:
