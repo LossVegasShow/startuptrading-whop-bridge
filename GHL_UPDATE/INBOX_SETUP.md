@@ -12,7 +12,15 @@ To Gmail they'll look like an email Jack typed himself.
 - **GoHighLevel.**
 - **The `emails` folder** from this zip.
 
-Do the parts in order.
+> **Start with Part 6.** GoHighLevel already sends from a verified domain
+> (`mail.startuptrading.com`, under **Settings → Email Services**), and with it, replies
+> come back into GHL Conversations, which the auto-reply workflows in Part 6 need.
+> Do Part 6 now, and switch off **Track opens / Track clicks** under **View
+> Configuration** on that screen if those switches are there. Parts 1–5 (Google
+> Workspace) are a later upgrade, only if emails still land in Promotions after a week.
+> Moving to Google sends replies to the Google inbox instead of GHL, so the
+> auto-reply workflows would need extra setup.
+
 
 ---
 
