@@ -105,7 +105,7 @@ def nav(embed):
 def test_sales_nav_has_every_item_and_anchors_exist():
     embed = page('sales')
     labels = [label for _, label in nav(embed)]
-    assert labels == ['Technology', 'Free Tools', 'Education', 'Community', 'About Jack', 'Become a Member']
+    assert labels == ['Technology', 'Free Tools', 'Live Squawk', 'About Jack', 'Become a Member']
     for href, _ in nav(embed):
         if href.startswith('#'):
             assert f'id="{href[1:]}"' in embed, href
@@ -129,7 +129,8 @@ def test_free_pages_link_to_the_offer_once_open():
 
 
 def test_education_uses_learn_page_when_it_exists():
-    assert dict((l, h) for h, l in nav(page('sales')))['Education'] == '#room'
+    # No classes on the sales page: without a learn page there is no Education link.
+    assert 'Education' not in [l for _, l in nav(page('sales'))]
     learn = 'https://startuptrading.com/learn'
     assert dict((l, h) for h, l in nav(page('sales', learn_url=learn)))['Education'] == learn
     assert dict((l, h) for h, l in nav(page('free_tools', learn_url=learn)))['Education'] == learn

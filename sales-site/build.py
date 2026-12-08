@@ -56,7 +56,7 @@ PAGES = {
     'sales': ('page.html', 'index.html', 'ghl-embed.html',
               "Jack Gleason's NinjaTrader Futures Tools | StartUpTrading",
               "ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. "
-              "Every new tool, Jack's trade room and masterclasses. ${price_monthly}/mo."),
+              "Every new tool, plus Jack's live squawk while he trades. ${price_monthly}/mo."),
     'welcome': ('welcome.html', 'welcome.html', 'welcome-embed.html',
                 "You're in: activate your tools | StartUpTrading",
                 'Your StartUpTrading membership: next steps to activate your indicators.'),
@@ -80,8 +80,8 @@ PAGES = {
                    'Get the free ATR Expansion Bar indicator and risk calculator Jack Gleason runs on his own '
                    'NinjaTrader 8 charts to size every trade.'),
     'start': ('start.html', 'start.html', 'start-embed.html',
-              'Jack Gleason: futures tools, trade room and free calculators',
-              "Jack Gleason's NinjaTrader tools, trade room and free futures risk calculators in one place."),
+              'Jack Gleason: futures tools, live squawk and free calculators',
+              "Jack Gleason's NinjaTrader tools, live trading squawk and free futures risk calculators in one place."),
 }
 
 
@@ -314,7 +314,7 @@ def structured_data(name, cfg, body):
                'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Windows (NinjaTrader 8)',
                'description': 'Proprietary NinjaTrader 8 tools (ATR Order Automation and Trend Scanner & Market '
                               'Selector) licensed automatically to the member\'s NinjaTrader account, every new tool as '
-                              'it is released, a members-only trade room and masterclasses.',
+                              'it is released, and a live squawk: real-time audio from Jack while he trades.',
                'url': site + '/', 'publisher': {'@id': site + '/#org'}, 'offers': offers}
         faq = [{'@type': 'Question', 'name': _text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _text(a)}}
                for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', body, re.S)]
@@ -371,7 +371,7 @@ def main():
 
 
 NAV_HOME_ANCHORS = (('Technology', '#indicators'), ('Free Tools', None), ('Education', None),
-                    ('Community', '#room'), ('About Jack', '#jack'))
+                    ('Live Squawk', '#squawk'), ('About Jack', '#jack'))
 
 
 def membership_open(cfg):
@@ -382,8 +382,8 @@ def nav_html(cfg, name):
     """Main navigation. On the sales page, section links are on-page anchors. On
     other pages they point at the sales page, but only once the membership is
     open (membership_open); until then free pages link only to free resources.
-    Education goes to /learn when learn_url is set, otherwise to the sales page's
-    education section, so there are never links to pages that don't exist."""
+    Education appears only when learn_url is set (there are no classes on the
+    sales page), so there are never links to pages that don't exist."""
     e = lambda v: html.escape(v, quote=True)
     on_sales = name == 'sales'
     sales = '' if on_sales else cfg['sales_page_url']
@@ -395,8 +395,6 @@ def nav_html(cfg, name):
         elif label == 'Education':
             if cfg.get('learn_url'):
                 links.append((label, cfg['learn_url'], ''))
-            elif show_sales:
-                links.append((label, sales + '#room', ''))
         elif show_sales:
             links.append((label, sales + anchor, ''))
     items = ''.join(f'<a href="{e(href)}"{attr}>{label}</a>' for label, href, attr in links)
@@ -536,7 +534,7 @@ def community_note_html(cfg, name):
             '<p class="sut-eyebrow muted">Free community</p>'
             '<h3>Talk risk with other futures traders.</h3>'
             '<p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. '
-            'Members get the live trade room and members-only channels on top. Free, through Whop.</p>'
+            'Members get the live squawk and members-only channels on top. Free, through Whop.</p>'
             f'<a class="sut-btn sut-btn-ghost" href="{e(url)}" target="_blank" rel="noopener" data-community-cta="{e(name)}">'
             'Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a></div></aside>')
 
@@ -548,7 +546,7 @@ def membership_note_html(cfg):
     head = ('<p class="sut-eyebrow muted">Trade on NinjaTrader?</p>'
             '<h3>The membership does this for you.</h3>'
             '<p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, '
-            'alongside the Trend Scanner &amp; Market Selector, Jack\'s trade room and masterclasses. Every new tool is included.</p>')
+            'alongside the Trend Scanner &amp; Market Selector and Jack\'s live squawk while he trades. Every new tool is included.</p>')
     if membership_open(cfg):
         link = (f'<a class="sut-btn sut-btn-ghost" href="{e(cfg["sales_page_url"])}" data-member-cta="free_page">'
                 f'See the membership <span class="sut-arrow" aria-hidden="true">→</span></a>')

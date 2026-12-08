@@ -2,7 +2,7 @@
   {"id": "price", "q": "How much is the membership?", "keywords": ["price", "cost", "how much", "monthly", "annual", "yearly"],
    "a": "The membership is $99 a month, or $990 a year (about $82.50 a month). Cancel anytime; access continues to the end of the paid period. Join at https://startuptrading.com/join"},
   {"id": "included", "q": "What is included?", "keywords": ["included", "include", "what do i get", "comes with", "membership"],
-   "a": "Two NinjaTrader 8 tools (ATR Order Automation and the Trend Scanner & Market Selector), the private Discord trade room with Jack, and Jack's masterclass on Whop."},
+   "a": "Two NinjaTrader 8 tools (ATR Order Automation and the Trend Scanner & Market Selector), and the live squawk: real-time audio from Jack while he's actively trading."},
   {"id": "platform", "q": "Do the tools work on my platform?", "keywords": ["mac", "tradingview", "platform", "tradovate", "windows", "ninjatrader 8"],
    "a": "The member tools need NinjaTrader 8 desktop (version 8.1.8 or later) on Windows. On any platform you can use the free position-size calculator: https://startuptrading.com/futures-position-size-calculator"},
   {"id": "activate", "q": "How do I activate my tools?", "keywords": ["activate", "activation", "license", "licence", "access the tools"],

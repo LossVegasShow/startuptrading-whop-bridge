@@ -159,8 +159,8 @@ def e3():
     rows = (step(1, 'ATR Order Automation', 'One click: the size comes from your dollar risk, the stop goes off live ATR, '
                  'and the targets are on the chart before you\'re in.')
             + step(2, 'Trend Scanner &amp; Market Selector', 'Trend direction and strength for every market on your watchlist.')
-            + step(3, 'The Discord trade room', 'I go over ES and NQ every session, then whatever else is trending, and explain the read as I go.')
-            + step(4, 'Masterclass and every new tool', 'The full course, plus every tool I build while you\'re a member.'))
+            + step(3, 'The live squawk', 'Real-time audio while I trade. I go over ES and NQ, then whatever else is trending, and talk through the read as I go.')
+            + step(4, 'Every new tool', 'Every tool I build while you\'re a member, licensed to you automatically.'))
     body = (p(f'Hey {FIRST},')
             + p('Here\'s everything on my screen when I trade, and what you get as a member:')
             + box(rows, 'STARTUPTRADING MEMBERSHIP')
@@ -169,27 +169,28 @@ def e3():
                 f'to the end of the period you paid for.')
             + button(utm(JOIN, c, 'e3'), 'See the membership')
             + p('Keep using the free indicator either way. It\'s yours.'))
-    return ('Everything on my screen, $99 a month', 'The tools, the trade room and the course in one membership.',
-            shell('Everything on my screen, $99 a month', 'The tools, the trade room and the course in one membership.',
+    return ('Everything on my screen, $99 a month', 'The tools and my live squawk in one membership.',
+            shell('Everything on my screen, $99 a month', 'The tools and my live squawk in one membership.',
                   'MEMBERSHIP', body))
 
 
 def e4():
     c = 'free_atr_nurture'
     body = (p(f'Hey {FIRST},')
-            + p('Tools are the easy part to explain. The part that teaches you more is watching someone use them '
+            + p('Tools are the easy part to explain. The part that teaches you more is hearing someone use them '
                 'with real risk on the line.')
-            + p('I trade live in the members\' Discord. I always go over ES and NQ, the markets most traders watch, then '
-                'whatever else is trending. I read direction and trend first and trade whichever is moving cleanest. You '
-                'see that read, the setup as it forms, the size and stop before I click, and the exit. Including the trades that don\'t work, because those are the ones '
-                'worth learning from.')
-            + p(f'I show you my risk, not my profits. That\'s the whole room in one sentence.')
-            + p('You can sit and watch, ask questions in the channel, or trade the same process on a sim account '
+            + p('When I\'m trading, members can listen in on the live squawk: real-time audio while I work. I always go '
+                'over ES and NQ, the markets most traders watch, then whatever else is trending. I read direction and trend '
+                'first and trade whichever is moving cleanest. You hear that read, the setup as it forms, the size and stop '
+                'before I click, and the exit. Including the trades that don\'t work, because those are the ones worth '
+                'learning from.')
+            + p(f'I show you my risk, not my profits. That\'s the whole squawk in one sentence.')
+            + p('Leave it running beside your own charts, or trade the same process on a sim account while you listen '
                 'until it feels automatic.')
-            + button(utm(JOIN, c, 'e4'), 'Join the trade room'))
-    return ('Watch me trade it live', 'Direction first, then the trend, with the risk shown before every click.',
-            shell('Watch me trade it live', 'Direction first, then the trend, with the risk shown before every click.',
-                  'THE TRADE ROOM', body))
+            + button(utm(JOIN, c, 'e4'), 'Get the live squawk'))
+    return ('Hear me trade it live', 'Direction first, then the trend, with the risk called out before every click.',
+            shell('Hear me trade it live', 'Direction first, then the trend, with the risk called out before every click.',
+                  'THE LIVE SQUAWK', body))
 
 
 def e5():

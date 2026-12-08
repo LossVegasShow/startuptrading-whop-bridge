@@ -176,7 +176,7 @@ def test_tool_builder_takes_the_next_idea(on, tmp_path):
 
 
 def test_member_stories_kit(on, tmp_path):
-    kit = M.MemberStoriesKit(review_request='How has the room helped your process?', permission_text='You agree...',
+    kit = M.MemberStoriesKit(review_request='How has the squawk helped your process?', permission_text='You agree...',
                              wrapped_card='42 sessions, 40 stops set before entry.')
     run_agent('member-stories', ctx(on, client=FakeClient({M.MemberStoriesKit: kit}), tmp=tmp_path))
     assert len(items(on, 'member-stories')) == 3

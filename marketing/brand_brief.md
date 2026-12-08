@@ -31,8 +31,10 @@ the next run. Anything NOT in this file must not be stated as fact.
     target automatically.
   - Trend Scanner & Market Selector: daily trend strength and direction for
     every market on the watchlist.
-- Includes the private StartUpTrading Discord trade room with Jack.
-- Includes Jack's masterclass (access through Whop).
+- Includes the live squawk: a real-time audio broadcast members can listen to
+  while Jack is actively trading. It runs during his trading sessions, not 24/7.
+- There are no masterclasses, classes, courses or trade room (no screen share).
+  Never list or imply them.
 - TSMS & Fibs is no longer part of the membership. Never list it as included.
 - Join page: https://startuptrading.com/join
 - Free entry point: Jack's free ATR indicator and risk calculator at
@@ -45,14 +47,14 @@ the next run. Anything NOT in this file must not be stated as fact.
 
 ## Positioning
 
-Trade with the tools Jack uses live, and watch him use them. Competitors sell
+Trade with the tools Jack uses live, and hear him use them on the live squawk. Competitors sell
 software; StartUpTrading is the tools, the method and the trader together.
 
 Message pillars:
 1. process: process over predictions. ATR sizing, defined risk, a trend read
    before every trade.
-2. live: see it live. Show the tools on real charts, in real time.
-3. bundle: everything in one place. Three tools, the room and Jack for the
+2. live: hear it live. The squawk puts Jack's read in your ear in real time.
+3. bundle: everything in one place. The tools and Jack's live squawk for the
    price of a NinjaTrader monthly license.
 4. easy_start: licensed in about 3 minutes, cancel anytime, free indicator first.
 
@@ -73,8 +75,8 @@ at most one emoji in a short-form post. First person when writing as Jack.
   tool like it", "offered nowhere else").
 - No backtests or hypothetical results.
 - No urgency tricks (fake countdowns, "only N spots left").
-- Testimonials may describe the tools, support or the room, never money made.
-- Keep the room educational: "here's my read", never "buy now at X".
+- Testimonials may describe the tools, support or the squawk, never money made.
+- Keep the squawk educational: "here's my read", never "buy now at X".
 - Every post, caption and email ends with the risk line:
   "Futures trading involves substantial risk of loss and is not suitable for
   every investor. Education only, not financial advice."

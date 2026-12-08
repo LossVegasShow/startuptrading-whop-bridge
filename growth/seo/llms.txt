@@ -1,6 +1,6 @@
 # StartUpTrading
 
-> StartUpTrading is futures trader Jack Gleason's site. Jack trades futures live on NinjaTrader Live, NinjaTrader's YouTube show, several times a week, and builds the NinjaTrader 8 tools he trades with, built around ATR (Average True Range) position sizing. The homepage is the StartUpTrading membership: $99 a month or $495 a year for Jack's NinjaTrader 8 tools (licensed automatically), every new tool as it is released, a members-only trade room and masterclasses. There are also free tools, a free indicator and a free Discord community. Everything on the site is education, not investment advice.
+> StartUpTrading is futures trader Jack Gleason's site. Jack trades futures live on NinjaTrader Live, NinjaTrader's YouTube show, several times a week, and builds the NinjaTrader 8 tools he trades with, built around ATR (Average True Range) position sizing. The homepage is the StartUpTrading membership: $99 a month or $495 a year for Jack's NinjaTrader 8 tools (licensed automatically), every new tool as it is released, and a live squawk (real-time audio from Jack while he trades). There are also free tools, a free indicator and a free Discord community. Everything on the site is education, not investment advice.
 
 ## Key facts
 
@@ -18,7 +18,7 @@
 - [Futures Position Size Calculator](https://startuptrading.com/futures-position-size-calculator): free calculator for contracts from risk, stop and ATR, plus a prop firm drawdown calculator.
 - [TradingView ATR position size planner](https://startuptrading.com/tradingview/atr-position-size-planner): Jack's free TradingView indicator for futures position sizing from ATR and prop firm risk.
 - [Free ATR Headliner Indicator](https://startuptrading.com/indicators): free NinjaTrader indicator with the ATR Expansion Bar and a live risk calculator. Download link sent by email.
-- [Free StartUpTrading Discord community](https://whop.com/checkout/plan_Nzi6M0goKvcWY/): free to join through Whop. Help with the free tools, market talk and announcements. The live trade room and masterclasses are for members.
+- [Free StartUpTrading Discord community](https://whop.com/checkout/plan_Nzi6M0goKvcWY/): free to join through Whop. Help with the free tools, market talk and announcements. The live squawk is for members.
 
 ## Video
 

@@ -1206,7 +1206,7 @@ async def discord_interactions(request:Request):
         q=str(opts.get('question') or '')
         if _faq.is_money(q):return _discord_reply('Billing questions go to a person: email contact@startuptrading.com and we\'ll sort it out.')
         e=_faq.best(q)
-        return _discord_reply(e['a'] if e else 'I don\'t have that one. Ask in the room, or email contact@startuptrading.com.')
+        return _discord_reply(e['a'] if e else 'I don\'t have that one. Ask in the Discord, or email contact@startuptrading.com.')
     return _discord_reply('Unknown command.')
 
 def _day(v,default=None):
