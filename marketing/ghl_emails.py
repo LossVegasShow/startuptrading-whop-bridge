@@ -25,24 +25,16 @@ SUPPORT = 'contact@startuptrading.com'
 RISK = ('Futures trading involves substantial risk of loss and is not suitable for every investor. '
         'Education only, not financial advice.')
 FIRST = '{{contact.first_name}}'
-SETUP_LABEL = "Here's the 3-minute setup video"
-INCLUDED_LABEL = "here's what's included"
+PS = ('P.S. If this landed in your Promotions tab, drag it to Primary so you don\'t miss the next one.')
 LIST_LABEL = "Here's the full list"
 OUT = Path(__file__).with_name('ghl_emails')
 
 
-def utm(url, campaign, content):
-    sep = '&' if '?' in url else '?'
-    anchor = ''
-    if '#' in url:
-        url, anchor = url.split('#', 1)
-        anchor = '#' + anchor
-    return f'{url}{sep}utm_source=email&utm_medium=ghl&utm_campaign={campaign}&utm_content={content}{anchor}'
-
-
 # Plain, personal format on purpose. Gmail files designed emails (dark layouts,
-# cards, buttons, hidden preheaders) under Promotions. These read like a note
-# Jack typed himself: paragraphs, ordinary links, his name at the bottom.
+# cards, buttons, hidden preheaders, tracked campaign links) under Promotions.
+# These read like a note Jack typed himself: paragraphs, few plain links (no
+# utm tags), his name at the bottom. Early emails ask for a keyword reply
+# instead of linking: replies are what Gmail reads as a real conversation.
 TEXT_STYLE = 'font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#222222'
 
 
@@ -86,7 +78,6 @@ def shell(title, preheader, eyebrow, body, sign=True):
 
 
 def delivery():
-    c = 'free_atr_delivery'
     rows = (step(1, 'Download the file', f'{link(DOWNLOAD, "Open your indicator file")} and save it. It lands in your Downloads folder.')
             + step(2, 'Import it into NinjaTrader', 'Tools &rarr; Import &rarr; NinjaScript Add-On, pick the ATR Headliner file, '
                    'then click OK on the prompts.')
@@ -94,16 +85,16 @@ def delivery():
                    '&rarr; SUT ATR &rarr; Apply.'))
     body = (p(f'Hey {FIRST}, here it is. Three steps and it\'s on your charts.')
             + box(rows, 'SETUP, ABOUT 2 MINUTES')
-            + p(f'Rather watch it? {link(SETUP_VIDEO, SETUP_LABEL)}.')
+            + p('Rather watch it? Reply VIDEO and I\'ll send you the 3-minute setup video.')
             + p('Over the next couple of weeks I\'ll send you a few short emails on how I actually use ATR: '
                 'how I size a trade from it, and what I check before I click. No fluff, and you can unsubscribe anytime.')
-            + p('Quick question: which market do you trade most? Hit reply and tell me. I read every reply.'))
+            + p('Quick question: which market do you trade most? Hit reply and tell me. I read every reply.')
+            + p(PS))
     return ('Your free ATR indicator is ready', 'Download link and a 3-step setup inside.',
             shell('Your free ATR indicator is ready', 'Download link and a 3-step setup inside.', 'FREE INDICATOR', body))
 
 
 def e1():
-    c = 'free_atr_nurture'
     rows = (step(1, 'Pick your dollar risk', 'Say $200 on this trade. Decide it before you look for an entry.')
             + step(2, 'Set the stop off ATR', 'ES is moving about 4 points a bar. A stop at 1.5 &times; ATR is 6 points.')
             + step(3, 'Divide', '6 points on one ES is $300, over my $200. On MES it\'s $30 a contract, so 6 MES.'))
@@ -115,14 +106,14 @@ def e1():
             + p('When the market gets fast, ATR grows, the stop widens and the size shrinks on its own. When it\'s quiet, '
                 'the opposite. Either way, a loser costs what I decided it would cost before I clicked.')
             + p(f'The expansion bars on your free indicator show you when the range is stretching. The math above tells you '
-                f'how big to be when it does. If you want to run the numbers without a pencil, '
-                f'{link(utm(CALC, c, "e1"), "use the free calculator")}. It works for any futures contract.'))
+                f'how big to be when it does. If you want to run the numbers without a pencil, reply CALC and '
+                f'I\'ll send you my free calculator. It works for any futures contract.')
+            + p(PS))
     return ('How I size every trade from ATR', 'The stop comes first. The size comes from the stop.',
             shell('How I size every trade from ATR', 'The stop comes first. The size comes from the stop.', 'PROCESS', body))
 
 
 def e2():
-    c = 'free_atr_nurture'
     body = (p(f'Hey {FIRST},')
             + p('Last time was sizing. This time it\'s the thing I check before I even think about a setup: '
                 'is this market actually going anywhere?')
@@ -136,14 +127,14 @@ def e2():
                 'on my watchlist in one panel, and the ATR tool does the sizing from the last email in one click.')
             + p('That\'s the difference between the free indicator and what members run. The free one shows you the move. '
                 'The member tools handle the process around it.')
-            + p(f'More on that in the next email. If you want to look now, {link(utm(JOIN, c, "e2"), INCLUDED_LABEL)}.'))
+            + p(f'More on that in the next email. If you want to look now, reply LIST and I\'ll send it over.')
+            + p(PS))
     return ('The 30 seconds before my first trade', 'Three questions I answer before every session.',
             shell('The 30 seconds before my first trade', 'Three questions I answer before every session.',
                   'PROCESS', body))
 
 
 def e3():
-    c = 'free_atr_nurture'
     rows = (step(1, 'ATR Order Automation', 'One click: the size comes from your dollar risk, the stop goes off live ATR, '
                  'and the targets are on the chart before you\'re in.')
             + step(2, 'Trend Scanner &amp; Market Selector', 'Trend direction and strength for every market on your watchlist.')
@@ -155,7 +146,7 @@ def e3():
             + p(f'It\'s {strong("$99 a month")}, or $990 for the year. No tiers, no setup fees. The indicators license to your '
                 f'NinjaTrader account automatically in about 3 minutes, and you can cancel anytime in Whop and keep access '
                 f'to the end of the period you paid for.')
-            + button(utm(JOIN, c, 'e3'), 'Here\'s the membership')
+            + button(JOIN, 'Here\'s the membership')
             + p('Keep using the free indicator either way. It\'s yours.'))
     return ("What's on my screen when I trade", 'The tools and my live squawk in one membership.',
             shell("What's on my screen when I trade", 'The tools and my live squawk in one membership.',
@@ -163,7 +154,6 @@ def e3():
 
 
 def e4():
-    c = 'free_atr_nurture'
     body = (p(f'Hey {FIRST},')
             + p('Tools are the easy part to explain. The part that teaches you more is hearing someone use them '
                 'with real risk on the line.')
@@ -175,14 +165,13 @@ def e4():
             + p(f'I show you my risk, not my profits. That\'s the whole squawk in one sentence.')
             + p('Leave it running beside your own charts, or trade the same process on a sim account while you listen '
                 'until it feels automatic.')
-            + button(utm(JOIN, c, 'e4'), 'Get the live squawk'))
+            + button(JOIN, 'Get the live squawk'))
     return ('Hear me trade it live', 'Direction first, then the trend, with the risk called out before every click.',
             shell('Hear me trade it live', 'Direction first, then the trend, with the risk called out before every click.',
                   'THE LIVE SQUAWK', body))
 
 
 def e5():
-    c = 'free_atr_nurture'
     body = (p(f'Hey {FIRST},')
             + p('This is the last email in this series. After this you\'ll only hear from me when I have something '
                 'worth sending.')
@@ -190,30 +179,48 @@ def e5():
                 'Not sure it fits how you trade? Hit reply and tell me in a sentence. I read every one, '
                 'and I\'ll give you a straight answer, even if the answer is "it\'s not for you yet."')
             + p(f'And if you\'re ready: {strong("$99 a month, everything included, cancel anytime")}.')
-            + button(utm(JOIN, c, 'e5'), 'Join StartUpTrading')
-            + p(f'Either way, the free tools stay free. {link(utm(FREE_TOOLS, c, "e5"), LIST_LABEL)}.'))
+            + button(JOIN, 'Join StartUpTrading')
+            + p(f'Either way, the free tools stay free. {link(FREE_TOOLS, LIST_LABEL)}.'))
     return ('Before I stop emailing about this', 'One question, and a straight answer if you reply.',
             shell('Before I stop emailing about this', 'One question, and a straight answer if you reply.', 'FROM JACK', body))
 
 
 def welcome():
-    c = 'subscriber_welcome'
     body = (p(f'Hey {FIRST},')
             + p('Thanks for signing up. Here\'s what to expect: short emails when I release a new free tool, or when '
                 'something in the market is worth a lesson. No daily blasts.')
-            + p('While you\'re here, the free stuff:')
-            + box(step(1, 'Futures position size calculator', f'{link(utm(CALC, c, "calc"), "Size any futures trade from your risk and ATR")}, in the browser.')
-                  + step(2, 'Free ATR indicator for NinjaTrader', f'{link(utm(SITE + "/indicators", c, "indicator"), "The expansion bar and risk calculator I run")} on my own charts.')
-                  + step(3, 'All free tools', f'{link(utm(FREE_TOOLS, c, "all"), "TradingView scripts and more")}, no sign-up needed.'),
-                  'FREE, NO CARD')
-            + p('If you ever want to tell me what you trade or what you\'re stuck on, reply to this email. It comes straight to me.'))
+            + p(f'While you\'re here, everything free (the position size calculator, the ATR indicator and my '
+                f'TradingView scripts) is in one place: {link(FREE_TOOLS, "my free tools")}. No sign-up needed.')
+            + p('If you ever want to tell me what you trade or what you\'re stuck on, reply to this email. It comes straight to me.')
+            + p(PS))
     return ("You're on the list", 'What to expect, and the free tools while you wait.',
             shell("You're on the list", 'What to expect, and the free tools while you wait.', 'WELCOME', body))
+
+
+def keyword_reply(subject, line, url, label):
+    body = p(f'Hey {FIRST}, here you go:') + p(link(url, label)) + p(line)
+    return (subject, '', shell(subject, '', '', body))
+
+
+def reply_video():
+    return keyword_reply('Your setup video', 'Three minutes, start to finish. Reply if you get stuck.',
+                         SETUP_VIDEO, 'Watch the setup video')
+
+
+def reply_calc():
+    return keyword_reply('The calculator', 'Put in your risk and your stop, and it gives you the size.',
+                         CALC, 'Open the free calculator')
+
+
+def reply_list():
+    return keyword_reply("What's in the membership", 'Any questions, just reply.',
+                         JOIN, "See what's included")
 
 
 EMAILS = {
     'delivery': delivery, 'nurture-e1': e1, 'nurture-e2': e2, 'nurture-e3': e3,
     'nurture-e4': e4, 'nurture-e5': e5, 'subscriber-welcome': welcome,
+    'reply-video': reply_video, 'reply-calc': reply_calc, 'reply-list': reply_list,
 }
 
 

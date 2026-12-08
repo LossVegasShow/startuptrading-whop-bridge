@@ -1,6 +1,6 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
-About 15 minutes. There are 7 pages in this folder, plus 7 emails in the `emails` folder.
+About 15 minutes. There are 7 pages in this folder, plus 10 emails in the `emails` folder.
 Do them in order, and if you're short on time, do **1 and 2 first**.
 Those are the pages buyers see.
 
@@ -51,39 +51,26 @@ Save, then Publish.
 
 ## Emails (the `emails` folder)
 
-All the emails have been rewritten as plain personal notes from Jack: no dark design, no buttons, no images. Designed emails are what Gmail puts in Promotions, so every email needs replacing, not just E3.
+**Do `INBOX_SETUP.md` first.** It connects a Google Workspace mailbox so the emails send like a normal email from Jack, and it also covers pasting these files in. The table below is the reference for which file goes where.
 
-**For each email:**
-
-1. Open it. Your four templates are under **Marketing → Emails → Templates**. Any email not there is typed straight into the workflow, under **Automation → Workflows**, in a **Send Email** step.
-2. Open the code editor, select everything (**Ctrl + A**) and delete it, then paste in the whole file.
-3. In the workflow's **Send Email** step, set the subject and preview text from the table below.
-4. **Save**.
-
-| File | Where it goes in GHL | Subject | Preview text |
+| File | Workflow → step | Subject | Preview text |
 |---|---|---|---|
-| `A-free-indicator-delivery.html` | The first email after someone signs up for the free indicator (download link and setup steps). It may be your **ATR Nurture E1 Existing**: open it and check. | Your free ATR indicator is ready | Download link and a 3-step setup inside. |
-| `B-ATR-Nurture-E1.html` | **ATR Nurture E1** | How I size every trade from ATR | The stop comes first. The size comes from the stop. |
-| `C-ATR-Nurture-E2.html` | **ATR Nurture E2** | The 30 seconds before my first trade | Three questions I answer before every session. |
-| `D-ATR-Nurture-E3.html` | **ATR Nurture E3** | What's on my screen when I trade | The tools and my live squawk in one membership. |
-| `E-ATR-Nurture-E4.html` | 4th nurture email (only if you have one) | Hear me trade it live | Direction first, then the trend, with the risk called out before every click. |
-| `F-ATR-Nurture-E5.html` | 5th nurture email (only if you have one) | Before I stop emailing about this | One question, and a straight answer if you reply. |
-| `G-subscriber-welcome.html` | Welcome email for newsletter sign-ups (only if you have one) | You're on the list | What to expect, and the free tools while you wait. |
+| `A-free-indicator-delivery.html` | **Free ATR Indicator Delivery** → its Send Email step | Your free ATR indicator is ready | Download link and a 3-step setup inside. |
+| `B-ATR-Nurture-E1.html` | **Free ATR Nurture to Membership** → 1st email (template ATR Nurture E1) | How I size every trade from ATR | The stop comes first. The size comes from the stop. |
+| `C-ATR-Nurture-E2.html` | same workflow → 2nd email (template ATR Nurture E2) | The 30 seconds before my first trade | Three questions I answer before every session. |
+| `D-ATR-Nurture-E3.html` | same workflow → 3rd email (template ATR Nurture E3) | What's on my screen when I trade | The tools and my live squawk in one membership. |
+| `E-ATR-Nurture-E4.html` | same workflow → 4th email | Hear me trade it live | Direction first, then the trend, with the risk called out before every click. |
+| `F-ATR-Nurture-E5.html` | same workflow → 5th email | Before I stop emailing about this | One question, and a straight answer if you reply. |
+| `G-subscriber-welcome.html` | Newsletter welcome email (only if you have one) | You're on the list | What to expect, and the free tools while you wait. |
+| `H-reply-VIDEO.html` | New workflow: someone replies VIDEO (see INBOX_SETUP.md, Part 6) | Your setup video | (leave blank) |
+| `I-reply-CALC.html` | New workflow: someone replies CALC | The calculator | (leave blank) |
+| `J-reply-LIST.html` | New workflow: someone replies LIST | What's in the membership | (leave blank) |
 
-If you don't have one of these emails in GHL, skip it.
-
-### To land in the main inbox, also check the sender
-
-In each **Send Email** step:
-- **From name:** `Jack Gleason`. A person's name, not a company name.
-- **From email:** an address on your own domain, such as `contact@startuptrading.com`. Never a Gmail address.
-- **Reply-to:** an inbox someone reads. The emails ask people to reply, and replies teach Gmail that your emails belong in Primary.
-
-When you send a test, use a real subject line (from the table), not "test".
+Leave the **ATR Nurture E1 Existing** template and the **ATR Nurture: Existing List (DRAFT)** workflow alone. They aren't sending anything.
 
 ---
 
 ## Two things outside GoHighLevel
 
 - **Whop:** open your StartUpTrading product in Whop and remove any mention of the masterclass, classes or the trade room from the description. This is probably where the customer saw it.
-- **Terms page:** your terms page has a section called "Live Trade Room Disclosure". Rename it to something like "Live Squawk Disclosure".
+- **Terms page footer:** change "Multiply Your Profits." to "Manage Your Risk." It's in the page's Custom Code box. Search the code for `Multiply Your Profits`. Leave the rest of the terms as they are for now.
