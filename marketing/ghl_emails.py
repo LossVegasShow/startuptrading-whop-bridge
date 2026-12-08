@@ -1,4 +1,5 @@
-"""GoHighLevel email sequences, rendered in the site's black + orange email style.
+"""GoHighLevel email sequences, written as plain personal notes from Jack so Gmail
+files them in Primary rather than Promotions (no designed layout or buttons).
 
 These live in GoHighLevel (workflows send them), not in the activation app. This
 script renders each one to marketing/ghl_emails/<slug>.html so the HTML can be
@@ -13,7 +14,6 @@ own unsubscribe footer to workflow emails.
 from html import escape
 from pathlib import Path
 
-from email_templates import ACCENT, BG, CARD, LINE, MONO, MUTED, SANS, TEXT
 
 SITE = 'https://startuptrading.com'
 JOIN = SITE + '/#pricing'
@@ -25,7 +25,6 @@ SUPPORT = 'contact@startuptrading.com'
 RISK = ('Futures trading involves substantial risk of loss and is not suitable for every investor. '
         'Education only, not financial advice.')
 FIRST = '{{contact.first_name}}'
-BODY = '#b4b4b0'
 SETUP_LABEL = "Here's the 3-minute setup video"
 INCLUDED_LABEL = "here's what's included"
 LIST_LABEL = "Here's the full list"
@@ -41,60 +40,49 @@ def utm(url, campaign, content):
     return f'{url}{sep}utm_source=email&utm_medium=ghl&utm_campaign={campaign}&utm_content={content}{anchor}'
 
 
+# Plain, personal format on purpose. Gmail files designed emails (dark layouts,
+# cards, buttons, hidden preheaders) under Promotions. These read like a note
+# Jack typed himself: paragraphs, ordinary links, his name at the bottom.
+TEXT_STYLE = 'font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#222222'
+
+
 def p(html):
-    return f'<p style="margin:0 0 14px;color:{BODY}">{html}</p>'
+    return f'<p style="margin:0 0 14px">{html}</p>'
 
 
 def strong(text):
-    return f'<strong style="color:{TEXT}">{text}</strong>'
+    return f'<b>{text}</b>'
 
 
 def link(url, label):
-    return f'<a href="{escape(url)}" style="color:{ACCENT};text-decoration:underline">{label}</a>'
+    return f'<a href="{escape(url)}">{label}</a>'
 
 
 def button(url, label):
-    return (f'<div style="margin:22px 0 8px"><a href="{escape(url)}" style="display:inline-block;padding:13px 22px;'
-            f'background:{ACCENT};border-radius:999px;color:#0a0a0a;font:600 14.5px {SANS};text-decoration:none">'
-            f'{label} &rarr;</a></div>')
+    """A plain text link on its own line. No styled buttons: they read as marketing."""
+    return p(link(url, label))
 
 
 def step(n, title, text):
-    return (f'<tr><td valign="top" style="padding:12px 12px 12px 14px;border-top:1px solid {LINE};'
-            f'font:600 12px {MONO};color:{ACCENT};width:28px">0{n}</td>'
-            f'<td style="padding:12px 14px 12px 0;border-top:1px solid {LINE};font:14.5px/1.55 {SANS};color:{BODY}">'
-            f'<strong style="color:{TEXT}">{title}</strong><br>{text}</td></tr>')
+    return p(f'{n}. <b>{title}</b><br>{text}')
 
 
 def box(rows, label=''):
-    head = (f'<tr><td colspan="2" style="padding:10px 14px;font:600 11px {MONO};letter-spacing:.06em;color:{MUTED}">'
-            f'{label}</td></tr>') if label else ''
-    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG};'
-            f'border:1px solid {LINE};border-radius:8px;border-collapse:separate;margin:6px 0 18px">{head}{rows}</table>')
+    """Numbered steps as ordinary paragraphs (the label is not shown)."""
+    return rows
 
 
 def shell(title, preheader, eyebrow, body, sign=True):
-    signoff = (f'<p style="margin:22px 0 0;color:{BODY}">Jack</p>' if sign else '')
+    """title and preheader go in GHL's subject and preview fields, not the HTML;
+    eyebrow is kept for the call signature but not shown."""
+    signoff = p('Jack') if sign else ''
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">
-<title>{escape(title)}</title></head>
-<body style="margin:0;padding:0;background:{BG}">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0">{escape(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG}">
-<tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
-<tr><td style="padding:0 4px 18px;font:600 15px {SANS};color:{TEXT}">
-Jack Gleason <span style="color:#3a3a38">&nbsp;|&nbsp;</span> <span style="color:#b4b4b0;font-weight:500">StartUpTrading</span></td></tr>
-<tr><td style="background:{CARD};border:1px solid {LINE};border-radius:12px;padding:32px 28px;font:15px/1.6 {SANS};color:{TEXT}">
-<p style="margin:0 0 6px;font:600 11.5px {MONO};letter-spacing:.08em;color:{ACCENT}">{escape(eyebrow)}</p>
-<h1 style="margin:0 0 16px;font:650 23px/1.3 {SANS};color:{TEXT}">{escape(title)}</h1>
+<html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title></head>
+<body style="margin:0;padding:16px;background:#ffffff">
+<div style="max-width:600px;{TEXT_STYLE}">
 {body}{signoff}
-</td></tr>
-<tr><td style="padding:18px 4px 0;font:12.5px/1.6 {SANS};color:{MUTED}">
-Questions? Reply to this email or write to <a href="mailto:{SUPPORT}" style="color:{ACCENT}">{SUPPORT}</a>.<br>
-{RISK}</td></tr>
-</table></td></tr></table></body></html>'''
+<p style="margin:24px 0 0;font-size:12px;line-height:1.5;color:#777777">{RISK}</p>
+</div></body></html>'''
 
 
 def delivery():
@@ -106,10 +94,10 @@ def delivery():
                    '&rarr; SUT ATR &rarr; Apply.'))
     body = (p(f'Hey {FIRST}, here it is. Three steps and it\'s on your charts.')
             + box(rows, 'SETUP, ABOUT 2 MINUTES')
-            + button(DOWNLOAD, 'Download the indicator')
             + p(f'Rather watch it? {link(SETUP_VIDEO, SETUP_LABEL)}.')
             + p('Over the next couple of weeks I\'ll send you a few short emails on how I actually use ATR: '
-                'how I size a trade from it, and what I check before I click. No fluff, and you can unsubscribe anytime.'))
+                'how I size a trade from it, and what I check before I click. No fluff, and you can unsubscribe anytime.')
+            + p('Quick question: which market do you trade most? Hit reply and tell me. I read every reply.'))
     return ('Your free ATR indicator is ready', 'Download link and a 3-step setup inside.',
             shell('Your free ATR indicator is ready', 'Download link and a 3-step setup inside.', 'FREE INDICATOR', body))
 
@@ -167,10 +155,10 @@ def e3():
             + p(f'It\'s {strong("$99 a month")}, or $990 for the year. No tiers, no setup fees. The indicators license to your '
                 f'NinjaTrader account automatically in about 3 minutes, and you can cancel anytime in Whop and keep access '
                 f'to the end of the period you paid for.')
-            + button(utm(JOIN, c, 'e3'), 'See the membership')
+            + button(utm(JOIN, c, 'e3'), 'Here\'s the membership')
             + p('Keep using the free indicator either way. It\'s yours.'))
-    return ('Everything on my screen, $99 a month', 'The tools and my live squawk in one membership.',
-            shell('Everything on my screen, $99 a month', 'The tools and my live squawk in one membership.',
+    return ("What's on my screen when I trade", 'The tools and my live squawk in one membership.',
+            shell("What's on my screen when I trade", 'The tools and my live squawk in one membership.',
                   'MEMBERSHIP', body))
 
 
