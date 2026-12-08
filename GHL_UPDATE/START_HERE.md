@@ -24,18 +24,19 @@ that's already there.
 
 | File | Page on startuptrading.com |
 |---|---|
-| `1-homepage.html` | Homepage `/` |
-| `2-welcome.html` | `/welcome` (the page buyers land on after paying) |
-| `3-start.html` | `/start` |
-| `4-free-tools.html` | `/free-tools` |
-| `5-indicators.html` | `/indicators` |
-| `6-calculator.html` | `/futures-position-size-calculator` |
-| `7-tradingview-planner.html` | `/tradingview/atr-position-size-planner` |
+| `1-homepage.html` | **Home** and **Join** (paste the same file into both) |
+| `2-welcome.html` | **Welcome** (the page buyers land on after paying) |
+| `3-start.html` | **Start** |
+| `4-free-tools.html` | **Free Tools** |
+| `5-indicators.html` | The free indicator page, `startuptrading.com/indicators-page`. It's not in the "Trade Tools for Traders" website, so see the note below. |
+| `6-calculator.html` | **Futures Position Size Calculator** |
+| `7-tradingview-planner.html` | **TradingView ATR Position Size...** |
 
 **Tips:**
 - Paste the **whole** file, start to finish. Don't change anything in it.
 - The editor may show a blank or grey box instead of the page. That's normal. Click **Preview** to see the real page.
-- If you can't find one of these pages in GHL, skip it. It just isn't set up yet.
+- **Setup** doesn't need any changes. Leave it as it is.
+- **Finding the indicator page (file 5):** it's live at startuptrading.com/indicators-page, but it lives somewhere else in GHL. Check **Sites → Funnels** first, then your other websites, for a page whose title is "Free ATR Indicator for NinjaTrader". Search for "indicator" if you have a lot of pages. Update it the same way.
 
 ### One extra step on the homepage only
 
