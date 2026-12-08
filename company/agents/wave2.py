@@ -110,7 +110,7 @@ def onboarding(ctx):
     if 'Onboarding email' in drafted or not ctx.has('model'):
         return Result(summary)
     e = ctx.ask('You are the Onboarding Agent. Draft the three onboarding emails the app does not send yet: hour 2 (a '
-                'short setup video), day 3 (the Discord invite and how the room works), day 6 (a note that would go to '
+                'short setup video), day 3 (the Discord invite and how the live squawk works), day 6 (a note that would go to '
                 'trial members; there is no trial yet, so write it for when one exists). ' + VOICE,
                 'Draft the three emails.', OnboardingEmails)
     items = [{'kind': 'onboarding-email', 'title': f'Onboarding email: {m.step}',
@@ -152,7 +152,7 @@ NOTES = {
                       'email on your NinjaTrader account. If anything got in the way, reply and tell us what happened.'),
     'cancelling': ('Before your access ends',
                    'Hi, it\'s Jack\'s team at StartUpTrading. We saw you cancelled; your access runs to the end of the '
-                   'period you paid for. If something didn\'t work for you (the tools, the room, the timing), reply '
+                   'period you paid for. If something didn\'t work for you (the tools, the squawk, the timing), reply '
                    'and tell us. We read every answer.'),
 }
 
@@ -235,7 +235,7 @@ def tool_builder(ctx):
 
 @agent('member-stories', needs=('wave2', 'model'), budget=1, schedule='monthly')
 def member_stories(ctx):
-    k = ctx.ask('You are Member Stories. Testimonials may describe the tools, the support or the room, never money '
+    k = ctx.ask('You are Member Stories. Testimonials may describe the tools, the support or the live squawk, never money '
                 'made. Every quote needs the member\'s permission and a disclosure of any perk.',
                 'Write this month\'s kit.', MemberStoriesKit)
     return Result('Monthly member stories kit drafted', [

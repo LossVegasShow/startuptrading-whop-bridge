@@ -18,7 +18,7 @@ COMMUNITY_PRODUCT_ID = 'prod_QB1IxeSU30Qm6'
 COMMUNITY_PLAN_ID = 'plan_Nzi6M0goKvcWY'
 # What the membership delivers comes from products.json (the single source of
 # truth, also used by the /setup page). The membership also
-# includes the Discord and the masterclass, which Whop grants directly.
+# includes the Discord and the live squawk, which Whop grants directly.
 import json as _json
 _REGISTRY = _json.loads((Path(__file__).resolve().parent / 'products.json').read_text())
 # Product id -> its entry: name, NinjaTrader name and location, file, sha256.

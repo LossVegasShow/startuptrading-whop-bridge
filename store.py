@@ -170,6 +170,25 @@ class PostgresConnection:
 # tests configure SQLite. Never set this in production.
 TEST_FORCE_DATABASE_URL=os.getenv('SUT_TEST_FORCE_DATABASE_URL','')
 
+# Schema setup runs once per process, not on every connection. ALTER TABLE takes
+# an ACCESS EXCLUSIVE lock on customers even when the column already exists, and
+# the lock was held for the whole connection: concurrent license syncs and
+# webhooks then blocked each other and Postgres aborted them with "deadlock
+# detected". The advisory lock makes processes starting together take turns.
+_PG_SCHEMA_READY=set()
+_PG_SCHEMA_LOCK_KEY=7310482915
+
+def ensure_postgres_schema(raw):
+    with raw.cursor() as cursor:
+        cursor.execute('SELECT pg_advisory_xact_lock(%s)',(_PG_SCHEMA_LOCK_KEY,))
+        # Migrate pre-v7.2 installations before indexes that use new columns.
+        for statement in POSTGRES_SCHEMA.split(';'):
+            if statement.strip() and 'idx_verified_nt_email' not in statement: cursor.execute(statement)
+        cursor.execute('ALTER TABLE customers ADD COLUMN IF NOT EXISTS buyer_email_verified INTEGER NOT NULL DEFAULT 0')
+        cursor.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_verified_nt_email ON customers(lower(nt_email)) WHERE verified=1 AND nt_email IS NOT NULL')
+    # Commit now so the schema locks are released before any app query runs.
+    raw.commit()
+
 @contextmanager
 def connect(cfg:Config):
     url=TEST_FORCE_DATABASE_URL or getattr(cfg,'database_url','')
@@ -177,12 +196,9 @@ def connect(cfg:Config):
         import psycopg
         from psycopg.rows import dict_row
         with psycopg.connect(url, row_factory=dict_row, connect_timeout=10) as raw:
-            with raw.cursor() as cursor:
-                # Migrate pre-v7.2 installations before indexes that use new columns.
-                for statement in POSTGRES_SCHEMA.split(';'):
-                    if statement.strip() and 'idx_verified_nt_email' not in statement: cursor.execute(statement)
-                cursor.execute('ALTER TABLE customers ADD COLUMN IF NOT EXISTS buyer_email_verified INTEGER NOT NULL DEFAULT 0')
-                cursor.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_verified_nt_email ON customers(lower(nt_email)) WHERE verified=1 AND nt_email IS NOT NULL')
+            if url not in _PG_SCHEMA_READY:
+                ensure_postgres_schema(raw)
+                _PG_SCHEMA_READY.add(url)
             yield PostgresConnection(raw)
         return
     # A public Render free web service loses its local SQLite DB on restart.

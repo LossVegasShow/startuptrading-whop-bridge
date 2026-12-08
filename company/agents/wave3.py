@@ -65,7 +65,7 @@ def affiliate_manager(ctx):
     if (ctx.day().day <= 7 or ctx.env.get('AFFILIATE_KIT') == '1') and ctx.has('model') and \
             'Affiliate kit ' + ctx.day().strftime('%b %Y') not in ' '.join(_latest(ctx, 'affiliate-manager')['titles']):
         k = ctx.ask('You are the Affiliate Manager. Write this month\'s kit for StartUpTrading affiliates. Affiliates may '
-                    'describe the tools, the room and Jack\'s process, never money made.', 'Write the kit.', AffiliateKit)
+                    'describe the tools, the live squawk and Jack\'s process, never money made.', 'Write the kit.', AffiliateKit)
         items.append({'kind': 'affiliate-email', 'title': f'Affiliate kit {ctx.day():%b %Y}: intro email',
                       'body': k.intro_email})
         for i, p in enumerate(k.posts[:3], 1):

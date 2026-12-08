@@ -110,7 +110,7 @@ def reminder_email(first, activation_url, support_email=''):
 def ending_email(when, hub_url='', support_email=''):
     """Cancelled, still paid up. Returns (text, html)."""
     lines = [f'Your StartUpTrading membership is set to end on {when}. Until then you keep full access to your '
-             'indicators, the Discord and the masterclass.',
+             'indicators, the Discord and the live squawk.',
              'After that date the indicators switch off automatically in NinjaTrader. If you change your mind, '
              'you can keep your membership from your Whop account, and nothing changes.']
     text = '\n\n'.join([f'Your access ends on {when}'] + lines +
