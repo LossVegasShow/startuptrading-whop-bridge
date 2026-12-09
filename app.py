@@ -35,6 +35,7 @@ import controls
 import acquisition
 import product_files
 import ga4_data
+import overlay
 
 cfg=Config(); engine=Engine(cfg)
 ROOT=Path(__file__).parent
@@ -233,13 +234,16 @@ async def canonical_host(request,call_next):
 async def secure_headers(request,call_next):
     resp=await call_next(request)
     resp.headers['Cache-Control']='public, max-age=86400' if request.url.path.startswith('/static/brand/') else 'no-store';resp.headers['Referrer-Policy']='same-origin'
-    resp.headers['X-Content-Type-Options']='nosniff';resp.headers['X-Frame-Options']='DENY'
+    resp.headers['X-Content-Type-Options']='nosniff'
+    # The live overlay may be framed by our own control room (its preview); nothing else is framable.
+    framable=request.url.path=='/static/overlay/live.html'
+    resp.headers['X-Frame-Options']='SAMEORIGIN' if framable else 'DENY'
     # Google Tag Manager / GA4 hosts are allowed only when a container is configured.
     g=bool(cfg.gtm_container_id) and not request.url.path.startswith('/admin')
     gs=' https://www.googletagmanager.com' if g else ''
     gc=' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' if g else ''
     resp.headers['Content-Security-Policy']=(f"default-src 'self'; img-src 'self' data:{gs}{' https://*.google-analytics.com' if g else ''}; "
-        f"style-src 'self'; script-src 'self'{gs}; connect-src 'self'{gc}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        f"style-src 'self'; script-src 'self'{gs}; connect-src 'self'{gc}; frame-ancestors {"'self'" if framable else "'none'"}; base-uri 'self'; form-action 'self'")
     resp.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=(), payment=()'
     if cfg.public_base_url.startswith('https://'):
         # Tell browsers to only ever use HTTPS for this host (not subdomains).
@@ -1193,20 +1197,29 @@ async def discord_interactions(request:Request):
     try:body=json.loads(raw)
     except (ValueError,UnicodeDecodeError):raise HTTPException(400,'Invalid JSON')
     if body.get('type')==1:return JSONResponse({'type':1})
-    if body.get('type')!=2:raise HTTPException(400,'Unsupported interaction')
     from company import faq as _faq, sizing as _sizing
     data=body.get('data') or {};opts={o.get('name'):o.get('value') for o in data.get('options') or []}
     name=data.get('name')
+    if body.get('type')==4:
+        # Autocomplete for /faq: suggest matching questions as the member types. No visible message.
+        typed=str(opts.get('question') or '')
+        return JSONResponse({'type':8,'data':{'choices':_faq.suggest(typed) if name=='faq' else []}})
+    if body.get('type')!=2:raise HTTPException(400,'Unsupported interaction')
+    # Every reply is ephemeral (only the member who asked sees it), so trading channels stay clean.
     if name=='size':
+        # Current options: stop + unit (ticks|points). The old stop_ticks / stop_points are still read,
+        # so the command keeps working while Discord clients refresh after re-registration.
+        stop=opts.get('stop');unit=str(opts.get('unit') or 'ticks').lower()
+        ticks=opts.get('stop_ticks') if stop is None else (stop if unit!='points' else None)
+        points=opts.get('stop_points') if stop is None else (stop if unit=='points' else None)
         try:
-            r=_sizing.size(opts.get('symbol'),opts.get('risk'),stop_ticks=opts.get('stop_ticks'),stop_points=opts.get('stop_points'))
+            r=_sizing.size(opts.get('symbol'),opts.get('risk'),stop_ticks=ticks,stop_points=points)
             return _discord_reply(_sizing.explain(r,opts.get('risk')))
         except (ValueError,TypeError) as e:return _discord_reply(str(e))
     if name=='faq':
         q=str(opts.get('question') or '')
-        if _faq.is_money(q):return _discord_reply('Billing questions go to a person: email contact@startuptrading.com and we\'ll sort it out.')
-        e=_faq.best(q)
-        return _discord_reply(e['a'] if e else 'I don\'t have that one. Ask in the Discord, or email contact@startuptrading.com.')
+        if _faq.is_money(q):return _discord_reply(_faq.MONEY_REPLY)
+        return _discord_reply(_faq.answer(q))
     return _discord_reply('Unknown command.')
 
 def _day(v,default=None):
@@ -1304,3 +1317,42 @@ async def handle_events(request:Request):
                            (failed,str(exc)[:130],item['webhook_id']))
         outcomes.append(item['webhook_id'])
     return page(request,'result.html',result={'processed_events':len(outcomes),'unmapped_payment_events':'Review webhook events if object IDs do not match membership IDs'})
+
+
+# ---- Live-stream overlay (OBS browser source) ------------------------------------------------
+# /overlay/live is the 1920x1080 transparent page OBS loads; it polls /overlay/state.json.
+# /admin/overlay is the control room. See youtube/LIVE_OVERLAY.md.
+LIVE_LINK=('https://startuptrading.com/free-tools?utm_source=youtube&utm_medium=social'
+           '&utm_campaign=live_stream&utm_content=overlay')
+
+@app.get('/overlay/live')
+def overlay_page(request:Request):
+    # The page lives with its CSS, JS and fonts so it also works opened as a local file.
+    q=request.url.query
+    return RedirectResponse('/static/overlay/live.html'+('?'+q if q else ''),status_code=302)
+
+@app.get('/overlay/state.json')
+def overlay_state():
+    with connect(cfg) as db:state=overlay.load(db)
+    return JSONResponse(overlay.public(state),headers={'Access-Control-Allow-Origin':'*'})
+
+@app.get('/admin/overlay',response_class=HTMLResponse)
+def admin_overlay(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    with connect(cfg) as db:state=overlay.load(db)
+    return page(request,'admin_overlay.html',state_json=json.dumps(state),live_link=LIVE_LINK)
+
+@app.post('/admin/overlay')
+async def admin_overlay_save(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    try:raw=await request.json()
+    except Exception:raise HTTPException(400,'Send the overlay state as JSON')
+    try:state=overlay.clean(raw)
+    except overlay.OverlayError as exc:return JSONResponse({'ok':False,'error':str(exc)},status_code=400)
+    with connect(cfg) as db:overlay.save(db,state)
+    return {'ok':True,'state':state}
+
+@app.get('/live')
+def live_link():
+    # Backup for the startuptrading.com/live redirect (set up in GoHighLevel): same destination.
+    return RedirectResponse(LIVE_LINK,status_code=302)

@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- StartUpTrading live overlay. OBS → Sources → Browser, 1920x1080, transparent.
+     Online:  https://activate.startuptrading.com/overlay/live   (driven from /admin/overlay)
+     Offline: open this file directly; configure with URL parameters (see overlay.js header).
+     Setup, layout and the messaging plan: youtube/LIVE_OVERLAY.md -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StartUpTrading · Live overlay</title>
+<link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+<div class="stage" id="stage" data-scene="live">
+
+  <!-- ============ LIVE SCENE ============ -->
+  <section class="scene scene-live" aria-label="Live">
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="mark" viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10"/></svg>
+        <span class="who">Jack Gleason</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="org">StartUpTrading</span>
+      </div>
+      <div class="live-pill"><i class="dot"></i>Live futures</div>
+
+      <div class="trend" id="trend" hidden>
+        <span class="trend-label">Today's trend read</span>
+        <ul class="trend-chips" id="trend-chips"></ul>
+      </div>
+
+      <div class="clock">
+        <span class="session" id="session">New York</span>
+        <span class="time" id="clock">--:--:--</span><span class="tz">ET</span>
+      </div>
+    </header>
+
+    <!-- Viewfinder corners around the chart capture area (0,60 → 1920,900) -->
+    <div class="chart-frame" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+
+    <!-- Webcam frame: put the camera source at x=1504 y=78, 400x225 -->
+    <figure class="cam" id="cam">
+      <div class="cam-window"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+      <figcaption class="nameplate">
+        <span class="np-name">Jack Gleason</span>
+        <span class="np-line">Trading futures since 2008</span>
+        <span class="np-squawk" id="np-squawk" hidden><i class="bars"><b></b><b></b><b></b></i>Members hear this on the live squawk</span>
+      </figcaption>
+    </figure>
+
+    <!-- Risk Card: the plan only, never results in dollars -->
+    <aside class="riskcard" id="riskcard" hidden>
+      <div class="rc-head"><span class="rc-title">This trade · plan</span><span class="rc-mkt" id="rc-mkt">ES</span></div>
+      <dl class="rc-rows">
+        <div><dt>Stop</dt><dd id="rc-stop">—</dd></div>
+        <div><dt>Size</dt><dd id="rc-qty">—</dd></div>
+        <div id="rc-risk-row"><dt>Planned risk</dt><dd id="rc-risk">—</dd></div>
+      </dl>
+      <p class="rc-rule">Risk first. Stop second. Size last.</p>
+    </aside>
+
+    <!-- One-off alert, set from the control room -->
+    <div class="alert" id="alert" hidden><span class="alert-tag">Now</span><span class="alert-text" id="alert-text"></span></div>
+
+    <footer class="dock">
+      <!-- 1. Free entry point: always on, the main call to action -->
+      <article class="card hero" id="hero">
+        <div class="hero-copy" data-swap>
+          <span class="eyebrow" id="hero-eyebrow">Free · no card needed</span>
+          <h2 class="hero-title" id="hero-title">Jack's ATR indicator + risk calculator</h2>
+        </div>
+        <div class="hero-url"><span class="url" id="hero-url">startuptrading.com/live</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        <i class="timer" id="hero-timer"></i>
+      </article>
+
+      <!-- 2. The membership, matched to what's on screen -->
+      <article class="card member" id="member">
+        <div class="tool-icon" id="member-icon" aria-hidden="true"></div>
+        <div class="member-copy" data-swap>
+          <span class="eyebrow" id="member-eyebrow">On screen now · in the membership</span>
+          <h2 class="member-title" id="member-title">Trend Scanner &amp; Market Selector</h2>
+          <p class="member-sub" id="member-sub">Daily trend strength and direction for every market on the watchlist.</p>
+        </div>
+                <i class="timer" id="member-timer"></i>
+      </article>
+
+      <!-- 3. Prop firm (affiliate, disclosed) alternating with the free prop-firm planner; or the squawk -->
+      <article class="card side" id="side">
+        <div class="side-copy" data-swap>
+          <span class="eyebrow" id="side-eyebrow">Live squawk</span>
+          <h2 class="side-title" id="side-title">Jack's read in your ear, in real time</h2>
+          <p class="side-sub" id="side-sub">While he trades. In the membership · startuptrading.com/join</p>
+        </div>
+        <span class="code" id="side-code" hidden>Code <b>SUT</b></span>
+        <i class="timer" id="side-timer"></i>
+      </article>
+    </footer>
+
+    <div class="ticker" aria-label="Disclosures">
+      <div class="ticker-track" id="ticker-track"></div>
+    </div>
+  </section>
+
+  <!-- ============ STARTING SOON ============ -->
+  <section class="scene scene-full scene-starting" aria-label="Starting soon">
+    <div class="full-bg" aria-hidden="true"></div>
+    <div class="full-inner">
+      <div class="full-brand">
+        <svg class="mark" viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10"/></svg>
+        <span>Jack Gleason <i>·</i> Live futures</span>
+      </div>
+      <h1 class="full-title">Starting <em>soon</em></h1>
+      <p class="countdown" id="countdown" hidden></p>
+      <p class="full-lead">Process over predictions. Risk first, stop second, size last.</p>
+      <div class="full-trend" id="full-trend" hidden><span>Today's trend read</span><ul id="full-trend-chips"></ul></div>
+      <div class="full-cta">
+        <span class="eyebrow">While you wait · free</span>
+        <b id="start-cta">Jack's ATR indicator + risk calculator</b>
+        <span class="url big" data-url>startuptrading.com/live</span>
+      </div>
+    </div>
+    <p class="full-risk" data-risk></p>
+  </section>
+
+  <!-- ============ BE RIGHT BACK ============ -->
+  <section class="scene scene-full scene-brb" aria-label="Be right back">
+    <div class="full-bg" aria-hidden="true"></div>
+    <div class="full-inner">
+      <div class="full-brand">
+        <svg class="mark" viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10"/></svg>
+        <span>Jack Gleason <i>·</i> Live futures</span>
+      </div>
+      <h1 class="full-title">Back in a <em>few minutes</em></h1>
+      <p class="full-lead" id="brb-lead">Stepping away from the screen is part of the process.</p>
+      <div class="full-grid">
+        <div class="tile"><span class="eyebrow">Free</span><b>ATR indicator + risk calculator</b><span class="url" data-url>startuptrading.com/live</span></div>
+        <div class="tile"><span class="eyebrow">Free · any platform</span><b>Prop-firm risk planner</b><span class="url" data-url>startuptrading.com/live</span></div>
+        <div class="tile accent"><span class="eyebrow">Membership</span><b>The tools + the live squawk</b><span class="url">startuptrading.com/join</span></div>
+      </div>
+    </div>
+    <p class="full-risk" data-risk></p>
+  </section>
+
+  <!-- ============ ENDING ============ -->
+  <section class="scene scene-full scene-ending" aria-label="Thanks for watching">
+    <div class="full-bg" aria-hidden="true"></div>
+    <div class="full-inner">
+      <div class="full-brand">
+        <svg class="mark" viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10"/></svg>
+        <span>Jack Gleason <i>·</i> Live futures</span>
+      </div>
+      <h1 class="full-title">That's the <em>session</em></h1>
+      <p class="full-lead">I show you my risk, not my profits. Thanks for trading the process with us.</p>
+      <div class="full-grid">
+        <div class="tile"><span class="eyebrow">Start here · free</span><b>The ATR indicator Jack runs on his own charts</b><span class="url" data-url>startuptrading.com/live</span></div>
+        <div class="tile"><span class="eyebrow">Free community</span><b>Questions between sessions? Join the free Discord</b><span class="url">startuptrading.com/free-tools</span></div>
+        <div class="tile accent"><span class="eyebrow">$99/month · cancel anytime</span><b>Both NinjaTrader tools + the live squawk</b><span class="url">startuptrading.com/join</span></div>
+      </div>
+    </div>
+    <p class="full-risk" data-risk></p>
+  </section>
+
+</div>
+<script src="overlay.js"></script>
+</body>
+</html>

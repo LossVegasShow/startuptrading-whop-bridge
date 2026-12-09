@@ -11,6 +11,7 @@ plan" tab); this folder is what the team works from.
 | `production/series-stopped-out-friday/` | The weekly losing-trades episode template |
 | `production/event-cpi-day/` | The CPI-day breakdown, published on each CPI release day |
 | `ideas.csv` | The 100 ranked video ideas. `status` is `idea` or `packaged`; the Lesson desk drafts the next `idea` rows each week |
+| `LIVE_OVERLAY.md` | The live-stream overlay: OBS setup, the control room at `/admin/overlay`, run of show, chat commands, measurement |
 | `assets/risk-card.html` | The Risk Card overlay. Add it to OBS as a Browser source (1920x1080); build the URL with `assets/risk-card-maker.html` |
 | `assets/thumbnail.html` | The thumbnail template (1280x720): `?words=THE%20MATH&face=jack.png&chart=chart.png&market=ES&stop=24&qty=1` |
 | `assets/banner.html`, `avatar.html`, `end-screen.html` | Channel art templates |

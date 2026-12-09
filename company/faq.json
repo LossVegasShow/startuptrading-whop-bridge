@@ -1,24 +1,186 @@
 [
-  {"id": "price", "q": "How much is the membership?", "keywords": ["price", "cost", "how much", "monthly", "annual", "yearly"],
+  {"id": "price", "topic": "price", "popular": true, "q": "How much is the membership?",
+   "keywords": ["how much", "price", "cost", "monthly", "annual", "yearly", "per month", "per year", "99", "990"],
+   "examples": ["what does it cost", "how much per month", "is there an annual plan", "what's the price of the membership"],
    "a": "The membership is $99 a month, or $990 a year (about $82.50 a month). Cancel anytime; access continues to the end of the paid period. Join at https://startuptrading.com/join"},
-  {"id": "included", "q": "What is included?", "keywords": ["included", "include", "what do i get", "comes with", "membership"],
-   "a": "Two NinjaTrader 8 tools (ATR Order Automation and the Trend Scanner & Market Selector), and the live squawk: real-time audio from Jack while he's actively trading."},
-  {"id": "platform", "q": "Do the tools work on my platform?", "keywords": ["mac", "tradingview", "platform", "tradovate", "windows", "ninjatrader 8"],
-   "a": "The member tools need NinjaTrader 8 desktop (version 8.1.8 or later) on Windows. On any platform you can use the free position-size calculator: https://startuptrading.com/futures-position-size-calculator"},
-  {"id": "activate", "q": "How do I activate my tools?", "keywords": ["activate", "activation", "license", "licence", "access the tools"],
-   "a": "Go to https://activate.startuptrading.com and confirm the email on your NinjaTrader account. The licenses land on that account in about 3 minutes."},
-  {"id": "install", "q": "How do I install the tools?", "keywords": ["install", "import", "download", "zip", "setup", "set up"],
-   "a": "Download both .zip files from https://startuptrading.com/setup and don't unzip them. In NinjaTrader: Tools, Import, NinjaScript Add-On, choose each .zip, then restart NinjaTrader."},
-  {"id": "not_licensed", "q": "A tool says it isn't licensed", "keywords": ["not licensed", "isn't licensed", "unlicensed", "license error", "expired"],
-   "a": "Restart NinjaTrader once. Then check you're signed in with the same email you confirmed during activation, and that https://activate.startuptrading.com shows your tools as active."},
-  {"id": "cant_find", "q": "I can't find a tool after importing", "keywords": ["can't find", "cant find", "missing", "where is", "not showing"],
-   "a": "Restart NinjaTrader, then look in the StartupTrading folder: ATR Order Automation is under the chart's Strategies list, the Trend Scanner under Indicators."},
-  {"id": "free_indicator", "q": "Is there anything free?", "keywords": ["free", "trial", "no card"],
-   "a": "Yes: Jack's free ATR Expansion Bar indicator at https://startuptrading.com/indicators and the free position-size calculator at https://startuptrading.com/futures-position-size-calculator. No card needed."},
-  {"id": "cancel", "q": "How do I cancel?", "keywords": ["cancel", "stop subscription", "unsubscribe"],
-   "a": "Cancel anytime from your Whop membership. Your access continues to the end of the period you paid for."},
-  {"id": "sizing", "q": "How many contracts should I trade?", "keywords": ["how many contracts", "position size", "size", "contracts"],
-   "a": "Start from the stop, not the entry: decide what you'll risk, measure the stop in ticks, and divide. Try /size here, or the calculator at https://startuptrading.com/futures-position-size-calculator"},
-  {"id": "support", "q": "How do I contact support?", "keywords": ["support", "help", "contact", "email"],
-   "a": "Email contact@startuptrading.com with the email on your NinjaTrader account."}
+
+  {"id": "included", "topic": "what's included", "popular": true, "q": "What is included in the membership?",
+   "keywords": ["included", "include", "what do i get", "comes with", "whats in the membership", "benefits"],
+   "examples": ["what do members get", "what comes with the membership", "what am i paying for"],
+   "a": "Two NinjaTrader 8 tools, licensed automatically to your NinjaTrader account: ATR Order Automation and the Trend Scanner & Market Selector. Plus the live squawk: real-time audio from Jack while he's actively trading. New tools Jack releases are included at no extra cost. Details: https://startuptrading.com/join"},
+
+  {"id": "atr_orders", "topic": "the tools", "q": "What does ATR Order Automation do?",
+   "keywords": ["atr order automation", "atr orders", "order automation", "automation", "auto stop", "stop and target"],
+   "examples": ["what is the atr strategy", "does it place my stop automatically", "what does the order tool do"],
+   "a": "ATR Order Automation sizes each trade from ATR and places the stop and target automatically. In NinjaTrader it's in the chart's Strategies list, in the StartupTrading folder. It manages orders; it doesn't decide when or which way to trade."},
+
+  {"id": "scanner", "topic": "the tools", "q": "What does the Trend Scanner & Market Selector do?",
+   "keywords": ["trend scanner", "market selector", "scanner", "which market", "trend strength"],
+   "examples": ["what is the scanner", "how do i know which market to trade", "what does the trend tool show"],
+   "a": "The Trend Scanner & Market Selector shows daily trend strength and direction for every market on your watchlist, so you can see which markets are moving and how strongly. In NinjaTrader it's under Indicators, in the StartupTrading folder."},
+
+  {"id": "squawk", "topic": "the live squawk", "popular": true, "q": "What is the live squawk?",
+   "keywords": ["squawk", "live audio", "listen live", "hear jack"],
+   "examples": ["what is the squawk", "can i listen to jack trade", "is there live audio"],
+   "a": "A real-time audio broadcast for members. While Jack is actively trading, he talks through what he sees and what he's doing, and you can listen in live beside your own charts. It's Jack talking through his own trading for education, not a recommendation to take any trade."},
+
+  {"id": "squawk_when", "topic": "the live squawk", "q": "When is the squawk live?",
+   "keywords": ["squawk schedule", "when is the squawk", "squawk hours", "what time", "schedule", "24/7"],
+   "examples": ["what time does jack go live", "is the squawk on all day", "when does the squawk start"],
+   "a": "The squawk runs during Jack's trading sessions, so it's on when he's trading, not around the clock, and there's no fixed schedule. He always goes over ES and NQ, then whichever markets are trending. Members get it in the members' Discord."},
+
+  {"id": "no_course", "topic": "courses / trade room", "q": "Is there a course, classes or a trade room?",
+   "keywords": ["course", "courses", "class", "classes", "masterclass", "trade room", "trading room", "screen share", "mentorship", "lessons"],
+   "examples": ["do you teach a course", "is there a live trade room", "does jack share his screen"],
+   "a": "No. The membership is the two NinjaTrader tools and the live squawk (audio, not a screen share). There are no classes, courses or trade room. Free education lives on Jack's free tools pages: https://startuptrading.com/free-tools"},
+
+  {"id": "requirements", "topic": "requirements", "popular": true, "q": "What do I need to use the tools?",
+   "keywords": ["requirements", "what do i need", "system requirements", "version", "8.1.8"],
+   "examples": ["what do i need to run it", "which ninjatrader version", "does it need windows"],
+   "a": "NinjaTrader 8 desktop (version 8.1.8 or later) on a Windows computer, and a NinjaTrader account, which is free to create. Your existing NinjaTrader account works too."},
+
+  {"id": "mac", "topic": "platforms", "q": "Does it work on a Mac?",
+   "keywords": ["mac", "macbook", "macos", "apple", "imac"],
+   "examples": ["can i use this on my macbook", "do the tools run on mac"],
+   "a": "The member tools need NinjaTrader 8 desktop, which runs on Windows. On any computer, including a Mac, you can use the free position-size calculator in your browser: https://startuptrading.com/futures-position-size-calculator"},
+
+  {"id": "platform", "topic": "platforms", "q": "Do the tools work on TradingView, Tradovate or other platforms?",
+   "keywords": ["tradingview", "tradovate", "thinkorswim", "tos", "rithmic", "sierra", "quantower", "other platform", "platform", "mobile", "phone", "web version"],
+   "examples": ["does it work on tradingview", "can i use it on tradovate", "is there a mobile version"],
+   "a": "The member tools are NinjaTrader 8 desktop only (Windows). For TradingView there's Jack's free Futures Position Size Calculator (ATR & Prop Firm Risk): https://www.tradingview.com/script/ZBt4abLo-Futures-Position-Size-Calculator-ATR-Prop-Firm-Risk/ and the browser calculator works anywhere: https://startuptrading.com/futures-position-size-calculator"},
+
+  {"id": "nt_account", "topic": "requirements", "q": "Do I need a NinjaTrader account?",
+   "keywords": ["ninjatrader account", "nt account", "create an account", "dont have ninjatrader", "new to ninjatrader"],
+   "examples": ["i don't have a ninjatrader account", "how do i get ninjatrader", "is ninjatrader free"],
+   "a": "Yes, licenses go to the email on a NinjaTrader account. Creating one is free at https://ninjatrader.com/ and you can use your existing account if you have one. During activation you can choose either path."},
+
+  {"id": "password", "topic": "activation", "q": "Do you need my NinjaTrader password?",
+   "keywords": ["password", "login details", "credentials", "my login"],
+   "examples": ["will you ask for my password", "do i give you my ninjatrader login"],
+   "a": "Never. We only need the email address on your NinjaTrader account, confirmed with a one-time code. We never ask for your NinjaTrader or Whop password."},
+
+  {"id": "activate", "topic": "activation", "popular": true, "q": "How do I activate my tools?",
+   "keywords": ["activate", "activation", "get my license", "access the tools", "get access", "link my account", "connect my ninjatrader", "connect ninjatrader"],
+   "examples": ["i just joined what now", "how do i get my indicators", "how do i connect ninjatrader", "i paid how do i access the tools"],
+   "a": "Go to https://activate.startuptrading.com and sign in with Whop. Then confirm the email on your NinjaTrader account with a 6-digit code. Your licenses land on that account in about 3 minutes. Next, install the tools: https://startuptrading.com/setup"},
+
+  {"id": "code", "topic": "activation", "q": "My verification code didn't arrive or doesn't work",
+   "keywords": ["code didnt arrive", "no code", "didnt get the code", "code expired", "code doesnt work", "wrong code", "verification code", "6-digit code"],
+   "examples": ["i never got the code", "the code isn't working", "where is my verification email"],
+   "a": "Codes expire after 10 minutes and allow five attempts, so use the newest email. Check your spam or promotions folder. You can request a new code 60 seconds after the last one, up to 10 a day. Still stuck? Email contact@startuptrading.com"},
+
+  {"id": "no_membership", "topic": "activation", "q": "Activation says it can't find my membership",
+   "keywords": ["cant find my membership", "no active membership", "membership not found", "couldnt find", "not active"],
+   "examples": ["it says my membership isn't active", "activation can't find my purchase"],
+   "a": "Sign in with the Whop account you used to subscribe. It's the Whop account that matters, so a different email from your purchase is fine. If it still can't find it, email contact@startuptrading.com"},
+
+  {"id": "pending", "topic": "activation", "q": "How long do licenses take?",
+   "keywords": ["how long", "still pending", "pending", "waiting", "not activated yet", "minutes"],
+   "examples": ["my tools are still activating", "how long does activation take"],
+   "a": "About 3 minutes after you confirm your NinjaTrader email. Check your status at https://activate.startuptrading.com, then restart NinjaTrader once. If it still isn't active after that, email contact@startuptrading.com"},
+
+  {"id": "install", "topic": "installing", "popular": true, "q": "How do I install the tools?",
+   "keywords": ["install", "import", "download", "zip", "set up", "setup", "installation"],
+   "examples": ["how do i add the indicators to ninjatrader", "where do i download the tools", "how do i import the zip"],
+   "a": "Download both .zip files from https://startuptrading.com/setup and don't unzip them. In the NinjaTrader Control Center: Tools, Import, NinjaScript Add-On, choose the first .zip and click OK. Repeat for the second, then restart NinjaTrader. About 5 minutes in all."},
+
+  {"id": "import_error", "topic": "installing", "q": "The import shows an error",
+   "keywords": ["import error", "import failed", "error importing", "wont import", "cant import"],
+   "examples": ["ninjatrader gives an error when i import", "the zip won't import"],
+   "a": "Make sure you're importing the .zip itself (not an unzipped folder) and that NinjaTrader 8 is up to date (8.1.8 or later). Then try again, or email contact@startuptrading.com with a screenshot of the message."},
+
+  {"id": "not_licensed", "topic": "troubleshooting", "popular": true, "q": "A tool says it isn't licensed",
+   "keywords": ["not licensed", "isnt licensed", "unlicensed", "license error", "license expired", "no license", "license not found"],
+   "examples": ["my indicator says not licensed", "license error in ninjatrader", "it says my license expired"],
+   "a": "Restart NinjaTrader once. Then check you're signed in to NinjaTrader with the same email you confirmed during activation, and that https://activate.startuptrading.com shows your tools as active. Still stuck? Email contact@startuptrading.com"},
+
+  {"id": "cant_find", "topic": "troubleshooting", "q": "I can't find a tool after importing",
+   "keywords": ["cant find", "missing", "where is", "not showing", "dont see", "doesnt show"],
+   "examples": ["where is the scanner after import", "the strategy isn't showing up", "i can't see the indicator"],
+   "a": "Restart NinjaTrader, then look in the StartupTrading folder: ATR Order Automation is under the chart's Strategies list, the Trend Scanner under Indicators. If it still isn't there, import the .zip again and email contact@startuptrading.com"},
+
+  {"id": "other_computer", "topic": "troubleshooting", "q": "Can I use the tools on another computer?",
+   "keywords": ["another computer", "second computer", "new computer", "other pc", "new laptop", "two computers"],
+   "examples": ["i got a new pc", "can i install on my laptop too"],
+   "a": "Yes. Install NinjaTrader 8, sign in with the same NinjaTrader account and repeat the install steps at https://startuptrading.com/setup. The licenses follow your account."},
+
+  {"id": "change_account", "topic": "troubleshooting", "q": "I want to use a different NinjaTrader account",
+   "keywords": ["different ninjatrader account", "change account", "switch account", "new ninjatrader account", "wrong email", "move my license"],
+   "examples": ["i activated the wrong email", "can i move my licenses to another account"],
+   "a": "Email contact@startuptrading.com first. We move your licenses safely, so don't buy a second membership."},
+
+  {"id": "already_own", "topic": "the tools", "q": "I already bought one of the tools. Can I join?",
+   "keywords": ["already bought", "already own", "already have the scanner", "already have atr", "bought it before"],
+   "examples": ["i own atr order automation already", "i bought the trend scanner separately"],
+   "a": "Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account."},
+
+  {"id": "new_tools", "topic": "the tools", "q": "Do new tools cost extra?",
+   "keywords": ["new tools", "new indicator", "future tools", "updates", "cost extra"],
+   "examples": ["will i get new indicators", "are updates included"],
+   "a": "No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically. You'll get the download and import it the same way."},
+
+  {"id": "cancel", "topic": "cancelling", "popular": true, "q": "How do I cancel?",
+   "keywords": ["cancel", "unsubscribe", "stop my membership", "end my membership"],
+   "examples": ["how do i stop my subscription", "i want to cancel", "can i cancel anytime"],
+   "a": "Cancel anytime from your Whop membership. Your access continues to the end of the period you paid for. Then the tools deactivate and the live squawk and members-only channels close. You can rejoin anytime."},
+
+  {"id": "free", "topic": "free tools", "popular": true, "q": "Is there anything free?",
+   "keywords": ["free", "trial", "no card", "free indicator", "free tools", "try before"],
+   "examples": ["is there a free trial", "can i try something first", "what's free"],
+   "a": "Yes, no card needed. Jack's free ATR Expansion Bar indicator and risk calculator for NinjaTrader 8: https://startuptrading.com/indicators. The free browser calculator for any platform: https://startuptrading.com/futures-position-size-calculator. Everything free: https://startuptrading.com/free-tools"},
+
+  {"id": "free_indicator", "topic": "free tools", "q": "What does the free ATR indicator do?",
+   "keywords": ["atr expansion bar", "expansion bar", "free atr indicator", "risk calculator"],
+   "examples": ["what is the expansion bar", "what's in the free indicator"],
+   "a": "The ATR Expansion Bar marks any bar whose range is at least 1.5x the 10-bar ATR, so real expansion stands out, and the risk calculator turns your dollar risk and an ATR-based stop into contracts on the chart. It's free for NinjaTrader 8: https://startuptrading.com/indicators"},
+
+  {"id": "atr", "topic": "sizing and risk", "q": "What is ATR?",
+   "keywords": ["what is atr", "average true range", "atr mean", "why atr"],
+   "examples": ["what does atr stand for", "why use atr for stops"],
+   "a": "ATR (average true range) is how far a market typically moves per bar. A stop placed a multiple of ATR away sits outside normal noise. When volatility grows the stop widens and the size shrinks, so a quiet session and a fast one risk the same dollars when you're wrong."},
+
+  {"id": "sizing", "topic": "sizing and risk", "popular": true, "q": "How many contracts should I trade?",
+   "keywords": ["how many contracts", "position size", "position sizing", "contract size", "lot size"],
+   "examples": ["how do i size my position", "how big should my position be", "how many micros"],
+   "a": "Start from the stop, not the entry: decide what you'll risk, measure the stop, and divide; round down. Try /size here, e.g. /size symbol:MES risk:200 stop:16, or the calculator at https://startuptrading.com/futures-position-size-calculator"},
+
+  {"id": "prop", "topic": "prop firms", "q": "Can I use this for a prop firm or funded account?",
+   "keywords": ["prop firm", "funded account", "evaluation", "eval", "trailing drawdown", "daily loss limit", "challenge"],
+   "examples": ["how do i size for my apex account", "how much can i risk on an eval"],
+   "a": "The free prop-firm risk planner sizes a trade from the drawdown and daily loss limit you have left, not the account size: https://startuptrading.com/futures-position-size-calculator. Prop-firm rules change often, so check your firm's current rules page."},
+
+  {"id": "markets", "topic": "about Jack", "q": "Which markets does Jack trade?",
+   "keywords": ["which markets", "what markets", "what does jack trade", "es and nq", "what instruments"],
+   "examples": ["does jack trade nq or es", "what futures does jack trade"],
+   "a": "Jack trades direction and trend: he reads which way markets are moving and how strongly, then trades whichever futures market is trending cleanest. He always goes over ES and NQ, then other markets, and may review a market without trading it."},
+
+  {"id": "jack", "topic": "about Jack", "q": "Who is Jack Gleason?",
+   "keywords": ["who is jack", "jack gleason", "about jack", "jacks background", "experience"],
+   "examples": ["how long has jack been trading", "what's jack's background"],
+   "a": "Jack Gleason has traded futures since 2008. In 2012 he was given his own trading show on tastytrade, he was later hired by a proprietary trading firm and earned a Series 56 license, and he has spoken at the Wealth365 Summit. He founded StartUpTrading."},
+
+  {"id": "community", "topic": "free community vs members", "popular": true, "q": "What's the difference between the free community and members?",
+   "keywords": ["free community", "community", "members only", "member channels", "free discord", "difference", "premium"],
+   "examples": ["what do members get in discord", "is the discord free", "community vs membership"],
+   "a": "The free StartUpTrading Discord has help with Jack's free tools, market talk and announcements, and anyone can use /size and /faq. Members get the live squawk, the members-only channels and the two NinjaTrader tools on top. Join: https://startuptrading.com/join"},
+
+  {"id": "discord_access", "topic": "free community vs members", "q": "I joined but can't see the member channels",
+   "keywords": ["cant see", "no access", "member role", "missing role", "channels missing", "discord access", "connect discord"],
+   "examples": ["i paid but i don't have the member role", "where is the squawk channel", "my discord role didn't update"],
+   "a": "Discord access comes from Whop: open your StartUpTrading membership on Whop and connect your Discord account there. If your role still hasn't updated after a few minutes, email contact@startuptrading.com with your Discord username."},
+
+  {"id": "advice", "topic": "financial advice", "q": "Is any of this financial advice?",
+   "keywords": ["financial advice", "signals", "trade alerts", "trade calls", "tell me what to buy", "copy trade", "recommendation"],
+   "examples": ["do you give signals", "will jack tell me what to trade"],
+   "a": "No. They're analysis and order-management tools, and the live squawk is Jack talking through his own trading for education. It isn't a recommendation to take any trade. You make your own trading decisions."},
+
+  {"id": "results", "topic": "financial advice", "q": "Can you promise I'll make money?",
+   "keywords": ["guarantee", "make money", "profitable", "win rate", "returns", "how much can i make", "results"],
+   "examples": ["how much will i make", "what's the win rate", "is it guaranteed"],
+   "a": "No one can promise results, and we don't. The tools help you plan risk and manage orders; your results depend on your own decisions and the market. Futures trading involves substantial risk of loss."},
+
+  {"id": "support", "topic": "support", "q": "How do I contact support?",
+   "keywords": ["support", "contact", "email", "talk to someone", "a human", "help me"],
+   "examples": ["who do i contact", "how do i reach the team"],
+   "a": "Email contact@startuptrading.com with the email on your NinjaTrader account (and your Whop email for membership questions)."}
 ]

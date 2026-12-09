@@ -130,6 +130,8 @@ class FaqEntry(BaseModel):
     q: str
     a: str = Field(description='The answer, using only facts from the brand brief and the existing FAQ.')
     keywords: List[str]
+    examples: List[str] = Field(default_factory=list, description='Other ways members phrase this question.')
+    topic: str = Field(default='', description='Short topic label shared with related entries, e.g. "activation".')
 
 
 class FaqUpdates(BaseModel):

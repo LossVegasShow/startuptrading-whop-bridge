@@ -1,0 +1,102 @@
+{% extends "_base.html" %}
+{% block title %}Live overlay{% endblock %}
+{% block brand_sub %}Live overlay · private{% endblock %}
+{% block shell_class %} ov-shell{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/overlay/control.css">
+<div class="page-head">
+  <span class="eyebrow">Live stream · control room</span>
+  <h1>Live overlay</h1>
+  <p class="lead">Everything here changes the OBS overlay within about 3 seconds. Buttons and switches save at once; text saves when you press Enter or leave the field.</p>
+  <p class="mk-nav"><a href="/admin">Operations</a> · <a href="/admin/marketing">Marketing</a> · <a href="/admin/campaign-links">Campaign links</a> · <b>Live overlay</b></p>
+</div>
+
+<div class="ov" id="ov" data-state="{{ state_json }}">
+  <section class="ov-preview card">
+    <div class="ov-preview-head">
+      <h2>Preview</h2>
+      <span class="ov-status" id="ov-status" role="status">Loaded</span>
+    </div>
+    <div class="ov-frame"><iframe id="ov-iframe" src="/static/overlay/live.html" title="Overlay preview" tabindex="-1"></iframe></div>
+    <p class="muted small">OBS source: <code>{{ request.base_url }}overlay/live</code> · 1920×1080 · see <code>youtube/LIVE_OVERLAY.md</code></p>
+  </section>
+
+  <section class="card">
+    <h2>Scene</h2>
+    <div class="seg" data-field="scene">
+      <button type="button" data-v="starting">Starting soon</button>
+      <button type="button" data-v="live">Live</button>
+      <button type="button" data-v="brb">Be right back</button>
+      <button type="button" data-v="ending">Ending</button>
+    </div>
+    <label class="ov-inline">Countdown to go-live (Starting scene)
+      <input type="datetime-local" id="start_at"> <button type="button" class="secondary" id="start-clear">Clear</button></label>
+  </section>
+
+  <section class="card">
+    <h2>On screen now <small class="muted">keys 1–5</small></h2>
+    <p class="muted small">Match the middle card to the tool Jack is using. Auto rotates through the membership.</p>
+    <div class="seg" data-field="focus">
+      <button type="button" data-v="auto"><kbd>1</kbd> Auto</button>
+      <button type="button" data-v="scanner"><kbd>2</kbd> Trend Scanner</button>
+      <button type="button" data-v="atr"><kbd>3</kbd> ATR Orders</button>
+      <button type="button" data-v="squawk"><kbd>4</kbd> Squawk</button>
+      <button type="button" data-v="membership"><kbd>5</kbd> Membership</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="squawk_live"><span></span> Jack is on the live squawk now <small class="muted">(shows under his name)</small></label>
+  </section>
+
+  <section class="card">
+    <h2>Today's trend read</h2>
+    <p class="muted small">From the Trend Scanner. Leave a row's market empty to hide it.</p>
+    <div class="trend-rows" id="trend-rows"></div>
+    <button type="button" class="secondary" id="trend-clear">Clear all</button>
+  </section>
+
+  <section class="card">
+    <h2>Risk Card <small class="muted">the plan, never results</small></h2>
+    <div class="grid4">
+      <label>Market <input id="rc-m" maxlength="6" placeholder="ES"></label>
+      <label>Stop (ticks) <input id="rc-stop" type="number" min="1" max="5000" inputmode="numeric"></label>
+      <label>Size (contracts) <input id="rc-qty" type="number" min="1" max="500" inputmode="numeric"></label>
+      <label>Planned risk ($) <input id="rc-risk" type="number" min="1" inputmode="numeric" placeholder="optional"></label>
+    </div>
+    <div class="row-actions"><button type="button" id="rc-show">Show</button><button type="button" class="secondary" id="rc-hide">Hide</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Alert</h2>
+    <p class="muted small">A one-off banner above the dock. Checked against the brand rules before it shows.</p>
+    <label>Text <input id="alert-text" maxlength="90" placeholder="Grab the free ATR indicator: startuptrading.com/live"></label>
+    <div class="presets" id="presets">
+      <button type="button" class="chip-btn">Grab the free ATR indicator: startuptrading.com/live</button>
+      <button type="button" class="chip-btn">Trading an evaluation? Free prop-firm risk planner: startuptrading.com/live</button>
+      <button type="button" class="chip-btn">Questions? Drop them in chat</button>
+      <button type="button" class="chip-btn">Stepping away for 2 minutes</button>
+    </div>
+    <div class="row-actions">
+      <select id="alert-secs"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option><option value="300">5 min</option></select>
+      <button type="button" id="alert-send">Show alert</button><button type="button" class="secondary" id="alert-clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Prop-firm slot <small class="muted">affiliate, disclosed</small></h2>
+    <p class="muted small">Off by default. When on, the right-hand card alternates each firm with the free prop-firm planner, and the ticker adds the affiliate disclosure.</p>
+    <label class="switch"><input type="checkbox" id="prop-show"><span></span> Show the prop-firm slot</label>
+    <div class="grid4">
+      <label>Firm 1 <input id="prop-f0" maxlength="32"></label>
+      <label>Firm 2 <input id="prop-f1" maxlength="32"></label>
+      <label>Code <input id="prop-code" maxlength="16" placeholder="SUT"></label>
+      <label>Label <input id="prop-label" maxlength="40" placeholder="Prop firm · affiliate"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Link</h2>
+    <p class="muted small">The address on the overlay. Default <b>startuptrading.com/live</b>, which redirects to <code>{{ live_link }}</code>.</p>
+    <label>Address <input id="url" maxlength="60" placeholder="startuptrading.com/live"></label>
+  </section>
+</div>
+<script src="/static/overlay/control.js"></script>
+{% endblock %}
