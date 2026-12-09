@@ -6,7 +6,7 @@ import secrets
 import time
 from config import INDICATORS, RETIRED_INDICATORS
 from clients import membership_entitlement, membership_plan_id, WhopClient, NinjaClient, IntegrationError, parse_utc
-from store import connect, audit, customer, request_crm_sync, queue_activation_email
+from store import connect, audit, customer, request_crm_sync, queue_activation_email, note_sync_recovered
 import lifecycle_emails
 import controls
 
@@ -213,8 +213,11 @@ class Engine:
             with connect(self.cfg) as db:
                 queue_activation_email(db,cid)
                 request_crm_sync(db,cid)
+                note_sync_recovered(db,cid)
         elif not failures:
-            with connect(self.cfg) as db:request_crm_sync(db,cid)
+            with connect(self.cfg) as db:
+                request_crm_sync(db,cid)
+                note_sync_recovered(db,cid)
         if failures:
             raise IntegrationError('License sync incomplete for products '+','.join(map(str,failures))+'; scheduled retry required')
         return result

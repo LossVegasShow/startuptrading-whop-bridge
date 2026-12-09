@@ -50,7 +50,7 @@ def find_issues(db, cfg, now=None):
             WHERE a.id IN (SELECT MAX(id) FROM audit WHERE customer_id IS NOT NULL AND action IN
                            ('sync_error','reconcile_retry_needed','ninjatrader_created','ninjatrader_renewed',
                             'ninjatrader_unchanged','ninjatrader_expired','ninjatrader_already_expired',
-                            'ninjatrader_absent') GROUP BY customer_id)
+                            'ninjatrader_absent','sync_recovered') GROUP BY customer_id)
               AND a.action IN ('sync_error','reconcile_retry_needed') AND a.at>?""", (now - 7 * 86400,)):
         issues.append(_issue(f'sync:{r["customer_id"]}', HIGH, 'License sync failing',
                              f'{r["membership_id"]}: {r["details"][:140]}', r['customer_id']))

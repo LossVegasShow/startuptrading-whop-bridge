@@ -178,16 +178,48 @@ TEST_FORCE_DATABASE_URL=os.getenv('SUT_TEST_FORCE_DATABASE_URL','')
 _PG_SCHEMA_READY=set()
 _PG_SCHEMA_LOCK_KEY=7310482915
 
-def ensure_postgres_schema(raw):
+# Even "IF NOT EXISTS" DDL locks tables (CREATE INDEX takes SHARE, ALTER TABLE
+# takes ACCESS EXCLUSIVE) before it finds there is nothing to do. During a deploy
+# the old instance is still syncing licenses, and the new instance's DDL
+# deadlocked with it. So check the catalog first (no table locks) and run DDL
+# only when something is actually missing.
+_PG_RELATIONS=re.findall(r'CREATE (?:UNIQUE )?(?:TABLE|INDEX) IF NOT EXISTS (\w+)',POSTGRES_SCHEMA)
+
+def _postgres_schema_complete(cursor):
+    cursor.execute('SELECT count(*) AS n FROM unnest(%s::text[]) AS r(name) WHERE to_regclass(r.name) IS NULL',
+                   (_PG_RELATIONS,))
+    row=cursor.fetchone()
+    if (row['n'] if isinstance(row,dict) else row[0]):return False
+    cursor.execute("""SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema()
+        AND table_name='customers' AND column_name='buyer_email_verified'""")
+    return cursor.fetchone() is not None
+
+def ensure_postgres_schema(raw,attempts=6):
     with raw.cursor() as cursor:
-        cursor.execute('SELECT pg_advisory_xact_lock(%s)',(_PG_SCHEMA_LOCK_KEY,))
-        # Migrate pre-v7.2 installations before indexes that use new columns.
-        for statement in POSTGRES_SCHEMA.split(';'):
-            if statement.strip() and 'idx_verified_nt_email' not in statement: cursor.execute(statement)
-        cursor.execute('ALTER TABLE customers ADD COLUMN IF NOT EXISTS buyer_email_verified INTEGER NOT NULL DEFAULT 0')
-        cursor.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_verified_nt_email ON customers(lower(nt_email)) WHERE verified=1 AND nt_email IS NOT NULL')
-    # Commit now so the schema locks are released before any app query runs.
+        complete=_postgres_schema_complete(cursor)
     raw.commit()
+    if complete:return
+    for attempt in range(attempts):
+        try:
+            with raw.cursor() as cursor:
+                cursor.execute('SELECT pg_advisory_xact_lock(%s)',(_PG_SCHEMA_LOCK_KEY,))
+                # A real migration must not queue behind (or deadlock with) live
+                # license syncs: give up quickly and try again instead.
+                cursor.execute("SET LOCAL lock_timeout='3s'")
+                if not _postgres_schema_complete(cursor):
+                    # Migrate pre-v7.2 installations before indexes that use new columns.
+                    for statement in POSTGRES_SCHEMA.split(';'):
+                        if statement.strip() and 'idx_verified_nt_email' not in statement: cursor.execute(statement)
+                    cursor.execute('ALTER TABLE customers ADD COLUMN IF NOT EXISTS buyer_email_verified INTEGER NOT NULL DEFAULT 0')
+                    cursor.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_verified_nt_email ON customers(lower(nt_email)) WHERE verified=1 AND nt_email IS NOT NULL')
+            # Commit now so the schema locks are released before any app query runs.
+            raw.commit()
+            return
+        except Exception as exc:
+            raw.rollback()
+            import psycopg
+            if attempt==attempts-1 or not isinstance(exc,(psycopg.errors.LockNotAvailable,psycopg.errors.DeadlockDetected)):raise
+            time.sleep(1+attempt)
 
 @contextmanager
 def connect(cfg:Config):
@@ -222,6 +254,20 @@ def connect(cfg:Config):
 def audit(db,cid,action,detail=''):
     db.execute('INSERT INTO audit(at,customer_id,action,details) VALUES(?,?,?,?)',
                (int(time.time()),cid,action,str(detail)[:400]))
+
+# Audit actions that record a license sync outcome; the latest one per customer
+# decides whether /admin/attention shows "License sync failing".
+SYNC_FAILURE_ACTIONS=('sync_error','reconcile_retry_needed')
+SYNC_OUTCOME_ACTIONS=SYNC_FAILURE_ACTIONS+('ninjatrader_created','ninjatrader_renewed','ninjatrader_unchanged',
+    'ninjatrader_expired','ninjatrader_already_expired','ninjatrader_absent','sync_recovered')
+
+def note_sync_recovered(db,cid):
+    """A clean sync after a failure. Members with nothing to change write no other
+    audit row, so without this an old failure would keep alerting for 7 days."""
+    marks=','.join('?'*len(SYNC_OUTCOME_ACTIONS))
+    last=db.execute(f'SELECT action FROM audit WHERE customer_id=? AND action IN ({marks}) ORDER BY id DESC LIMIT 1',
+                    (cid,*SYNC_OUTCOME_ACTIONS)).fetchone()
+    if last and last['action'] in SYNC_FAILURE_ACTIONS:audit(db,cid,'sync_recovered','license sync completed')
 
 def customer(db,cid):
     r=db.execute('SELECT * FROM customers WHERE id=?',(cid,)).fetchone()
