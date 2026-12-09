@@ -1,4 +1,4 @@
-"""Register the /size and /faq slash commands for the Discord Concierge (run once; again only if COMMANDS change).
+"""Register the /size, /faq and /golive slash commands for the Discord Concierge (run once; again only if COMMANDS change).
 
 Deploy the app first: app.py must understand these options before Discord starts sending them.
 
@@ -28,6 +28,10 @@ COMMANDS = [
     {'name': 'faq', 'description': 'Ask about the tools, setup or the membership (only you see the answer)',
      'options': [{'type': 3, 'name': 'question', 'description': 'Type your question; suggestions appear as you type',
                   'required': True, 'autocomplete': True, 'max_length': 300}]},
+    {'name': 'golive', 'description': 'Admins: announce the live squawk and ping members who opted in',
+     'default_member_permissions': str(1 << 5), 'dm_permission': False,
+     'options': [{'type': 3, 'name': 'note', 'description': 'Optional: what Jack is watching, e.g. "ES and CL into the open"',
+                  'max_length': 200}]},
 ]
 
 

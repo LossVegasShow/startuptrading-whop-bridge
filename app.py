@@ -1216,6 +1216,11 @@ async def discord_interactions(request:Request):
             r=_sizing.size(opts.get('symbol'),opts.get('risk'),stop_ticks=ticks,stop_points=points)
             return _discord_reply(_sizing.explain(r,opts.get('risk')))
         except (ValueError,TypeError) as e:return _discord_reply(str(e))
+    if name=='golive':
+        from company import discord_server as _srv
+        if not _srv.can_go_live(body.get('member')):return _discord_reply('Only server admins can use /golive.')
+        try:return JSONResponse({'type':4,'data':_srv.golive_message(opts.get('note'))})
+        except ValueError as e:return _discord_reply(str(e))
     if name=='faq':
         q=str(opts.get('question') or '')
         if _faq.is_money(q):return _discord_reply(_faq.MONEY_REPLY)
