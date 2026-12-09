@@ -160,14 +160,14 @@
    "a": "Jack Gleason has traded futures since 2008. In 2012 he was given his own trading show on tastytrade, he was later hired by a proprietary trading firm and earned a Series 56 license, and he has spoken at the Wealth365 Summit. He founded StartUpTrading."},
 
   {"id": "community", "topic": "free community vs members", "popular": true, "q": "What's the difference between the free community and members?",
-   "keywords": ["free community", "community", "members only", "member channels", "free discord", "difference", "premium"],
-   "examples": ["what do members get in discord", "is the discord free", "community vs membership"],
-   "a": "The free StartUpTrading Discord has help with Jack's free tools, market talk and announcements, and anyone can use /size and /faq. Members get the live squawk, the members-only channels and the two NinjaTrader tools on top. Join: https://startuptrading.com/join"},
+   "keywords": ["free community", "community", "members only", "member channels", "free discord", "difference", "premium", "free role", "community role", "free access"],
+   "examples": ["what do members get in discord", "is the discord free", "community vs membership", "how do i get the free community role", "how do i join the free community"],
+   "a": "The free Community role gives you announcements, free resources, prop-firm offers and #questions, and anyone can use /size and /faq. Claim it free on Whop (no card), then connect your Discord there: https://whop.com/startuptrading/startuptrading-community/. Members also get the live squawk, the members-only channels and the two NinjaTrader tools. Join: https://startuptrading.com/join"},
 
   {"id": "discord_access", "topic": "free community vs members", "q": "I joined but can't see the member channels",
    "keywords": ["cant see", "no access", "member role", "missing role", "channels missing", "discord access", "connect discord"],
    "examples": ["i paid but i don't have the member role", "where is the squawk channel", "my discord role didn't update"],
-   "a": "Discord access comes from Whop: open your StartUpTrading membership on Whop and connect your Discord account there. If your role still hasn't updated after a few minutes, email contact@startuptrading.com with your Discord username."},
+   "a": "Discord access comes from Whop: open your StartUpTrading membership on Whop (paid, or the free Community plan at https://whop.com/startuptrading/startuptrading-community/) and connect your Discord account there. If your role still hasn't updated after a few minutes, email contact@startuptrading.com with your Discord username."},
 
   {"id": "advice", "topic": "financial advice", "q": "Is any of this financial advice?",
    "keywords": ["financial advice", "signals", "trade alerts", "trade calls", "tell me what to buy", "copy trade", "recommendation"],
