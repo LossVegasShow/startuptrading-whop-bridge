@@ -1197,20 +1197,29 @@ async def discord_interactions(request:Request):
     try:body=json.loads(raw)
     except (ValueError,UnicodeDecodeError):raise HTTPException(400,'Invalid JSON')
     if body.get('type')==1:return JSONResponse({'type':1})
-    if body.get('type')!=2:raise HTTPException(400,'Unsupported interaction')
     from company import faq as _faq, sizing as _sizing
     data=body.get('data') or {};opts={o.get('name'):o.get('value') for o in data.get('options') or []}
     name=data.get('name')
+    if body.get('type')==4:
+        # Autocomplete for /faq: suggest matching questions as the member types. No visible message.
+        typed=str(opts.get('question') or '')
+        return JSONResponse({'type':8,'data':{'choices':_faq.suggest(typed) if name=='faq' else []}})
+    if body.get('type')!=2:raise HTTPException(400,'Unsupported interaction')
+    # Every reply is ephemeral (only the member who asked sees it), so trading channels stay clean.
     if name=='size':
+        # Current options: stop + unit (ticks|points). The old stop_ticks / stop_points are still read,
+        # so the command keeps working while Discord clients refresh after re-registration.
+        stop=opts.get('stop');unit=str(opts.get('unit') or 'ticks').lower()
+        ticks=opts.get('stop_ticks') if stop is None else (stop if unit!='points' else None)
+        points=opts.get('stop_points') if stop is None else (stop if unit=='points' else None)
         try:
-            r=_sizing.size(opts.get('symbol'),opts.get('risk'),stop_ticks=opts.get('stop_ticks'),stop_points=opts.get('stop_points'))
+            r=_sizing.size(opts.get('symbol'),opts.get('risk'),stop_ticks=ticks,stop_points=points)
             return _discord_reply(_sizing.explain(r,opts.get('risk')))
         except (ValueError,TypeError) as e:return _discord_reply(str(e))
     if name=='faq':
         q=str(opts.get('question') or '')
-        if _faq.is_money(q):return _discord_reply('Billing questions go to a person: email contact@startuptrading.com and we\'ll sort it out.')
-        e=_faq.best(q)
-        return _discord_reply(e['a'] if e else 'I don\'t have that one. Ask in the Discord, or email contact@startuptrading.com.')
+        if _faq.is_money(q):return _discord_reply(_faq.MONEY_REPLY)
+        return _discord_reply(_faq.answer(q))
     return _discord_reply('Unknown command.')
 
 def _day(v,default=None):

@@ -1,4 +1,6 @@
-"""Register the /size and /faq slash commands for the Discord Concierge (run once, on your computer).
+"""Register the /size and /faq slash commands for the Discord Concierge (run once; again only if COMMANDS change).
+
+Deploy the app first: app.py must understand these options before Discord starts sending them.
 
     DISCORD_APP_ID=... DISCORD_BOT_TOKEN=... DISCORD_GUILD_ID=... python scripts/discord_register_commands.py
 
@@ -13,15 +15,19 @@ import urllib.request
 
 SYMBOLS = ['ES', 'MES', 'NQ', 'MNQ', 'YM', 'MYM', 'RTY', 'M2K', 'CL', 'MCL', 'GC', 'MGC']
 COMMANDS = [
-    {'name': 'size', 'description': 'Contracts that fit your planned risk and stop',
+    {'name': 'size', 'description': 'Contracts that fit your planned risk and stop (only you see the answer)',
      'options': [
-         {'type': 3, 'name': 'symbol', 'description': 'Contract', 'required': True,
+         {'type': 3, 'name': 'symbol', 'description': 'Contract, e.g. ES or the micro MES', 'required': True,
           'choices': [{'name': s, 'value': s} for s in SYMBOLS]},
-         {'type': 10, 'name': 'risk', 'description': 'Dollars you plan to risk on the trade', 'required': True},
-         {'type': 10, 'name': 'stop_ticks', 'description': 'Stop distance in ticks'},
-         {'type': 10, 'name': 'stop_points', 'description': 'Or the stop distance in points'}]},
-    {'name': 'faq', 'description': 'Ask about the tools, setup or the membership',
-     'options': [{'type': 3, 'name': 'question', 'description': 'Your question', 'required': True}]},
+         {'type': 10, 'name': 'risk', 'description': 'Dollars you plan to risk on this trade, e.g. 300',
+          'required': True, 'min_value': 1, 'max_value': 1000000},
+         {'type': 10, 'name': 'stop', 'description': 'Stop distance, in ticks unless you set unit to points, e.g. 24',
+          'required': True, 'min_value': 0.0001},
+         {'type': 3, 'name': 'unit', 'description': 'Is the stop in ticks or points? (default: ticks)',
+          'choices': [{'name': 'ticks', 'value': 'ticks'}, {'name': 'points', 'value': 'points'}]}]},
+    {'name': 'faq', 'description': 'Ask about the tools, setup or the membership (only you see the answer)',
+     'options': [{'type': 3, 'name': 'question', 'description': 'Type your question; suggestions appear as you type',
+                  'required': True, 'autocomplete': True, 'max_length': 300}]},
 ]
 
 

@@ -72,7 +72,7 @@ def test_discord_interactions_verify_signatures_and_answer(tc, monkeypatch):
     assert send({'type': 1}).json() == {'type': 1}
     r = send({'type': 2, 'data': {'name': 'size', 'options': [
         {'name': 'symbol', 'value': 'MNQ'}, {'name': 'risk', 'value': 100}, {'name': 'stop_ticks', 'value': 40}]}}).json()
-    assert r['data']['content'].startswith('5 MNQ') and 'risk of loss' in r['data']['content'] and r['data']['flags'] == 64
+    assert '**5 contracts.**' in r['data']['content'] and 'risk of loss' in r['data']['content'] and r['data']['flags'] == 64
     r = send({'type': 2, 'data': {'name': 'faq', 'options': [{'name': 'question', 'value': 'I was double charged'}]}}).json()
     assert 'a person' in r['data']['content']
 
