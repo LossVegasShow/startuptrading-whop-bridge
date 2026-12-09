@@ -1,8 +1,8 @@
-# Discord Concierge: /size and /faq
+# Discord Concierge: /size, /faq and /golive
 
-Two slash commands in the StartUpTrading server, answered by the activation app at
+Slash commands in the StartUpTrading server, answered by the activation app at
 `https://activate.startuptrading.com/discord/interactions` (HTTP interactions: no bot process,
-no gateway, nothing extra to host). Every reply is **ephemeral**: only the member who asked sees
+no gateway, nothing extra to host). Every `/size` and `/faq` reply is **ephemeral**: only the member who asked sees
 it, so trading channels stay clean.
 
 | Piece | Where |
@@ -41,6 +41,18 @@ ask) and `a` (facts from `marketing/brand_brief.md` only). Add `"popular": true`
 first suggestions. Run `python -m pytest tests/test_discord_concierge.py`: it checks every answer
 against the brand rules. The Discord Concierge agent proposes entries in the same format each Sunday.
 FAQ edits go live on deploy; they **don't** need the commands re-registered.
+
+## /golive (admins only)
+
+`/golive [note:<what Jack is watching>]` posts a public message in the channel where it's used
+(normally #announcements). It pings **only** the 🔔 Squawk Live role, never @everyone, and links
+🔊 live-squawk and #join-membership.
+
+- Only admins see the command (`default_member_permissions` = Manage Server), and the app checks it again.
+- The note must pass the brand rules: no results, P&L or promises. A failing note gets a private error.
+- The IDs used are in `company/discord_server.py` (they can be overridden with `DISCORD_*` variables).
+
+Server layout, roles, onboarding and AutoMod: `DISCORD_SERVER_GUIDE.md`.
 
 ## Access: free Community and paid Members
 

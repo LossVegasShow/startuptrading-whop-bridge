@@ -1,0 +1,43 @@
+"""The StartUpTrading Discord server: the IDs the bot needs and the /golive announcement.
+
+IDs are fixed for the live server; DISCORD_* environment variables override them (e.g. for a test server).
+Layout, roles, onboarding and AutoMod are described in company/DISCORD_SERVER_GUIDE.md.
+"""
+import os
+
+from marketing import compliance
+
+SQUAWK_ROLE = os.getenv('DISCORD_SQUAWK_ROLE_ID', '1580337490915491900')       # 🔔 Squawk Live (opt-in ping)
+SQUAWK_CHANNEL = os.getenv('DISCORD_SQUAWK_CHANNEL_ID', '574966328423743518')  # 🔊 live-squawk
+JOIN_CHANNEL = os.getenv('DISCORD_JOIN_CHANNEL_ID', '1580337501560901752')     # 🚀│join-membership
+
+ADMINISTRATOR, MANAGE_GUILD = 1 << 3, 1 << 5
+NOTE_MAX = 200
+RISK = ('*The squawk is Jack talking through his own trading for education, not a recommendation to take any trade. '
+        'Trading futures involves substantial risk of loss.*')
+
+
+def can_go_live(member):
+    """Only server admins (Administrator or Manage Server) may announce the squawk."""
+    try:
+        perms = int((member or {}).get('permissions') or 0)
+    except (TypeError, ValueError):
+        return False
+    return bool(perms & (ADMINISTRATOR | MANAGE_GUILD))
+
+
+def golive_message(note=''):
+    """Public announcement that pings only the opt-in Squawk Live role. Raises ValueError on a bad note."""
+    note = ' '.join(str(note or '').split())
+    if len(note) > NOTE_MAX:
+        raise ValueError(f'Keep the note under {NOTE_MAX} characters.')
+    hits = compliance.check_text(note)
+    if hits:
+        raise ValueError('That note breaks the brand rules (' + ', '.join(sorted({h["match"] for h in hits})) +
+                         '). No results, P&L or promises; say what Jack is watching instead.')
+    lines = [f'🔴 **Jack is live on the squawk now.** <@&{SQUAWK_ROLE}>']
+    if note:
+        lines.append(note)
+    lines += [f'Members: join <#{SQUAWK_CHANNEL}>. Not a member yet? See <#{JOIN_CHANNEL}>.',
+              'Turn these pings on or off in **Channels & Roles**.', RISK]
+    return {'content': '\n'.join(lines), 'allowed_mentions': {'parse': [], 'roles': [SQUAWK_ROLE]}}

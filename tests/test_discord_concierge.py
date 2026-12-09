@@ -234,3 +234,47 @@ def test_registered_commands_are_clear_and_valid():
         assert len(c['description']) <= 100
         for o in c['options']:
             assert o['name'] == o['name'].lower() and len(o['description']) <= 100
+
+
+# ---------- /golive ----------
+
+ADMIN, MOD, NOBODY = str(1 << 3), str(1 << 5), str((1 << 10) | (1 << 11))
+
+
+def golive(note=None, perms=ADMIN):
+    p = cmd('golive', **({'note': note} if note is not None else {}))
+    p['member'] = {'permissions': perms, 'user': {'id': '1'}}
+    return p
+
+
+def test_golive_pings_only_the_opt_in_role_publicly(send):
+    from company import discord_server as srv
+    body = send(golive('ES and CL into the open')).json()
+    d = body['data']
+    assert body['type'] == 4 and 'flags' not in d                       # public, not ephemeral
+    assert d['allowed_mentions'] == {'parse': [], 'roles': [srv.SQUAWK_ROLE]}   # never @everyone
+    assert f'<@&{srv.SQUAWK_ROLE}>' in d['content'] and f'<#{srv.SQUAWK_CHANNEL}>' in d['content']
+    assert 'ES and CL into the open' in d['content'] and 'substantial risk of loss' in d['content']
+    assert send(golive(perms=MOD)).json()['data']['content'].startswith('🔴')
+
+
+def test_golive_refuses_non_admins_privately(send):
+    for perms in (NOBODY, '0', None, 'junk'):
+        d = send(golive(perms=perms)).json()['data']
+        assert d['flags'] == 64 and 'Only server admins' in d['content'] and d['allowed_mentions'] == {'parse': []}
+
+
+def test_golive_note_must_pass_the_brand_rules(send):
+    d = send(golive('Guaranteed profits today, up $4,000')).json()['data']
+    assert d['flags'] == 64 and 'brand rules' in d['content']
+    d = send(golive('x' * 201)).json()['data']
+    assert d['flags'] == 64 and 'under 200' in d['content']
+
+
+def test_golive_is_registered_for_admins_only():
+    spec = importlib.util.spec_from_file_location('reg', ROOT / 'scripts' / 'discord_register_commands.py')
+    reg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reg)
+    g = {c['name']: c for c in reg.COMMANDS}['golive']
+    assert g['default_member_permissions'] == str(1 << 5) and g['dm_permission'] is False
+    assert not any(o.get('required') for o in g['options'])
