@@ -1,4 +1,4 @@
-# Discord Concierge: /size, /faq and /golive
+# Discord Concierge: /size, /faq, /golive and /notify
 
 Slash commands in the StartUpTrading server, answered by the activation app at
 `https://activate.startuptrading.com/discord/interactions` (HTTP interactions: no bot process,
@@ -51,6 +51,14 @@ FAQ edits go live on deploy; they **don't** need the commands re-registered.
 - Only admins see the command (`default_member_permissions` = Manage Server), and the app checks it again.
 - The note must pass the brand rules: no results, P&L or promises. A failing note gets a private error.
 - The IDs used are in `company/discord_server.py` (they can be overridden with `DISCORD_*` variables).
+
+- 20-minute cooldown and at most 6 a day (a repeated press gets a private "next ping allowed in N min").
+
+## /notify (admins only)
+
+`/notify kind:<Scanner Alerts|Prop Deals> message:<your update>` posts a public update that pings only that opt-in
+role. Cooldowns: scanner 15 min (8 a day), prop 24 h. The same message can't go out twice in 24 hours, and @everyone
+is refused. Prop updates add the affiliate disclosure. Details: `DISCORD_GROWTH.md`.
 
 Server layout, roles, onboarding and AutoMod: `DISCORD_SERVER_GUIDE.md`.
 

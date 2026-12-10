@@ -36,6 +36,7 @@ import acquisition
 import product_files
 import ga4_data
 import overlay
+import discord_ops
 
 cfg=Config(); engine=Engine(cfg)
 ROOT=Path(__file__).parent
@@ -191,14 +192,26 @@ async def agent_clock():
         try:await asyncio.to_thread(scheduler.tick,lambda:connect(cfg),cfg.github_repo,cfg.github_dispatch_token)
         except Exception:pass
 
+async def discord_clock():
+    """Publishes approved Discord posts when due and takes the daily head count. Needs DISCORD_BOT_TOKEN."""
+    while True:
+        await asyncio.sleep(60)
+        if not cfg.discord_bot_token:continue
+        try:
+            async with httpx.AsyncClient(timeout=15) as client:
+                await discord_ops.publish_due(cfg,connect,client)
+                await discord_ops.live_numbers(cfg,connect,client,max_age=6*3600)
+        except Exception:pass
+
 @asynccontextmanager
 async def lifespan(app):
     with connect(cfg):pass
     task=asyncio.create_task(event_worker()) if cfg.run_reconciler else None
     clock=asyncio.create_task(agent_clock())
+    discord_task=asyncio.create_task(discord_clock())
     yield
     if task:task.cancel()
-    clock.cancel()
+    clock.cancel();discord_task.cancel()
 
 app=FastAPI(title='StartUpTrading Licensing Bridge',docs_url=None,redoc_url=None,lifespan=lifespan)
 app.mount('/static',StaticFiles(directory=str(ROOT/'static')),name='static')
@@ -1205,6 +1218,10 @@ async def discord_interactions(request:Request):
         typed=str(opts.get('question') or '')
         return JSONResponse({'type':8,'data':{'choices':_faq.suggest(typed) if name=='faq' else []}})
     if body.get('type')!=2:raise HTTPException(400,'Unsupported interaction')
+    if name in ('size','faq','golive','notify'):
+        try:
+            with connect(cfg) as db:discord_ops.record_use(db,name)
+        except Exception:pass
     # Every reply is ephemeral (only the member who asked sees it), so trading channels stay clean.
     if name=='size':
         # Current options: stop + unit (ticks|points). The old stop_ticks / stop_points are still read,
@@ -1219,11 +1236,32 @@ async def discord_interactions(request:Request):
     if name=='golive':
         from company import discord_server as _srv
         if not _srv.can_go_live(body.get('member')):return _discord_reply('Only server admins can use /golive.')
-        try:return JSONResponse({'type':4,'data':_srv.golive_message(opts.get('note'))})
+        # Public, pings only the opt-in role; cooldown and duplicate check (discord_ops.PINGS).
+        try:
+            msg=_srv.golive_message(opts.get('note'))
+            with connect(cfg) as db:
+                discord_ops.ping_check(db,'squawk',opts.get('note'))
+                discord_ops.ping_record(db,'squawk',opts.get('note'),'/golive')
+            return JSONResponse({'type':4,'data':msg})
+        except ValueError as e:return _discord_reply(str(e))
+    if name=='notify':
+        from company import discord_server as _srv
+        if not _srv.can_go_live(body.get('member')):return _discord_reply('Only server admins can use /notify.')
+        kind=str(opts.get('kind') or '')
+        try:
+            msg=discord_ops.notify_message(kind,opts.get('message'))
+            with connect(cfg) as db:
+                discord_ops.ping_check(db,kind,opts.get('message'))
+                discord_ops.ping_record(db,kind,opts.get('message'),'/notify')
+            return JSONResponse({'type':4,'data':msg})
         except ValueError as e:return _discord_reply(str(e))
     if name=='faq':
         q=str(opts.get('question') or '')
         if _faq.is_money(q):return _discord_reply(_faq.MONEY_REPLY)
+        if _faq.best(q) is None:
+            try:
+                with connect(cfg) as db:discord_ops.record_use(db,'faq_unanswered')
+            except Exception:pass
         return _discord_reply(_faq.answer(q))
     return _discord_reply('Unknown command.')
 
@@ -1361,3 +1399,69 @@ async def admin_overlay_save(request:Request):
 def live_link():
     # Backup for the startuptrading.com/live redirect (set up in GoHighLevel): same destination.
     return RedirectResponse(LIVE_LINK,status_code=302)
+
+
+# ---- Discord: metrics, post queue with review, controlled pings ------------------------------
+# /admin/discord shows acquisition, conversion, activation and retention numbers for the server and
+# the post queue. Posts publish only after approval, and only when DISCORD_BOT_TOKEN is set.
+
+def _discord_form(form):
+    return {k:str(form.get(k) or '') for k in ('title','channel','text','ping','kind','at')}
+
+@app.get('/admin/discord',response_class=HTMLResponse)
+async def admin_discord(request:Request,msg:str='',err:str=''):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    from company import discord_server as _srv
+    live=None;live_error=''
+    if cfg.discord_bot_token:
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:live=await discord_ops.live_numbers(cfg,connect,client)
+        except Exception as exc:live_error='Discord request failed: '+type(exc).__name__
+    with connect(cfg) as db:
+        stats=discord_ops.summary(db);items=sorted(discord_ops.posts(db),key=lambda p:p['at'],reverse=True)
+        community=acquisition.community_report(db)
+    return page(request,'admin_discord.html',live=live,live_error=live_error,stats=stats,posts=items,community=community,
+                channels=_srv.CHANNELS,pings=discord_ops.PINGS,invites=_srv.INVITES,token=bool(cfg.discord_bot_token),
+                fmt=discord_ops.fmt_et,fmt_input=discord_ops.fmt_input,build=discord_ops.build_text,msg=msg[:200],err=err[:300])
+
+def _back(msg='',err=''):
+    return RedirectResponse('/admin/discord?'+urlencode({'msg':msg} if msg else {'err':err})+'#queue',status_code=303)
+
+@app.post('/admin/discord/posts')
+async def admin_discord_new(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form()
+    try:
+        with connect(cfg) as db:discord_ops.save_post(db,_discord_form(form))
+        return _back('Draft saved. Review it, then approve it.')
+    except discord_ops.OpsError as exc:return _back(err=str(exc))
+
+@app.post('/admin/discord/posts/{post_id}')
+async def admin_discord_post(request:Request,post_id:int):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    form=await request.form();action=form.get('action')
+    try:
+        with connect(cfg) as db:
+            if action=='approve':discord_ops.approve(db,post_id);done='Approved. It publishes at its scheduled time.'
+            elif action=='cancel':discord_ops.cancel(db,post_id);done='Cancelled.'
+            elif action=='edit':discord_ops.save_post(db,_discord_form(form),post_id=post_id);done='Saved as a draft.'
+            else:raise discord_ops.OpsError('Unknown action.')
+        return _back(done)
+    except discord_ops.OpsError as exc:return _back(err=str(exc))
+
+@app.post('/admin/discord/weekly')
+async def admin_discord_weekly(request:Request):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    with connect(cfg) as db:made=discord_ops.add_weekly(db)
+    return _back('Drafts added: '+', '.join(made) if made else 'Next week\'s drafts already exist.')
+
+@app.get('/discord/join/{source}')
+def discord_join(source:str):
+    """Tracked Discord invite: counts the click (no personal data), then goes to that source's invite."""
+    from company import discord_server as _srv
+    code=_srv.INVITES.get(source)
+    if not code:return RedirectResponse('https://startuptrading.com/join?utm_source=discord&utm_medium=social',status_code=302)
+    try:
+        with connect(cfg) as db:discord_ops.record_use(db,'click_'+source)
+    except Exception:pass
+    return RedirectResponse(f'https://discord.gg/{code}',status_code=302)

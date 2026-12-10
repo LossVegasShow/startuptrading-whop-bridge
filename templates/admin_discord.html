@@ -1,0 +1,100 @@
+{% extends "_base.html" %}
+{% block title %}Discord{% endblock %}
+{% block brand_sub %}Discord · private{% endblock %}
+{% block content %}
+<div class="dq">
+<div class="page-head">
+  <span class="eyebrow">Community</span>
+  <h1>Discord</h1>
+  <p class="lead">How the server brings people in, converts them and keeps them, plus the post queue. Nothing here pings @everyone,
+    and nothing is posted until you approve it.</p>
+  <p class="mk-nav"><a href="/admin">Operations</a> · <a href="/admin/marketing">Marketing</a> · <a href="/admin/campaign-links">Campaign links</a> · <a href="/admin/overlay">Live overlay</a> · <b>Discord</b></p>
+</div>
+{% if msg %}<p class="notice">{{ msg }}</p>{% endif %}
+{% if err %}<p class="notice"><b>Not saved:</b> {{ err }}</p>{% endif %}
+{% if not token %}<p class="notice">Live Discord numbers and publishing are off: set <code>DISCORD_BOT_TOKEN</code> in Render (the existing bot token; don't reset it). Usage counts and Whop numbers below work without it.</p>{% endif %}
+{% if live_error %}<p class="notice">{{ live_error }}</p>{% endif %}
+
+<h2>Acquisition</h2>
+<div class="cards">
+  {% for src, code in invites.items() %}
+  <div class="card"><span class="muted">Joins via {{ src }} invite</span>
+    <h1>{{ live.invites[src] if live and live.invites[src] is not none else '—' }}</h1>
+    <span class="muted small">{{ stats.usage30.get('click_' ~ src, 0) }} link clicks in 30 days · share /discord/join/{{ src }}</span></div>
+  {% endfor %}
+</div>
+<p class="muted">Joins counted by Discord per invite link (all land in #join-membership). Website visits and checkouts tagged
+  <code>utm_source=discord</code> appear on <a href="/admin/marketing?channel=discord">Marketing → Discord</a>.</p>
+
+<h2>Conversion</h2>
+<div class="cards">
+  <div class="card"><span class="muted">Paid members in Discord</span><h1>{{ live.paid if live else '—' }}</h1>
+    <span class="muted small">Premium_Member + Member{% if stats.trend30 %} · {{ '%+d'|format(stats.trend30.paid) }} in 30 days{% endif %}</span></div>
+  <div class="card"><span class="muted">Free Community in Discord</span><h1>{{ live.community if live else '—' }}</h1>
+    {% if stats.trend30 %}<span class="muted small">{{ '%+d'|format(stats.trend30.community) }} in 30 days</span>{% endif %}</div>
+  <div class="card"><span class="muted">Free Community joins (Whop)</span><h1>{{ community.joined }}</h1>
+    <span class="muted small">{{ community.active }} still active</span></div>
+  <div class="card"><span class="muted">Free → paid (Whop, verified)</span><h1>{{ community.upgraded }}</h1>
+    <span class="muted small">{{ community.upgrade_rate if community.upgrade_rate is not none else '—' }}% · ${{ '%.2f'|format(community.upgraded_revenue) }} revenue</span></div>
+</div>
+
+<h2>Activation and engagement</h2>
+<div class="cards">
+  {% for k, p in pings.items() %}
+  <div class="card"><span class="muted">Opted in to {{ p.label }}</span><h1>{{ live.opt_in[k] if live else '—' }}</h1>
+    <span class="muted small">{{ stats.pings30[k] }} pings sent in 30 days</span></div>
+  {% endfor %}
+</div>
+<div class="scroll"><table>
+  <tr><th>Concierge use</th><th>Last 7 days</th><th>Last 30 days</th></tr>
+  {% for k, label in [('size','/size'),('faq','/faq'),('faq_unanswered','/faq with no answer'),('golive','/golive'),('notify','/notify')] %}
+  <tr><td>{{ label }}</td><td>{{ stats.usage7.get(k, 0) }}</td><td>{{ stats.usage30.get(k, 0) }}</td></tr>
+  {% endfor %}
+</table></div>
+<p class="muted">A high "no answer" count means members ask things the FAQ doesn't cover yet: add them to <code>company/faq.json</code>.
+  Retention: the paid and Community changes above come from a daily head count taken by the app.</p>
+
+<h2 id="queue">Post queue</h2>
+<p class="muted">Drafts → approve → published at the scheduled time (New York time). Editing an approved post sends it back to draft.
+  The risk line, affiliate disclosure (prop posts) and member-sample line (samples) are added automatically. Queue:
+  {% for s, n in stats.queue.items() if n %}{{ s }} {{ n }}{{ ' · ' if not loop.last }}{% endfor %}</p>
+<form method="post" action="/admin/discord/weekly"><button class="secondary">Add next week's drafts (Monday week ahead, Friday process review)</button></form>
+
+{% for p in posts %}
+<section class="card">
+  <h3>#{{ p.id }} · {{ p.title }} <small class="muted">{{ p.status }}{% if p.kind == 'demo' %} · member sample{% endif %}</small></h3>
+  <p class="muted small">{{ channels[p.channel][1] }} · {{ fmt(p.at) }}{% if p.ping %} · pings {{ pings[p.ping].label }}{% endif %}{% if p.error %} · <b>{{ p.error }}</b>{% endif %}{% if p.message_id %} · message {{ p.message_id }}{% endif %}</p>
+  <pre class="dq-preview">{{ build(p) }}</pre>
+  {% if p.status in ('draft', 'approved', 'failed') %}
+  <details><summary>Edit</summary>
+    <form method="post" action="/admin/discord/posts/{{ p.id }}">
+      <input type="hidden" name="action" value="edit">
+      {% set f = p %}{% include "_discord_post_fields.html" %}
+      <button class="secondary">Save as draft</button>
+    </form>
+  </details>
+  {% endif %}
+  {% if p.status == 'draft' %}
+  <form method="post" action="/admin/discord/posts/{{ p.id }}"><input type="hidden" name="action" value="approve"><button>Approve</button></form>
+  {% endif %}
+  {% if p.status in ('draft', 'approved', 'failed') %}
+  <form method="post" action="/admin/discord/posts/{{ p.id }}"><input type="hidden" name="action" value="cancel"><button class="secondary">Cancel</button></form>
+  {% endif %}
+</section>
+{% else %}
+<p>No posts yet.</p>
+{% endfor %}
+
+<section class="card">
+  <h2>New post</h2>
+  <form method="post" action="/admin/discord/posts">
+    {% set f = {'title': '', 'channel': 'announcements', 'text': '', 'ping': '', 'kind': 'post', 'at': 0} %}
+    {% include "_discord_post_fields.html" %}
+    <button>Save draft</button>
+  </form>
+  <p class="muted small">Member sample: a real example of member content (for instance a past scanner reading you choose to share),
+    posted in #announcements for free Community members with a join link. At most one a week. Write it yourself; never invent market commentary.</p>
+</section>
+<p class="hint field"><a href="/admin">← Back to the dashboard</a></p>
+</div>
+{% endblock %}

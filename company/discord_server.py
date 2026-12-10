@@ -11,6 +11,26 @@ SQUAWK_ROLE = os.getenv('DISCORD_SQUAWK_ROLE_ID', '1580337490915491900')       #
 SQUAWK_CHANNEL = os.getenv('DISCORD_SQUAWK_CHANNEL_ID', '574966328423743518')  # 🔊 live-squawk
 JOIN_CHANNEL = os.getenv('DISCORD_JOIN_CHANNEL_ID', '1580337501560901752')     # 🚀│join-membership
 
+GUILD = os.getenv('DISCORD_GUILD_ID', '568054376699002880')
+SCANNER_ROLE = os.getenv('DISCORD_SCANNER_ROLE_ID', '1580337492027248773')     # 🔔 Scanner Alerts (opt-in ping)
+PROP_ROLE = os.getenv('DISCORD_PROP_ROLE_ID', '1580337492954054789')           # 🔔 Prop Deals (opt-in ping)
+# Paid access comes from these roles (Whop gives Premium_Member today; Member mirrors it). Free: Community.
+PAID_ROLES = {'Premium_Member': '898260093416648765', 'Member': '1575338200132616412'}
+COMMUNITY_ROLE = '1575337715577266262'
+OPT_IN_ROLES = {'squawk': SQUAWK_ROLE, 'scanner': SCANNER_ROLE, 'prop': PROP_ROLE}
+
+# Channels the post queue may publish to. Announcements is the only one free Community users also see.
+CHANNELS = {
+    'announcements': ('568054481846009875', '📢 announcements (members + Community)'),
+    'prop-firm-deals': ('1580333637008625770', '🤝 prop-firm-deals (members + Community)'),
+    'education': ('1315888141848281098', '🎓 education (members + Community)'),
+    'main-trading-chatroom': ('568054520588795905', '💬 main-trading-chatroom (members)'),
+    'scannertrend': ('1569763934095933440', '📡 scannertrend (members)'),
+}
+
+# One permanent invite per source, all landing in #join-membership. Discord counts uses per invite.
+INVITES = {'youtube': 'gs96TH3gTa', 'instagram': '2ESF5S4tF5', 'website': '6B32pJtmQW', 'livestream': 'jkzJHnNc75'}
+
 ADMINISTRATOR, MANAGE_GUILD = 1 << 3, 1 << 5
 NOTE_MAX = 200
 RISK = ('*The squawk is Jack talking through his own trading for education, not a recommendation to take any trade. '

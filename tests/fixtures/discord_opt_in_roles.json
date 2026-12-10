@@ -1,0 +1,23 @@
+[
+ {
+  "kind": "squawk",
+  "id": "1580337490915491900",
+  "name": "🔔 Squawk Live",
+  "permissions": "0",
+  "channel_overwrites": []
+ },
+ {
+  "kind": "scanner",
+  "id": "1580337492027248773",
+  "name": "🔔 Scanner Alerts",
+  "permissions": "0",
+  "channel_overwrites": []
+ },
+ {
+  "kind": "prop",
+  "id": "1580337492954054789",
+  "name": "🔔 Prop Deals",
+  "permissions": "0",
+  "channel_overwrites": []
+ }
+]

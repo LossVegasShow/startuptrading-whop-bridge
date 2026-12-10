@@ -1,0 +1,65 @@
+[
+ {
+  "file": "start_here_1.md",
+  "channel": "start-here",
+  "channel_id": "705823220837777470",
+  "message_id": "1580381833881718835",
+  "pinned": true
+ },
+ {
+  "file": "start_here_2.md",
+  "channel": "start-here",
+  "channel_id": "705823220837777470",
+  "message_id": "1580381843835064401",
+  "pinned": true
+ },
+ {
+  "file": "pin_questions.md",
+  "channel": "questions",
+  "channel_id": "1315887893025128458",
+  "message_id": "1580381859609579743",
+  "pinned": true
+ },
+ {
+  "file": "pin_squawk.md",
+  "channel": "live-squawk",
+  "channel_id": "574966328423743518",
+  "message_id": "1580381867440607345",
+  "pinned": false
+ },
+ {
+  "file": "pin_scanners.md",
+  "channel": "marketscanner",
+  "channel_id": "664203720531247115",
+  "message_id": "1580381874243764346",
+  "pinned": true
+ },
+ {
+  "file": "pin_scanners.md",
+  "channel": "scannertrend",
+  "channel_id": "1569763934095933440",
+  "message_id": "1580381885752938597",
+  "pinned": true
+ },
+ {
+  "file": "pin_main_chat.md",
+  "channel": "main-trading-chatroom",
+  "channel_id": "568054520588795905",
+  "message_id": "1580381894812635228",
+  "pinned": true
+ },
+ {
+  "file": "pin_announcements.md",
+  "channel": "announcements",
+  "channel_id": "568054481846009875",
+  "message_id": "1580381904182706189",
+  "pinned": true
+ },
+ {
+  "file": "pin_education.md",
+  "channel": "education",
+  "channel_id": "1315888141848281098",
+  "message_id": "1580381911631659071",
+  "pinned": true
+ }
+]
