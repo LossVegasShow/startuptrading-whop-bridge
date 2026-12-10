@@ -39,14 +39,24 @@ futures-trading-rules.
 ## Welcoming new people
 
 - **Welcome screen**: #join-membership, #rules-disclaimer, #newsfeed and #helpful-links.
-- **Onboarding** (on): three optional questions. Answers give interest and ping roles only, never paid access.
-  - *What do you trade?* → Index futures / Energy & metals
+- **Onboarding** (on, Advanced): four optional questions. Answers give interest and ping roles only, never paid access.
+  - *What brings you to StartUpTrading?* → Trading tools & indicators / Live trading & market commentary / Trading education / Prop firms & funding opportunities
   - *Which pings do you want?* → 🔔 Squawk Live / 🔔 Scanner Alerts / 🔔 Prop Deals
+  - *What do you trade?* → Index futures / Energy & metals / Stocks, Forex / Crypto / I don't know yet
+  - *What trading platform do you use?* → NinjaTrader / TradingView / Tradovate / Other / I don't know yet
 
-  (The experience question and the Equities & options answer were removed on 2026-12-10 after their roles were deleted.)
+  "I don't know yet" and "Other trading platform" also give **Community**, so onboarding hands out the free role
+  without going through Whop.
+
+  **Default channels** must be ones @everyone can see (Discord rejects private ones): helpful-links, rules-disclaimer,
+  server-hub, public-video-updates, newsfeed, join-membership. Private channels (Members, Community) don't need to be
+  defaults: people whose role can see them get them in their list automatically.
 
   Anyone can change these later in **Channels & Roles**. The interest roles show what people trade,
   so you can plan content and posts for them.
+- **Fixed 2026-12-10:** main-trading-chatroom wasn't synced to the Members category and was open (read and post) to
+  everyone. Its @everyone overwrite now denies View Channel. server-hub and scannertrend are read-only for @everyone
+  and Member (Execution Room and the bots can still post in scannertrend).
 - **Server Guide**: the content is saved (welcome message, 4 to-dos, 2 resource pages). The guide's on/off switch can only
   be changed in the Discord app, not by a bot. Original text:
   - *Welcome message*: "Welcome to StartUpTrading! This is Jack's futures trading community.
