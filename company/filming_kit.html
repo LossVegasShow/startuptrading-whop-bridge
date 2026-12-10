@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack's filming kit</title>
+<meta name="claude:search" content="A filming kit for three short trading videos: a silent product demo, a welcome video for new members and an eight-minute lesson. Each video is broken into short takes with word-for-word lines, a tap-to-open teleprompter and a done checkbox. Also holds the setup checklist, screenshot list and a few questions to answer. Like a film call sheet and shot list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool, calm and direct, for one person on a phone
+   IDEA a film call sheet: numbered take slates you tick off, one at a time
+   PICTURE the take board: every take as a slate, filled orange when done, with a big progress count
+   COLOUR StartUpTrading near-black / white, brand orange #ff6a1a, green for done
+   TYPE Archivo 800 display + Geist text
+   LAYOUT title and progress across the top, take board under it, then one band per video; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#050505);--ink:light-dark(#111111,#ededeb);--mute:light-dark(#5d5d58,#9a9a95);--line:light-dark(#e4e2dc,#222222);--card:light-dark(#f6f5f1,#0f0f0f);--or:#ff6a1a;--orInk:light-dark(#c2410c,#ff8a47);--ok:light-dark(#0f8a5f,#3ddc97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Geist,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:.5em 0;max-width:68ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.lede{color:var(--mute);font-size:17px}
+.count{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;color:var(--or);white-space:nowrap;text-align:right}
+.count small{display:block;font:500 14px Geist,sans-serif;color:var(--mute);margin-top:4px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:24px}
+.slate{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:56px;padding:6px;font:600 13px Geist,sans-serif;cursor:pointer;text-align:left;position:relative;overflow:hidden}
+.slate::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:repeating-linear-gradient(-45deg,var(--ink) 0 6px,transparent 6px 12px);opacity:.75}
+.slate b{display:block;font:800 18px Archivo,sans-serif;margin-top:6px}
+.slate.done{background:var(--or);border-color:var(--or);color:#0a0a0a}
+.slate.done::before{background:repeating-linear-gradient(-45deg,#0a0a0a 0 6px,transparent 6px 12px)}
+.slate:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.alt{background:var(--card)}
+.vhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-bottom:18px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px;margin-top:8px}
+.meta span{white-space:nowrap}
+.pill{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--or);color:#0a0a0a;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.grid2,.top{grid-template-columns:minmax(0,1fr)}.count{text-align:left}}
+ul.check{list-style:none;padding:0;margin:8px 0}
+ul.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--or)}
+.take{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.alt .take{background:var(--bg)}
+.take .n{font:800 22px Archivo,sans-serif;color:var(--orInk);white-space:nowrap}
+.take.done .n{color:var(--ok)}
+.take .kind{font-size:13px;font-weight:600;color:var(--mute)}
+.take .say{font-size:17px;margin:4px 0 0}
+.take .say.silent{color:var(--mute);font-style:normal}
+.take .note{font-size:14px;color:var(--mute);margin:4px 0 0}
+.flag{display:inline;background:color-mix(in srgb,var(--or) 22%,transparent);border-radius:4px;padding:0 4px}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button,.btn{appearance:none;font:600 15px Geist,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.go{background:var(--or);border-color:var(--or);color:#0a0a0a}
+.take.done button.mark{border-color:var(--ok);color:var(--ok)}
+.tip{border-left:3px solid var(--or);padding:2px 0 2px 14px;margin:14px 0;color:var(--ink)}
+textarea{width:100%;min-height:52px;font:16px Geist,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+label.q{display:block;font-weight:600;margin:16px 0 6px}
+.q small{display:block;font-weight:400;color:var(--mute)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.choices button.on{background:var(--or);border-color:var(--or);color:#0a0a0a}
+footer{color:var(--mute);font-size:14px}
+/* teleprompter */
+#tp{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:none;flex-direction:column}
+#tp.open{display:flex}
+#tpBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:#111;border-bottom:1px solid #222}
+#tpBar button{background:#1c1c1c;border-color:#333;color:#fff}
+#tpBar button.go{background:var(--or);color:#0a0a0a;border-color:var(--or)}
+#tpBar label{display:flex;align-items:center;gap:8px;color:#bbb;font-size:14px}
+#tpBar input[type=range]{width:120px;accent-color:var(--or)}
+#tpTitle{font:700 15px Geist,sans-serif;color:#ff8a47;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+#tpScroll{flex:1;overflow-y:auto;padding:30vh max(6vw,20px) 60vh;cursor:pointer}
+#tpText{font:600 clamp(30px,5.4vw,58px)/1.35 Geist,sans-serif;max-width:24em;margin:0 auto}
+#tpText em{color:#ff8a47;font-style:normal}
+#tpLine{position:fixed;left:0;right:0;top:34vh;height:2px;background:#ff6a1a55;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Jack's filming kit</h1>
+        <p class="lede">Three videos, cut into short takes. Film one take, tick it, move on. Fluffs are fine: the editor keeps the best version and stitches them together. Tap <b>Prompt</b> on any take to read it big on this screen.</p>
+      </div>
+      <div class="count" id="count">0/0<small>takes done</small></div>
+    </div>
+    <div class="board" id="board" aria-label="All takes"></div>
+    <div class="legend"><span>A = product demo</span><span>B = welcome video</span><span>C = Lesson 001</span><span>Orange = done (saved on this device)</span></div>
+  </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+  <a href="#setup">Before you record</a><a href="#demo">A · Demo</a><a href="#welcome">B · Welcome</a><a href="#lesson">C · Lesson 001</a><a href="#shots">Screenshots</a><a href="#facts">2 questions</a><a href="#daily">Daily</a>
+</nav>
+
+<section class="band" id="setup">
+  <div class="wrap grid2">
+    <div>
+      <h2>Ten minutes before you record</h2>
+      <p class="lede">Do this once per session. It covers all three videos.</p>
+      <ul class="check" data-list="setup"></ul>
+    </div>
+    <div>
+      <h3>Camera takes (B and C)</h3>
+      <ul class="check" data-list="cam"></ul>
+      <h3 style="margin-top:20px">Screen takes (A, B and C)</h3>
+      <ul class="check" data-list="screen"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="demo">
+  <div class="wrap">
+    <div class="vhead"><div><h2>A · Product demo</h2>
+      <div class="meta"><span>Screen only</span><span>No talking</span><span>30 to 60 seconds</span><span>About 15 minutes to film</span></div></div><span class="pill">Most important</span></div>
+    <p>Both tools on one live chart: the Trend Scanner finds the trending market, then ATR Order Automation sizes the trade and places the stop. It goes on the sales page and in the win-back emails. Record the whole run three times without stopping, and keep the cleanest.</p>
+    <div class="tip">Move the mouse slowly and pause one second after each click. Viewers need time to see what changed.</div>
+    <div id="takes-A"></div>
+  </div>
+</section>
+
+<section class="band" id="welcome">
+  <div class="wrap">
+    <div class="vhead"><div><h2>B · "You just joined"</h2>
+      <div class="meta"><span>Camera + screen</span><span>2 to 3 minutes</span><span>About 30 minutes to film</span></div></div><span class="pill">Most important</span></div>
+    <p>Goes on the welcome page and in the welcome email, so new buyers stop skipping activation. Camera takes first (B1, B2, B7), then the screen takes. For screen takes, record the screen first, then read the line over it, or read it while you click. Either works.</p>
+    <div id="takes-B"></div>
+  </div>
+</section>
+
+<section class="band alt" id="lesson">
+  <div class="wrap">
+    <div class="vhead"><div><h2>C · Lesson 001: How Many Contracts Should You Trade?</h2>
+      <div class="meta"><span>Camera + chart</span><span>About 8 minutes</span><span>About 60 minutes to film</span></div></div></div>
+    <p>The script is already written; here it's cut into short takes. Read each one once, then say it in your own words: it doesn't need to be exact, but the <b>numbers</b> do. The hook (C1) is the only line to say word for word. Film it twice. Highlighted bits are facts to confirm before filming.</p>
+    <div class="tip">Chart takes (marked "Chart") can be recorded in one go at the end: open the chart, draw what the line asks for, record 20 seconds each.</div>
+    <div id="takes-C"></div>
+  </div>
+</section>
+
+<section class="band" id="shots">
+  <div class="wrap grid2">
+    <div>
+      <h2>Screenshots</h2>
+      <p class="lede">Five minutes. Grab these while the chart is set up from video A.</p>
+      <ul class="check" data-list="shots"></ul>
+    </div>
+    <div>
+      <h3>How to grab them on Windows</h3>
+      <p>Press <b>Windows + Shift + S</b>, drag around the chart, then paste into Paint and save as PNG. For 1600×1000, make the NinjaTrader window that size first or crop in Paint (Resize, Pixels, untick "keep aspect ratio" only if needed).</p>
+      <p>"Lightly annotated" means one arrow or one label at most. The editor can add them too: plain captures are fine.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="facts">
+  <div class="wrap">
+    <h2>Two questions, ten seconds</h2>
+    <p class="lede">Tap an answer, then Copy and paste it into Discord.</p>
+    <label class="q">How many years have you been trading?<small>The brand notes say "since 2008" (about 18 years). The Whop page says "20 years". Which is right?</small></label>
+    <div class="choices" data-q="years"><button type="button">Since 2008 is right</button><button type="button">20 years is right</button><button type="button">Something else</button></div>
+    <textarea id="yearsNote" placeholder="Optional: the right year or wording"></textarea>
+    <label class="q">How many people have you taught?<small>Only a number you'd stand behind. Or don't use one at all.</small></label>
+    <div class="choices" data-q="taught"><button type="button">Don't use a number</button><button type="button">Use this number</button></div>
+    <textarea id="taughtNote" placeholder="e.g. over 1,000 since 2008"></textarea>
+    <div class="choices" style="margin-top:14px"><button type="button" class="go" id="copyFacts">Copy my answers</button><span id="copied" style="align-self:center;color:var(--mute)"></span></div>
+  </div>
+</section>
+
+<section class="band" id="daily">
+  <div class="wrap grid2">
+    <div>
+      <h2>Every trading day, by 7:30 CT</h2>
+      <p>Upload the Market Selector screenshot to the control room. The agents draft the Morning Scan post from it. Nothing else to write.</p>
+    </div>
+    <ul class="check"><li><span><b>1.</b> Open NinjaTrader with the Market Selector showing.</span></li><li><span><b>2.</b> Windows + Shift + S, drag around it.</span></li><li><span><b>3.</b> Upload it in the control room. Done in under a minute.</span></li></ul>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Ticks are saved in this browser only. Nothing on this page posts anywhere.</div></footer>
+
+<div id="tp" role="dialog" aria-modal="true" aria-label="Teleprompter">
+  <div id="tpBar">
+    <span id="tpTitle"></span>
+    <button type="button" class="go" id="tpPlay">Scroll</button>
+    <label>Speed <input type="range" id="tpSpeed" min="10" max="90" value="38"></label>
+    <button type="button" id="tpSize">A+</button>
+    <button type="button" id="tpDone">Done, next</button>
+    <button type="button" id="tpClose">Close</button>
+  </div>
+  <div id="tpLine"></div>
+  <div id="tpScroll"><div id="tpText"></div></div>
+</div>
+
+<script>
+{
+const SETUP={
+ setup:["Phone on Do Not Disturb, Windows notifications off (Focus assist).","Close Discord, email and anything that pops up.","NinjaTrader on a Sim or Playback account. Hide account balance, P&L and Account Data panels.","Chart workspace clean: one chart, the Trend Scanner and ATR Order Automation loaded.","Glass of water nearby. Open this page on your phone or a second screen."],
+ cam:["Phone or camera sideways (landscape), at eye level, about an arm and a half away.","Face the window or a lamp. Light in front of you, never behind.","Quiet room. Earbuds or a clip-on mic plugged into the recording device.","Look into the lens, not at the screen. Smile at the start and end of each take."],
+ screen:["Recorder ready: Windows + Alt + R starts and stops (Xbox Game Bar), or OBS.","Screen at 1920×1080, browser zoom 100%, NinjaTrader font readable.","Count \"three, two, one\" silently before each take and hold still two seconds at the end."],
+ shots:["Trend Scanner capture, 1600×1000, no balances or P&L.","ATR Order Automation capture, 1600×1000, stop and size visible, no balances or P&L.","One Discord channel view with usernames blurred (Paint: select the names, then Pixelate, or send it unblurred to the editor)."]
+};
+const TAKES=[
+ {v:"A",kind:"Screen · silent · 5 s",say:"",note:"Start on the clean chart workspace. Hold still for 3 seconds so the viewer sees a normal NinjaTrader chart."},
+ {v:"A",kind:"Screen · silent · 10 s",say:"",note:"Open the Trend Scanner / Market Selector. Let it show the markets. Slowly move the mouse to the top trending market."},
+ {v:"A",kind:"Screen · silent · 10 s",say:"",note:"Click that market so the chart switches to it. Pause 1 second. Hover near the ATR reading so it's visible."},
+ {v:"A",kind:"Screen · silent · 15 s",say:"",note:"With ATR Order Automation on, place the entry. The size and the ATR-based stop appear on the chart. Don't touch anything for 3 seconds."},
+ {v:"A",kind:"Screen · silent · 5 s",say:"",note:"End: hold on the chart with the entry, stop and size showing. Then stop recording. Do the whole run (A1 to A5) three times."},
+ {v:"B",kind:"Camera",say:"Welcome to StartUpTrading. I'm Jack. Give me three minutes, and your tools will be working on your chart today.",note:""},
+ {v:"B",kind:"Camera",say:"There are three steps. Do them in order. The first one is the one people skip, and it's the one that switches everything on.",note:""},
+ {v:"B",kind:"Screen + voice",say:"Step one. Go to activate dot startuptrading dot com, and type the email you use to sign in to NinjaTrader. That might not be the email you used on Whop. You'll get a code. Type it in, and your licenses switch on.",note:"Show activate.startuptrading.com in the browser and the email box. Use a test email, not a real member's."},
+ {v:"B",kind:"Screen + voice",say:"Step two. Download the two zip files. Don't unzip them. In NinjaTrader, go to Tools, Import, NinjaScript Add-On, and pick the first zip. Then do the same with the second one.",note:"Show the two downloads, then Tools, Import, NinjaScript Add-On in NinjaTrader."},
+ {v:"B",kind:"Screen + voice",say:"Now restart NinjaTrader. You'll find the Trend Scanner under Indicators, and ATR Order Automation under Strategies, both in the StartupTrading folder.",note:"Show the StartupTrading folder in the Indicators list, then in Strategies."},
+ {v:"B",kind:"Screen + voice",say:"Step three. Connect Discord through Whop. Open your Whop membership, click Discord, and connect your account. That's what opens the member channels.",note:"Show the Discord button on the Whop membership page. Check the button's exact name and say it the way it appears."},
+ {v:"B",kind:"Camera",say:"That's it. If a tool doesn't show up, restart NinjaTrader once, and if it's still missing, message support. See you in Discord.",note:""},
+ {v:"C",kind:"Camera · word for word · film twice",say:"Most traders pick their size before they look at the chart. Two contracts because yesterday was one. Five because they feel good. Then they put the stop wherever it fits that size. That's backwards, and it's the reason <mark>most accounts I've seen</mark> didn't make it.",note:"Confirm: is \"most accounts I've seen\" true for you? If not, say \"a lot of accounts\"."},
+ {v:"C",kind:"Camera",say:"By the end of this you'll have one formula, and you'll know exactly how many contracts to trade on any setup, in any market. Three steps: the one number you decide first, how ATR sets your stop, and the math that turns both into a size.",note:""},
+ {v:"C",kind:"Camera",say:"Step one. Decide the dollar risk before anything else. It's the only number you choose: how much you're willing to lose if the trade is wrong. For a lot of people that's one percent of the account or less. On a <em>$25,000</em> account, that's <em>$250</em>. You set it before the market opens, and it doesn't change because a setup looks good.",note:""},
+ {v:"C",kind:"Camera",say:"Step two. Let the market set the stop. Here's where people go wrong. They pick a stop because it sounds right. Four points on ES. Always four. But the market doesn't move the same amount every day. A quiet Tuesday and a CPI morning are completely different animals.",note:""},
+ {v:"C",kind:"Chart + voice",say:"ATR, average true range, is just how far the market has been moving per bar, on average. On this 5-minute ES chart, ATR is reading about <em>4 points</em>. I put my stop about one and a half ATRs away, so that's <em>6 points</em>. On a busier day ATR might be 8, and the stop goes to 12. The stop breathes with the market.",note:"Chart: ES 5-minute with ATR(14) under price, a 6-point stop drawn below an entry. If today's ATR isn't about 4, say the real number and do the math out loud (stop = 1.5 × ATR)."},
+ {v:"C",kind:"Camera",say:"Step three. Let the stop decide the size. Every futures contract has a dollar value per point. ES is <em>$50 a point</em>. So a 6-point stop on one ES contract risks 6 times 50: <em>$300</em>.",note:""},
+ {v:"C",kind:"Camera",say:"Contracts equals your risk, divided by the stop in points times the dollars per point. Round down. Always down. Say my risk is <em>$500</em>. $500 divided by $300 is 1.66. Round down: <em>1 contract</em>. My real risk is $300, under my limit. I didn't choose one contract. The market did.",note:"The editor puts the formula on screen here."},
+ {v:"C",kind:"Chart + voice",say:"Same thing on NQ. NQ is <em>$20 a point</em>, but it moves a lot more. ATR is reading about <em>20 points</em> here, so one and a half ATRs is a <em>30-point</em> stop. 30 times 20 is <em>$600</em> for one contract. My risk is $500, and $500 divided by $600 rounds down to <em>zero</em>.",note:"Chart: NQ 5-minute, same day, ATR(14) showing. Use the real ATR and redo the math if it's not about 20."},
+ {v:"C",kind:"Camera",say:"This is the most important part of the video. When the math says zero, it's telling you something. One full contract is too much for your account on this setup today. You have two honest choices: skip the trade, or go to the micro.",note:""},
+ {v:"C",kind:"Camera",say:"MNQ is the micro Nasdaq: a tenth of the size, <em>$2 a point</em>. The same 30-point stop is <em>$60</em> a contract. $500 divided by $60 is 8.33. Round down: <em>8 micros</em>, for <em>$480</em> of real risk. Same stop, and the size finally fits.",note:""},
+ {v:"C",kind:"Camera",say:"What you don't do is take one NQ anyway and pull the stop in to 20 points so it fits. That's the trade that gets stopped by noise, then runs without you.",note:""},
+ {v:"C",kind:"Camera",say:"Recap. Decide the dollar risk first. Let ATR set the stop. Let the stop set the size, and round down. If it says zero, skip it or go micro.",note:""},
+ {v:"C",kind:"Camera",say:"There's a free calculator on the website that does this for <mark>14 contracts</mark>. The link's in the description. On NinjaTrader, my free ATR indicator puts the number right on the chart. I'm live <mark>every weekday at nine Eastern</mark> if you want to watch me do this on real trades, including the ones that don't work. The next video's on screen now.",note:"Confirm: the calculator covers 14 contracts, and the live time is still 9:00 ET every weekday."}
+];
+const KEY="jackFilmingKit.v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+st.done=st.done||{};st.check=st.check||{};st.ans=st.ans||{};
+const ids=[];const per={};
+TAKES.forEach(t=>{per[t.v]=(per[t.v]||0)+1;t.id=t.v+per[t.v];ids.push(t.id)});
+const words=s=>s.replace(/<[^>]+>/g,"").split(/\s+/).filter(Boolean).length;
+const plain=s=>s.replace(/<\/?mark>/g,"");
+function renderTakes(){
+ for(const v of ["A","B","C"]){
+  document.getElementById("takes-"+v).innerHTML=TAKES.filter(t=>t.v===v).map(t=>{
+   const d=st.done[t.id];const secs=t.say?Math.round(words(t.say)/2.4):0;
+   const say=t.say?`<p class="say">${t.say.replace(/<mark>/g,'<span class="flag">').replace(/<\/mark>/g,"</span>").replace(/<em>|<\/em>/g,"")}</p>`:`<p class="say silent">No talking. Just the clicks below.</p>`;
+   return `<article class="take${d?" done":""}" id="take-${t.id}"><div class="n">${t.id}</div><div><div class="kind">${t.kind}${secs?` · about ${secs} s`:""}</div>${say}${t.note?`<p class="note">${t.note}</p>`:""}</div>
+   <div class="acts">${t.say?`<button type="button" class="go" data-prompt="${t.id}">Prompt</button>`:""}<button type="button" class="mark" data-mark="${t.id}">${d?"Done ✓":"Mark done"}</button></div></article>`}).join("");
+ }
+ document.getElementById("board").innerHTML=TAKES.map(t=>`<button type="button" class="slate${st.done[t.id]?" done":""}" data-jump="${t.id}" aria-label="Take ${t.id}${st.done[t.id]?", done":""}">${t.v==="A"?"Demo":t.v==="B"?"Welcome":"Lesson"}<b>${t.id}</b></button>`).join("");
+ const n=ids.filter(i=>st.done[i]).length;
+ document.getElementById("count").innerHTML=`${n}/${ids.length}<small>takes done</small>`;
+}
+function renderChecks(){
+ document.querySelectorAll("ul.check[data-list]").forEach(ul=>{
+  const k=ul.dataset.list;
+  ul.innerHTML=SETUP[k].map((txt,i)=>{const id=`c-${k}-${i}`;return `<li><input type="checkbox" id="${id}" ${st.check[id]?"checked":""}><label for="${id}">${txt}</label></li>`}).join("");
+ });
+}
+document.addEventListener("change",e=>{if(e.target.matches("ul.check input")){st.check[e.target.id]=e.target.checked;save()}});
+function toggle(id,val){st.done[id]=val===undefined?!st.done[id]:val;save();renderTakes()}
+/* teleprompter */
+const tp=document.getElementById("tp"),sc=document.getElementById("tpScroll"),tx=document.getElementById("tpText"),play=document.getElementById("tpPlay"),spd=document.getElementById("tpSpeed");
+let cur=null,run=false,raf=0,last=0,acc=0,size=1;
+try{spd.value=st.speed||38}catch(e){}
+function tick(t){if(!run)return;const dt=last?(t-last)/1000:0;last=t;acc+=dt*spd.value;const px=Math.floor(acc);if(px){sc.scrollTop+=px;acc-=px}
+ if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2){setRun(false);return}raf=requestAnimationFrame(tick)}
+function setRun(on){run=on;play.textContent=on?"Pause":"Scroll";last=0;cancelAnimationFrame(raf);if(on)raf=requestAnimationFrame(tick)}
+function openTP(id){const t=TAKES.find(x=>x.id===id);if(!t)return;cur=id;document.getElementById("tpTitle").textContent=`${t.id} · ${t.kind}`;
+ tx.innerHTML=plain(t.say);tx.style.fontSize=size===1?"":`calc(clamp(30px,5.4vw,58px)*${size})`;sc.scrollTop=0;tp.classList.add("open");document.body.style.overflow="hidden";setRun(false);play.focus()}
+function closeTP(){setRun(false);tp.classList.remove("open");document.body.style.overflow="";const el=document.getElementById("take-"+cur);if(el)el.scrollIntoView({block:"center"})}
+play.addEventListener("click",()=>setRun(!run));
+sc.addEventListener("click",()=>setRun(!run));
+spd.addEventListener("input",()=>{st.speed=+spd.value;save()});
+document.getElementById("tpSize").addEventListener("click",()=>{size=size>=1.3?0.8:Math.round((size+0.15)*100)/100;tx.style.fontSize=`calc(clamp(30px,5.4vw,58px)*${size})`});
+document.getElementById("tpClose").addEventListener("click",closeTP);
+document.getElementById("tpDone").addEventListener("click",()=>{toggle(cur,true);const spoken=TAKES.filter(t=>t.say);const i=spoken.findIndex(t=>t.id===cur);const nx=spoken.slice(i+1).find(t=>!st.done[t.id]);if(nx)openTP(nx.id);else closeTP()});
+document.addEventListener("keydown",e=>{if(!tp.classList.contains("open"))return;if(e.key==="Escape")closeTP();else if(e.key===" "){e.preventDefault();setRun(!run)}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.prompt)openTP(b.dataset.prompt);
+ else if(b.dataset.mark)toggle(b.dataset.mark);
+ else if(b.dataset.jump){const el=document.getElementById("take-"+b.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"})}
+ else if(b.parentElement.dataset.q){const q=b.parentElement.dataset.q;st.ans[q]=b.textContent;save();renderAns()}
+});
+/* facts */
+const notes={years:document.getElementById("yearsNote"),taught:document.getElementById("taughtNote")};
+for(const k in notes){notes[k].value=st.ans[k+"Note"]||"";notes[k].addEventListener("input",()=>{st.ans[k+"Note"]=notes[k].value;save()})}
+function renderAns(){document.querySelectorAll(".choices[data-q]").forEach(c=>c.querySelectorAll("button").forEach(b=>b.classList.toggle("on",st.ans[c.dataset.q]===b.textContent)))}
+document.getElementById("copyFacts").addEventListener("click",async()=>{
+ const line=(q,k)=>`${q}: ${st.ans[k]||"(not answered)"}${st.ans[k+"Note"]?" — "+st.ans[k+"Note"]:""}`;
+ const text=`Jack's answers\n${line("Years trading","years")}\n${line("People taught","taught")}`;
+ const out=document.getElementById("copied");
+ try{await navigator.clipboard.writeText(text);out.textContent="Copied. Paste it into Discord."}catch(e){out.textContent=text}
+});
+renderChecks();renderTakes();renderAns();
+}
+</script>
+</body>
+</html>
