@@ -1,8 +1,16 @@
-# Updating GoHighLevel: masterclass out, live squawk in
+# Updating GoHighLevel: "Trade what's moving"
 
-About 15 minutes. There are 7 pages in this folder, plus 10 emails in the `emails` folder.
-Do them in order, and if you're short on time, do **1 and 2 first**.
-Those are the pages buyers see.
+**Latest update (Dec 2026):** the whole site now leads with Jack's method, **Scan. Select. Size.**, and every
+page uses the same headline style (condensed capitals, like the section titles). **Paste all 7 pages**:
+each one changed. About 15 minutes. If you're short on time, do **1 (homepage) first**, then 3 and 4.
+
+What changed, so you know what to look for in Preview:
+- **Homepage:** headline "TRADE WHAT'S MOVING.", the method section "SCAN. SELECT. SIZE." with three steps,
+  the tools labelled by step, the closing line "TRADE WHAT'S MOVING."
+- **Start (link in bio):** "Futures trader since 2008. I trade what's moving."
+- **Free pages (free tools, indicator, calculator, TradingView):** the membership box now says sizing is
+  step 3 of Jack's method and the membership adds the other two steps.
+- **Every page:** the main headline is in the same capitals style as the rest of the site.
 
 ---
 
@@ -42,8 +50,8 @@ that's already there.
 
 While you're editing the homepage, open **Settings** (gear icon) → **SEO Meta Data**, and replace the title and description:
 
-- **Title:** `Jack Gleason's NinjaTrader Futures Tools | StartUpTrading`
-- **Description:** `ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. Every new tool, plus Jack's live squawk while he trades. $99/mo.`
+- **Title:** `Trade What's Moving: Jack Gleason's NinjaTrader Futures Tools`
+- **Description:** `Scan every market, select the one that's moving, size it from ATR. Jack Gleason's NinjaTrader 8 tools, licensed automatically, plus his live squawk. $99/mo.`
 
 Save, then Publish.
 

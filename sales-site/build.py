@@ -543,10 +543,12 @@ def membership_note_html(cfg):
     """Secondary membership introduction on free pages: a link only once the
     membership is open; until then, an optional 'get notified'."""
     e = lambda v: html.escape(str(v), quote=True)
-    head = ('<p class="sut-eyebrow muted">Trade on NinjaTrader?</p>'
-            '<h3>The membership does this for you.</h3>'
-            '<p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, '
-            'alongside the Trend Scanner &amp; Market Selector and Jack\'s live squawk while he trades. Every new tool is included.</p>')
+    head = ('<p class="sut-eyebrow muted">Sizing is step 3</p>'
+            '<h3>Get the other two steps.</h3>'
+            '<p>Jack\'s method is <b>Scan. Select. Size.</b> These free tools do the sizing. The membership adds the '
+            'Trend Scanner &amp; Market Selector, which Jack uses to find the market that\'s actually moving before he trades, '
+            'and ATR Order Automation, which sizes the trade and places the stop and target in NinjaTrader 8 as you enter. '
+            'Plus his live squawk while he trades, and every new tool.</p>')
     if membership_open(cfg):
         link = (f'<a class="sut-btn sut-btn-ghost" href="{e(cfg["sales_page_url"])}" data-member-cta="free_page">'
                 f'See the membership <span class="sut-arrow" aria-hidden="true">→</span></a>')
