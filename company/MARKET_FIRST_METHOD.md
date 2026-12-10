@@ -1,6 +1,6 @@
 # The message: Jack trades what's moving
 
-**Status:** draft for Jack to confirm in his own words. Every line below passed `marketing/compliance.py`.
+**Status:** draft for Jack to confirm in his own words. Every customer-facing line passed `marketing/compliance.py` and `company/facts.py`.
 
 ## The idea in one sentence
 
@@ -8,7 +8,7 @@
 
 This is a **procedure**, not a slogan. It's what makes Jack worth knowing about: most retail futures
 traders sit on one market (usually ES or NQ) every day out of habit and force setups when it's quiet.
-Jack starts every day by scanning all of them and only trades where the momentum is. The tools exist
+Before he trades, Jack scans all of them and only trades where the momentum is. The tools exist
 because of that procedure, not the other way round.
 
 ## The method: Scan. Select. Size.
@@ -30,7 +30,7 @@ because of that procedure, not the other way round.
 | The method | Scan. Select. Size. |
 | What the scanner is | The scanner doesn't tell me to buy or sell. It tells me where to look. |
 | Discipline | If a market isn't moving, I don't trade it. |
-| Short bio | Futures trader since 2008 *(confirm)*. Every morning he scans every market and trades only what's moving: scan, select, size. |
+| Short bio | Futures trader since 2008 *(confirm)*. Before he trades, he scans every market and picks only what's moving: scan, select, size. |
 | Podcast pitch hook | "Why I stopped trading ES every day": the market you choose decides more than the setup you use. |
 
 ## How the content fits together
@@ -41,19 +41,27 @@ because of that procedure, not the other way round.
 - **The welcome video** introduces each tool by its step.
 - **Lesson 001 (sizing)** is step 3, and points back to the method video.
 - **The daily Morning Scan post** is the proof: the method, done in public, every trading day.
-- **Next long-form lesson:** "How I pick what to trade every morning", the full version of step 1 and 2.
+- **Next long-form lesson:** "How I pick what to trade", the full version of step 1 and 2.
 - **Podcast topics:** lead with the market-selection angle; sizing is the follow-up.
 
 ## Guardrails
 
 - The scanner is information, not a signal. Never "the scanner says buy".
+- No fixed schedule: say "before he trades" or "before the open", never "every morning" or "every day" (the brand brief rule; `company/facts.py` holds it).
 - No P&L, no results, no "best" or "first". Say what Jack does, not what it earns.
 - Show the real Market Selector on the day of filming; never mock readings and present them as real.
 
-## Next places to update once Jack confirms the wording
+## Rollout
 
-1. Sales page hero and the tools section (lead with the method, then the two tools as steps).
-2. YouTube channel description and trailer (the method video).
-3. Discord: `#start-here` intro, the scanner channel pin, the Concierge `/faq` answer on "how does Jack trade?".
-4. Instagram, X and TradingView bios.
-5. Win-back email: open with the method video.
+Done (Dec 2026):
+- Sales page: hero "Trade what's moving.", the method section "Scan. Select. Size." with three steps, the tools
+  labelled by step, Jack's bio. Rebuilt; paste `GHL_UPDATE/1-homepage.html` into GoHighLevel (Home and Join).
+- Discord: the method at the top of `start_here_2.md`, a line in the scanner pin; the banner.
+- Concierge `/faq`: new "How does Jack trade?" answer; "Which markets does Jack trade?" points to it.
+- Filming kit: the method video (M) first; the welcome video and Lesson 001 tied to the steps.
+
+Still to do:
+1. YouTube channel description and trailer (the method video, once filmed).
+2. Instagram, X and TradingView bios (the short bio above).
+3. Win-back email: open with the method video.
+4. Repost the updated `#start-here` and scanner pin text in Discord.

@@ -149,10 +149,14 @@
    "examples": ["how do i size for my apex account", "how much can i risk on an eval"],
    "a": "The free prop-firm risk planner sizes a trade from the drawdown and daily loss limit you have left, not the account size: https://startuptrading.com/futures-position-size-calculator. Prop-firm rules change often, so check your firm's current rules page."},
 
+  {"id": "method", "topic": "method", "popular": true, "q": "How does Jack trade?",
+   "keywords": ["how does jack trade", "scan select size", "method", "his process", "trade what's moving", "momentum", "which market to trade", "pick a market"],
+   "examples": ["what is jack's strategy", "how does he pick markets", "what is scan select size", "how do you choose what to trade"],
+   "a": "Scan. Select. Size. Most traders pick a market and wait for it to move; Jack picks the one that's already moving. Before he trades, he scans every market on his list with the Trend Scanner & Market Selector, trades the one or two with real momentum and leaves the quiet ones alone. Then he sizes the trade: dollar risk first, ATR sets the stop, the stop sets the size (ATR Order Automation does this on the chart). The scanner tells him where to look, not when to buy or sell."},
   {"id": "markets", "topic": "about Jack", "q": "Which markets does Jack trade?",
    "keywords": ["which markets", "what markets", "what does jack trade", "es and nq", "what instruments"],
    "examples": ["does jack trade nq or es", "what futures does jack trade"],
-   "a": "Jack trades direction and trend: he reads which way markets are moving and how strongly, then trades whichever futures market is trending cleanest. He always goes over ES and NQ, then other markets, and may review a market without trading it."},
+   "a": "Whichever market is moving. Jack scans every market on his list before he trades and picks the one trending cleanest, rather than sitting on one market waiting for it to move. He always goes over ES and NQ, and may review a market without trading it. Ask /faq how does Jack trade for the full method."},
 
   {"id": "jack", "topic": "about Jack", "q": "Who is Jack Gleason?",
    "keywords": ["who is jack", "jack gleason", "about jack", "jacks background", "experience"],

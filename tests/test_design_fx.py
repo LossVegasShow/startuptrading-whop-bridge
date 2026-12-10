@@ -29,7 +29,7 @@ def test_one_visual_system_on_every_page_and_switchable():
         assert 'class="sut-tape"' not in off and 'Market.prototype' not in off and 'gsap@' not in off, page
     on, off = render(), render(design_fx='')
     # Checkout, tracking and the approved hero copy are identical either way.
-    for marker in ('data-whop-checkout-plan-id', 'data-member-cta="hero"', "Every trade starts with the risk.", 'sutAttribution'):
+    for marker in ('data-whop-checkout-plan-id', 'data-member-cta="hero"', "Trade what's moving.", 'sutAttribution'):
         assert marker in on and marker in off
 
 

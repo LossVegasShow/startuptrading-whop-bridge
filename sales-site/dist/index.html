@@ -919,6 +919,9 @@
 .sut .sut-tool { display: flex; flex-direction: column; }
 .sut .sut-tool .sut-tool-actions { margin-top: auto; padding-top: 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
 
+/* Method steps (Scan. Select. Size.) above the ATR demo */
+.sut-method-steps { margin: 8px 0 64px; padding: 0; list-style: none; }
+
 </style>
 <div class="sut sut-fx" id="top">
 <!-- StartUpTrading sales page. Built by sales-site/build.py; edit src/, not dist/.
@@ -939,9 +942,9 @@
   <canvas class="sut-hero-fx" aria-hidden="true"></canvas>
   <div class="sut-wrap sut-hero-grid">
     <div class="sut-hero-copy">
-      <p class="sut-eyebrow">ES · NQ · and whatever is trending</p>
-      <h1>Every trade starts with the risk.</h1>
-      <p class="sut-lead">Jack Gleason has traded futures since 2008. He sizes every trade from ATR, on real charts, with the NinjaTrader&nbsp;8 tools he built for his own account. The membership gets you those tools, and a live squawk: his voice, in real time, while he trades.</p>
+      <p class="sut-eyebrow">Scan · Select · Size</p>
+      <h1>Trade what's moving.</h1>
+      <p class="sut-lead">Most traders pick a market and wait for it to move. Jack Gleason, a futures trader since 2008, does it the other way round: before he trades, he scans every market, picks the one that's already moving, and sizes it from ATR. The membership gets you the NinjaTrader&nbsp;8 tools he built to do exactly that, and a live squawk: his voice, in real time, while he trades.</p>
       <div class="sut-cta-row">
         <a class="sut-btn sut-btn-lg" href="https://whop.com/checkout/plan_qSXeS0xoDapGU/" data-checkout data-member-cta="hero">Join for $99/month <span class="sut-arrow" aria-hidden="true">→</span></a>
         <a class="sut-btn sut-btn-ghost sut-btn-lg" href="https://startuptrading.com/futures-position-size-calculator">Try the free calculator</a>
@@ -966,12 +969,17 @@
   <div class="sut-wrap">
     <div class="sut-head">
       <p class="sut-eyebrow">The method</p>
-      <h2 class="sut-display">Set the stop from the market. Let the stop set the size.</h2>
-      <p class="sut-lead">A fast market and a slow one should cost the same when the trade is wrong. Here is the math, live.</p>
+      <h2 class="sut-display">Scan. Select. Size.</h2>
+      <p class="sut-lead">The market you choose decides more than the setup you use. So Jack chooses it first, before he looks at a single setup.</p>
     </div>
+    <ol class="sut-steps sut-method-steps" data-reveal>
+      <li><span>Step 1</span><h3>Scan every market</h3><p>Before the open, check trend strength and direction across the whole watchlist: indexes, energy, metals, currencies, bonds.</p></li>
+      <li><span>Step 2</span><h3>Select what's moving</h3><p>Trade the one or two markets with real momentum. Leave the quiet ones alone: no waiting for them, no forcing a setup.</p></li>
+      <li><span>Step 3</span><h3>Size it from the market</h3><p>Decide the dollar risk first, let ATR set the stop, and let the stop set the size. Try it below.</p></li>
+    </ol>
     <div class="sut-demo" data-atr-demo data-reveal>
       <div class="sut-demo-copy">
-        <p class="sut-eyebrow">Try it: drag ATR</p>
+        <p class="sut-eyebrow">Step 3, live: drag ATR</p>
         <h3>The same dollar risk in a fast market or a slow one.</h3>
         <p>The stop sits 1.5&nbsp;×&nbsp;ATR away and the size adjusts, so a losing trade costs the same either way. ATR Order Automation does this on every entry.</p>
       </div>
@@ -1002,14 +1010,14 @@
   <div class="sut-wrap">
     <div class="sut-head">
       <p class="sut-eyebrow">The tools</p>
-      <h2 class="sut-display">Two tools. One rule.</h2>
+      <h2 class="sut-display">Two tools. One method.</h2>
     </div>
 
     <article class="sut-ind">
       <div class="sut-ind-copy">
-        <p class="sut-tag">Before the open</p>
+        <p class="sut-tag">Steps 1 and 2 · Scan and select</p>
         <h3>Trend Scanner &amp; Market Selector</h3>
-        <p>Trend strength and direction for every market on your watchlist, so the session starts on what is moving.</p>
+        <p>Trend strength and direction for every market on your watchlist, so the session starts on what is moving and the quiet markets get left alone. It tells you where to look, not when to buy or sell.</p>
       </div>
       <figure class="sut-frame sut-win" data-reveal>
         <div class="sut-frame-bar"><em>NinjaTrader 8 · StartUpTrading Scanner</em><i class="sut-win-tag">Illustration</i></div>
@@ -1029,7 +1037,7 @@
 
     <article class="sut-ind sut-ind-flip">
       <div class="sut-ind-copy">
-        <p class="sut-tag">On the entry</p>
+        <p class="sut-tag">Step 3 · Size</p>
         <h3>ATR Order Automation</h3>
         <p>Sizes the position from your dollar risk and the market's ATR, then places your stop and target in NinjaTrader as you enter.</p>
       </div>
@@ -1075,7 +1083,7 @@
     <div>
       <p class="sut-eyebrow">Who built it</p>
       <h2 class="sut-display">A trader first. Then a tool builder.</h2>
-      <p class="sut-lead">Jack lost his first $5,000 not knowing how big a trade should be. Every tool he has built since answers that question. He covers ES and NQ every session, trades the direction and trend in whichever market is moving cleanest, and shows the losing trades too.</p>
+      <p class="sut-lead">Jack lost his first $5,000 not knowing how big a trade should be. Every tool he has built since answers that question. He scans every market before the open, goes over ES and NQ every session, and trades whichever market is moving cleanest. He shows the losing trades too.</p>
       
     </div>
     <dl class="sut-cred-list" data-reveal>

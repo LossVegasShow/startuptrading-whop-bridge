@@ -1,5 +1,12 @@
+📈 **How Jack trades: Scan. Select. Size.**
+Most traders pick a market and wait for it to move. Jack picks the one that's already moving.
+**1. Scan** every market on the list before the open (Trend Scanner & Market Selector).
+**2. Select** the one or two with real momentum. The quiet ones get left alone.
+**3. Size** it: dollar risk first, ATR sets the stop, the stop sets the size (ATR Order Automation).
+The daily **Morning Scan** post is this method, done in public. The scanner tells you where to look, not when to buy or sell.
+
 🔊 **The live squawk**
-While Jack is actively trading, he talks through what he sees and what he's doing in **🔊 live-squawk**. Listen beside your own charts. It runs during his trading sessions, with no fixed schedule. He always goes over ES and NQ, then whichever markets are trending.
+While Jack is actively trading, he talks through what he sees and what he's doing in **🔊 live-squawk**. Listen beside your own charts. It runs during his trading sessions, with no fixed schedule. He always goes over ES and NQ, then whichever markets are moving.
 
 🔔 **Never miss it: turn on notifications**
 Open the server menu → **Channels & Roles** and pick your pings:
