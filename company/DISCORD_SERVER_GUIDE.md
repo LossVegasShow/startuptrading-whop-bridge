@@ -18,9 +18,9 @@ To review them, check the LaunchPass, Memberful and Upgrade.Chat dashboards befo
 
 | Channel | Member | Community | No role |
 |---|---|---|---|
-| server-hub, rules-disclaimer, newsfeed | read | read | read |
+| server-hub, rules-disclaimer, newsfeed, public-video-updates | read | read | read |
 | 🚀│join-membership | hidden | read | read |
-| **💎 Members:** start-here, tradeplan-videos, public-video-updates, trades-education | read | public-video-updates only | — |
+| **💎 Members:** start-here, tradeplan-videos, trades-education | read | — | — |
 | announcements | read | read | — |
 | main-trading-chatroom, side-chat | post | — | — |
 | ❓│questions | post | post | — |
