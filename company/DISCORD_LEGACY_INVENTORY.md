@@ -28,6 +28,22 @@ Taken 2026-12-10 with `scripts/discord_inventory.py` (read-only; rerun it any ti
 9. **Invites**: one permanent invite has 4 uses; the rest are 30-day or old. The tracked invites in
    `DISCORD_GROWTH.md` replace these for measuring sources.
 
+## Access check (2026-12-10, computed from live permissions)
+
+Each role was checked **on its own**, as a member holding only that role would have it:
+
+| Role held | Channels visible |
+|---|---|
+| No role | 6: rules, newsfeed, server guide, helpful-links, join-membership, public-video-updates (read only) |
+| Community (free) | 12: the no-role channels, plus questions (post), announcements, education, pdfs-and-more, prop-firm-deals and live-squawk (can see, can't join) |
+| Premium_Member (paid, from Whop) | 20, identical to Member |
+| Member | 20 |
+| Any 🔔 opt-in role alone | Same as no role: **the ping roles grant nothing** |
+
+Fixed during the check: people with no role could **post** in #public-video-updates (now read only, like members),
+and Premium_Member couldn't see Free Resources (now it can, the same as Member). Still to do: check with
+non-admin test accounts (see the checklist in DISCORD_GROWTH.md).
+
 ## Minimum permissions per automation
 
 What each one needs to keep working once Administrator is removed. These are Discord permission names.

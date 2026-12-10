@@ -96,3 +96,20 @@ the one thing the app can't: credit each join to the invite or inviter who broug
 | Retention | Paid head-count change over 30 days; pings sent; posts published | Daily snapshot; ping log; queue |
 
 Live Discord numbers need `DISCORD_BOT_TOKEN`; they're cached for 10 minutes and snapshotted daily.
+
+## Checking access with test accounts
+
+Effective permissions were computed from the live server (`DISCORD_LEGACY_INVENTORY.md`, "Access check"). To confirm
+in the Discord app itself, use two **non-admin** test accounts:
+
+1. **Free:** claim the free Community plan on Whop and connect the test account. Expect: #questions (can post),
+   announcements, Free Resources and #prop-firm-deals (read), 🔊 live-squawk visible but not joinable, and no main
+   chatroom or scanners. In Channels & Roles, turn on all three 🔔 roles: the channel list must not change.
+2. **Paid:** use an existing paid test membership; don't buy a second one. Expect the main chatroom, scanners,
+   trade-plan videos, Equities & Options, and live-squawk you can join.
+3. **No role:** join through `/discord/join/website` without claiming anything. Expect only rules, newsfeed,
+   helpful-links, public-video-updates and #join-membership, all read only.
+4. In #questions, run `/size symbol:ES risk:300 stop:24` (expect "1 contract", only you see it) and
+   `/faq question:how do I get the free community role` (expect the Whop free-plan link).
+5. As an admin, in a quiet channel, run `/golive` once: one message, pinging only 🔔 Squawk Live. Run it again
+   straight away: you should get a private "next ping allowed in N min".
