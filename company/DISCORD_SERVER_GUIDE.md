@@ -45,6 +45,13 @@ futures-trading-rules.
   - *What do you trade?* → Index futures / Energy & metals / Stocks, Forex / Crypto / I don't know yet
   - *What trading platform do you use?* → NinjaTrader / TradingView / Tradovate / Other / I don't know yet
 
+  *What brings you to StartUpTrading?* is **required**, and every one of its answers turns on all the Members and
+  Community channels (start-here, announcements, main-trading-chatroom, side-chat, questions, tradeplan-videos,
+  trades-education, live-squawk, marketscanner, scannertrend, equity-profiles, stock-options, education, pdfs-and-more,
+  prop-firm-deals). This is how member channels land in the sidebar without anyone ticking them in Browse Channels:
+  private channels can't be default channels, but they can belong to an answer. Roles still decide who actually sees
+  each one. Keep this list in step when a channel is added or archived.
+
   "I don't know yet" and "Other trading platform" also give **Community**, so onboarding hands out the free role
   without going through Whop.
 
