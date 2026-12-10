@@ -97,6 +97,8 @@ class Config:
     # Shared secret the agent runners (GitHub Actions) use to post work to the control room.
     agents_token: str = os.getenv('AGENTS_TOKEN','')
     discord_public_key: str = os.getenv('DISCORD_PUBLIC_KEY','')
+    # Optional: lets the app publish approved Discord posts and read invite/role numbers. Never logged.
+    discord_bot_token: str = os.getenv('DISCORD_BOT_TOKEN','')
     # The agent company's clock (scheduler.py): starts the GitHub workflows on time.
     github_dispatch_token: str = os.getenv('GITHUB_DISPATCH_TOKEN','')
     github_repo: str = os.getenv('GITHUB_REPO','LossVegasShow/startuptrading-whop-bridge')

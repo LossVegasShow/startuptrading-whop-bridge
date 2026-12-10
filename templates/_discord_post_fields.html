@@ -1,0 +1,12 @@
+<label>Title (only you see this)</label>
+<input name="title" maxlength="80" value="{{ f.title }}" required>
+<label>Channel</label>
+<select name="channel">{% for key, c in channels.items() %}<option value="{{ key }}"{% if f.channel == key %} selected{% endif %}>{{ c[1] }}</option>{% endfor %}</select>
+<label>Type</label>
+<select name="kind"><option value="post"{% if f.kind == 'post' %} selected{% endif %}>Post</option><option value="demo"{% if f.kind == 'demo' %} selected{% endif %}>Member sample (for free Community, #announcements only)</option></select>
+<label>Ping (optional; only people who opted in)</label>
+<select name="ping"><option value="">No ping</option>{% for k, p in pings.items() %}<option value="{{ k }}"{% if f.ping == k %} selected{% endif %}>{{ p.label }}</option>{% endfor %}</select>
+<label>Publish at (New York time)</label>
+<input type="datetime-local" name="at" value="{{ fmt_input(f.at) if f.at else '' }}" required>
+<label>Message (replace every [[placeholder]] before approving)</label>
+<textarea name="text" rows="7" maxlength="1800" required>{{ f.text }}</textarea>

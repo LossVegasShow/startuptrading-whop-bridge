@@ -255,7 +255,8 @@ def test_golive_pings_only_the_opt_in_role_publicly(send):
     assert d['allowed_mentions'] == {'parse': [], 'roles': [srv.SQUAWK_ROLE]}   # never @everyone
     assert f'<@&{srv.SQUAWK_ROLE}>' in d['content'] and f'<#{srv.SQUAWK_CHANNEL}>' in d['content']
     assert 'ES and CL into the open' in d['content'] and 'substantial risk of loss' in d['content']
-    assert send(golive(perms=MOD)).json()['data']['content'].startswith('🔴')
+    # Manage Server passes the permission check; the 20-minute squawk cooldown then holds the repeat.
+    assert 'Next ping allowed' in send(golive(perms=MOD)).json()['data']['content']
 
 
 def test_golive_refuses_non_admins_privately(send):

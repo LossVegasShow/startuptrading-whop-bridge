@@ -40,13 +40,15 @@ futures-trading-rules.
 
 - **Welcome screen**: #join-membership, #rules-disclaimer, #newsfeed and #helpful-links.
 - **Onboarding** (on): three optional questions. Answers give interest and ping roles only, never paid access.
-  - *What do you trade?* → Index futures / Energy & metals / Equities & options
-  - *How long have you traded futures?* → New to futures / Experienced trader
+  - *What do you trade?* → Index futures / Energy & metals
   - *Which pings do you want?* → 🔔 Squawk Live / 🔔 Scanner Alerts / 🔔 Prop Deals
+
+  (The experience question and the Equities & options answer were removed on 2026-12-10 after their roles were deleted.)
 
   Anyone can change these later in **Channels & Roles**. The interest roles show what people trade,
   so you can plan content and posts for them.
-- **Server Guide**: this text is entered by hand (Server Settings → Onboarding → Server Guide):
+- **Server Guide**: the content is saved (welcome message, 4 to-dos, 2 resource pages). The guide's on/off switch can only
+  be changed in the Discord app, not by a bot. Original text:
   - *Welcome message*: "Welcome to StartUpTrading! This is Jack's futures trading community.
     Read the rules, pick your pings in Channels & Roles, and if you're stuck, type /faq for instant answers."
   - *New member to-dos*:
@@ -57,6 +59,8 @@ futures-trading-rules.
   - *Resource pages*: #join-membership, #helpful-links, #rules-disclaimer
 
 ## Pings
+
+Limits, cooldowns and the post queue: `DISCORD_GROWTH.md`.
 
 Only people who opt in get pinged. Use the matching role, never @everyone:
 
@@ -77,12 +81,17 @@ Only people who opt in get pinged. Use the matching role, never @everyone:
 Every blocked message is reported in #mod-updates. Admins and Startup_Team are exempt.
 To unblock a phrase people use legitimately, edit the rule in Server Settings → AutoMod.
 
+## Member-facing posts
+
+The pinned posts and #start-here guide are in `company/discord_content/` (a test checks them against the brand
+rules). `published.json` records where each was posted. `rules_DRAFT.md` is waiting for approval.
+Legacy roles, bots and the plan for removing Administrator: `DISCORD_LEGACY_INVENTORY.md`.
+
 ## Still to do
 
-- Turn on **Message Content Intent** (Developer Portal → app → Bot). Then the bot can read the posts in
-  the four prop-firm channels and #pdfs-and-more, they can be checked against the brand rules,
-  forwarded into #prop-firm-deals and #education, and the old channels archived.
+- Turn on **Message Content Intent** (Developer Portal → app → Bot) so #pdfs-and-more's posts can be forwarded into
+  #education and the channel archived. The four old prop-firm channels were deleted by hand on 2026-12-09 and their
+  links reposted in #prop-firm-deals.
 - Decide what to do with the **TSMS** webhook that still posts in #marketscanner (TSMS is retired).
-- Delete the empty categories by hand if you want: STARTUP EXTRA, Your Futures Course, Get Full Access.
 - When the clean-up is finished, turn **Administrator** off on the StartUp Trading Concierge role.
   The bot then needs only Manage Channels, Manage Roles, Manage Messages and Mention Everyone.

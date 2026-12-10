@@ -1,4 +1,4 @@
-"""Register the /size, /faq and /golive slash commands for the Discord Concierge (run once; again only if COMMANDS change).
+"""Register the /size, /faq, /golive and /notify slash commands for the Discord Concierge (run once; again only if COMMANDS change).
 
 Deploy the app first: app.py must understand these options before Discord starts sending them.
 
@@ -32,6 +32,12 @@ COMMANDS = [
      'default_member_permissions': str(1 << 5), 'dm_permission': False,
      'options': [{'type': 3, 'name': 'note', 'description': 'Optional: what Jack is watching, e.g. "ES and CL into the open"',
                   'max_length': 200}]},
+    {'name': 'notify', 'description': 'Admins: post an update that pings only members who opted in',
+     'default_member_permissions': str(1 << 5), 'dm_permission': False,
+     'options': [{'type': 3, 'name': 'kind', 'description': 'Who to ping', 'required': True,
+                  'choices': [{'name': 'Scanner Alerts', 'value': 'scanner'}, {'name': 'Prop Deals', 'value': 'prop'}]},
+                 {'type': 3, 'name': 'message', 'description': 'The update, written by you (no results, P&L or promises)',
+                  'required': True, 'max_length': 500}]},
 ]
 
 
