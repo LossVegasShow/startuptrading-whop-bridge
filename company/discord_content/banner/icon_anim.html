@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#050505}svg{display:block}</style></head><body>
+<svg id="s" width="512" height="512" viewBox="0 0 48 48">
+<defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="c"><rect width="48" height="48"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="48" height="48" fill="#FF6A1A"/>
+<g transform="translate(7.2 7.2) scale(0.7)">
+<path id="a" d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#050505" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+<path id="b" d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#050505" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></g>
+<rect id="sw" x="-30" y="-10" width="16" height="70" fill="url(#sh)" transform="rotate(20)"/></g></svg>
+<script>
+const e=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+window.draw=t=>{ // t in seconds, loop 3.2 s
+ const a=e((t-0.15)/0.7),b=e((t-0.55)/0.7);
+ for(const [id,v] of [['a',a],['b',b]]){const p=document.getElementById(id);p.setAttribute('stroke-dasharray','100 100');p.setAttribute('stroke-dashoffset',String(100-100*v));p.style.opacity=v>0?1:0}
+ const sw=Math.min(1,Math.max(0,(t-1.6)/0.8));document.getElementById('sw').setAttribute('x',String(-30+sw*90));
+ if(t>2.9){const f=(t-2.9)/0.3;for(const id of['a','b'])document.getElementById(id).style.opacity=1-f}
+};
+</script></body></html>
