@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jack's filming kit</title>
-<meta name="claude:search" content="A filming kit for three short trading videos: a silent product demo, a welcome video for new members and an eight-minute lesson. Each video is broken into short takes with word-for-word lines, a tap-to-open teleprompter and a done checkbox. Also holds the setup checklist, screenshot list and a few questions to answer. Like a film call sheet and shot list.">
+<meta name="claude:search" content="A filming kit for three short trading videos: a silent product demo, a welcome video for new members and an eight-minute lesson. Each video is one or two continuous recordings, with the script split into beats and word-for-word lines, a tap-to-open teleprompter and a done checkbox. Also holds the setup checklist, screenshot list and a few questions to answer. Like a film call sheet and shot list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -93,11 +93,11 @@ footer{color:var(--mute);font-size:14px}
     <div class="top">
       <div>
         <h1>Jack's filming kit</h1>
-        <p class="lede">Three videos, cut into short takes. Film one take, tick it, move on. Fluffs are fine: the editor keeps the best version and stitches them together. Tap <b>Prompt</b> on any take to read it big on this screen.</p>
+        <p class="lede">Each video is one or two continuous recordings. <b>Don't stop the camera between beats.</b> The numbered beats below are just where to pause: read the next one, take a breath, look back at the lens and carry on. Fluff a line? Pause and say it again; the editor cuts the mistake and covers the join with the chart or screen. Tap <b>Prompt</b> to read a beat big on this screen.</p>
       </div>
-      <div class="count" id="count">0/0<small>takes done</small></div>
+      <div class="count" id="count">0/0<small>beats done</small></div>
     </div>
-    <div class="board" id="board" aria-label="All takes"></div>
+    <div class="board" id="board" aria-label="All beats"></div>
     <div class="legend"><span>A = product demo</span><span>B = welcome video</span><span>C = Lesson 001</span><span>Orange = done (saved on this device)</span></div>
   </div>
 </header>
@@ -125,7 +125,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="wrap">
     <div class="vhead"><div><h2>A · Product demo</h2>
       <div class="meta"><span>Screen only</span><span>No talking</span><span>30 to 60 seconds</span><span>About 15 minutes to film</span></div></div><span class="pill">Most important</span></div>
-    <p>Both tools on one live chart: the Trend Scanner finds the trending market, then ATR Order Automation sizes the trade and places the stop. It goes on the sales page and in the win-back emails. Record the whole run three times without stopping, and keep the cleanest.</p>
+    <p>Both tools on one live chart: the Trend Scanner finds the trending market, then ATR Order Automation sizes the trade and places the stop. It goes on the sales page and in the win-back emails. <b>One continuous screen recording, about 45 seconds.</b> A1 to A5 are the steps inside it, not separate clips. Do the whole run three times and keep the cleanest; no editing needed.</p>
     <div class="tip">Move the mouse slowly and pause one second after each click. Viewers need time to see what changed.</div>
     <div id="takes-A"></div>
   </div>
@@ -135,7 +135,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="wrap">
     <div class="vhead"><div><h2>B · "You just joined"</h2>
       <div class="meta"><span>Camera + screen</span><span>2 to 3 minutes</span><span>About 30 minutes to film</span></div></div><span class="pill">Most important</span></div>
-    <p>Goes on the welcome page and in the welcome email, so new buyers stop skipping activation. Camera takes first (B1, B2, B7), then the screen takes. For screen takes, record the screen first, then read the line over it, or read it while you click. Either works.</p>
+    <p>Goes on the welcome page and in the welcome email, so new buyers stop skipping activation. <b>Two recordings, no fiddly editing.</b> 1) Camera: B1, B2 and B7 in one go, pausing between them; the editor puts B7 at the end. 2) Screen: B3 to B6 as one continuous screen recording, talking as you click (or record the clicks first and read B3 to B6 over it in one pass).</p>
     <div id="takes-B"></div>
   </div>
 </section>
@@ -144,8 +144,8 @@ footer{color:var(--mute);font-size:14px}
   <div class="wrap">
     <div class="vhead"><div><h2>C · Lesson 001: How Many Contracts Should You Trade?</h2>
       <div class="meta"><span>Camera + chart</span><span>About 8 minutes</span><span>About 60 minutes to film</span></div></div></div>
-    <p>The script is already written; here it's cut into short takes. Read each one once, then say it in your own words: it doesn't need to be exact, but the <b>numbers</b> do. The hook (C1) is the only line to say word for word. Film it twice. Highlighted bits are facts to confirm before filming.</p>
-    <div class="tip">Chart takes (marked "Chart") can be recorded in one go at the end: open the chart, draw what the line asks for, record 20 seconds each.</div>
+    <p><b>Keep the camera rolling from C1 to the end.</b> The beats are pause points, not separate clips: between them, glance at the prompt, then back to the lens. Say each one in your own words; it doesn't need to be exact, but the <b>numbers</b> do. The hook (C1) is the only line to say word for word: say it twice in a row. Pauses between beats are where the editor cuts to the chart or the on-screen formula, so the joins never show as jump cuts. Highlighted bits are facts to confirm before filming.</p>
+    <div class="tip">Chart beats (C5 and C8) are the only separate recording: after the camera part, open the chart and record the screen while you say those two beats again. The editor drops them in over the camera version.</div>
     <div id="takes-C"></div>
   </div>
 </section>
@@ -208,8 +208,8 @@ footer{color:var(--mute);font-size:14px}
 {
 const SETUP={
  setup:["Phone on Do Not Disturb, Windows notifications off (Focus assist).","Close Discord, email and anything that pops up.","NinjaTrader on a Sim or Playback account. Hide account balance, P&L and Account Data panels.","Chart workspace clean: one chart, the Trend Scanner and ATR Order Automation loaded.","Glass of water nearby. Open this page on your phone or a second screen."],
- cam:["Phone or camera sideways (landscape), at eye level, about an arm and a half away.","Face the window or a lamp. Light in front of you, never behind.","Quiet room. Earbuds or a clip-on mic plugged into the recording device.","Look into the lens, not at the screen. Smile at the start and end of each take."],
- screen:["Recorder ready: Windows + Alt + R starts and stops (Xbox Game Bar), or OBS.","Screen at 1920×1080, browser zoom 100%, NinjaTrader font readable.","Count \"three, two, one\" silently before each take and hold still two seconds at the end."],
+ cam:["Phone or camera sideways (landscape), at eye level, about an arm and a half away.","Face the window or a lamp. Light in front of you, never behind.","Quiet room. Earbuds or a clip-on mic plugged into the recording device.","Look into the lens, not at the screen. Smile at the start and end of the recording."],
+ screen:["Recorder ready: Windows + Alt + R starts and stops (Xbox Game Bar), or OBS.","Screen at 1920×1080, browser zoom 100%, NinjaTrader font readable.","Count \"three, two, one\" silently before starting and hold still two seconds at the end."],
  shots:["Trend Scanner capture, 1600×1000, no balances or P&L.","ATR Order Automation capture, 1600×1000, stop and size visible, no balances or P&L.","One Discord channel view with usernames blurred (Paint: select the names, then Pixelate, or send it unblurred to the editor)."]
 };
 const TAKES=[
@@ -255,9 +255,9 @@ function renderTakes(){
    return `<article class="take${d?" done":""}" id="take-${t.id}"><div class="n">${t.id}</div><div><div class="kind">${t.kind}${secs?` · about ${secs} s`:""}</div>${say}${t.note?`<p class="note">${t.note}</p>`:""}</div>
    <div class="acts">${t.say?`<button type="button" class="go" data-prompt="${t.id}">Prompt</button>`:""}<button type="button" class="mark" data-mark="${t.id}">${d?"Done ✓":"Mark done"}</button></div></article>`}).join("");
  }
- document.getElementById("board").innerHTML=TAKES.map(t=>`<button type="button" class="slate${st.done[t.id]?" done":""}" data-jump="${t.id}" aria-label="Take ${t.id}${st.done[t.id]?", done":""}">${t.v==="A"?"Demo":t.v==="B"?"Welcome":"Lesson"}<b>${t.id}</b></button>`).join("");
+ document.getElementById("board").innerHTML=TAKES.map(t=>`<button type="button" class="slate${st.done[t.id]?" done":""}" data-jump="${t.id}" aria-label="Beat ${t.id}${st.done[t.id]?", done":""}">${t.v==="A"?"Demo":t.v==="B"?"Welcome":"Lesson"}<b>${t.id}</b></button>`).join("");
  const n=ids.filter(i=>st.done[i]).length;
- document.getElementById("count").innerHTML=`${n}/${ids.length}<small>takes done</small>`;
+ document.getElementById("count").innerHTML=`${n}/${ids.length}<small>beats done</small>`;
 }
 function renderChecks(){
  document.querySelectorAll("ul.check[data-list]").forEach(ul=>{
