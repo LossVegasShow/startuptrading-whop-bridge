@@ -99,6 +99,34 @@ def test_golive_has_a_cooldown(app_env):
     assert again['flags'] == 64 and 'Next ping allowed' in again['content']
 
 
+def test_golive_answers_privately_when_the_database_fails(app_env, monkeypatch):
+    """A database error must never become an HTTP 500 ("The application did not respond" in Discord)."""
+    web, _, send = app_env
+    def boom(*a, **k):
+        raise RuntimeError('connection refused')
+    monkeypatch.setattr(ops, 'ping_check', boom)
+    r = send(cmd('golive'))
+    assert r.status_code == 200
+    d = r.json()['data']
+    assert d['flags'] == 64 and 'nothing was posted' in d['content'] and '<@&' not in d['content']
+
+
+def test_golive_answers_in_time_and_records_nothing_when_the_database_is_slow(app_env, db, monkeypatch):
+    import time as _t
+    web, _, send = app_env
+    monkeypatch.setattr(web, 'DISCORD_DB_SECONDS', 0.2)
+    real = ops.ping_check
+    def slow(*a, **k):
+        _t.sleep(0.5)
+        return real(*a, **k)
+    monkeypatch.setattr(ops, 'ping_check', slow)
+    d = send(cmd('golive')).json()['data']
+    assert d['flags'] == 64 and 'too slow' in d['content']
+    _t.sleep(0.6)
+    monkeypatch.setattr(ops, 'ping_check', real)
+    assert send(cmd('golive')).json()['type'] == 4  # no cooldown left behind by the abandoned attempt
+
+
 def test_notify_needs_admin_and_respects_limits(app_env):
     _, _, send = app_env
     no = send(cmd('notify', perms='0', kind='scanner', message='x')).json()['data']

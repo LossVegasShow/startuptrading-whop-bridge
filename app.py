@@ -1202,6 +1202,41 @@ def _discord_verified(request,raw):
 def _discord_reply(text):
     return JSONResponse({'type':4,'data':{'content':text[:1900],'flags':64,'allowed_mentions':{'parse':[]}}})
 
+# Discord shows "The application did not respond" when the first reply takes over 3 seconds or is an
+# error. Database work therefore runs off the event loop with a time limit, and any failure becomes a
+# private message to the admin instead of an HTTP 500.
+DISCORD_DB_SECONDS=2.0
+
+def _discord_count_sync(name):
+    with connect(cfg) as db:discord_ops.record_use(db,name)
+
+async def _discord_count(name):
+    """Usage counter: best effort, never delays or breaks the reply for long."""
+    try:await asyncio.wait_for(asyncio.to_thread(_discord_count_sync,name),0.8)
+    except Exception:pass
+
+def _discord_claim_ping(command,kind,text,abandoned):
+    with connect(cfg) as db:
+        discord_ops.ping_check(db,kind,text)
+        # The reply already went out as "busy": record nothing, so the admin is not held by a cooldown.
+        if abandoned.is_set():raise TimeoutError('abandoned')
+        discord_ops.ping_record(db,kind,text,'/'+command)
+        try:discord_ops.record_use(db,command)
+        except Exception:pass
+
+async def _discord_ping(command,kind,text,msg):
+    import threading
+    abandoned=threading.Event()
+    try:await asyncio.wait_for(asyncio.to_thread(_discord_claim_ping,command,kind,text,abandoned),DISCORD_DB_SECONDS)
+    except ValueError as e:return _discord_reply(str(e))
+    except (asyncio.TimeoutError,TimeoutError):
+        abandoned.set()
+        return _discord_reply(f'The server was too slow to check the ping limits, so nothing was posted. Try /{command} again in a moment.')
+    except Exception as exc:
+        print(f'discord /{command} failed: {type(exc).__name__}: {str(exc)[:200]}',flush=True)
+        return _discord_reply(f'Could not check the ping limits ({type(exc).__name__}), so nothing was posted. Try /{command} again in a moment.')
+    return JSONResponse({'type':4,'data':msg})
+
 @app.post('/discord/interactions')
 async def discord_interactions(request:Request):
     if not cfg.discord_public_key:raise HTTPException(503,'Set DISCORD_PUBLIC_KEY first')
@@ -1218,10 +1253,7 @@ async def discord_interactions(request:Request):
         typed=str(opts.get('question') or '')
         return JSONResponse({'type':8,'data':{'choices':_faq.suggest(typed) if name=='faq' else []}})
     if body.get('type')!=2:raise HTTPException(400,'Unsupported interaction')
-    if name in ('size','faq','golive','notify'):
-        try:
-            with connect(cfg) as db:discord_ops.record_use(db,name)
-        except Exception:pass
+    if name in ('size','faq'):await _discord_count(name)
     # Every reply is ephemeral (only the member who asked sees it), so trading channels stay clean.
     if name=='size':
         # Current options: stop + unit (ticks|points). The old stop_ticks / stop_points are still read,
@@ -1237,31 +1269,20 @@ async def discord_interactions(request:Request):
         from company import discord_server as _srv
         if not _srv.can_go_live(body.get('member')):return _discord_reply('Only server admins can use /golive.')
         # Public, pings only the opt-in role; cooldown and duplicate check (discord_ops.PINGS).
-        try:
-            msg=_srv.golive_message(opts.get('note'))
-            with connect(cfg) as db:
-                discord_ops.ping_check(db,'squawk',opts.get('note'))
-                discord_ops.ping_record(db,'squawk',opts.get('note'),'/golive')
-            return JSONResponse({'type':4,'data':msg})
+        try:msg=_srv.golive_message(opts.get('note'))
         except ValueError as e:return _discord_reply(str(e))
+        return await _discord_ping('golive','squawk',opts.get('note'),msg)
     if name=='notify':
         from company import discord_server as _srv
         if not _srv.can_go_live(body.get('member')):return _discord_reply('Only server admins can use /notify.')
         kind=str(opts.get('kind') or '')
-        try:
-            msg=discord_ops.notify_message(kind,opts.get('message'))
-            with connect(cfg) as db:
-                discord_ops.ping_check(db,kind,opts.get('message'))
-                discord_ops.ping_record(db,kind,opts.get('message'),'/notify')
-            return JSONResponse({'type':4,'data':msg})
+        try:msg=discord_ops.notify_message(kind,opts.get('message'))
         except ValueError as e:return _discord_reply(str(e))
+        return await _discord_ping('notify',kind,opts.get('message'),msg)
     if name=='faq':
         q=str(opts.get('question') or '')
         if _faq.is_money(q):return _discord_reply(_faq.MONEY_REPLY)
-        if _faq.best(q) is None:
-            try:
-                with connect(cfg) as db:discord_ops.record_use(db,'faq_unanswered')
-            except Exception:pass
+        if _faq.best(q) is None:await _discord_count('faq_unanswered')
         return _discord_reply(_faq.answer(q))
     return _discord_reply('Unknown command.')
 
