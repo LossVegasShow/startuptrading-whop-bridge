@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>StartUpTrading · Server Guide Banner</title>
+<style>
+  @font-face { font-family: "Geist"; src: url(../../../static/fonts/geist.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Geist Mono"; src: url(../../../static/fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Archivo"; src: url(../../../static/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+  html, body { margin: 0; background: #050505; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Discord Server Guide banner, 1920x480 (4:1). draw(t) is deterministic and loops every T seconds.
+const W = 1920, H = 480, T = 8;
+const SCALE = Number(new URLSearchParams(location.search).get('scale') || 1);
+const cv = document.getElementById('c');
+cv.width = W * SCALE; cv.height = H * SCALE;
+cv.style.width = W + 'px'; cv.style.height = H + 'px';
+const ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#050505', surface: 'rgba(16,16,16,0.82)', line: '#1c1c1c', lineStrong: '#2a2a2a',
+  text: '#ededeb', text2: '#b4b4b0', muted: '#8c8c88', accent: '#ff6a1a', accentHi: '#ff8a47',
+  up: '#3ddc97', down: '#ff6b6b',
+};
+const TAU = Math.PI * 2;
+const MONO = '"Geist Mono", monospace', SANS = '"Geist", sans-serif', DISPLAY = '"Archivo", sans-serif';
+
+// ---------- deterministic helpers ----------
+function hash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function rrect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, font, color, opts = {}) {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = opts.align || 'left';
+  ctx.textBaseline = opts.base || 'alphabetic'; ctx.letterSpacing = (opts.ls || 0) + 'px';
+  ctx.fillText(s, x, y); ctx.letterSpacing = '0px';
+}
+function measure(s, font, ls = 0) { ctx.font = font; ctx.letterSpacing = ls + 'px'; const w = ctx.measureText(s).width; ctx.letterSpacing = '0px'; return w; }
+
+// ---------- periodic price series (loops exactly) ----------
+const P = 96, SP = 24; // candles per loop, px per candle  -> 2304px per loop
+const close = new Array(P), open = new Array(P), hi = new Array(P), lo = new Array(P);
+(function build() {
+  const f = i => {
+    const a = TAU * i / P;
+    return 240 + 62 * Math.sin(a) + 34 * Math.sin(2 * a + 1.1) + 18 * Math.sin(3 * a + 2.3) + 9 * Math.sin(7 * a + 0.4) + 5 * Math.sin(13 * a + 1.7);
+  };
+  for (let i = 0; i < P; i++) close[i] = f(i);
+  for (let i = 0; i < P; i++) {
+    open[i] = close[(i - 1 + P) % P] + (hash(i) - 0.5) * 4;
+    hi[i] = Math.max(open[i], close[i]) + 2 + hash(i + 50) * 9;
+    lo[i] = Math.min(open[i], close[i]) - 2 - hash(i + 90) * 9;
+  }
+})();
+// EMA + ATR, warmed up over three periods so the loop is seamless
+const ema = new Array(P), atr = new Array(P);
+(function ind() {
+  let e = close[0], a = 8;
+  for (let k = 0; k < 3 * P; k++) {
+    const i = k % P, pc = close[(i - 1 + P) % P];
+    const tr = Math.max(hi[i] - lo[i], Math.abs(hi[i] - pc), Math.abs(lo[i] - pc));
+    e += (close[i] - e) * (2 / 21); a += (tr - a) / 14;
+    if (k >= 2 * P) { ema[i] = e; atr[i] = a; }
+  }
+})();
+
+// ---------- background ----------
+function drawBackground(t) {
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  // warm glows
+  let g = ctx.createRadialGradient(620, 250, 0, 620, 250, 760);
+  g.addColorStop(0, 'rgba(255,106,26,0.16)'); g.addColorStop(0.45, 'rgba(255,106,26,0.05)'); g.addColorStop(1, 'rgba(255,106,26,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const pulse = 0.5 + 0.5 * Math.sin(TAU * t / T);
+  g = ctx.createRadialGradient(1500, 220, 0, 1500, 220, 560);
+  g.addColorStop(0, `rgba(255,138,71,${0.06 + 0.03 * pulse})`); g.addColorStop(1, 'rgba(255,138,71,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // fine grid, drifting one cell per loop
+  const cell = 48, dx = -(t / T) * cell;
+  ctx.lineWidth = 1;
+  for (let x = dx; x < W + cell; x += cell) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += cell) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke();
+  }
+  // grid intersections
+  ctx.fillStyle = 'rgba(255,255,255,0.09)';
+  for (let x = dx; x < W + cell; x += cell) for (let y = 0; y < H; y += cell) ctx.fillRect(Math.round(x) - 1, y - 1, 2, 2);
+}
+
+function chartAlpha(x) {
+  // dim behind the headline, strongest in the gap between copy and panels
+  if (x < 820) return 0.10 + 0.10 * (x / 820);
+  if (x < 1090) return 0.2 + 0.55 * Math.sin(Math.PI * (x - 820) / 270) ** 0.6;
+  return 0.18;
+}
+const yOf = v => 455 - v * 1.22;
+function drawChart(t) {
+  const off = (t / T) * P * SP;
+  const first = Math.floor(off / SP) - 1;
+  // ATR channel
+  const pts = [];
+  for (let k = first; k < first + W / SP + 3; k++) {
+    const i = ((k % P) + P) % P, x = k * SP - off;
+    pts.push([x, ema[i], atr[i]]);
+  }
+  ctx.save();
+  const band = ctx.createLinearGradient(0, 0, W, 0);
+  band.addColorStop(0, 'rgba(255,106,26,0.02)'); band.addColorStop(0.47, 'rgba(255,106,26,0.12)');
+  band.addColorStop(0.56, 'rgba(255,106,26,0.12)'); band.addColorStop(1, 'rgba(255,106,26,0.035)');
+  ctx.fillStyle = band; ctx.beginPath();
+  pts.forEach(([x, e, a], j) => { const y = yOf(e + 1.5 * a); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  for (let j = pts.length - 1; j >= 0; j--) { const [x, e, a] = pts[j]; ctx.lineTo(x, yOf(e - 1.5 * a)); }
+  ctx.closePath(); ctx.fill();
+  for (const sgn of [1, -1]) {
+    ctx.beginPath();
+    pts.forEach(([x, e, a], j) => { const y = yOf(e + sgn * 1.5 * a); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    const lg = ctx.createLinearGradient(0, 0, W, 0);
+    lg.addColorStop(0, 'rgba(255,106,26,0.08)'); lg.addColorStop(0.5, 'rgba(255,106,26,0.55)'); lg.addColorStop(1, 'rgba(255,106,26,0.12)');
+    ctx.strokeStyle = lg; ctx.lineWidth = 1.25; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // EMA
+  ctx.beginPath();
+  pts.forEach(([x, e], j) => { const y = yOf(e); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  const eg = ctx.createLinearGradient(0, 0, W, 0);
+  eg.addColorStop(0, 'rgba(255,138,71,0.15)'); eg.addColorStop(0.5, 'rgba(255,138,71,0.85)'); eg.addColorStop(1, 'rgba(255,138,71,0.2)');
+  ctx.strokeStyle = eg; ctx.lineWidth = 2; ctx.stroke();
+  // candles
+  for (let k = first; k < first + W / SP + 3; k++) {
+    const i = ((k % P) + P) % P, x = k * SP - off + SP / 2;
+    if (x < -SP || x > W + SP) continue;
+    const a = chartAlpha(x), up = close[i] >= open[i];
+    const col = up ? `rgba(237,237,235,${a})` : `rgba(255,106,26,${a})`;
+    ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, yOf(hi[i])); ctx.lineTo(Math.round(x) + 0.5, yOf(lo[i])); ctx.stroke();
+    const y1 = yOf(Math.max(open[i], close[i])), y2 = yOf(Math.min(open[i], close[i]));
+    const bw = 12;
+    if (up) { ctx.fillStyle = C.bg; ctx.fillRect(Math.round(x - bw / 2), y1, bw, Math.max(2, y2 - y1)); ctx.strokeRect(Math.round(x - bw / 2) + 0.5, y1 + 0.5, bw - 1, Math.max(1, y2 - y1 - 1)); }
+    else { ctx.fillStyle = col; ctx.fillRect(Math.round(x - bw / 2), y1, bw, Math.max(2, y2 - y1)); }
+  }
+  ctx.restore();
+}
+
+// ---------- left copy ----------
+let lockup;
+function drawCopy(t) {
+  const x0 = 120;
+  // lockup
+  const lh = 44, lw = lh * (234.9 / 35);
+  ctx.drawImage(lockup, x0 - 6, 62, lw, lh);
+  // members badge next to lockup
+  const bx = x0 - 6 + lw + 22, by = 70;
+  const label = 'MEMBERS';
+  const bwid = measure(label, `600 13px ${MONO}`, 2.4) + 30;
+  rrect(bx, by, bwid, 28, 14); ctx.fillStyle = 'rgba(255,106,26,0.12)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,106,26,0.55)'; ctx.lineWidth = 1; ctx.stroke();
+  text(label, bx + 15, by + 19, `600 13px ${MONO}`, C.accentHi, { ls: 2.4 });
+
+  // eyebrow
+  ctx.fillStyle = C.accent; ctx.fillRect(x0, 152, 28, 2);
+  text('JACK GLEASON  ·  TRADING FUTURES SINCE 2008', x0 + 42, 159, `500 15px ${MONO}`, C.text2, { ls: 2.2 });
+
+  // headline
+  const hf = `800 70px ${DISPLAY}`;
+  ctx.font = hf;
+  text('Trade with the tools', x0 - 3, 240, hf, C.text, { ls: -1.5 });
+  const pre = 'Jack uses ';
+  text(pre, x0 - 3, 318, hf, C.text, { ls: -1.5 });
+  const pw = measure(pre, hf, -1.5);
+  const lg = ctx.createLinearGradient(x0 + pw, 0, x0 + pw + 200, 0);
+  lg.addColorStop(0, C.accent); lg.addColorStop(1, C.accentHi);
+  text('live.', x0 - 3 + pw, 318, hf, lg, { ls: -1.5 });
+  // light sweep across headline once per loop
+  const sweep = ((t / T) * 1.6) % 1.6; // 0..1.6; visible while < 1
+  if (sweep < 1) {
+    const sx = x0 - 200 + ease(sweep) * 1000;
+    // draw sweep as a clipped highlight over the text
+    ctx.save();
+    ctx.beginPath(); ctx.rect(sx - 70, 170, 140, 170); ctx.clip();
+    const hg = ctx.createLinearGradient(sx - 70, 0, sx + 70, 0);
+    hg.addColorStop(0, 'rgba(255,255,255,0)'); hg.addColorStop(0.5, 'rgba(255,240,228,0.55)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+    text('Trade with the tools', x0 - 3, 240, hf, hg, { ls: -1.5 });
+    text('Jack uses live.', x0 - 3, 318, hf, hg, { ls: -1.5 });
+    ctx.restore();
+  }
+
+  // product line
+  const items = ['ATR ORDER AUTOMATION', 'TREND SCANNER', 'LIVE SQUAWK'];
+  let x = x0;
+  const pf = `600 15px ${MONO}`;
+  items.forEach((s, i) => {
+    text(s, x, 368, pf, C.text, { ls: 1.8 });
+    x += measure(s, pf, 1.8);
+    if (i < items.length - 1) {
+      ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(x + 16, 363, 3, 0, TAU); ctx.fill();
+      x += 32;
+    }
+  });
+
+  // trust chips
+  const chips = ['NINJATRADER 8', 'LICENSED IN ~3 MIN', 'CANCEL ANYTIME'];
+  x = x0;
+  const cf = `500 12.5px ${MONO}`;
+  chips.forEach(s => {
+    const w = measure(s, cf, 1.6) + 40;
+    rrect(x, 388, w, 30, 15); ctx.fillStyle = 'rgba(255,255,255,0.03)'; ctx.fill();
+    ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 1; ctx.stroke();
+    // tick
+    ctx.strokeStyle = C.accent; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x + 13, 403); ctx.lineTo(x + 16.5, 406.5); ctx.lineTo(x + 23, 399); ctx.stroke();
+    text(s, x + 30, 407.5, cf, C.text2, { ls: 1.6 });
+    x += w + 10;
+  });
+}
+
+// ---------- panels ----------
+function panel(x, y, w, h, title, right) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+  rrect(x, y, w, h, 16); ctx.fillStyle = C.surface; ctx.fill();
+  ctx.restore();
+  rrect(x, y, w, h, 16);
+  const bg = ctx.createLinearGradient(x, y, x, y + h);
+  bg.addColorStop(0, 'rgba(255,255,255,0.045)'); bg.addColorStop(1, 'rgba(255,255,255,0.01)');
+  ctx.fillStyle = bg; ctx.fill();
+  ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 1; ctx.stroke();
+  // top accent hairline
+  const hg = ctx.createLinearGradient(x, 0, x + w, 0);
+  hg.addColorStop(0, 'rgba(255,106,26,0)'); hg.addColorStop(0.5, 'rgba(255,106,26,0.9)'); hg.addColorStop(1, 'rgba(255,106,26,0)');
+  ctx.fillStyle = hg; ctx.fillRect(x + 20, y, w - 40, 1.5);
+  text(title, x + 20, y + 32, `600 12.5px ${MONO}`, C.text, { ls: 2 });
+  if (right) text(right, x + w - 20, y + 32, `500 12px ${MONO}`, C.muted, { ls: 1.6, align: 'right' });
+  ctx.fillStyle = C.line; ctx.fillRect(x + 20, y + 46, w - 40, 1);
+}
+
+const MARKETS = [
+  { s: 'ES', name: 'S&P 500', dir: 1, base: 0.82 },
+  { s: 'NQ', name: 'NASDAQ 100', dir: 1, base: 0.74 },
+  { s: 'CL', name: 'CRUDE OIL', dir: -1, base: 0.61 },
+  { s: 'GC', name: 'GOLD', dir: 1, base: 0.52 },
+  { s: 'RTY', name: 'RUSSELL 2000', dir: -1, base: 0.38 },
+  { s: 'YM', name: 'DOW', dir: 1, base: 0.27 },
+];
+function drawScanner(t) {
+  const x = 1118, y = 56, w = 352, h = 362;
+  panel(x, y, w, h, 'TREND SCANNER', 'MARKET SELECTOR');
+  const rowH = 47, top = y + 60;
+  // scan beam
+  const sp = (t / T * 2) % 1;
+  const by = top - 10 + sp * (rowH * 6 + 20);
+  ctx.save(); rrect(x + 1, y + 48, w - 2, h - 50, 14); ctx.clip();
+  const sg = ctx.createLinearGradient(0, by - 40, 0, by + 2);
+  sg.addColorStop(0, 'rgba(255,106,26,0)'); sg.addColorStop(1, 'rgba(255,106,26,0.10)');
+  ctx.fillStyle = sg; ctx.fillRect(x, by - 40, w, 42);
+  ctx.fillStyle = 'rgba(255,138,71,0.45)'; ctx.fillRect(x + 12, by, w - 24, 1);
+  ctx.restore();
+
+  MARKETS.forEach((m, i) => {
+    const ry = top + i * rowH;
+    if (i === 0) {
+      rrect(x + 10, ry, w - 20, rowH - 6, 10); ctx.fillStyle = 'rgba(255,106,26,0.08)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,106,26,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    const cy = ry + (rowH - 6) / 2;
+    text(m.s, x + 24, cy + 7, `700 19px ${MONO}`, C.text);
+    text(m.name, x + 74, cy + 5, `500 11px ${MONO}`, C.muted, { ls: 1.2 });
+    // direction arrow
+    const ax = x + 206, col = m.dir > 0 ? C.up : C.down;
+    ctx.fillStyle = col; ctx.beginPath();
+    if (m.dir > 0) { ctx.moveTo(ax, cy - 6); ctx.lineTo(ax + 7, cy + 5); ctx.lineTo(ax - 7, cy + 5); }
+    else { ctx.moveTo(ax, cy + 6); ctx.lineTo(ax + 7, cy - 5); ctx.lineTo(ax - 7, cy - 5); }
+    ctx.closePath(); ctx.fill();
+    // strength meter: 10 segments
+    const v = Math.min(0.98, m.base + 0.07 * Math.sin(TAU * t / T * (i % 2 ? 1 : 2) + i * 1.3));
+    const segs = 10, sx = x + 224, sw = 9, gap = 3;
+    for (let k = 0; k < segs; k++) {
+      const on = (k + 0.5) / segs <= v;
+      ctx.fillStyle = on ? (i === 0 ? C.accent : 'rgba(237,237,235,0.8)') : 'rgba(255,255,255,0.07)';
+      rrect(sx + k * (sw + gap), cy - 7, sw, 14, 2); ctx.fill();
+    }
+  });
+  // footer
+  text('RANKED BY TREND STRENGTH', x + 20, y + h - 14, `500 11px ${MONO}`, C.muted, { ls: 1.6 });
+  const live = 0.5 + 0.5 * Math.sin(TAU * t / T * 4);
+  ctx.fillStyle = `rgba(61,220,151,${0.5 + 0.5 * live})`;
+  ctx.beginPath(); ctx.arc(x + w - 26, y + h - 18, 3.5, 0, TAU); ctx.fill();
+  text('DAILY', x + w - 36, y + h - 14, `500 11px ${MONO}`, C.muted, { ls: 1.6, align: 'right' });
+}
+
+function drawATR(t) {
+  const x = 1490, y = 56, w = 312, h = 220;
+  panel(x, y, w, h, 'ATR ORDER AUTOMATION', 'NT8');
+  const left = x + 20, right = x + w - 20;
+  const yT = y + 76, yE = y + 136, yS = y + 166;
+  // zones
+  ctx.fillStyle = 'rgba(61,220,151,0.07)'; ctx.fillRect(left, yT, right - left - 92, yE - yT);
+  ctx.fillStyle = 'rgba(255,107,107,0.08)'; ctx.fillRect(left, yE, right - left - 92, yS - yE);
+  const lines = [[yT, C.up, 'TARGET', '2.0×'], [yE, C.text, 'ENTRY', 'AUTO'], [yS, C.down, 'STOP', '1.0×']];
+  lines.forEach(([ly, col, a, b]) => {
+    ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.setLineDash(a === 'ENTRY' ? [] : [4, 4]);
+    ctx.beginPath(); ctx.moveTo(left, ly + 0.5); ctx.lineTo(right - 92, ly + 0.5); ctx.stroke(); ctx.setLineDash([]);
+    text(a, right - 84, ly + 4, `600 11px ${MONO}`, col, { ls: 1.2 });
+    text(b, right, ly + 4, `500 11px ${MONO}`, C.muted, { align: 'right' });
+  });
+  // price path: wanders between stop and target, periodic
+  const n = 60, pw = right - 92 - left;
+  ctx.beginPath();
+  const pathY = u => {
+    const a = TAU * u;
+    return yE - 14 * Math.sin(a * 2 + TAU * t / T) - 9 * Math.sin(a * 5 - 2 * TAU * t / T) - 18 * u;
+  };
+  for (let k = 0; k <= n; k++) { const u = k / n, px = left + u * pw; k ? ctx.lineTo(px, pathY(u)) : ctx.moveTo(px, pathY(u)); }
+  ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.stroke();
+  const ey = pathY(1);
+  ctx.fillStyle = 'rgba(255,106,26,0.25)'; ctx.beginPath(); ctx.arc(left + pw, ey, 9, 0, TAU); ctx.fill();
+  ctx.fillStyle = C.accentHi; ctx.beginPath(); ctx.arc(left + pw, ey, 4, 0, TAU); ctx.fill();
+  // readouts
+  ctx.fillStyle = C.line; ctx.fillRect(x + 20, y + h - 40, w - 40, 1);
+  const r = [['SIZE', 'FROM ATR(14)'], ['RISK', 'DEFINED']];
+  let rx = x + 20;
+  const kf = `500 10.5px ${MONO}`, vf = `600 10.5px ${MONO}`;
+  r.forEach(([k, v], i) => {
+    text(k, rx, y + h - 15, kf, C.muted, { ls: 1.2 }); rx += measure(k, kf, 1.2) + 8;
+    text(v, rx, y + h - 15, vf, C.text, { ls: 1.2 }); rx += measure(v, vf, 1.2);
+    if (i < r.length - 1) { ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(rx + 12, y + h - 19, 2.2, 0, TAU); ctx.fill(); rx += 24; }
+  });
+}
+
+function drawSquawk(t) {
+  const x = 1490, y = 292, w = 312, h = 126;
+  panel(x, y, w, h, 'LIVE SQUAWK', '');
+  // LIVE pill
+  const pulse = 0.5 + 0.5 * Math.sin(TAU * t / T * 4);
+  const px = x + w - 82, py = y + 16;
+  rrect(px, py, 62, 22, 11); ctx.fillStyle = 'rgba(255,106,26,0.14)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,106,26,0.6)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = `rgba(255,106,26,${0.18 * pulse})`; ctx.beginPath(); ctx.arc(px + 14, py + 11, 4 + 5 * pulse, 0, TAU); ctx.fill();
+  ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(px + 14, py + 11, 4, 0, TAU); ctx.fill();
+  text('LIVE', px + 25, py + 15.5, `700 11px ${MONO}`, C.accentHi, { ls: 1.8 });
+  // waveform
+  const bars = 46, bx0 = x + 20, bw = (w - 40) / bars, cy = y + 82;
+  for (let k = 0; k < bars; k++) {
+    const u = k / bars, ph = TAU * t / T;
+    const env = 0.35 + 0.65 * Math.abs(Math.sin(Math.PI * u * 1.0 + 0.2));
+    const amp = env * (0.4 + 0.6 * Math.abs(Math.sin(ph * 3 + k * 0.55) * Math.cos(ph * 2 - k * 0.23 + hash(k) * 3)));
+    const bh = 4 + amp * 34;
+    const mix = u;
+    ctx.fillStyle = `rgba(${255},${Math.round(106 + 80 * mix)},${Math.round(26 + 60 * mix)},${0.55 + 0.45 * amp})`;
+    rrect(bx0 + k * bw + 1, cy - bh / 2, Math.max(2, bw - 3), bh, 1.5); ctx.fill();
+  }
+  text("JACK'S READ, IN REAL TIME", x + 20, y + h - 12, `500 11px ${MONO}`, C.muted, { ls: 1.6 });
+}
+
+// ---------- bottom ticker ----------
+const TICK = [
+  ['ES', 1, 'TRENDING'], ['NQ', 1, 'TRENDING'], ['CL', -1, 'TRENDING'], ['GC', 1, 'BUILDING'],
+  ['RTY', -1, 'BUILDING'], ['YM', 1, 'RANGE'], ['6E', -1, 'RANGE'], ['ZN', -1, 'BUILDING'],
+];
+const RISK = 'FUTURES TRADING INVOLVES SUBSTANTIAL RISK OF LOSS  ·  EDUCATION ONLY, NOT FINANCIAL ADVICE';
+function tickerSegment(x0, y, draw) {
+  const f = `500 12px ${MONO}`, fb = `700 12px ${MONO}`;
+  let x = x0;
+  for (const [s, d, st] of TICK) {
+    if (draw) text(s, x, y, fb, C.text, { ls: 1.4 }); x += measure(s, fb, 1.4) + 10;
+    if (draw) { ctx.fillStyle = d > 0 ? C.up : C.down; ctx.beginPath();
+      if (d > 0) { ctx.moveTo(x + 4, y - 10); ctx.lineTo(x + 9, y - 2); ctx.lineTo(x - 1, y - 2); }
+      else { ctx.moveTo(x + 4, y - 1); ctx.lineTo(x + 9, y - 9); ctx.lineTo(x - 1, y - 9); }
+      ctx.closePath(); ctx.fill(); }
+    x += 18;
+    if (draw) text(st, x, y, f, C.muted, { ls: 1.4 }); x += measure(st, f, 1.4) + 34;
+  }
+  if (draw) { ctx.fillStyle = C.accent; ctx.fillRect(x, y - 6, 6, 2); } x += 22;
+  if (draw) text(RISK, x, y, f, 'rgba(180,180,176,0.75)', { ls: 1.4 }); x += measure(RISK, f, 1.4) + 22;
+  if (draw) { ctx.fillStyle = C.accent; ctx.fillRect(x, y - 6, 6, 2); } x += 40;
+  return x - x0;
+}
+function drawTicker(t) {
+  const y0 = 438;
+  ctx.fillStyle = 'rgba(5,5,5,0.88)'; ctx.fillRect(0, y0, W, H - y0);
+  const lg = ctx.createLinearGradient(0, 0, W, 0);
+  lg.addColorStop(0, 'rgba(255,106,26,0)'); lg.addColorStop(0.3, 'rgba(255,106,26,0.5)'); lg.addColorStop(0.7, 'rgba(255,106,26,0.5)'); lg.addColorStop(1, 'rgba(255,106,26,0)');
+  ctx.fillStyle = C.lineStrong; ctx.fillRect(0, y0, W, 1);
+  ctx.fillStyle = lg; ctx.fillRect(0, y0, W, 1);
+  const segW = tickerSegment(0, 0, false);
+  const off = (t / T) * segW;
+  for (let x = -off; x < W; x += segW) tickerSegment(x, y0 + 26, true);
+  // edge fades
+  for (const [a, b] of [[0, 1], [W, -1]]) {
+    const g = ctx.createLinearGradient(a, 0, a + b * 160, 0);
+    g.addColorStop(0, 'rgba(5,5,5,1)'); g.addColorStop(1, 'rgba(5,5,5,0)');
+    ctx.fillStyle = g; ctx.fillRect(Math.min(a, a + b * 160), y0 + 1, 160, H - y0);
+  }
+}
+
+function vignette() {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.6, W / 2, H / 2, W * 0.62);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+window.draw = function (t) {
+  t = ((t % T) + T) % T;
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  drawBackground(t);
+  drawChart(t);
+  vignette();
+  drawCopy(t);
+  drawScanner(t);
+  drawATR(t);
+  drawSquawk(t);
+  drawTicker(t);
+};
+
+window.ready = (async () => {
+  lockup = new Image();
+  lockup.src = '../../../static/brand/logo/sut-lockup-on-dark.svg';
+  await lockup.decode();
+  await Promise.all([`800 70px ${DISPLAY}`, `500 15px ${MONO}`, `700 15px ${MONO}`, `600 15px ${SANS}`].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  window.draw(2.4);
+  return true;
+})();
+window.T = T;
+</script>
+</body>
+</html>
