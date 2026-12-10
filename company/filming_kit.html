@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jack's filming kit</title>
-<meta name="claude:search" content="A filming kit for three short trading videos: a silent product demo, a welcome video for new members and an eight-minute lesson. Each video is one or two continuous recordings, with the script split into beats and word-for-word lines, a tap-to-open teleprompter and a done checkbox. Also holds the setup checklist, screenshot list and a few questions to answer. Like a film call sheet and shot list.">
+<meta name="claude:search" content="A filming kit for four short trading videos: a method explainer, a silent product demo, a welcome video for new members and an eight-minute lesson. Each video is one or two continuous recordings, with the script split into beats and word-for-word lines, a tap-to-open teleprompter and a done checkbox. Also holds the setup checklist, screenshot list and a few questions to answer. Like a film call sheet and shot list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -98,26 +98,44 @@ footer{color:var(--mute);font-size:14px}
       <div class="count" id="count">0/0<small>beats done</small></div>
     </div>
     <div class="board" id="board" aria-label="All beats"></div>
-    <div class="legend"><span>A = product demo</span><span>B = welcome video</span><span>C = Lesson 001</span><span>Orange = done (saved on this device)</span></div>
+    <div class="legend"><span>M = the method (film first)</span><span>A = product demo</span><span>B = welcome video</span><span>C = Lesson 001</span><span>Orange = done (saved on this device)</span></div>
   </div>
 </header>
+<section class="band alt" id="message" style="padding-block:22px">
+  <div class="wrap grid2">
+    <div><h3 style="font-size:22px">The message every video carries</h3>
+      <p style="font-size:19px"><b>Most traders pick a market and wait for it to move. Jack picks the market that's already moving.</b></p></div>
+    <div><p><b>Scan. Select. Size.</b> Scan every market each morning (Trend Scanner &amp; Market Selector), select the one that's moving, size it by ATR (ATR Order Automation). Brand line: <b>Trade what's moving.</b></p>
+      <p style="color:var(--mute);font-size:14px">Jack: these are suggested words. Say it the way you'd say it; the order of the steps is what matters.</p></div>
+  </div>
+</section>
 <nav class="scroll" aria-label="Sections">
-  <a href="#setup">Before you record</a><a href="#demo">A · Demo</a><a href="#welcome">B · Welcome</a><a href="#lesson">C · Lesson 001</a><a href="#shots">Screenshots</a><a href="#facts">2 questions</a><a href="#daily">Daily</a>
+  <a href="#message">The message</a><a href="#setup">Before you record</a><a href="#method">M · Method</a><a href="#demo">A · Demo</a><a href="#welcome">B · Welcome</a><a href="#lesson">C · Lesson 001</a><a href="#shots">Screenshots</a><a href="#facts">2 questions</a><a href="#daily">Daily</a>
 </nav>
 
 <section class="band" id="setup">
   <div class="wrap grid2">
     <div>
       <h2>Ten minutes before you record</h2>
-      <p class="lede">Do this once per session. It covers all three videos.</p>
+      <p class="lede">Do this once per session. It covers all four videos.</p>
       <ul class="check" data-list="setup"></ul>
     </div>
     <div>
-      <h3>Camera takes (B and C)</h3>
+      <h3>Camera (M, B and C)</h3>
       <ul class="check" data-list="cam"></ul>
-      <h3 style="margin-top:20px">Screen takes (A, B and C)</h3>
+      <h3 style="margin-top:20px">Screen (M, A, B and C)</h3>
       <ul class="check" data-list="screen"></ul>
     </div>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="wrap">
+    <div class="vhead"><div><h2>M · How I pick what to trade every morning</h2>
+      <div class="meta"><span>Camera + Market Selector</span><span>About 90 seconds</span><span>About 15 minutes to film</span></div></div><span class="pill">Film first</span></div>
+    <p>The most important video in the project: it's the method, in Jack's voice, on his real screen. It becomes the YouTube channel trailer, the sales page video, the pinned post in Discord, the opener of the win-back emails, and three Shorts. <b>Two recordings:</b> camera for M1, M2 and M6 in one go; one screen recording of the Market Selector for M3 to M5, talking as you go.</p>
+    <div class="tip">Use this morning's real Market Selector and say what it actually shows today. If nothing is moving today, say that: "today nothing is moving, so I'm not trading" is the method too.</div>
+    <div id="takes-M"></div>
   </div>
 </section>
 
@@ -125,7 +143,7 @@ footer{color:var(--mute);font-size:14px}
   <div class="wrap">
     <div class="vhead"><div><h2>A · Product demo</h2>
       <div class="meta"><span>Screen only</span><span>No talking</span><span>30 to 60 seconds</span><span>About 15 minutes to film</span></div></div><span class="pill">Most important</span></div>
-    <p>Both tools on one live chart: the Trend Scanner finds the trending market, then ATR Order Automation sizes the trade and places the stop. It goes on the sales page and in the win-back emails. <b>One continuous screen recording, about 45 seconds.</b> A1 to A5 are the steps inside it, not separate clips. Do the whole run three times and keep the cleanest; no editing needed.</p>
+    <p>The method, silent, on one chart: <b>Scan</b> (Trend Scanner shows every market), <b>Select</b> (click the one that's moving), <b>Size</b> (ATR Order Automation sizes the trade and places the stop). The editor adds those three words as captions. It goes on the sales page and in the win-back emails. <b>One continuous screen recording, about 45 seconds.</b> A1 to A5 are the steps inside it, not separate clips. Do the whole run three times and keep the cleanest; no editing needed.</p>
     <div class="tip">Move the mouse slowly and pause one second after each click. Viewers need time to see what changed.</div>
     <div id="takes-A"></div>
   </div>
@@ -213,20 +231,26 @@ const SETUP={
  shots:["Trend Scanner capture, 1600×1000, no balances or P&L.","ATR Order Automation capture, 1600×1000, stop and size visible, no balances or P&L.","One Discord channel view with usernames blurred (Paint: select the names, then Pixelate, or send it unblurred to the editor)."]
 };
 const TAKES=[
+ {v:"M",kind:"Camera · the hook",say:"Most traders pick a market and wait for it to move. ES every day, because it's ES. I do it the other way around. I find the market that's already moving, and that's the one I trade.",note:"The hook. Say it twice in a row; the editor keeps the better one."},
+ {v:"M",kind:"Camera",say:"Every morning, before I look at a single setup, I scan every market on my list.",note:""},
+ {v:"M",kind:"Screen + voice",say:"This is my Market Selector. It shows the daily trend strength and direction for every market on my watchlist. Most days, most of them aren't doing much. One or two are actually moving.",note:"Show the real Market Selector from this morning. Move the mouse slowly down the list."},
+ {v:"M",kind:"Screen + voice",say:"Today that's <mark>the market at the top</mark>. That's where I'm looking. The quiet ones, I leave alone. I don't wait for them, and I don't hope they wake up.",note:"Name the real market that's leading today and point at it."},
+ {v:"M",kind:"Screen + voice",say:"The scanner doesn't tell me to buy or sell. It tells me where to look. Then the plan is the same every time: decide my dollar risk, let ATR set the stop, and let the stop set the size.",note:"Click into that market's chart so ATR Order Automation is visible."},
+ {v:"M",kind:"Camera · sign-off, word for word",say:"Scan. Select. Size. That's how I trade, every day. Trade what's moving.",note:"Slow down on the three words. This is the brand line."},
  {v:"A",kind:"Screen · silent · 5 s",say:"",note:"Start on the clean chart workspace. Hold still for 3 seconds so the viewer sees a normal NinjaTrader chart."},
  {v:"A",kind:"Screen · silent · 10 s",say:"",note:"Open the Trend Scanner / Market Selector. Let it show the markets. Slowly move the mouse to the top trending market."},
  {v:"A",kind:"Screen · silent · 10 s",say:"",note:"Click that market so the chart switches to it. Pause 1 second. Hover near the ATR reading so it's visible."},
  {v:"A",kind:"Screen · silent · 15 s",say:"",note:"With ATR Order Automation on, place the entry. The size and the ATR-based stop appear on the chart. Don't touch anything for 3 seconds."},
  {v:"A",kind:"Screen · silent · 5 s",say:"",note:"End: hold on the chart with the entry, stop and size showing. Then stop recording. Do the whole run (A1 to A5) three times."},
  {v:"B",kind:"Camera",say:"Welcome to StartUpTrading. I'm Jack. Give me three minutes, and your tools will be working on your chart today.",note:""},
- {v:"B",kind:"Camera",say:"There are three steps. Do them in order. The first one is the one people skip, and it's the one that switches everything on.",note:""},
+ {v:"B",kind:"Camera",say:"You've got two tools. The Trend Scanner shows you which market is moving, and ATR Order Automation sizes the trade and places the stop. Three steps switch them on. Do them in order: the first one is the one people skip.",note:""},
  {v:"B",kind:"Screen + voice",say:"Step one. Go to activate dot startuptrading dot com, and type the email you use to sign in to NinjaTrader. That might not be the email you used on Whop. You'll get a code. Type it in, and your licenses switch on.",note:"Show activate.startuptrading.com in the browser and the email box. Use a test email, not a real member's."},
  {v:"B",kind:"Screen + voice",say:"Step two. Download the two zip files. Don't unzip them. In NinjaTrader, go to Tools, Import, NinjaScript Add-On, and pick the first zip. Then do the same with the second one.",note:"Show the two downloads, then Tools, Import, NinjaScript Add-On in NinjaTrader."},
  {v:"B",kind:"Screen + voice",say:"Now restart NinjaTrader. You'll find the Trend Scanner under Indicators, and ATR Order Automation under Strategies, both in the StartupTrading folder.",note:"Show the StartupTrading folder in the Indicators list, then in Strategies."},
  {v:"B",kind:"Screen + voice",say:"Step three. Connect Discord through Whop. Open your Whop membership, click Discord, and connect your account. That's what opens the member channels.",note:"Show the Discord button on the Whop membership page. Check the button's exact name and say it the way it appears."},
  {v:"B",kind:"Camera",say:"That's it. If a tool doesn't show up, restart NinjaTrader once, and if it's still missing, message support. See you in Discord.",note:""},
  {v:"C",kind:"Camera · word for word · film twice",say:"Most traders pick their size before they look at the chart. Two contracts because yesterday was one. Five because they feel good. Then they put the stop wherever it fits that size. That's backwards, and it's the reason <mark>most accounts I've seen</mark> didn't make it.",note:"Confirm: is \"most accounts I've seen\" true for you? If not, say \"a lot of accounts\"."},
- {v:"C",kind:"Camera",say:"By the end of this you'll have one formula, and you'll know exactly how many contracts to trade on any setup, in any market. Three steps: the one number you decide first, how ATR sets your stop, and the math that turns both into a size.",note:""},
+ {v:"C",kind:"Camera",say:"By the end of this you'll know exactly how many contracts to trade on any setup, in any market. It's the last step of how I trade: scan every market, select the one that's moving, then size it. Today is size: the one number you decide first, how ATR sets your stop, and the math that turns both into a size.",note:""},
  {v:"C",kind:"Camera",say:"Step one. Decide the dollar risk before anything else. It's the only number you choose: how much you're willing to lose if the trade is wrong. For a lot of people that's one percent of the account or less. On a <em>$25,000</em> account, that's <em>$250</em>. You set it before the market opens, and it doesn't change because a setup looks good.",note:""},
  {v:"C",kind:"Camera",say:"Step two. Let the market set the stop. Here's where people go wrong. They pick a stop because it sounds right. Four points on ES. Always four. But the market doesn't move the same amount every day. A quiet Tuesday and a CPI morning are completely different animals.",note:""},
  {v:"C",kind:"Chart + voice",say:"ATR, average true range, is just how far the market has been moving per bar, on average. On this 5-minute ES chart, ATR is reading about <em>4 points</em>. I put my stop about one and a half ATRs away, so that's <em>6 points</em>. On a busier day ATR might be 8, and the stop goes to 12. The stop breathes with the market.",note:"Chart: ES 5-minute with ATR(14) under price, a 6-point stop drawn below an entry. If today's ATR isn't about 4, say the real number and do the math out loud (stop = 1.5 × ATR)."},
@@ -237,7 +261,7 @@ const TAKES=[
  {v:"C",kind:"Camera",say:"MNQ is the micro Nasdaq: a tenth of the size, <em>$2 a point</em>. The same 30-point stop is <em>$60</em> a contract. $500 divided by $60 is 8.33. Round down: <em>8 micros</em>, for <em>$480</em> of real risk. Same stop, and the size finally fits.",note:""},
  {v:"C",kind:"Camera",say:"What you don't do is take one NQ anyway and pull the stop in to 20 points so it fits. That's the trade that gets stopped by noise, then runs without you.",note:""},
  {v:"C",kind:"Camera",say:"Recap. Decide the dollar risk first. Let ATR set the stop. Let the stop set the size, and round down. If it says zero, skip it or go micro.",note:""},
- {v:"C",kind:"Camera",say:"There's a free calculator on the website that does this for <mark>14 contracts</mark>. The link's in the description. On NinjaTrader, my free ATR indicator puts the number right on the chart. I'm live <mark>every weekday at nine Eastern</mark> if you want to watch me do this on real trades, including the ones that don't work. The next video's on screen now.",note:"Confirm: the calculator covers 14 contracts, and the live time is still 9:00 ET every weekday."}
+ {v:"C",kind:"Camera",say:"There's a free calculator on the website that does this for <mark>14 contracts</mark>. The link's in the description. On NinjaTrader, my free ATR indicator puts the number right on the chart. I'm live <mark>every weekday at nine Eastern</mark> if you want to watch me do this on real trades, including the ones that don't work. And if you want the first two steps, how I pick the market that's moving, that video's on screen now.",note:"Confirm: the calculator covers 14 contracts, and the live time is still 9:00 ET every weekday."}
 ];
 const KEY="jackFilmingKit.v1";
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){st={}}
@@ -248,14 +272,14 @@ TAKES.forEach(t=>{per[t.v]=(per[t.v]||0)+1;t.id=t.v+per[t.v];ids.push(t.id)});
 const words=s=>s.replace(/<[^>]+>/g,"").split(/\s+/).filter(Boolean).length;
 const plain=s=>s.replace(/<\/?mark>/g,"");
 function renderTakes(){
- for(const v of ["A","B","C"]){
+ for(const v of ["M","A","B","C"]){
   document.getElementById("takes-"+v).innerHTML=TAKES.filter(t=>t.v===v).map(t=>{
    const d=st.done[t.id];const secs=t.say?Math.round(words(t.say)/2.4):0;
    const say=t.say?`<p class="say">${t.say.replace(/<mark>/g,'<span class="flag">').replace(/<\/mark>/g,"</span>").replace(/<em>|<\/em>/g,"")}</p>`:`<p class="say silent">No talking. Just the clicks below.</p>`;
    return `<article class="take${d?" done":""}" id="take-${t.id}"><div class="n">${t.id}</div><div><div class="kind">${t.kind}${secs?` · about ${secs} s`:""}</div>${say}${t.note?`<p class="note">${t.note}</p>`:""}</div>
    <div class="acts">${t.say?`<button type="button" class="go" data-prompt="${t.id}">Prompt</button>`:""}<button type="button" class="mark" data-mark="${t.id}">${d?"Done ✓":"Mark done"}</button></div></article>`}).join("");
  }
- document.getElementById("board").innerHTML=TAKES.map(t=>`<button type="button" class="slate${st.done[t.id]?" done":""}" data-jump="${t.id}" aria-label="Beat ${t.id}${st.done[t.id]?", done":""}">${t.v==="A"?"Demo":t.v==="B"?"Welcome":"Lesson"}<b>${t.id}</b></button>`).join("");
+ document.getElementById("board").innerHTML=TAKES.map(t=>`<button type="button" class="slate${st.done[t.id]?" done":""}" data-jump="${t.id}" aria-label="Beat ${t.id}${st.done[t.id]?", done":""}">${t.v==="M"?"Method":t.v==="A"?"Demo":t.v==="B"?"Welcome":"Lesson"}<b>${t.id}</b></button>`).join("");
  const n=ids.filter(i=>st.done[i]).length;
  document.getElementById("count").innerHTML=`${n}/${ids.length}<small>beats done</small>`;
 }
