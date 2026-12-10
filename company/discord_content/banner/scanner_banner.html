@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Geist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 960x540 canvas; rendered at 2x for the still. ?mode=invite drops the text and moves the scanner to the bottom. */
+html,body{margin:0;width:960px;height:540px;background:#050505;overflow:hidden;font-family:Geist,sans-serif;color:#ededeb}
+#bg{position:absolute;inset:0}
+.txt{position:absolute;left:0;right:0;top:78px;text-align:center}
+.lock{height:34px}
+h1{font:800 64px/1 Archivo,sans-serif;letter-spacing:-.025em;margin:16px 0 0}
+h1 span{color:#ff6a1a}
+p{font:500 20px Geist,sans-serif;color:#a9a9a4;margin:12px 0 0}
+#scan{position:absolute;left:50%;transform:translateX(-50%);top:322px;display:grid;grid-template-columns:repeat(8,96px);gap:10px}
+.t{height:108px;border-radius:12px;background:#0f0f0f;border:1.5px solid #222;padding:10px 10px 0;position:relative;overflow:hidden}
+.t b{font:700 17px Geist,sans-serif;display:block}
+.t i{display:block;font:600 12px Geist,sans-serif;color:#77776f;font-style:normal;margin-top:2px}
+.m{position:absolute;left:10px;right:10px;bottom:12px;height:8px;border-radius:4px;background:#1d1d1d;overflow:hidden}
+.m s{display:block;height:100%;width:0;background:#55554f;border-radius:4px;text-decoration:none}
+.t svg{position:absolute;right:8px;top:12px}
+.t.hot{border-color:#ff6a1a;background:#1a0d05;box-shadow:0 0 0 4px #ff6a1a22,0 0 40px #ff6a1a55}
+.t.hot .m s{background:#ff6a1a}
+.t.hot i{color:#ff8a47}
+body.invite .txt{display:none}
+body.invite #scan{top:auto;bottom:70px}
+</style></head><body>
+<svg id="bg" width="960" height="540"></svg>
+<div class="txt"><img class="lock" src="sut-lockup-on-dark.svg"><h1>Trade what's <span>moving.</span></h1><p>Don't wait on one market. Scan them all, trade the momentum.</p></div>
+<div id="scan"></div>
+<script>
+{
+if(location.search.includes('invite'))document.body.classList.add('invite');
+// Illustrative strengths (no readings shown): one market clearly leads.
+const M=[['ES','S&P'],['NQ','Nasdaq'],['CL','Crude'],['GC','Gold'],['6E','Euro'],['ZN','10-Yr'],['RTY','Russell'],['YM','Dow']];
+const S=[.34,.41,.93,.28,.22,.37,.30,.25],HOT=2;
+const scan=document.getElementById('scan'),bg=document.getElementById('bg');
+scan.innerHTML=M.map(([s,n],i)=>`<div class="t" id="t${i}"><b>${s}</b><i>${n}</i><svg width="34" height="22" id="sp${i}"></svg><div class="m"><s id="m${i}"></s></div></div>`).join('');
+let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const C=[];let p=0;for(let i=0;i<70;i++){const o=p,c=p-(r()-0.32)*9,h=Math.min(o,c)-r()*6,l=Math.max(o,c)+r()*6;p=c;C.push({o,c,h,l})}
+const lo=Math.min(...C.map(k=>k.h)),hi=Math.max(...C.map(k=>k.l));
+const e=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const L=5;
+window.draw=t=>{
+ const fill=e((t-0.2)/1.3),pick=e((t-1.7)/0.5),fade=t>4.6?1-(t-4.6)/0.4:1;
+ S.forEach((v,i)=>{const el=document.getElementById('t'+i);document.getElementById('m'+i).style.width=(v*100*fill)+'%';
+  const hot=i===HOT&&pick>0.5&&fade>0.5;el.classList.toggle('hot',hot);const o=i===HOT?1:1-0.6*pick*fade;for(const c of el.children)c.style.opacity=o;
+  document.getElementById('sp'+i).innerHTML=i===HOT&&pick>0?`<path d="M2 18 L10 14 L16 15 L24 8 L32 3" fill="none" stroke="#ff6a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-pick}"/>`:''});
+ // chart of the hot market prints behind everything
+ const inv=document.body.classList.contains('invite');
+ const top=inv?120:300,bot=inv?330:520,y=v=>top+(v-lo)/(hi-lo)*(bot-top);
+ const n=Math.floor(C.length*e((t-2.0)/2.2));
+ let s=`<defs><radialGradient id="g" cx=".5" cy="${inv?.45:.62}" r=".6"><stop offset="0" stop-color="#ff6a1a" stop-opacity="${0.10+0.10*pick*fade}"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient></defs><rect width="960" height="540" fill="url(#g)"/>`;
+ for(let gy=60;gy<540;gy+=60)s+=`<line x1="0" x2="960" y1="${gy}" y2="${gy}" stroke="#141414"/>`;
+ const op=(inv?0.75:0.32)*fade;
+ for(let i=0;i<n;i++){const k=C[i],x=8+i*13.6,up=k.c<k.o,col=up?'#ff6a1a':'#3a3a3a';
+  s+=`<g opacity="${op}"><line x1="${x+4}" x2="${x+4}" y1="${y(k.h)}" y2="${y(k.l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x}" y="${y(Math.min(k.o,k.c))}" width="8" height="${Math.max(1.5,Math.abs(y(k.c)-y(k.o)))}" rx="1" fill="${col}"/></g>`}
+ if(n>0&&n<C.length){const k=C[n-1],x=8+(n-1)*13.6+4;s+=`<circle cx="${x}" cy="${y(k.c)}" r="4" fill="#ff6a1a" opacity="${fade}"/><circle cx="${x}" cy="${y(k.c)}" r="11" fill="#ff6a1a" opacity="${0.22*fade}"/>`}
+ bg.innerHTML=s};
+window.draw(0);
+}
+</script></body></html>
