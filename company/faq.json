@@ -12,7 +12,7 @@
   {"id": "atr_orders", "topic": "the tools", "q": "What does ATR Order Automation do?",
    "keywords": ["atr order automation", "atr orders", "order automation", "automation", "auto stop", "stop and target"],
    "examples": ["what is the atr strategy", "does it place my stop automatically", "what does the order tool do"],
-   "a": "ATR Order Automation sizes each trade from ATR and places the stop and target automatically. In NinjaTrader it's in the chart's Strategies list, in the StartupTrading folder. It manages orders; it doesn't decide when or which way to trade."},
+   "a": "ATR Order Automation sizes each trade from ATR and places the stop and target automatically. In NinjaTrader, open New → StartupTrading → Scanner & Tools in the Control Center and use the Trading Station tab. It manages orders; it doesn't decide when or which way to trade."},
 
   {"id": "scanner", "topic": "the tools", "q": "What does the Trend Scanner & Market Selector do?",
    "keywords": ["trend scanner", "market selector", "scanner", "which market", "trend strength"],
@@ -97,7 +97,7 @@
   {"id": "cant_find", "topic": "troubleshooting", "q": "I can't find a tool after importing",
    "keywords": ["cant find", "missing", "where is", "not showing", "dont see", "doesnt show"],
    "examples": ["where is the scanner after import", "the strategy isn't showing up", "i can't see the indicator"],
-   "a": "Restart NinjaTrader, then look in the StartupTrading folder: ATR Order Automation is under the chart's Strategies list, the Trend Scanner under Indicators. If it still isn't there, import the .zip again and email contact@startuptrading.com"},
+   "a": "Restart NinjaTrader, then in the Control Center click New and look near the bottom for StartupTrading: the Trend Scanner opens from Scanner, and ATR Order Automation is the Trading Station tab under Scanner & Tools. If it still isn't there, import the .zip again and email contact@startuptrading.com"},
 
   {"id": "other_computer", "topic": "troubleshooting", "q": "Can I use the tools on another computer?",
    "keywords": ["another computer", "second computer", "new computer", "other pc", "new laptop", "two computers"],

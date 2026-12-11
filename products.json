@@ -4,8 +4,8 @@
     {
       "id": 2067,
       "name": "ATR Order Automation",
-      "ninjatrader_name": "SUT ATR Orders",
-      "ninjatrader_location": "Strategies, StartupTrading folder",
+      "ninjatrader_name": "Trading Station",
+      "ninjatrader_location": "New → StartupTrading → Scanner & Tools",
       "file": "SUT_ATR_Orders_2026.zip",
       "sha256": "3b4bd91241e91b9c2c7b47b60f0c0517881e0e5fffe5781df4cf02c1a642fe18",
       "exported_with": "NinjaTrader 8.1.8.1",
@@ -14,8 +14,8 @@
     {
       "id": 2071,
       "name": "Trend Scanner & Market Selector",
-      "ninjatrader_name": "StartupTrading Scanner",
-      "ninjatrader_location": "Indicators, StartupTrading folder",
+      "ninjatrader_name": "Scanner",
+      "ninjatrader_location": "New → StartupTrading → Scanner",
       "file": "StartupTrading_Tools_Scanner_2026.zip",
       "sha256": "436bed127ed13fdfa2025a3a726f46df6a9e5e540119ba387e84c20335d26e09",
       "exported_with": "NinjaTrader 8.1.8.4",

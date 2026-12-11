@@ -601,9 +601,8 @@ def product_downloads_html(cfg):
             action = (f'<div class="sut-ph sut-ph-text"><strong>Download link goes here</strong>'
                       f'<small>Set download_url for this product in products.json.</small></div>')
         items.append(f'<li><b>{e(p["name"])}</b><span>{e(p["file"])}</span>{action}</li>')
-        menu, _, folder = p['ninjatrader_location'].partition(', ')
-        where.append(f'<li><b>{e(p["name"])}</b>: right-click the chart, choose <b>{e(menu)}…</b>, open the '
-                     f'<b>{e(folder.replace(" folder", ""))}</b> folder and add <b>{e(p["ninjatrader_name"])}</b>.</li>')
+        where.append(f'<li><b>{e(p["name"])}</b>: in the Control Center, open <b>{e(p["ninjatrader_location"])}</b> '
+                     f'and use the <b>{e(p["ninjatrader_name"])}</b> tab.</li>')
     return (f'<ul class="sut-downloads">{"".join(items)}</ul>', f'<ul class="sut-list-plain">{"".join(where)}</ul>')
 
 

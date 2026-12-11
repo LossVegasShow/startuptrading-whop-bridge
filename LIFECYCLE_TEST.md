@@ -123,8 +123,8 @@ links to those URLs:
 
 | ID | Product | File | Appears in NinjaTrader as |
 |---|---|---|---|
-| 2067 | ATR Order Automation | `SUT_ATR_Orders_2026.zip` | **SUT ATR Orders** (Strategies → StartupTrading) |
-| 2071 | Trend Scanner & Market Selector | `StartupTrading_Tools_Scanner_2026.zip` | **StartupTrading Scanner** (Indicators → StartupTrading) |
+| 2067 | ATR Order Automation | `SUT_ATR_Orders_2026.zip` | **Trading Station** tab (New → StartupTrading → Scanner & Tools) |
+| 2071 | Trend Scanner & Market Selector | `StartupTrading_Tools_Scanner_2026.zip` | **Scanner** (New → StartupTrading → Scanner) |
 
 Checked from the files themselves: both are protected NinjaTrader exports
 (Agile.NET-protected `.dll` plus a generated stub; no source), exported with
@@ -156,7 +156,7 @@ by this app.
 | # | Item | Owner | How to clear it |
 |---|---|---|---|
 | **R1** | **Upload the two product files** | You | `https://activate.startuptrading.com/admin/products` → choose both zips → Upload and verify. Both rows must say "verified" |
-| **R2** | **Confirm the NinjaTrader locations** (`ninjatrader_location` in `products.json`): ATR Order Automation under **Strategies**, the scanner under **Indicators**, both in a **StartupTrading** folder | Jack | Import both files and look. If either is wrong, tell me and I'll update `products.json` (the setup page follows) |
+| **R2** | **Confirm the NinjaTrader locations** (`ninjatrader_location` in `products.json`): both under **New → StartupTrading** in the Control Center (Scanner; Scanner & Tools → Trading Station tab) | Jack | Confirmed from the Dec 2026 screen recording. ✅ |
 | **R3** | **Scanner build contents.** The scanner file also contains a "StartupTrading Tools (Tester)" item | Jack | Confirm it's meant to ship to customers, or re-export without it |
 | **R4** | **Support email.** The license messages inside both products say `contact@startuptrading.com`; the site and emails use `support@startuptrading.com` | You | Make sure both inboxes reach you (or forward one to the other) |
 | **R5** | **Test membership and NinjaTrader account.** A new 100%-off redemption creates a **new** `mem_…` (not `mem_T1AdJRcFkJNNSk`, which is the first, ended test). `bitbanditbrand@gmail.com` is still linked to the earlier test record | You | Use the new `mem_…`, and a **new NinjaTrader account with a fresh email** for C1–C9. Keep `bitbanditbrand@gmail.com` for L6 (rejoin, same Whop user) |
@@ -202,11 +202,10 @@ NinjaTrader account.
 2. Start NinjaTrader and sign in with the test account.
 3. **First time only:** import the downloaded file (*Control Center → Tools →
    Import → NinjaScript Add-On…*, choose the .zip, OK), then restart NinjaTrader.
-4. *Control Center → New → Chart* → ES (any timeframe) → right-click →
-   **Indicators…** → add **ATR Order Automation**, then **Trend Scanner & Market
-   Selector**.
-5. **Licensed:** each indicator loads and draws, with no error.
-   **Not licensed:** the indicator doesn't load. Check the Control Center
+4. *Control Center → New → StartupTrading* → open **Scanner**, then
+   **Scanner & Tools** and its **Trading Station** tab (ATR Order Automation).
+5. **Licensed:** each tool opens and runs, with no error.
+   **Not licensed:** the tool doesn't open. Check the Control Center
    **Log** tab for a license message and **copy its exact wording** into the results.
 6. Record the time you checked. For expiry tests, also record how long after the
    snapshot showed `expired` NinjaTrader stopped the indicator (vendor question 2).
@@ -227,7 +226,7 @@ browser window throughout.
 | C5 | Choose "I have a NinjaTrader account", enter the test NinjaTrader email, enter that inbox's code | "Linked". Snapshot: `write_gate.allowed: true` (reason: LICENSE_ALL_MEMBERS is on); after seconds or **Reconcile**: 2067 and 2071 `active until <paid-through>`, `overall: consistent` | |
 | C6 | **License changes** | Exactly 2 `created` rows, both for the test membership; nothing else new | |
 | C7 | NinjaTrader inbox | **One** "Your tools are ready" email, **after** C5 (compare times with the audit). Its button opens `/setup` | |
-| C8 | `/setup` → download **both** files → import each → restart (section 5) | **SUT ATR Orders** (Strategies) and **StartupTrading Scanner** (Indicators) both load on a chart | |
+| C8 | `/setup` → download **both** files → import each → restart (section 5) | **New → StartupTrading** shows Scanner and Scanner & Tools; the scanner and Trading Station both open | |
 | C9 | Whop email inbox and NinjaTrader inbox over the next hour | No reminder emails (the member is activated) | |
 
 **Pass** only if C7 and C8 are confirmed by a person, not just C5.

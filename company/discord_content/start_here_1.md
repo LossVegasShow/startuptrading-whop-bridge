@@ -9,8 +9,8 @@ Go to <https://activate.startuptrading.com> and sign in with Whop. Confirm the e
 **2. Install the tools (about 5 minutes)**
 Download both .zip files from <https://startuptrading.com/setup> and **don't unzip them**.
 In the NinjaTrader Control Center: **Tools → Import → NinjaScript Add-On**, choose the first .zip, click OK. Repeat for the second, then restart NinjaTrader.
-• **ATR Order Automation**: on your chart, in the Strategies list, in the StartupTrading folder.
-• **Trend Scanner & Market Selector**: under Indicators, in the StartupTrading folder.
+• **ATR Order Automation**: Control Center → New → StartupTrading → Scanner & Tools, Trading Station tab.
+• **Trend Scanner & Market Selector**: Control Center → New → StartupTrading → Scanner.
 Needs NinjaTrader 8 desktop, version 8.1.8 or later, on Windows.
 
 **3. A tool says "not licensed"?** Restart NinjaTrader once, check you're signed in with the email you confirmed, and check <https://activate.startuptrading.com> shows your tools as active.
