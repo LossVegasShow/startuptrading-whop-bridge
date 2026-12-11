@@ -181,6 +181,7 @@ def render(cfg, name='sales'):
     values['candles'] = candles()
     values['scanner_media'] = media_html(cfg.get('scanner_media_url', ''), 'Trend Scanner & Market Selector in NinjaTrader 8')
     values['atr_media'] = media_html(cfg.get('atr_media_url', ''), 'ATR Order Automation placing ATR-based brackets in NinjaTrader 8')
+    values['member_nav'] = member_nav_html(cfg, name)
     values['nav'] = nav_html(cfg, name) + ('\n' + tape_html() if fx_on else '')
     values['tool_filters'], values['tool_cards'] = directory_html(cfg)
     values['subscribe'] = subscribe_html(cfg, name)
@@ -412,6 +413,28 @@ def nav_html(cfg, name):
             '<svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>')
     return (f'<header class="sut-nav">\n  <div class="sut-wrap sut-nav-in">\n    {logo}\n'
             f'    <nav class="sut-links" aria-label="Main">{items}</nav>\n    {cta}\n  </div>\n</header>')
+
+
+def member_nav_html(cfg, name):
+    """Header for members after checkout (/welcome, /setup): the logo goes home and
+    the links are the member's next steps (activate, install, Discord, support).
+    No "Become a Member" button: these visitors have already paid."""
+    e = lambda v: html.escape(v, quote=True)
+    links = [('Activate', cfg['activation_url'], False, 'welcome'),
+             ('Setup guide', cfg['setup_url'], False, 'setup')]
+    if cfg.get('whop_hub_url'):
+        links.append(('Discord', cfg['whop_hub_url'], True, ''))
+    links.append(('Support', 'mailto:' + cfg['support_email'], False, ''))
+    items = ''.join(
+        f'<a href="{e(href)}"' + (' class="sut-hide-sm"' if page else '') + (' target="_blank" rel="noopener"' if ext else '')
+        + (' aria-current="page"' if page == name and page == 'setup' else '') + f'>{label}</a>'
+        for label, href, ext, page in links)
+    logo = ('<a class="sut-logo" href="' + e(cfg['site_url'] + '/') + '" aria-label="Jack Gleason, StartUpTrading home">'
+            '<svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>')
+    # The narrow-screen rule lives here (not styles.css) so only the two member pages change.
+    style = '<style>@media (max-width: 560px) { .sut .sut-member-links a.sut-hide-sm { display: none; } }</style>'
+    return (f'{style}\n<header class="sut-nav">\n  <div class="sut-wrap sut-nav-in">\n    {logo}\n'
+            f'    <nav class="sut-links sut-links-always sut-member-links" aria-label="Member">{items}</nav>\n  </div>\n</header>')
 
 
 def load_tools():

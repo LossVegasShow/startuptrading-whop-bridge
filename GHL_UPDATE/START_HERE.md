@@ -1,5 +1,10 @@
 # Updating GoHighLevel: "Trade what's moving"
 
+**Newest (11 Dec 2026): member pages.** Paste **2-welcome** into the Welcome page and **8-setup** into the
+Setup page (`/setup`). Both now share one member header: the logo links home, plus Activate, Setup guide,
+Discord and Support (Discord and Support only on phones). Welcome step 03 has a **Connect Discord on Whop**
+button. The other pages haven't changed since the round below.
+
 **Latest update (Dec 2026):** the whole site now leads with Jack's method, **Scan. Select. Size.**, and every
 page uses the same headline style (condensed capitals, like the section titles). **Paste all 7 pages**:
 each one changed. About 15 minutes. If you're short on time, do **1 (homepage) first**, then 3 and 4.
