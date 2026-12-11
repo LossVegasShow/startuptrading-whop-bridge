@@ -3,7 +3,7 @@
 **Newest (11 Dec 2026): member pages.** Paste **2-welcome** into the Welcome page and **8-setup** into the
 Setup page (`/setup`). Both now share one member header: the logo links home, plus Activate, Setup guide,
 Discord and Support (Discord and Support only on phones). Welcome step 03 has a **Connect Discord on Whop**
-button, and a full **Join the members' Discord** section right under the headline (what's inside, three clicks to
+button, and a full **Join the members' Discord** section right under the headline (what's inside, four clicks to
 connect, and an "Open the Discord" link for anyone already connected). The Discord steps now match Whop's real
 buttons (Join the Discord → Connect Account → Authorize → Claim Access), and the setup page says where the tools
 really are in NinjaTrader (New → StartupTrading). The other pages haven't changed since the round below.
@@ -47,11 +47,11 @@ that's already there.
 | `5-indicators.html` | The free indicator page, `startuptrading.com/indicators-page`. It's not in the "Trade Tools for Traders" website, so see the note below. |
 | `6-calculator.html` | **Futures Position Size Calculator** |
 | `7-tradingview-planner.html` | **TradingView ATR Position Size...** |
+| `8-setup.html` | **Setup** (`startuptrading.com/setup`, the install guide members open after activating) |
 
 **Tips:**
 - Paste the **whole** file, start to finish. Don't change anything in it.
 - The editor may show a blank or grey box instead of the page. That's normal. Click **Preview** to see the real page.
-- **Setup** doesn't need any changes. Leave it as it is.
 - **Finding the indicator page (file 5):** it's live at startuptrading.com/indicators-page, but it lives somewhere else in GHL. Check **Sites → Funnels** first, then your other websites, for a page whose title is "Free ATR Indicator for NinjaTrader". Search for "indicator" if you have a lot of pages. Update it the same way.
 
 ### One extra step on the homepage only
