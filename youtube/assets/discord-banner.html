@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Discord server banner, 960x540 (16:9), animated. Discord shows it about 240-300 px
+     wide at the top of the channel sidebar, with the server name over the top ~22%.
+     Keep text out of the top 130 px and at least 64 px from every edge.
+     ?t=0..1 renders one frame of the 3-second loop; ?guide=1 shows the safe area. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Archivo; src: url(../../static/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: GeistMono; src: url(../../static/fonts/geist-mono.woff2) format('woff2'); font-weight: 100 900; }
+  html, body { margin:0; width:960px; height:540px; overflow:hidden; background:#07090d; }
+  canvas { display:block }
+  .guide { position:absolute; left:64px; right:64px; top:130px; bottom:56px; outline:2px dashed rgba(255,255,255,.35); display:none }
+  .show-guide .guide { display:block }
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<div class="guide"></div>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get('guide') === '1') document.body.classList.add('show-guide');
+  const t = parseFloat(q.get('t') || '0');            // loop phase, 0..1
+  await document.fonts.load('800 80px Archivo'); await document.fonts.load('600 24px GeistMono');
+  const c = document.getElementById('c'), g = c.getContext('2d'), W = 960, H = 540, TAU = Math.PI * 2;
+
+  // Background: dark with a warm glow behind the CL line.
+  g.fillStyle = '#07090d'; g.fillRect(0, 0, W, H);
+  let rg = g.createRadialGradient(250, 300, 0, 250, 300, 520);
+  rg.addColorStop(0, 'rgba(255,106,26,.20)'); rg.addColorStop(1, 'rgba(255,106,26,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+
+  // Faint grid.
+  g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1;
+  for (let x = 144; x <= 896; x += 48) { g.beginPath(); g.moveTo(x + .5, 120); g.lineTo(x + .5, 370); g.stroke(); }
+
+  // Periodic series so the scroll loops seamlessly: one loop moves exactly one period.
+  const P = 480, shift = t * P;
+  const series = (amp, ph) => x => { const u = (x + shift) / P * TAU;
+    return amp[0] * Math.sin(u + ph) + amp[1] * Math.sin(2 * u + ph * 1.7) + amp[2] * Math.sin(3 * u + ph * .6) + amp[3] * Math.sin(5 * u + ph * 2.3); };
+  const rows = [
+    { label: 'ES', y: 175, f: series([3, 2, 1.5, 1], 0.4), col: 'rgba(200,208,220,.45)', rgb: '200,208,220', a: .45, w: 2.5, lab: 'rgba(200,208,220,.6)' },
+    { label: 'NQ', y: 230, f: series([4, 2.5, 1.5, 1], 2.1), col: 'rgba(200,208,220,.45)', rgb: '200,208,220', a: .45, w: 2.5, lab: 'rgba(200,208,220,.6)' },
+    { label: 'CL', y: 300, f: series([22, 11, 6, 3], 1.2), col: '#FF6A1A', rgb: '255,106,26', a: 1, w: 4, lab: '#FF6A1A' },
+  ];
+  const x0 = 140, x1 = 896;
+  for (const r of rows) {
+    g.font = '600 26px GeistMono'; g.fillStyle = r.lab; g.textBaseline = 'middle';
+    g.fillText(r.label, 64, r.y);
+    g.beginPath();
+    for (let x = x0; x <= x1; x += 2) { const y = r.y + r.f(x); x === x0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    if (r.label === 'CL') { g.shadowColor = 'rgba(255,106,26,.7)'; g.shadowBlur = 16; }
+    const sg = g.createLinearGradient(x0, 0, x0 + 70, 0);  // fade in from the left
+    sg.addColorStop(0, `rgba(${r.rgb},0)`); sg.addColorStop(1, `rgba(${r.rgb},${r.a})`);
+    g.strokeStyle = sg; g.lineWidth = r.w; g.lineJoin = 'round'; g.stroke(); g.shadowBlur = 0;
+    if (r.label === 'CL') {
+      // Arrow marker next to the label, and a pulsing dot at the live end.
+      g.fillStyle = '#FF6A1A'; g.beginPath(); g.moveTo(108, r.y - 8); g.lineTo(122, r.y); g.lineTo(108, r.y + 8); g.closePath(); g.fill();
+      const ey = r.y + r.f(x1), pulse = (t * 2) % 1;
+      g.beginPath(); g.arc(x1, ey, 7 + pulse * 18, 0, TAU); g.fillStyle = `rgba(255,106,26,${.45 * (1 - pulse)})`; g.fill();
+      g.beginPath(); g.arc(x1, ey, 7, 0, TAU); g.fillStyle = '#FF6A1A'; g.fill();
+    }
+  }
+  // Headline.
+  g.font = '800 74px Archivo'; g.textBaseline = 'alphabetic';
+  const a = "Trade what's ", b = 'moving.';
+  g.fillStyle = '#ffffff'; g.fillText(a, 64, 462);
+  g.fillStyle = '#FF6A1A'; g.fillText(b, 64 + g.measureText(a).width, 462);
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>
