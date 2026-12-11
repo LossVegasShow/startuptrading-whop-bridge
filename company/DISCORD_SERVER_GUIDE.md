@@ -83,8 +83,9 @@ To unblock a phrase people use legitimately, edit the rule in Server Settings â†
 
 ## Member-facing posts
 
-The pinned posts and #start-here guide are in `company/discord_content/`. The first #start-here post carries Jack's 2-minute setup video as an attachment (edit the message to replace it; keep it under 10 MB) (a test checks them against the brand
-rules). `published.json` records where each was posted. `rules_DRAFT.md` is waiting for approval.
+The pinned posts and #start-here guide are in `company/discord_content/` (a test checks them against the brand
+rules). `published.json` records where each was posted. The first #start-here post carries Jack's 2-minute setup
+video as an attachment: edit that message to replace it, and keep the file under 10 MB. `rules_DRAFT.md` is waiting for approval.
 Legacy roles, bots and the plan for removing Administrator: `DISCORD_LEGACY_INVENTORY.md`.
 
 ## Still to do
