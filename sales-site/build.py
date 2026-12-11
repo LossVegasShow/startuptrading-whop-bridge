@@ -423,7 +423,7 @@ def member_nav_html(cfg, name):
     links = [('Activate', cfg['activation_url'], False, 'welcome'),
              ('Setup guide', cfg['setup_url'], False, 'setup')]
     if cfg.get('whop_hub_url'):
-        links.append(('Discord', cfg['whop_hub_url'], True, ''))
+        links.append(('Discord', '#discord', False, '') if name == 'welcome' else ('Discord', cfg['whop_hub_url'], True, ''))
     links.append(('Support', 'mailto:' + cfg['support_email'], False, ''))
     items = ''.join(
         f'<a href="{e(href)}"' + (' class="sut-hide-sm"' if page else '') + (' target="_blank" rel="noopener"' if ext else '')

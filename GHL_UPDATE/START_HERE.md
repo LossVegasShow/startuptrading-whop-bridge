@@ -3,7 +3,9 @@
 **Newest (11 Dec 2026): member pages.** Paste **2-welcome** into the Welcome page and **8-setup** into the
 Setup page (`/setup`). Both now share one member header: the logo links home, plus Activate, Setup guide,
 Discord and Support (Discord and Support only on phones). Welcome step 03 has a **Connect Discord on Whop**
-button. The other pages haven't changed since the round below.
+button, and a full **Join the members' Discord** section right under the headline (what's inside, three clicks to
+connect, and an "Open the Discord" link for anyone already connected). The other pages haven't changed since the
+round below.
 
 **Latest update (Dec 2026):** the whole site now leads with Jack's method, **Scan. Select. Size.**, and every
 page uses the same headline style (condensed capitals, like the section titles). **Paste all 7 pages**:
