@@ -1,4 +1,5 @@
 👋 **Welcome, member. Start here (about 10 minutes).**
+🎬 Prefer to watch? Jack walks through all of it in the 2-minute video below.
 
 **1. Activate your tools (about 3 minutes)**
 Go to <https://activate.startuptrading.com> and sign in with Whop. Confirm the email on your NinjaTrader account with the 6-digit code we send you. Your licences land on that NinjaTrader account in about 3 minutes.
