@@ -2,7 +2,7 @@
 <!-- Discord server banner, 960x540 (16:9), animated. Discord shows it about 240-300 px
      wide at the top of the channel sidebar, with the server name over the top ~22%.
      Keep text out of the top 130 px and at least 64 px from every edge.
-     ?t=0..1 renders one frame of the 3-second loop; ?guide=1 shows the safe area. -->
+     ?t=0..1 renders one frame of the 4-second loop; ?guide=1 shows the safe area. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -28,41 +28,54 @@
 
   // Background: dark with a warm glow behind the CL line.
   g.fillStyle = '#07090d'; g.fillRect(0, 0, W, H);
-  let rg = g.createRadialGradient(250, 300, 0, 250, 300, 520);
+  let rg = g.createRadialGradient(760, 160, 0, 760, 160, 560);
   rg.addColorStop(0, 'rgba(255,106,26,.20)'); rg.addColorStop(1, 'rgba(255,106,26,0)');
   g.fillStyle = rg; g.fillRect(0, 0, W, H);
 
   // Faint grid.
   g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1;
-  for (let x = 144; x <= 896; x += 48) { g.beginPath(); g.moveTo(x + .5, 120); g.lineTo(x + .5, 370); g.stroke(); }
+  for (let x = 144; x <= 896; x += 48) { g.beginPath(); g.moveTo(x + .5, 135); g.lineTo(x + .5, 365); g.stroke(); }
 
-  // Periodic series so the scroll loops seamlessly: one loop moves exactly one period.
-  const P = 480, shift = t * P;
-  const series = (amp, ph) => x => { const u = (x + shift) / P * TAU;
-    return amp[0] * Math.sin(u + ph) + amp[1] * Math.sin(2 * u + ph * 1.7) + amp[2] * Math.sin(3 * u + ph * .6) + amp[3] * Math.sin(5 * u + ph * 2.3); };
+  // Story of the loop: all three markets start together, then CL breaks out and
+  // climbs above ES and NQ. The lines draw in, hold, then fade and start again.
+  const x0 = 140, x1 = 880, span = x1 - x0;
+  const wig = (x, a, ph) => a * (Math.sin(x / 37 + ph) * .6 + Math.sin(x / 13 + ph * 2) * .4);
+  const smooth = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
   const rows = [
-    { label: 'ES', y: 175, f: series([3, 2, 1.5, 1], 0.4), col: 'rgba(200,208,220,.45)', rgb: '200,208,220', a: .45, w: 2.5, lab: 'rgba(200,208,220,.6)' },
-    { label: 'NQ', y: 230, f: series([4, 2.5, 1.5, 1], 2.1), col: 'rgba(200,208,220,.45)', rgb: '200,208,220', a: .45, w: 2.5, lab: 'rgba(200,208,220,.6)' },
-    { label: 'CL', y: 300, f: series([22, 11, 6, 3], 1.2), col: '#FF6A1A', rgb: '255,106,26', a: 1, w: 4, lab: '#FF6A1A' },
+    { label: 'ES', y: 215, f: x => wig(x, 4, .4) + (x - x0) / span * 8, rgb: '200,208,220', a: .5, w: 2.5 },
+    { label: 'NQ', y: 260, f: x => wig(x, 5, 2.1) + (x - x0) / span * 6, rgb: '200,208,220', a: .5, w: 2.5 },
+    // CL starts below both, then rises through NQ and ES to finish well above them.
+    { label: 'CL', y: 305, f: x => { const u = (x - x0) / span; return wig(x, 6, 1.2) * (1 - u * .5) - 150 * smooth((u - .2) / .75); },
+      rgb: '255,106,26', a: 1, w: 4.5 },
   ];
-  const x0 = 140, x1 = 896;
+  const draw = Math.min(t / .72, 1), prog = 1 - Math.pow(1 - draw, 3);   // ease-out draw-in
+  const fade = t > .9 ? 1 - (t - .9) / .1 : 1;
+  const xe = x0 + span * prog;
+  g.globalAlpha = fade;
   for (const r of rows) {
-    g.font = '600 26px GeistMono'; g.fillStyle = r.lab; g.textBaseline = 'middle';
+    const hot = r.label === 'CL';
+    g.font = '600 26px GeistMono'; g.fillStyle = `rgba(${r.rgb},${hot ? 1 : .65})`; g.textBaseline = 'middle';
     g.fillText(r.label, 64, r.y);
+    if (prog <= 0) continue;
     g.beginPath();
-    for (let x = x0; x <= x1; x += 2) { const y = r.y + r.f(x); x === x0 ? g.moveTo(x, y) : g.lineTo(x, y); }
-    if (r.label === 'CL') { g.shadowColor = 'rgba(255,106,26,.7)'; g.shadowBlur = 16; }
+    for (let x = x0; x <= xe; x += 2) { const y = r.y + r.f(x); x === x0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.lineTo(xe, r.y + r.f(xe));
     const sg = g.createLinearGradient(x0, 0, x0 + 70, 0);  // fade in from the left
     sg.addColorStop(0, `rgba(${r.rgb},0)`); sg.addColorStop(1, `rgba(${r.rgb},${r.a})`);
-    g.strokeStyle = sg; g.lineWidth = r.w; g.lineJoin = 'round'; g.stroke(); g.shadowBlur = 0;
-    if (r.label === 'CL') {
-      // Arrow marker next to the label, and a pulsing dot at the live end.
+    if (hot) { g.shadowColor = 'rgba(255,106,26,.8)'; g.shadowBlur = 18; }
+    g.strokeStyle = sg; g.lineWidth = r.w; g.lineJoin = g.lineCap = 'round'; g.stroke(); g.shadowBlur = 0;
+    const ey = r.y + r.f(xe);
+    if (hot) {
       g.fillStyle = '#FF6A1A'; g.beginPath(); g.moveTo(108, r.y - 8); g.lineTo(122, r.y); g.lineTo(108, r.y + 8); g.closePath(); g.fill();
-      const ey = r.y + r.f(x1), pulse = (t * 2) % 1;
-      g.beginPath(); g.arc(x1, ey, 7 + pulse * 18, 0, TAU); g.fillStyle = `rgba(255,106,26,${.45 * (1 - pulse)})`; g.fill();
-      g.beginPath(); g.arc(x1, ey, 7, 0, TAU); g.fillStyle = '#FF6A1A'; g.fill();
+      const pulse = (t * 3) % 1;
+      g.beginPath(); g.arc(xe, ey, 7 + pulse * 20, 0, TAU); g.fillStyle = `rgba(255,106,26,${.5 * (1 - pulse)})`; g.fill();
+      g.beginPath(); g.arc(xe, ey, 7.5, 0, TAU); g.fillStyle = '#FF6A1A'; g.fill();
+    } else {
+      g.beginPath(); g.arc(xe, ey, 4, 0, TAU); g.fillStyle = `rgba(${r.rgb},.7)`; g.fill();
     }
   }
+  g.globalAlpha = 1;
+
   // Headline.
   g.font = '800 74px Archivo'; g.textBaseline = 'alphabetic';
   const a = "Trade what's ", b = 'moving.';
