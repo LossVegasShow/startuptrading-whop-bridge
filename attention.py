@@ -10,9 +10,25 @@ import time
 from config import INDICATORS
 
 ACTIVE_LICENSE_STATES = ('created', 'renewed', 'unchanged')
-SUCCESS_AUDIT = ('ninjatrader_created', 'ninjatrader_renewed', 'ninjatrader_unchanged',
-                 'ninjatrader_expired', 'ninjatrader_already_expired', 'ninjatrader_absent')
+# Every outcome that proves a sync finished. 'sync_ok' is written by Engine.reconcile
+# when a sync completes after an earlier failure, including syncs that end without
+# touching NinjaTrader (observe-only, awaiting verification, membership ended, a
+# product owned separately). Without it, an old error stayed the "latest outcome" and
+# was re-alerted every day: the Dec 2026 "deadlock detected" alert kept naming the
+# same two Postgres processes for days after the deadlock itself was fixed.
+SUCCESS_AUDIT = ('sync_ok', 'ninjatrader_created', 'ninjatrader_renewed', 'ninjatrader_unchanged',
+                 'ninjatrader_expired', 'ninjatrader_already_expired', 'ninjatrader_absent',
+                 'ninjatrader_owned_separately', 'ninjatrader_adopted_expired', 'ninjatrader_retired')
 FAILURE_AUDIT = ('sync_error', 'reconcile_retry_needed')
+_OUTCOMES = SUCCESS_AUDIT + FAILURE_AUDIT
+_IN_OUTCOMES = ','.join('?' * len(_OUTCOMES))
+
+
+def last_sync_failed(db, cid):
+    """True when this customer's most recent sync outcome is a failure."""
+    r = db.execute(f'SELECT action FROM audit WHERE customer_id=? AND action IN ({_IN_OUTCOMES}) '
+                   'ORDER BY id DESC LIMIT 1', (cid, *_OUTCOMES)).fetchone()
+    return bool(r) and r['action'] in FAILURE_AUDIT
 
 HIGH, MEDIUM, LOW = 'high', 'medium', 'low'
 ORDER = {HIGH: 0, MEDIUM: 1, LOW: 2}
@@ -45,13 +61,11 @@ def find_issues(db, cfg, now=None):
                              f'{r["membership_id"]}: {r["n"]} license(s) still recorded as active', r['id']))
 
     # 2. License syncs whose latest outcome was a failure (last 7 days).
-    for r in db.execute("""SELECT a.customer_id, a.action, a.details, a.at, c.membership_id FROM audit a
+    for r in db.execute(f"""SELECT a.customer_id, a.action, a.details, a.at, c.membership_id FROM audit a
             JOIN customers c ON c.id=a.customer_id
-            WHERE a.id IN (SELECT MAX(id) FROM audit WHERE customer_id IS NOT NULL AND action IN
-                           ('sync_error','reconcile_retry_needed','ninjatrader_created','ninjatrader_renewed',
-                            'ninjatrader_unchanged','ninjatrader_expired','ninjatrader_already_expired',
-                            'ninjatrader_absent') GROUP BY customer_id)
-              AND a.action IN ('sync_error','reconcile_retry_needed') AND a.at>?""", (now - 7 * 86400,)):
+            WHERE a.id IN (SELECT MAX(id) FROM audit WHERE customer_id IS NOT NULL AND action IN ({_IN_OUTCOMES})
+                           GROUP BY customer_id)
+              AND a.action IN ('sync_error','reconcile_retry_needed') AND a.at>?""", (*_OUTCOMES, now - 7 * 86400)):
         issues.append(_issue(f'sync:{r["customer_id"]}', HIGH, 'License sync failing',
                              f'{r["membership_id"]}: {r["details"][:140]}', r['customer_id']))
 
