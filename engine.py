@@ -49,9 +49,20 @@ class Engine:
         if not self.acquire(cid,owner):
             raise IntegrationError('Customer sync already in progress; retry later')
         try:
-            return await self._reconcile(cid)
+            result=await self._reconcile(cid)
         finally:
             self.release(cid,owner)
+        # A finished sync clears an earlier failure from the attention list and the
+        # daily alerts. Written only when the last outcome was a failure, so the audit
+        # log doesn't grow on every worker cycle. A paused sync has done nothing, so
+        # the earlier failure stays (the circuit breaker has its own alert).
+        if result.get('mode')!='paused':
+            import attention
+            with connect(self.cfg) as db:
+                if attention.last_sync_failed(db,cid):
+                    audit(db,cid,'sync_ok',f'{result.get("status")}: {result.get("writes",0)} write(s)'
+                          +(f', {result["mode"]}' if result.get('mode') else ''))
+        return result
 
     async def _reconcile(self,cid):
         with connect(self.cfg) as db:
@@ -90,7 +101,7 @@ class Engine:
             return {'status':state,'writes':0,'mode':'paused','reason':paused.get('reason')}
         if not all([self.cfg.nt_username,self.cfg.nt_password,self.cfg.nt_cid,self.cfg.nt_sec]):
             raise IntegrationError('NinjaTrader vendor credentials not configured')
-        changes=[]; failures=[]
+        changes=[]; failures=[]; reasons={}
         for pid in INDICATORS:
             record=owned.get(pid)
             try:
@@ -180,6 +191,7 @@ class Engine:
                     audit(db,cid,'sync_error',f'{pid}: {str(exc)[:170]}')
                 changes.append({'product_id':pid,'action':'error'})
                 failures.append(pid)
+                reasons.setdefault(pid,str(exc)[:85])
         for pid in RETIRED_INDICATORS:
             record=owned.get(pid)
             # Only licenses the bridge itself issued; owned-separately rows have no license_id.
@@ -207,6 +219,7 @@ class Engine:
                     audit(db,cid,'sync_error',f'{pid}: {str(exc)[:170]}')
                 changes.append({'product_id':pid,'action':'error'})
                 failures.append(pid)
+                reasons.setdefault(pid,str(exc)[:85])
         result={'status':state,'writes':sum(x['action'] in ('created','renewed','expired','retired') for x in changes),
                 'products':changes,'partial_failure':bool(failures)}
         if not failures and entitlement:
@@ -216,5 +229,9 @@ class Engine:
         elif not failures:
             with connect(self.cfg) as db:request_crm_sync(db,cid)
         if failures:
-            raise IntegrationError('License sync incomplete for products '+','.join(map(str,failures))+'; scheduled retry required')
+            # Name the actual reason: this message is what the attention list and the
+            # Discord alert show, and "scheduled retry required" alone said nothing.
+            first=failures[0]
+            raise IntegrationError('License sync incomplete for products '+','.join(map(str,failures))
+                                   +f': {first}: {reasons.get(first,"unknown error")}')
         return result
