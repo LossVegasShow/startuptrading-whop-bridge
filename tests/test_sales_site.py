@@ -319,3 +319,15 @@ def test_titles_and_descriptions_fit_search_results():
     for name, (_, _, _, title, description) in load_build().PAGES.items():
         assert len(title) <= 65, name
         assert len(description.replace('{price_monthly}', '99')) <= 160, name
+
+
+def test_every_page_footer_links_to_the_affiliate_program():
+    cfg = json.loads((SITE / 'site.config.json').read_text())
+    build = load_build()
+    for name in build.PAGES:
+        embed, _ = build.render(cfg, name)
+        footer = embed.split('<footer', 1)[1]
+        assert f'<a href="{cfg["affiliates_url"]}">Affiliates</a>' in footer, name
+    # Without a URL the link is left out rather than pointing nowhere.
+    embed, _ = build.render(dict(cfg, affiliates_url=''), 'sales')
+    assert '>Affiliates</a>' not in embed.split('<footer', 1)[1]

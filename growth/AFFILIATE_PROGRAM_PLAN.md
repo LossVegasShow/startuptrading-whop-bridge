@@ -19,6 +19,7 @@ In order:
 
 1. **Fix the leaks first (week 1).** Add an Affiliates link to the footer, keep the
    affiliate code on leads who join from Jack's emails, and run tests A1–A7 (§2).
+   The repo side is done; the GoHighLevel steps are in §2.
 2. **Start with people who already use the tools (weeks 1–3):** members, then the free
    Discord and the email list (§3).
 3. **Recruit 20 founding partners (weeks 2–8):** small and mid-sized futures and
@@ -76,11 +77,34 @@ In order:
 
 | # | Change | Where | Who |
 |---|---|---|---|
-| L1 | Add **Affiliates** to the footer of every built page, linking to `/affiliates` | `sales-site/src/_footer.html` (plus a new `affiliates_url` in `site.config.json`), rebuild, republish the GHL pages | Repo |
-| L2 | **Carry the code through Jack's emails.** In nurture E3, E4 and E5 and in `reply-list`, change `https://startuptrading.com/#pricing` to `https://startuptrading.com/?a={{contact.affiliate_code}}#pricing`. Use the merge key that GoHighLevel shows for the "Affiliate code" custom field (Settings → Custom fields); `affiliate_code` is a placeholder. If the field is empty, the link ends in `?a=` and `affiliate.js` ignores it, because codes must match `^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$`. Nobody is wrongly credited | `marketing/ghl_emails/*.html`, then paste into the GHL workflow | Repo + GHL |
+| L1 | Add **Affiliates** to the footer of every built page, linking to `/affiliates` | ✅ Done: `sales-site/src/_footer.html` and `affiliates_url` in `site.config.json`; every page rebuilt. Republish the GHL page embeds (below) | Repo + you |
+| L2 | **Carry the code through Jack's emails.** Every startuptrading.com link in the GHL emails now ends in `?a={{contact.affiliate_code}}`, before any `#pricing`: nurture E3, E4 and E5, `subscriber-welcome`, `reply-calc` and `reply-list`. If the field is empty, the link ends in `?a=` and the site ignores it, because codes must match `^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$`. It also ignores a merge tag GHL didn't fill in. Neither clears a code the browser already holds, so nobody is wrongly credited | ✅ Done: `marketing/ghl_emails.py` (`AFFILIATE_TAG`), re-rendered. Check the merge key and re-paste the emails (below) | Repo + you |
 | L3 | **Decide how long a lead belongs to the affiliate who brought it.** Recommended: 90 days from sign-up. A GHL workflow clears the field after 90 days. Then say so on `/affiliates`: *"Traders who sign up for a free tool through your link stay yours for 90 days when they join from Jack's emails, on any device."* That line is the strongest recruiting point the program can add. Note that an email click puts the original affiliate's code back, so it beats a later click from a second affiliate. State this in the terms | GHL + `/affiliates` copy | Jack decides |
 | L4 | Run tests A1–A7 (`PRODUCTION_LICENSING.md` §7) if they aren't ticked yet. Add **A8:** sign up on a free tool via `?a=TEST` on a computer, open nurture E3 on a phone, buy, and check that TEST is credited in Whop | — | You |
-| L5 | **Per-affiliate report.** `/admin/marketing` already groups the `affiliate` channel by campaign, which is the code. Add a per-code table: members, still active, revenue, refunds, 60-day retention. Whop's affiliate dashboard stays the source of truth for payouts | `app.py` + `templates/admin_marketing.html` | Repo |
+| L5 | **Per-affiliate report.** An Affiliates table on `/admin/marketing`, one row per code: subscribers, paying, still active (what a ladder would count), activated, net revenue, refunds and churn. A **Check** flag appears when an affiliate with 3 or more subscribers has churn or refunds at least double the site's. It uses the code our site saw before checkout, so Whop's affiliate dashboard stays the record for commissions and payouts | ✅ Done: `acquisition.py` and `templates/admin_marketing.html` | Repo |
+
+### What you do in GoHighLevel and Whop
+
+1. **Check the merge key.** In GoHighLevel → Settings → Custom Fields, open "Affiliate
+   code" and copy its merge key. If it isn't `{{contact.affiliate_code}}`, change
+   `AFFILIATE_TAG` in `marketing/ghl_emails.py`, run `python -m marketing.ghl_emails`,
+   and commit.
+2. **Re-paste the six changed emails** into their GHL templates: `nurture-e3`,
+   `nurture-e4`, `nurture-e5`, `subscriber-welcome`, `reply-calc` and `reply-list`
+   (`marketing/ghl_emails/`). Send yourself a test from a contact that has an affiliate
+   code, and one that doesn't. Check the links read `?a=THECODE` and `?a=`.
+3. **Republish the page embeds** (`sales-site/dist/*-embed.html`) into their GHL Code
+   elements, as for any rebuild. Each now has the Affiliates footer link.
+4. **The member referral workflow** (§3). It needs the CRM sync and the subscriber
+   workflow in `MARKETING_ANALYTICS.md` §7, which tag members `subscriber` and `activated`.
+   Have Jack approve the copy (`marketing/ghl_emails/member-referral.html`) first.
+   - Trigger: Contact Tag added → `activated`. Allow re-entry: **off**.
+   - Wait 25 days.
+   - If/Else: the contact has the tag `subscriber` and doesn't have `former-subscriber`.
+     Otherwise, end.
+   - Send email: subject "Know a trader who'd use these?", preview "Whop pays you 30%
+     when they join through your link.", body `member-referral.html`.
+5. **Run test A8** (L4).
 
 ---
 
@@ -92,7 +116,7 @@ In order:
 | `/free-tools` page | One line at the end: "Share these tools? Earn 30% when traders join through your link → /affiliates" | Always |
 | Members' Discord | A short pinned post explaining how to join (copy A in the appendix). Repeat the rule there: don't post your link in this server | Week 2, then pinned |
 | Live squawk / stream | Jack mentions it once a month in one sentence, no pitch: "If you share the tools with a friend, Whop pays you 30% for as long as they stay. Details are on the site." | Monthly |
-| Member lifecycle email | A new kind in `lifecycle_emails.py` (e.g. `refer_a_trader`), sent once about **25 days after activation**, when the member has used the tools. Not at purchase, when the focus should be activation. Reuses the outbox, so each member gets it at most once | Ongoing |
+| Member referral email | ✅ Written: `member-referral` in `marketing/ghl_emails.py`. A GoHighLevel workflow sends it once, about **25 days after activation**, when the member has used the tools. Not at purchase, when the focus should be activation. It goes through GoHighLevel, not the activation app, because it's promotional and GoHighLevel adds its unsubscribe footer (§2, step 4) | Once the workflow is on |
 | Free Discord (300+) | The same pinned post in the info channel. Free members can promote the free tools | Week 2 |
 | Email list | One dedicated email (copy C), plus a P.S. in `subscriber-welcome` | Week 3 |
 | Jack's profiles | YouTube About, Instagram link in bio, TradingView profile: "Partners: earn 30%" with the `/affiliates` link | Week 2 |
@@ -225,7 +249,7 @@ Review weekly, alongside the Monday marketing check.
 | At least one sale | Whop | 8 |
 | Active referred members | L5 report | — (baseline at day 30) |
 | Affiliate share of new members | `/admin/marketing`, channel `affiliate` | — (baseline at day 30) |
-| Quality | L5 report | Flag any affiliate whose refunds or 60-day churn are double the site average |
+| Quality | L5 report, Check column | Look into any affiliate flagged for churn or refunds at least double the site's |
 
 ---
 
@@ -258,6 +282,8 @@ Review weekly, alongside the Monday marketing check.
 
 Copy A and C are StartUpTrading's own posts, so they end with the risk line
 (`brand_brief.md`). B goes out as Jack, approved by Jack, like every outreach pitch.
+All four pass the phrase rules in `marketing/compliance.py`, so they can go through the
+Discord post queue and the outreach desk unchanged.
 
 **A. Members' Discord and email: "Share the tools, earn 30%"**
 
@@ -269,7 +295,7 @@ Copy A and C are StartUpTrading's own posts, so they end with the risk line
 > affiliate. Then build your link at startuptrading.com/affiliates.
 >
 > The two rules that matter most: say you earn a commission when you share your link,
-> and never post results (no P&L, no account screenshots). Please don't post affiliate
+> and never post results, like account screenshots or what a trade made. Please don't post affiliate
 > links in this server. Share them with your own people.
 >
 > Futures trading involves substantial risk of loss and is not suitable for every
@@ -297,7 +323,8 @@ Copy A and C are StartUpTrading's own posts, so they end with the risk line
 >    There are also free tools (a position-size calculator, an ATR indicator and a
 >    TradingView risk planner) you can send viewers to with your link.
 >
-> Our rules are strict: no P&L, no income claims, and the link is always disclosed. If
+> Our rules are strict: no results or account screenshots, no promises about money, and
+> the link is always disclosed. If
 > that fits how you work, reply and I'll send the access code.
 >
 > Jack
@@ -319,8 +346,8 @@ Copy A and C are StartUpTrading's own posts, so they end with the risk line
 >
 > Everything is here: startuptrading.com/affiliates. Joining is free with a Whop account.
 >
-> One rule above all: no results. No P&L, no account screenshots, no promises. Share
-> the process.
+> One rule above all: no results. No account screenshots, no dollar figures, no promises.
+> Share the process.
 >
 > Jack
 >
@@ -332,5 +359,5 @@ Copy A and C are StartUpTrading's own posts, so they end with the risk line
 > NinjaTrader 8 tools from futures trader Jack Gleason. 30% of every payment, recurring
 > for as long as the member stays: $29.70 a month per monthly member, $297 a year per
 > annual member. Free tools (position-size calculator, ATR indicator, TradingView risk
-> planner) to send cold traffic to. Rules: disclose your link, no results or income
-> claims, no ads on our names. Full terms: startuptrading.com/affiliates
+> planner) to send cold traffic to. Rules: disclose your link, no results or earnings
+> promises, no ads on our names. Full terms: startuptrading.com/affiliates

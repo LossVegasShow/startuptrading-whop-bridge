@@ -196,3 +196,55 @@ def test_dashboard_and_link_generator_need_admin(tmp_path, monkeypatch):
         assert c.get('/admin/campaign-links').status_code == 401
         assert 'Campaign link generator' in c.get('/admin/campaign-links', auth=('admin', PW)).text
         assert c.get('/static/campaign-links.js').status_code == 200
+
+
+def seed_affiliates(cfg):
+    """jane: 3 members, one active. bob: 1 active member. One member with no code."""
+    with connect(cfg) as db:
+        members = [('mem_j1', 'eligible', 'jane'), ('mem_j2', 'ineligible', 'jane'), ('mem_j3', 'ineligible', 'jane'),
+                   ('mem_b1', 'eligible', 'bob'), ('mem_n1', 'eligible', None), ('mem_n2', 'eligible', None)]
+        for i, (mem, status, code) in enumerate(members, 1):
+            db.execute('INSERT INTO customers(id,membership_id,whop_user_id,buyer_email,nt_email,verified,status,updated_at) '
+                       'VALUES(?,?,?,?,?,?,?,?)', (i, mem, 'u', f'b{i}@example.com', f'nt{i}@example.com', 1, status, 1))
+            db.execute('INSERT INTO audit(at,customer_id,action,details) VALUES(?,?,?,?)', (1764000000 + i, i, 'seen', ''))
+            data = {'first_channel': 'affiliate', 'first_source': 'affiliate', 'first_campaign': code, 'affiliate': code} \
+                if code else {'first_channel': 'youtube', 'first_source': 'youtube'}
+            acquisition.record_attribution(db, mem, i, data)
+            acquisition.record_payment(db, payment(f'pay_{mem}', mem, refunded='99.00' if mem == 'mem_j2' else '0.00'), 'w')
+        acquisition.record_payment(db, payment('pay_b1_2', 'mem_b1', paid='2026-12-20T10:00:00Z',
+                                             updated='2026-12-20T10:00:00Z'), 'w')
+        for pid in (2067, 2071):
+            db.execute("INSERT INTO licenses(customer_id,product_id,license_id,expiration,state,updated_at) VALUES(?,?,?,?,?,?)",
+                       (4, pid, 100 + pid, 'x', 'created', 1))
+
+
+def test_report_rows_per_affiliate_code(tmp_path):
+    cfg = cfg_for(tmp_path)
+    seed_affiliates(cfg)
+    with connect(cfg) as db:
+        r = acquisition.report(cfg, db)
+        only_bob = acquisition.report(cfg, db, affiliate='bob')
+    rows = {a['affiliate']: a for a in r['affiliate_rows']}
+    assert set(rows) == {'jane', 'bob'}                     # members with no code get no row
+    assert [a['affiliate'] for a in r['affiliate_rows']] == ['bob', 'jane']   # tied on active and revenue: by name
+    jane, bob = rows['jane'], rows['bob']
+    assert (jane['subscribers'], jane['paying'], jane['active'], jane['churned']) == (3, 3, 1, 2)
+    assert jane['net_revenue'] == 99 + 99 and jane['refunded_payments'] == 1 and jane['refund_rate'] == 33.3
+    assert (bob['subscribers'], bob['active'], bob['activated'], bob['net_revenue']) == (1, 1, 1, 198)
+    # Site-wide: 2 of 6 churned (33.3%), 1 of 7 paid payments refunded (14.3%).
+    assert r['totals']['churn_rate'] == 33.3 and r['totals']['refund_rate'] == 14.3
+    assert jane['churn_rate'] == 66.7 and jane['check'] == 'churn and refunds'
+    assert bob['check'] == ''                               # too few subscribers to judge
+    assert [a['affiliate'] for a in only_bob['affiliate_rows']] == ['bob']
+
+
+def test_dashboard_shows_the_affiliate_table(tmp_path, monkeypatch):
+    import app
+    cfg = cfg_for(tmp_path)
+    seed_affiliates(cfg)
+    monkeypatch.setattr(app, 'cfg', cfg)
+    with TestClient(app.app, base_url=BASE) as c:
+        html = c.get('/admin/marketing', auth=('admin', PW)).text
+    section = html.split('<h2>Affiliates</h2>', 1)[1].split('</section>', 1)[0]
+    assert '<td>jane</td>' in section and '<td>bob</td>' in section
+    assert 'Higher churn and refunds' in section and "Whop's affiliate dashboard is the record" in section

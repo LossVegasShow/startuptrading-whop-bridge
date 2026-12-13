@@ -10,15 +10,35 @@ where the compliance checker and tests can see it.
 
 Merge tags use GoHighLevel syntax ({{contact.first_name}}). GoHighLevel adds its
 own unsubscribe footer to workflow emails.
+
+Every link to startuptrading.com carries the contact's Whop affiliate code
+(?a={{contact.affiliate_code}}), so a lead an affiliate sent keeps crediting that
+affiliate when they buy from one of these emails, on any device. Form 7 saves
+the code in the "Affiliate code" custom field (growth/FREE_TOOLS_LIBRARY.md §4).
+An empty field leaves "?a=", which the site ignores, as it does a code it can't
+read; neither clears a code the browser already holds.
 """
 from html import escape
 from pathlib import Path
 
 
 SITE = 'https://startuptrading.com'
-JOIN = SITE + '/#pricing'
-CALC = SITE + '/futures-position-size-calculator'
-FREE_TOOLS = SITE + '/free-tools'
+# The merge key GoHighLevel gives the "Affiliate code" contact field. If yours differs
+# (Settings → Custom Fields → the field's merge key), change it here and re-render.
+AFFILIATE_TAG = '{{contact.affiliate_code}}'
+
+
+def with_affiliate(url):
+    """One of our own links, with ?a= set to the contact's affiliate code (before any #fragment)."""
+    base, hash_, fragment = url.partition('#')
+    return f"{base}{'&' if '?' in base else '?'}a={AFFILIATE_TAG}{hash_}{fragment}"
+
+
+JOIN = with_affiliate(SITE + '/#pricing')
+CALC = with_affiliate(SITE + '/futures-position-size-calculator')
+FREE_TOOLS = with_affiliate(SITE + '/free-tools')
+# The affiliate program page, for members. No ?a=: it's the member's own visit.
+AFFILIATES = SITE + '/affiliates'
 DOWNLOAD = 'https://drive.google.com/file/d/1X0ZavYPa4seN_MATphuPLrGp3M8cAT0W/view'
 SETUP_VIDEO = 'https://vimeo.com/1204064533'
 DEMO_VIDEO = 'https://youtu.be/AdMlHqvsOvM'   # 30-second demo: Trend Scanner + ATR Order Automation
@@ -200,6 +220,27 @@ def welcome():
             shell("You're on the list", 'What to expect, and the free tools while you wait.', 'WELCOME', body))
 
 
+def member_referral():
+    """For members, about 25 days after activation (a GoHighLevel workflow on the
+    `activated` tag). Asks them to share the tools, and repeats the two rules that matter."""
+    body = (p(f'Hey {FIRST},')
+            + p('You\'ve had the tools on your charts for a few weeks now, so here\'s something most members '
+                'don\'t know about.')
+            + p(f'If a trader you know joins through your link, Whop pays you {strong("30% of every payment")} for as '
+                'long as they stay a member. They pay the same price as everyone else.')
+            + p('Setting it up takes a minute with the Whop account you already have: Affiliates &rarr; Refer buyers '
+                '&rarr; StartUpTrading &rarr; Become affiliate. Then build your link on the page below.')
+            + button(AFFILIATES, 'How the affiliate program works')
+            + p('Two rules. Say you may earn a commission whenever you share your link. And never share results, '
+                'like account screenshots or what a trade made. Share the process instead. Please don\'t post your '
+                'link in our Discord either; it\'s for your own people.')
+            + p('And if you know someone who isn\'t ready for the membership, the free tools are a good place to start. '
+                'Your link works on those too.'))
+    return ('Know a trader who\'d use these?', 'Whop pays you 30% when they join through your link.',
+            shell('Know a trader who\'d use these?', 'Whop pays you 30% when they join through your link.',
+                  'FROM JACK', body))
+
+
 def keyword_reply(subject, line, url, label):
     body = p(f'Hey {FIRST}, here you go:') + p(link(url, label)) + p(line)
     return (subject, '', shell(subject, '', '', body))
@@ -227,6 +268,7 @@ EMAILS = {
     'delivery': delivery, 'nurture-e1': e1, 'nurture-e2': e2, 'nurture-e3': e3,
     'nurture-e4': e4, 'nurture-e5': e5, 'subscriber-welcome': welcome,
     'reply-video': reply_video, 'reply-calc': reply_calc, 'reply-list': reply_list,
+    'member-referral': member_referral,
 }
 
 

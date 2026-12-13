@@ -260,6 +260,20 @@ def is_paid_traffic(channel, medium):
     return channel in PAID_CHANNELS or str(medium or '').lower() in PAID_MEDIUMS
 
 
+# An affiliate is worth a look when its buyers leave or get refunds at least twice
+# as often as everyone's, once it has enough subscribers for that to mean something.
+AFFILIATE_CHECK_MIN_SUBSCRIBERS = 3
+
+
+def affiliate_needs_check(a, totals):
+    """'churn', 'refunds', both, or '' when the affiliate's rates are in line with the site's."""
+    if a['subscribers'] < AFFILIATE_CHECK_MIN_SUBSCRIBERS:
+        return ''
+    reasons = [label for key, label in (('churn_rate', 'churn'), ('refund_rate', 'refunds'))
+               if a[key] is not None and totals.get(key) and a[key] >= 2 * totals[key]]
+    return ' and '.join(reasons)
+
+
 def report(cfg, db, start=None, end=None, basis='first', channel='', campaign='', landing='', affiliate='',
            traffic='', now=None):
     """Verified subscription, activation and revenue metrics by acquisition.
@@ -307,11 +321,11 @@ def report(cfg, db, start=None, end=None, basis='first', channel='', campaign=''
         if p['membership_id']:
             pay_by_mem.setdefault(p['membership_id'], []).append(p)
 
-    rows, lands = {}, {}
+    rows, lands, affs = {}, {}, {}
     totals = {'subscribers': 0, 'paying': 0, 'promo_only': 0, 'activated': 0, 'linked': 0, 'churned': 0,
               'revenue': 0.0, 'refunds': 0.0, 'initial_revenue': 0.0, 'renewal_revenue': 0.0,
-              'failed_payments': 0, 'refunded_payments': 0, 'attribution_captured': 0, 'excluded': len(excluded),
-              'mrr': 0.0}
+              'failed_payments': 0, 'paid_payments': 0, 'refunded_payments': 0, 'attribution_captured': 0,
+              'excluded': len(excluded), 'mrr': 0.0}
     for c in customers:
         mem = c['membership_id']
         if mem in excluded or c['status'] == 'transferred':
@@ -323,12 +337,20 @@ def report(cfg, db, start=None, end=None, basis='first', channel='', campaign=''
                                            'paying': 0, 'activated': 0, 'revenue': 0.0, 'refunds': 0.0, 'churned': 0})
         lp = lands.setdefault(d['landing'] or '(not captured)', {'landing': d['landing'] or '(not captured)', 'subscribers': 0,
                                                                   'paying': 0, 'activated': 0, 'revenue': 0.0, 'refunds': 0.0})
+        # One row per affiliate code our site captured (Whop's own affiliate records may differ, see the dashboard).
+        ar = affs.setdefault(d['affiliate'], {'affiliate': d['affiliate'], 'subscribers': 0, 'paying': 0, 'active': 0,
+                                              'activated': 0, 'revenue': 0.0, 'refunds': 0.0, 'paid_payments': 0,
+                                              'refunded_payments': 0, 'churned': 0}) if d['affiliate'] else {}
         pays = pay_by_mem.get(mem, [])
         paid = [p for p in pays if p['status'] == 'paid' and (p['total'] or 0) > 0]
         rev = sum((p['usd_total'] if p['usd_total'] is not None else p['total'] or 0) for p in paid if in_range(_ts(p['paid_at'] or p['created_at'])))
         ref = sum(p['refunded_amount'] or 0 for p in paid if in_range(_ts(p['refunded_at'] or p['paid_at'])))
         r['revenue'] += rev; r['refunds'] += ref
         lp['revenue'] += rev; lp['refunds'] += ref
+        if ar:
+            ar['revenue'] += rev; ar['refunds'] += ref
+            ar['paid_payments'] += len(paid)
+            ar['refunded_payments'] += sum(1 for p in paid if (p['refunded_amount'] or 0) > 0)
         totals['revenue'] += rev; totals['refunds'] += ref
         # A membership's first paid payment is its initial purchase; every later one is a renewal.
         # (Independent of Whop's billing_reason wording.)
@@ -336,11 +358,18 @@ def report(cfg, db, start=None, end=None, basis='first', channel='', campaign=''
             if in_range(_ts(p['paid_at'] or p['created_at'])):
                 totals['renewal_revenue' if n else 'initial_revenue'] += (p['usd_total'] if p['usd_total'] is not None else p['total'] or 0)
         totals['failed_payments'] += sum(1 for p in pays if p['status'] in ('failed', 'uncollectible') and in_range(_ts(p['created_at'])))
+        totals['paid_payments'] += len(paid)
         totals['refunded_payments'] += sum(1 for p in paid if (p['refunded_amount'] or 0) > 0)
         if not in_range(first_seen.get(c['id'])):
             continue
         r['subscribers'] += 1; totals['subscribers'] += 1; lp['subscribers'] += 1
         totals['attribution_captured'] += d['captured']
+        if ar:
+            ar['subscribers'] += 1
+            ar['paying'] += bool(paid)
+            ar['active'] += bool(paid) and c['status'] == 'eligible'
+            ar['activated'] += licensed.get(c['id']) == set(INDICATORS)
+            ar['churned'] += c['status'] == 'ineligible'
         if paid:
             r['paying'] += 1; totals['paying'] += 1; lp['paying'] += 1
             if c['status'] == 'eligible':
@@ -371,8 +400,17 @@ def report(cfg, db, start=None, end=None, basis='first', channel='', campaign=''
     t['activation_rate'] = round(100 * t['activated'] / t['subscribers'], 1) if t['subscribers'] else None
     t['churn_rate'] = round(100 * t['churned'] / t['subscribers'], 1) if t['subscribers'] else None
     t['attribution_rate'] = round(100 * t['attribution_captured'] / t['subscribers'], 1) if t['subscribers'] else None
+    t['refund_rate'] = round(100 * t['refunded_payments'] / t['paid_payments'], 1) if t['paid_payments'] else None
+    for a in affs.values():
+        a['net_revenue'] = round(a['revenue'] - a['refunds'], 2)
+        a['churn_rate'] = round(100 * a['churned'] / a['subscribers'], 1) if a['subscribers'] else None
+        a['refund_rate'] = round(100 * a['refunded_payments'] / a['paid_payments'], 1) if a['paid_payments'] else None
+        a['check'] = affiliate_needs_check(a, t)
     order = list(CHANNELS)
-    return {'totals': t, 'landing_rows': sorted(lands.values(), key=lambda r: -r['net_revenue']), 'channels': sorted(rows.values(), key=lambda r: (-r['net_revenue'], order.index(r['channel']))),
+    affiliate_rows = sorted((a for a in affs.values() if a['subscribers'] or a['revenue']),
+                            key=lambda a: (-a['active'], -a['net_revenue'], a['affiliate'].lower()))
+    return {'totals': t, 'affiliate_rows': affiliate_rows,
+            'landing_rows': sorted(lands.values(), key=lambda r: -r['net_revenue']), 'channels': sorted(rows.values(), key=lambda r: (-r['net_revenue'], order.index(r['channel']))),
             'campaigns': sorted({a.get('first_campaign') for a in attribution.values() if a.get('first_campaign')} |
                                 {a.get('last_campaign') for a in attribution.values() if a.get('last_campaign')}),
             'landings': sorted({a.get('first_landing') for a in attribution.values() if a.get('first_landing')}),

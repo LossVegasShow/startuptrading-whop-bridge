@@ -75,6 +75,22 @@
 </section>
 
 <section class="card">
+  <h2>Affiliates</h2>
+  {% if data.affiliate_rows %}
+  <div class="scroll"><table>
+    <tr><th>Affiliate code</th><th>Subscribers</th><th>Paying</th><th>Still active</th><th>Activated</th><th>Net revenue</th><th>Refunds</th><th>Churned</th><th>Check</th></tr>
+    {% for r in data.affiliate_rows %}<tr><td>{{ r.affiliate }}</td><td>{{ r.subscribers }}</td><td>{{ r.paying }}</td><td><b>{{ r.active }}</b></td><td>{{ r.activated }}</td>
+      <td>${{ '%.2f'|format(r.net_revenue) }}</td>
+      <td>{{ r.refunded_payments }}{% if r.refund_rate is not none %} ({{ r.refund_rate }}%){% endif %}</td>
+      <td>{{ r.churned }}{% if r.churn_rate is not none %} ({{ r.churn_rate }}%){% endif %}</td>
+      <td>{% if r.check %}<b>Higher {{ r.check }}</b>{% else %}<span class="muted">—</span>{% endif %}</td></tr>{% endfor %}
+  </table></div>
+  {% else %}<p>No subscribers with an affiliate code match these filters yet.</p>{% endif %}
+  <p class="muted">The affiliate code our site saw before checkout. Whop's affiliate dashboard is the record for commissions and payouts: it also credits buyers who checked out on Whop's own page or another device, which this table can't see. "Still active" is paying members whose membership hasn't ended, the number a rate ladder would count.
+    Site-wide: refunds {{ '%s%%'|format(t.refund_rate) if t.refund_rate is not none else '—' }} of paid payments, churn {{ '%s%%'|format(t.churn_rate) if t.churn_rate is not none else '—' }}. "Check" marks an affiliate with 3 or more subscribers whose churn or refund rate is at least double the site's.</p>
+</section>
+
+<section class="card">
   <h2>Free community (Discord)</h2>
   <p class="muted">The free StartUpTrading Community product on Whop (prod_QB1IxeSU30Qm6). Separate from the paid membership: never licensed, never counted as a subscriber or revenue.</p>
   <div class="mk-grid">
