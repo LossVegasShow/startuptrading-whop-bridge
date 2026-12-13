@@ -8,29 +8,30 @@ How the server is laid out, who sees what, and how new people are welcomed. The 
 | Role | Who gets it | How |
 |---|---|---|
 | **Member** | Paid ($99/month or $990/year) | Whop gives it when they connect Discord on their membership |
-| **Community** | Free | Whop, through the free plan |
-| *(no role)* | Joined Discord directly | Sees only the welcome and public channels, and #join-membership |
+| *(no role)* | Everyone who joins | The free channels below, straight away: no sign-up, no role |
+| **Community** | Free, with an email | Whop, through the free plan. Gives no extra channels: it's how we collect emails |
 
 Older roles (Premium_Member, Primary_Member, Execution Room, Legacy, …) still work exactly as before.
 To review them, check the LaunchPass, Memberful and Upgrade.Chat dashboards before removing anything.
 
 ## Layout and access
 
-| Channel | Member | Community | No role |
+| Channel | Member | Free (no role or Community) | |
 |---|---|---|---|
-| server-hub, rules-disclaimer, newsfeed, public-video-updates | read | read | read |
-| 🚀│join-membership | hidden | read | read |
+| server-hub, rules-disclaimer, newsfeed, public-video-updates | read | read | |
+| 🚀│join-membership | hidden | read | |
 | **💎 Members:** start-here, tradeplan-videos, trades-education | read | — | — |
-| announcements | read | read | — |
+| announcements | read | read | |
 | main-trading-chatroom, side-chat | post | — | — |
-| ❓│questions | post | post | — |
+| ❓│questions, 🗣│market-talk | post | post | |
 | **📡 Live & Scanners:** marketscanner, scannertrend | read | — | — |
-| 🔊 live-squawk | join | sees it, can't join | — |
+| 🔊 live-squawk | join | sees it, can't join (open to all once a month) | |
 | **📊 Equities & Options:** equity-profiles | read (equity-profiles role posts) | — | — |
 | stock-options | post | — | — |
-| **📚 Free Resources:** education, pdfs-and-more | read | read | — |
-| helpful-links | read | read | read |
-| **🔗 funded-trading:** prop-firm channels | read | read | — |
+| **📚 Free Resources:** education, pdfs-and-more | read | read | |
+| helpful-links | read | read | |
+| **🔗 funded-trading:** prop-firm-deals | read | read | |
+| ⚙️-tool-releases | post | post | |
 | **🗄 Archive** | admins only | | |
 
 Archived (hidden, nothing deleted): access-course, get-access, help-center, testimonials,
@@ -39,7 +40,10 @@ futures-trading-rules.
 ## Welcoming new people
 
 - **Welcome screen**: #join-membership, #rules-disclaimer, #newsfeed and #helpful-links.
-- **Onboarding** (on): three optional questions. Answers give interest and ping roles only, never paid access.
+- **Onboarding** (on): one required and three optional questions. Answers give interest and ping roles only, never paid
+  access, and no longer give the Community role. #market-talk is a default channel.
+- **Free door** (13 Dec 2026): the free channels are open to `@everyone`, so nobody needs a role to join in. Paid roles got
+  explicit allows where the `@everyone` change would otherwise have removed something, so paid access didn't change.
   - *What do you trade?* → Index futures / Energy & metals
   - *Which pings do you want?* → 🔔 Squawk Live / 🔔 Scanner Alerts / 🔔 Prop Deals
 

@@ -8,8 +8,8 @@ measured. The admin page is **/admin/discord** on the activation app.
 | Step | What happens | Measured by |
 |---|---|---|
 | **Discover** | YouTube, Instagram, the website and live streams each link to their own tracked invite: `https://activate.startuptrading.com/discord/join/<source>` (youtube, instagram, website, livestream) | Clicks (app) and joins (Discord counts uses per invite), per source |
-| **Join** | The invite lands in #join-membership. Onboarding asks what they trade and which pings they want; the welcome screen and Server Guide point to the rules, the offer and the free tools | Opt-in role counts |
-| **Free Community** | They claim the free Community role on Whop (free plan), which captures an email. Community sees announcements, free resources, prop-firm offers and #questions, and can see the squawk channel without joining it | Free Community joins (Whop, verified) |
+| **Join** | The invite lands in #market-talk. Everyone who joins gets the free channels straight away (no sign-up): #market-talk and #questions to chat, announcements, free resources, prop-firm offers, tool sneak peeks, and the squawk channel they can see but not join (open to all once a month). Onboarding asks what they trade and which pings they want | Joins per source; opt-in role counts |
+| **Email** | The free Whop plan (Community role) is kept to collect emails: it gives no extra channels. Offered in #market-talk and #join-membership | Free Community claims (Whop, verified) |
 | **See the product** | Up to one **member sample** a week in #announcements: a real piece of member content an admin chooses to share, with a join link. Plus `/golive` pings, scheduled squawk events and the #join-membership post | Sample posts published; join-link clicks (`utm_campaign=demo_post`) on Marketing |
 | **Buy** | Join links carry `utm_source=discord`, so the site's first/last-touch attribution reaches the Whop checkout | Marketing → channel Discord; Free → paid (Whop, verified) |
 | **Activate** | #start-here walks through licensing (activate.startuptrading.com) and installing the tools | Licensing dashboard (Operations) |
@@ -102,14 +102,13 @@ Live Discord numbers need `DISCORD_BOT_TOKEN`; they're cached for 10 minutes and
 Effective permissions were computed from the live server (`DISCORD_LEGACY_INVENTORY.md`, "Access check"). To confirm
 in the Discord app itself, use two **non-admin** test accounts:
 
-1. **Free:** claim the free Community plan on Whop and connect the test account. Expect: #questions (can post),
-   announcements, Free Resources and #prop-firm-deals (read), 🔊 live-squawk visible but not joinable, and no main
-   chatroom or scanners. In Channels & Roles, turn on all three 🔔 roles: the channel list must not change.
+1. **Free:** join through `/discord/join/website` without claiming anything. Expect: #market-talk and #questions (can
+   post), announcements, Free Resources, #prop-firm-deals and #tool-releases (read), 🔊 live-squawk visible but not
+   joinable, and no main chatroom or scanners. In Channels & Roles, turn on all three 🔔 roles: the channel list must
+   not change. Claiming the free Community plan on Whop must not change it either.
 2. **Paid:** use an existing paid test membership; don't buy a second one. Expect the main chatroom, scanners,
    trade-plan videos, Equities & Options, and live-squawk you can join.
-3. **No role:** join through `/discord/join/website` without claiming anything. Expect only rules, newsfeed,
-   helpful-links, public-video-updates and #join-membership, all read only.
-4. In #questions, run `/size symbol:ES risk:300 stop:24` (expect "1 contract", only you see it) and
+3. In #questions, run `/size symbol:ES risk:300 stop:24` (expect "1 contract", only you see it) and
    `/faq question:how do I get the free community role` (expect the Whop free-plan link).
-5. As an admin, in a quiet channel, run `/golive` once: one message, pinging only 🔔 Squawk Live. Run it again
+4. As an admin, in a quiet channel, run `/golive` once: one message, pinging only 🔔 Squawk Live. Run it again
    straight away: you should get a private "next ping allowed in N min".

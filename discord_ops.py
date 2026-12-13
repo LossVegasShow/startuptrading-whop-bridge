@@ -194,7 +194,7 @@ def validate(p, approving=False):
     if p.get('kind') not in ('post', 'demo'):
         raise OpsError('Unknown post type.')
     if p['kind'] == 'demo' and p['channel'] != 'announcements':
-        raise OpsError('Member samples go in #announcements, where free Community members can see them.')
+        raise OpsError('Member samples go in #announcements, where everyone in the server can see them.')
     _clean_admin_text(p.get('text'), POST_MAX)
     if approving and PLACEHOLDER.search(p['text']):
         raise OpsError('Replace every [[placeholder]] before approving.')
