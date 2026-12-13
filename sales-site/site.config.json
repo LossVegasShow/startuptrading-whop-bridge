@@ -44,5 +44,9 @@
   "start_url": "https://startuptrading.com/start",
   "x_url": "https://x.com/jackgleason",
   "x_handle": "@jackgleason",
-  "indicator_form_url": "https://api.leadconnectorhq.com/widget/form/J32qFmAWcDuzhOg4hjVl"
+  "indicator_form_url": "https://api.leadconnectorhq.com/widget/form/J32qFmAWcDuzhOg4hjVl",
+  "affiliates_url": "https://startuptrading.com/affiliates",
+  "affiliate_join_url": "https://whop.com/startuptrading/",
+  "affiliate_rate": "",
+  "affiliate_paid_on": ""
 }

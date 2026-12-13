@@ -67,7 +67,7 @@ control room, and no ad runs before 1 Feb 2027.
 | Agent | Runs | Notes |
 |---|---|---|
 | Ads Operator | Mondays from February | 3 ad sets from posted clips, $30 to $50 a day each, pointing to free tools; every budget needs a yes; cost per trial needs the ad account connected |
-| Affiliate Manager | Mondays | payout report by code at `AFFILIATE_RATE` (default 30%), a person pays; monthly kit with the disclosure line |
+| Affiliate Manager | Mondays | referrals and revenue by code, with the commission estimated at `AFFILIATE_RATE` or the rate on /affiliates, to check against Whop. Whop pays affiliates: nobody pays from this report. Monthly kit with the disclosure line, pointing to /affiliates |
 | Mentorship Intake | daily | applications pasted on the control room; screening, questions and a reply with `MENTORSHIP_BOOKING_URL` |
 | Localizer | Sundays | Spanish title, hook and caption for newly posted clips; no dubs until a voice tool and Jack's sign-off |
 | Press Desk | 8:47 am and 1:47 pm CT on weekdays | only on CPI, jobs and FOMC days (`company/econ_calendar.csv`, re-check each December) and after the release time; journalist requests pasted on the control room |

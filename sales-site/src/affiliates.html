@@ -1,0 +1,176 @@
+<div class="sut" id="top" data-page="affiliates">
+<!-- Affiliate program (GHL path /affiliates). Anyone with a Whop account joins
+     StartUpTrading's affiliate program on Whop; Whop tracks the sale and pays the
+     commission. This page explains it, makes startuptrading.com links that carry
+     the affiliate's ?a= code (src/affiliate-links.js) and sets the rules.
+     Built by sales-site/build.py; edit src/, not dist/. Runbook: AFFILIATES.md. -->
+
+{{nav}}
+
+<section class="sut-hero sut-calc-hero sut-aff-hero">
+  <div class="sut-wrap">
+    <p class="sut-eyebrow">Affiliate program · open to anyone</p>
+    <h1>Share Jack's tools.<br><span class="sut-dim">Get paid when traders join.</span></h1>
+    <p class="sut-lead">Send traders to Jack's free calculators, his free indicator or the membership. When someone joins StartUpTrading through your link, you get {{affiliate_terms}}. Whop tracks the sale and pays you. Joining is free.</p>
+    <div class="sut-cta-row sut-aff-cta">
+      <a class="sut-btn sut-btn-lg" href="#join" data-aff-cta="hero">Become an affiliate <span class="sut-arrow" aria-hidden="true">↓</span></a>
+      <a class="sut-btn sut-btn-ghost sut-btn-lg" href="#links">I'm in: make my links</a>
+    </div>
+    <dl class="sut-aff-facts">
+      <div><dt>Commission</dt><dd>{{affiliate_rate_label}}</dd></div>
+      <div><dt>Paid on</dt><dd>{{affiliate_paid_on_label}}</dd></div>
+      <div><dt>Your link counts for</dt><dd>30 days</dd></div>
+      <div><dt>Paid by</dt><dd>Whop, automatically</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sut-section" id="join">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">How it works</p>
+      <h2 class="sut-display">Three steps, about five minutes.</h2>
+    </div>
+    <ol class="sut-steps">
+      <li><span>Step 1</span><h3>Join on Whop</h3><p>StartUpTrading's payments run on Whop, and so does the affiliate program. Sign in to Whop (a free account is fine), open <b>Affiliates</b>, choose <b>Refer buyers</b>, find <b>StartUpTrading</b> and click <b>Become affiliate</b>. Then <b>View assets</b> shows your affiliate link.</p>
+        <p class="sut-aff-step-cta"><a class="sut-btn sut-btn-ghost sut-btn-sm" href="{{affiliate_join_url}}" target="_blank" rel="noopener" data-aff-cta="whop">Open StartUpTrading on Whop <span aria-hidden="true">↗</span></a></p></li>
+      <li><span>Step 2</span><h3>Make your links</h3><p>Paste that link, or just your Whop username, <a href="#links">below</a>. You get links to Jack's site that carry your code, so people land on a real page instead of a checkout, and the code follows them to Whop when they join.</p></li>
+      <li><span>Step 3</span><h3>Whop pays you</h3><p>Sales show in Whop under <b>Affiliates → Stats</b>. Whop moves each commission to your Whop balance after its waiting period, usually 14 days and up to 30, and you withdraw from <b>Profile → Balance</b>. If a sale is refunded or disputed, its commission is reversed.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sut-section sut-alt" id="links">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">Your links</p>
+      <h2 class="sut-display">Make your links.</h2>
+      <p class="sut-lead">Paste the affiliate link Whop gave you, or type your Whop username. Nothing is sent anywhere: the links are made in your browser, and this browser remembers your code for next time.</p>
+    </div>
+    <div class="sut-aff-builder" data-aff-builder>
+      <form class="sut-calc-card sut-aff-form" autocomplete="off" novalidate>
+        <h3 class="sut-calc-h">Your Whop code</h3>
+        <label>Whop affiliate link or username
+          <input name="code" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="e.g. whop.com/…/?a=yourname or yourname">
+        </label>
+        <button class="sut-btn" type="submit">Make my links</button>
+        <output class="sut-calc-out sut-aff-msg" data-aff-msg aria-live="polite">Your links appear on the right. Until then they show where your code goes.</output>
+      </form>
+      <ol class="sut-aff-links">
+{{affiliate_link_rows}}
+      </ol>
+    </div>
+    <div class="sut-calc-how sut-aff-why">
+      <p><b>Which link should I share?</b> Most traders don't buy on their first visit. A free tool earns trust first, so it's usually the better link for a cold audience. Your code stays in their browser for 30 days, and every Join button on the site carries it to Whop. The homepage is best for people who already trade on NinjaTrader&nbsp;8.</p>
+      <p><b>Check a link:</b> open it in a private window. The address should end in <code>?a=</code> and your username.</p>
+    </div>
+  </div>
+</section>
+
+<!--if:affiliate_rate--><section class="sut-section" id="commission">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">Commission</p>
+      <h2 class="sut-display">{{affiliate_rate}}% of {{affiliate_paid_on_short}}.</h2>
+      <p class="sut-lead">The people you send pay the same price as everyone else. Your commission comes out of StartUpTrading's share of the sale, and Whop's records decide what's credited.</p>
+    </div>
+    <div class="sut-calc-table-wrap">
+      <table class="sut-calc-table sut-aff-table">
+        <thead><tr><th>Plan</th><th>Member pays</th><th>Your commission</th></tr></thead>
+        <tbody>{{affiliate_commission_rows}}</tbody>
+      </table>
+    </div>
+    <p class="sut-fine sut-aff-note">At the full price. If a member pays less, with a promo code for example, the commission is on what they actually pay.</p>
+  </div>
+</section><!--endif:affiliate_rate-->
+
+<section class="sut-section{{affiliate_rules_alt}}" id="rules">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">The rules</p>
+      <h2 class="sut-display">Keep it honest.</h2>
+      <p class="sut-lead">Futures trading is risky, and the people you reach deserve a straight pitch. Break these rules and we remove you from the program in Whop, and new sales stop earning commission.</p>
+    </div>
+    <div class="sut-aff-rules">
+      <div class="sut-aff-do">
+        <h3>Do</h3>
+        <ul>
+          <li><b>Say you're an affiliate, every time.</b> Put it next to the link, in words people can't miss: <q>I may earn a commission if you join through my link.</q></li>
+          <li><b>Add the risk line</b> to posts, videos and emails: <q>Futures trading involves substantial risk of loss. Education only, not financial advice.</q></li>
+          <li><b>Talk about what the tools do:</b> scanning for the markets that are moving, sizing each trade from ATR, the free calculators and Jack's live squawk.</li>
+          <li><b>Show your honest view</b> of the tools, including what they don't do. They don't tell anyone when or which way to trade.</li>
+        </ul>
+      </div>
+      <div class="sut-aff-dont">
+        <h3>Don't</h3>
+        <ul>
+          <li><b>No results.</b> Don't post or describe trading results, yours, Jack's or anyone's: no dollar amounts, screenshots of accounts or trades, percentages of winning trades, or promises of what someone will make.</li>
+          <li><b>No spam.</b> No unsolicited messages, and no posting your link in StartUpTrading's own Discord or comments.</li>
+          <li><b>Don't pose as us.</b> No ads on the names StartUpTrading or Jack Gleason, and no pages, accounts or ads that look like they come from Jack or StartUpTrading.</li>
+          <li><b>No made-up deals.</b> Don't offer discounts, bonuses or refunds that StartUpTrading doesn't offer.</li>
+          <li><b>Not for yourself.</b> Your link is for other people: don't join through your own link.</li>
+          <li><b>No advice.</b> Don't tell people what to trade, or present the tools or Jack's squawk as advice.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sut-section{{affiliate_posts_alt}}" id="posts">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">Ready to post</p>
+      <h2 class="sut-display">Start with these.</h2>
+      <p class="sut-lead">Three posts that follow the rules. Once you've made your links above, they include yours. Edit them to sound like you, and keep the last two lines.</p>
+    </div>
+    <div class="sut-aff-posts">
+      <figure class="sut-aff-post" data-aff-post="{{calculator_url}}">
+        <figcaption>For any futures trader</figcaption>
+        <p data-aff-post-text>Before you size a futures trade, run it through this free calculator: how many contracts fit your dollar risk and your stop, for ES, NQ, MES, MNQ and more. No sign-up.
+<span data-aff-post-link>[your link]</span>
+
+I may earn a commission if you join through my link. Futures trading involves substantial risk of loss. Education only, not financial advice.</p>
+        <button type="button" class="sut-btn sut-btn-ghost sut-btn-sm" data-aff-copy-post>Copy post</button>
+      </figure>
+      <figure class="sut-aff-post" data-aff-post="{{free_indicator_url}}">
+        <figcaption>For NinjaTrader users</figcaption>
+        <p data-aff-post-text>Free ATR indicator for NinjaTrader 8 from Jack Gleason: it marks the bars where the range really expands, and works out contracts from your risk and an ATR stop, right on the chart.
+<span data-aff-post-link>[your link]</span>
+
+I may earn a commission if you join through my link. Futures trading involves substantial risk of loss. Education only, not financial advice.</p>
+        <button type="button" class="sut-btn sut-btn-ghost sut-btn-sm" data-aff-copy-post>Copy post</button>
+      </figure>
+      <figure class="sut-aff-post" data-aff-post="{{site_url}}/">
+        <figcaption>For the membership</figcaption>
+        <p data-aff-post-text>The tools I use on NinjaTrader 8: Jack Gleason's scanner finds the markets that are actually moving, and ATR Order Automation sizes the trade and places the stop and target as I enter. Members also hear Jack's live squawk while he trades.
+<span data-aff-post-link>[your link]</span>
+
+I may earn a commission if you join through my link. Futures trading involves substantial risk of loss. Education only, not financial advice.</p>
+        <button type="button" class="sut-btn sut-btn-ghost sut-btn-sm" data-aff-copy-post>Copy post</button>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sut-section{{affiliate_faq_alt}}" id="faq">
+  <div class="sut-wrap sut-faq-grid">
+    <div class="sut-head">
+      <p class="sut-eyebrow">Questions</p>
+      <h2 class="sut-display">Affiliate FAQ.</h2>
+      <p class="sut-lead">Something else? Email <a href="mailto:{{support_email}}">{{support_email}}</a>.</p>
+    </div>
+    <div class="sut-faq">
+      <details><summary>Do I need to be a member?</summary><p>No. Anyone with a Whop account can join, and the account is free. Members can be affiliates too: Whop shows the rate that applies to you when you join.</p></details>
+      <details><summary>Do the people I send pay more?</summary><p>No. They pay the same price as everyone else. Your commission comes out of StartUpTrading's share of the sale.</p></details>
+      <details><summary>How long does my link count?</summary><p>30 days from the last time they clicked it, in the same browser. If they click another affiliate's link after yours, the most recent link gets the credit.</p></details>
+      <details><summary>What if they join on another device?</summary><p>Tracking works per browser, so a link clicked on a phone can't be seen if they join later on a computer. Asking them to open your link on the device they'll join from is the simplest fix.</p></details>
+      <details><summary>When and how do I get paid?</summary><p>Whop pays you, not StartUpTrading. Each commission reaches your Whop balance after Whop's waiting period, usually 14 days and up to 30, and you withdraw from Profile → Balance in Whop. Refunded or disputed sales reverse their commission.</p></details>
+      <details><summary>Where do I see my sales?</summary><p>In Whop, under Affiliates → Stats. Whop's records are the ones that count.</p></details>
+      <details><summary>Can I make videos or run ads?</summary><p>Yes, as long as you follow the rules above: say you're an affiliate, add the risk line, show no results, and don't advertise on the StartUpTrading or Jack Gleason names. Linking to a free tool works well in ads and videos.</p></details>
+      <details><summary>Can I lose my place in the program?</summary><p>Yes. If you break the rules, we remove you in Whop and new sales stop earning commission.</p></details>
+    </div>
+  </div>
+</section>
+
+<!--include:_footer.html-->
+</div>

@@ -248,15 +248,21 @@ so new buyers get reminders without a manual release.
       points to it.
 
 ### Affiliate attribution (before announcing the affiliate program)
+The full runbook, including the public `/affiliates` page and its link builder, is
+**`AFFILIATES.md`**.
+
 Setup:
 - [ ] **Whop:** turn on the affiliate program for the StartUpTrading product. The
-      commission rate is Jack's decision; nothing in this repo sets or changes it.
+      commission rate is Jack's decision; nothing in this repo sets or changes it. Put
+      the same rate on the page (`AFFILIATES.md` step 2).
 - [ ] **GoHighLevel:** paste `sales-site/dist/affiliate-tracking.html` into
       **Settings → Tracking code → Header** (site-wide), so `?a=` is captured on
       any startuptrading.com page, not only `/join`.
 - [ ] Publish the rebuilt `/join` (`ghl-embed.html`) and `/welcome` pages.
-- [ ] Tell affiliates to share **`https://startuptrading.com/?a=THEIR_WHOP_USERNAME`**.
-      (A link to `whop.com/startuptrading?a=…` also attributes, but skips the /join page.)
+- [ ] Publish **`startuptrading.com/affiliates`** (`GHL_UPDATE/9-affiliates.html`) and send
+      affiliates there: its link builder makes **`https://startuptrading.com/?a=THEIR_WHOP_USERNAME`**
+      and the same for the free tools. (A link to `whop.com/startuptrading?a=…` also
+      attributes, but skips the site.)
 
 Tests. Use a fresh incognito window per test and a 100%-off, single-use promo code
 on a test Whop account. **Commission rates and prices are not changed by any of these.**

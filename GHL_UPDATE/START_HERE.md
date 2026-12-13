@@ -1,5 +1,11 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
+> **New, 13 December 2026: the affiliate program page.** A new page, `startuptrading.com/affiliates`, where anyone can join the affiliate program and make their links. Full steps, including the Whop settings to do first, are in `AFFILIATES.md` (step 3). In short, about 10 minutes:
+>
+> 1. **New page:** in the same website as Home, **Add page** named *Affiliates* with path `affiliates`, add a **Code** element and paste `9-affiliates.html` into it. Save, then Publish. Set its SEO title and description from `AFFILIATES.md`.
+> 2. **Optional:** re-paste pages 1–8 the usual way. The only change on them is an **Affiliate program** link in the footer.
+> 3. Until the commission rate is set in `sales-site/site.config.json`, the page says the rate is "Shown on Whop". When it's set, paste `9-affiliates.html` again.
+
 > **New, 13 December 2026: the free Discord door.** Everyone who joins the Discord now gets the free channels with no sign-up, so the site's "Join the free Discord" links go straight to Discord (through a tracked invite) instead of the Whop free plan, and the homepage shows the live member count ("Join 300+ futures traders", plus how many are online). About 10 minutes:
 >
 > 1. **Deploy the activation app first.** Done: it's live, and the count comes from its `/discord/stats` address.

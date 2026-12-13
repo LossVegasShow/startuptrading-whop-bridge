@@ -2,13 +2,15 @@
 
 ads-operator       weekly from February: ad sets from the latest organic clips, a budget at $30 to $50 a day.
                    Also needs the attorney review marked done. L0: every budget and creative needs a yes.
-affiliate-manager  weekly: payout report by code (a person pays), monthly affiliate kit
+affiliate-manager  weekly: referrals and revenue by code, to check against Whop (Whop pays the commissions),
+                   monthly affiliate kit that points affiliates to /affiliates
 mentorship-intake  when an application is pasted: screening summary, questions, a reply with the booking link
 localizer          weekly: Spanish title, hook and caption for the latest posted clips (no dubs)
 press-desk         on CPI, FOMC and jobs days: quotable lines on trader risk and a pitch; journalist requests on demand
 """
 import csv
 import datetime as dt
+import json
 import os
 from pathlib import Path
 
@@ -52,20 +54,38 @@ def ads_operator(ctx):
                   'Cost per trial needs the ad account connected.', items)
 
 
+def _affiliate_settings(ctx):
+    """The commission rate (a fraction) and the /affiliates page URL. The rate comes from
+    AFFILIATE_RATE (e.g. 0.30) or else the rate the public page states (site.config.json,
+    in percent); None while neither is set, and then no commission is estimated."""
+    cfg = json.loads((ROOT / 'sales-site' / 'site.config.json').read_text())
+    env = str(ctx.env.get('AFFILIATE_RATE', '') or '').strip()
+    page = str(cfg.get('affiliate_rate', '') or '').strip().rstrip('%')
+    rate = float(env) if env else (float(page) / 100 if page else None)
+    return rate, cfg.get('affiliates_url') or 'https://startuptrading.com/affiliates'
+
+
 @agent('affiliate-manager', needs=('wave3', 'control_room'), budget=1, schedule='weekly')
 def affiliate_manager(ctx):
-    rate = float(ctx.env.get('AFFILIATE_RATE', '0.30') or 0.30)
+    rate, page = _affiliate_settings(ctx)
     rows = ctx.api('GET', '/api/agents/affiliates?days=30')['affiliates']
     items = []
     if rows:
+        est = (lambda usd: f", about ${usd * rate:,.2f} commission at {rate * 100:g}%") if rate else (lambda usd: '')
         lines = [f"- {r['affiliate']}: {r['members']} referred member(s), {r['payments']} payment(s), "
-                 f"${r['revenue_usd']:,.2f} net, owed ${r['revenue_usd'] * rate:,.2f} at {rate:.0%}" for r in rows]
-        items.append({'kind': 'payout', 'title': f'Affiliate payouts, last 30 days ({len(rows)} code(s))',
-                      'body': 'A person checks and pays these. Nothing is paid automatically.\n\n' + '\n'.join(lines)})
+                 f"${r['revenue_usd']:,.2f} net{est(r['revenue_usd'])}" for r in rows]
+        items.append({'kind': 'report', 'title': f'Affiliate referrals, last 30 days ({len(rows)} code(s))',
+                      'body': 'Whop pays affiliate commissions automatically from each sale, so nothing here is paid '
+                              'by hand: paying these would pay twice. Check that Whop credited each code (Whop → '
+                              'Marketing → Affiliates), and look for codes worth thanking or watching. These are '
+                              'our own attribution records; where they differ, Whop\'s records are the ones paid.\n\n'
+                              + '\n'.join(lines)})
     if (ctx.day().day <= 7 or ctx.env.get('AFFILIATE_KIT') == '1') and ctx.has('model') and \
             'Affiliate kit ' + ctx.day().strftime('%b %Y') not in ' '.join(_latest(ctx, 'affiliate-manager')['titles']):
         k = ctx.ask('You are the Affiliate Manager. Write this month\'s kit for StartUpTrading affiliates. Affiliates may '
-                    'describe the tools, the live squawk and Jack\'s process, never money made.', 'Write the kit.', AffiliateKit)
+                    'describe the tools, the live squawk and Jack\'s process, never money made. Affiliates join on Whop, '
+                    f'make their links and read the rules at {page}; point them there. Whop pays their commission.',
+                    'Write the kit.', AffiliateKit)
         items.append({'kind': 'affiliate-email', 'title': f'Affiliate kit {ctx.day():%b %Y}: intro email',
                       'body': k.intro_email})
         for i, p in enumerate(k.posts[:3], 1):

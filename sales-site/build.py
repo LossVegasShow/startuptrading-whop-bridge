@@ -14,6 +14,7 @@ for each page in PAGES:
   install guide:  dist/setup.html   + dist/setup-embed.html   (GHL path /setup)
   calculator:     dist/calculator.html + dist/calculator-embed.html
                   (GHL path /futures-position-size-calculator)
+  affiliates:     dist/affiliates.html + dist/affiliates-embed.html (GHL path /affiliates)
 
 Everything is scoped under `.sut` so GoHighLevel's own styles can't clash.
 
@@ -26,6 +27,7 @@ import html
 import json
 import random
 import re
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 from pathlib import Path
 
@@ -92,7 +94,15 @@ PAGES = {
     'start': ('start.html', 'start.html', 'start-embed.html',
               'Jack Gleason: futures tools, live squawk and free calculators',
               "Jack Gleason's NinjaTrader tools, live trading squawk and free futures risk calculators in one place."),
+    # /affiliates: anyone joins the affiliate program on Whop and makes their links here (AFFILIATES.md).
+    'affiliates': ('affiliates.html', 'affiliates.html', 'affiliates-embed.html',
+                   'StartUpTrading Affiliate Program: Share Jack\'s Tools',
+                   "Join StartUpTrading's affiliate program on Whop. Share Jack Gleason's futures tools and free "
+                   "calculators, and Whop pays your commission automatically."),
 }
+
+# Extra scripts, after the shared bundle, for the pages that need them.
+PAGE_SCRIPTS = {'affiliates': ('affiliate-links.js',)}
 
 
 # Pages that sell the membership in full: on-page nav anchors, offers and FAQ in the JSON-LD.
@@ -201,8 +211,11 @@ def render(cfg, name='sales'):
     # affiliate.js runs first: it sets window.SUT_AFFILIATE for app.js.
     # fx.js: the visual layer for every page (ticker, live hero chart, reveals), when design_fx is on.
     fx_on = str(cfg.get('design_fx', '')).lower() == 'true'
-    js = '\n'.join((SRC / f).read_text() for f in ('affiliate.js', 'tracking.js', 'app.js') + (('fx.js', 'motion.js') if fx_on else ()))
+    js = '\n'.join((SRC / f).read_text() for f in ('affiliate.js', 'tracking.js', 'app.js') + PAGE_SCRIPTS.get(name, ())
+                   + (('fx.js', 'motion.js') if fx_on else ()))
     cfg = dict(cfg)
+    for key in ('affiliates_url', 'affiliate_join_url', 'affiliate_rate', 'affiliate_paid_on'):
+        cfg.setdefault(key, '')    # optional: blank hides the affiliate link and the commission figures
     cfg['design_fx'] = 'true' if fx_on else ''
     # Plan IDs come from the checkout URLs so there is a single source of truth.
     for url_key, plan_key in (('checkout_url', 'plan_monthly'), ('checkout_url_annual', 'plan_annual')):
@@ -238,6 +251,7 @@ def render(cfg, name='sales'):
                                   if cfg.get('community_join_url') and name not in ('welcome', 'setup') else '')
     values['tv_cta'] = tv_cta_html(cfg)
     values['product_downloads'], values['product_locations'] = product_downloads_html(cfg)
+    values.update(affiliate_values(cfg))
     values['cta_attr'] = '' if embed_on else ' data-checkout'
     cfg['exit_offer'] = 'true' if str(cfg.get('exit_offer', '')).lower() == 'true' and cfg.get('free_indicator_url') else ''
     for place in FREE_PLACEMENTS:
@@ -317,7 +331,8 @@ def social_meta(cfg, name, title, description):
 def canonical_url(cfg, name):
     """The one URL search engines should index for each page (members-only pages: none)."""
     return {'sales': cfg['site_url'] + '/', 'join': cfg['site_url'] + '/join', 'free_tools': cfg['free_tools_url'], 'tv_atr': cfg['tv_atr_page_url'],
-            'calculator': cfg['calculator_url'], 'indicators': cfg['free_indicator_url']}.get(name, '')
+            'calculator': cfg['calculator_url'], 'indicators': cfg['free_indicator_url'],
+            'affiliates': cfg.get('affiliates_url', '')}.get(name, '')
 
 
 def breadcrumbs(site, trail):
@@ -392,6 +407,11 @@ def structured_data(name, cfg, body):
                        'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any (web browser)',
                        'url': site + '/futures-position-size-calculator', 'publisher': {'@id': site + '/#org'},
                        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}]
+    elif name == 'affiliates' and cfg.get('affiliates_url'):
+        faq = [{'@type': 'Question', 'name': _text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _text(a)}}
+               for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', body, re.S)]
+        graph = [org, {'@type': 'FAQPage', 'mainEntity': faq},
+                 breadcrumbs(site, [('Affiliate program', cfg['affiliates_url'])])]
     else:
         return ''
     # </ can't appear inside a <script> block.
@@ -646,6 +666,107 @@ def tv_cta_html(cfg):
                 f'data-outbound="tradingview" data-tool-id="atr-position-size-planner">Open on TradingView ↗</a>')
     return ('<span class="sut-btn sut-btn-lg sut-btn-disabled" aria-disabled="true">Coming soon to TradingView</span>'
             f'<a class="sut-btn sut-btn-ghost sut-btn-lg" href="{e(cfg["calculator_url"])}">Use the web calculator now</a>')
+
+
+# /affiliates: the commission the page states, from site.config.json. They must match
+# Whop (Dashboard → Marketing → Affiliates), because the page promises them in public.
+#   affiliate_rate     the global affiliate rate in percent, e.g. "30". Blank until it's
+#                      decided: the page then says Whop shows the rate, and states no number.
+#   affiliate_paid_on  "every_payment" (recurring) or "first_payment"; needed with a rate.
+AFFILIATE_PAID_ON = {'every_payment': ('Every payment', 'every payment'),
+                     'first_payment': ('First payment', 'the first payment')}
+
+# The pages the link builder makes links to: (row id, label, config key, who it suits).
+AFFILIATE_LINKS = (
+    ('home', 'Homepage', 'site_url', "Jack's tools, the live squawk and pricing. Best for NinjaTrader 8 traders."),
+    ('calculator', 'Free position size calculator', 'calculator_url', 'Contracts from risk and stop, in any browser. No sign-up.'),
+    ('indicator', 'Free ATR indicator', 'free_indicator_url', 'For NinjaTrader 8. The download arrives by email.'),
+    ('tradingview', 'Free TradingView risk planner', 'tv_atr_page_url', 'ATR stop and size on any TradingView chart.'),
+    ('free_tools', 'All free tools', 'free_tools_url', 'Calculators, indicators and guides in one place.'),
+)
+AFFILIATE_EXAMPLE_CODE = 'yourname'
+
+
+def affiliate_link(base, code):
+    """The page with ?a=CODE, exactly as affiliate-links.js makes it in the browser
+    (URLSearchParams.set: the first a= takes the code in place, any others go)."""
+    parts = urlsplit(base)
+    query, placed = [], False
+    for k, v in parse_qsl(parts.query, keep_blank_values=True):
+        if k != 'a':
+            query.append((k, v))
+        elif not placed:
+            query.append(('a', code))
+            placed = True
+    if not placed:
+        query.append(('a', code))
+    return urlunsplit(parts._replace(query=urlencode(query)))
+
+
+def affiliate_terms(cfg):
+    """(rate as a Decimal, paid_on), or None while no rate is set. Bad values stop the build."""
+    raw = str(cfg.get('affiliate_rate', '') or '').strip()
+    if not raw:
+        return None
+    try:
+        rate = Decimal(raw.rstrip('%').strip())
+    except InvalidOperation:
+        raise ValueError(f'affiliate_rate must be a percentage like "30", not "{raw}"') from None
+    if not 0 < rate <= 100:
+        raise ValueError(f'affiliate_rate must be between 0 and 100, not "{raw}"')
+    paid_on = str(cfg.get('affiliate_paid_on', '') or '').strip()
+    if paid_on not in AFFILIATE_PAID_ON:
+        raise ValueError('affiliate_paid_on must be "every_payment" or "first_payment" when affiliate_rate is set '
+                         '(check which one Whop uses)')
+    return rate.normalize(), paid_on
+
+
+def usd(amount):
+    amount = amount.quantize(Decimal('0.01'))
+    return f'${amount:,.0f}' if amount == amount.to_integral() else f'${amount:,.2f}'
+
+
+def affiliate_values(cfg):
+    """Template values for /affiliates: the commission wording and the link builder's rows."""
+    e = lambda v: html.escape(str(v), quote=True)
+    terms = affiliate_terms(cfg)
+    out = {}
+    if terms:
+        rate, paid_on = terms
+        pct = f'{rate:f}'
+        every = paid_on == 'every_payment'
+        out['affiliate_rate'] = pct
+        out['affiliate_rate_label'] = f'{pct}%'
+        out['affiliate_paid_on_label'], out['affiliate_paid_on_short'] = AFFILIATE_PAID_ON[paid_on]
+        out['affiliate_terms'] = (f'<b>{pct}% of every payment they make</b>, for as long as they stay a member' if every
+                                  else f'<b>{pct}% of their first payment</b>')
+        rows = []
+        for plan, price_key, per, stay in (('Monthly', 'price_monthly', 'month', 'they stay'),
+                                           ('Annual', 'price_annual', 'year', 'they renew')):
+            price = Decimal(str(cfg[price_key]))
+            cut = usd(price * rate / 100)
+            rows.append(f'<tr><td>{plan}</td><td>{usd(price)} a {per}</td>'
+                        f'<td>{cut} {"every " + per + " " + stay if every else "once"}</td></tr>')
+        out['affiliate_commission_rows'] = ''.join(rows)
+    else:
+        out['affiliate_rate_label'] = out['affiliate_paid_on_label'] = 'Shown on Whop'
+        out['affiliate_terms'] = 'a commission on the sale (Whop shows the current rate when you join)'
+        out['affiliate_commission_rows'] = out['affiliate_paid_on_short'] = ''
+    # Section backgrounds alternate whether or not the commission section is shown.
+    alt = (' sut-alt', '', ' sut-alt') if terms else ('', ' sut-alt', '')
+    out['affiliate_rules_alt'], out['affiliate_posts_alt'], out['affiliate_faq_alt'] = alt
+    rows = []
+    for row_id, label, key, note in AFFILIATE_LINKS:
+        base = cfg.get(key, '')
+        if not base:
+            continue
+        base = base.rstrip('/') + '/' if key == 'site_url' else base
+        rows.append(f'        <li data-aff-base="{e(base)}" data-aff-row="{row_id}">'
+                    f'<div class="sut-aff-link-copy"><b>{e(label)}</b><span>{e(note)}</span></div>'
+                    f'<div class="sut-aff-url"><code data-aff-url>{e(affiliate_link(base, AFFILIATE_EXAMPLE_CODE))}</code>'
+                    f'<button type="button" class="sut-btn sut-btn-sm" data-aff-copy disabled>Copy</button></div></li>')
+    out['affiliate_link_rows'] = '\n'.join(rows)
+    return out
 
 
 def site_tracking_snippet(cfg=None):

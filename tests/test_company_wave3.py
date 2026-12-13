@@ -1,5 +1,6 @@
 """Wave 3 of the agent company: money and outside voices, behind its switch (and ads behind the attorney review)."""
 import datetime as dt
+import json
 
 import pytest
 
@@ -57,7 +58,7 @@ def test_ads_need_the_attorney_review_february_and_a_clip(on, tmp_path):
     assert '$50 a day (needs a yes)' in ad['body'] and not ad['title'].startswith('HELD')
 
 
-def test_affiliate_payout_report_and_monthly_kit(on, tmp_path):
+def test_affiliate_report_and_monthly_kit(on, tmp_path):
     with web.connect(web.cfg) as db:
         db.execute("INSERT INTO customer_attribution (membership_id, affiliate, method, captured_at) VALUES "
                    "('mem_a','coach_sam','link',1)")
@@ -65,11 +66,29 @@ def test_affiliate_payout_report_and_monthly_kit(on, tmp_path):
                    "('pay_1','mem_a','paid',99,99,'2026-12-01T12:00:00',1)")
     kit = M.AffiliateKit(intro_email='Here is the kit.', posts=['Jack sizes from the stop. I may earn a commission if you '
                                                                'join through my link.'])
-    run_agent('affiliate-manager', ctx(on, client=FakeClient({M.AffiliateKit: kit}), now=NOW, tmp=tmp_path))
+    fake = FakeClient({M.AffiliateKit: kit})
+    run_agent('affiliate-manager', ctx(on, client=fake, env={'AFFILIATE_RATE': '0.30'}, now=NOW, tmp=tmp_path))
     rows = {i['title']: i['body'] for i in items(on, 'affiliate-manager')}
-    payout = next(b for t, b in rows.items() if 'payouts' in t)
-    assert 'coach_sam' in payout and 'owed $29.70' in payout and 'A person checks and pays' in payout
+    report = next(b for t, b in rows.items() if t.startswith('Affiliate referrals'))
+    assert 'coach_sam' in report and 'about $29.70 commission at 30%' in report
+    # Whop pays affiliates automatically: the report must never read as a list of people to pay.
+    assert 'nothing here is paid by hand' in report and 'owed' not in report and 'A person checks and pays' not in report
+    assert not any('payout' in t.lower() for t in rows)
     assert any('post 1' in t for t in rows) and not any(t.startswith('HELD') for t in rows)
+    assert 'startuptrading.com/affiliates' in json.dumps(fake.calls[0], default=str)   # the kit points to the page
+
+
+def test_affiliate_report_estimates_nothing_without_a_rate(on, tmp_path, monkeypatch):
+    with web.connect(web.cfg) as db:
+        db.execute("INSERT INTO customer_attribution (membership_id, affiliate, method, captured_at) VALUES "
+                   "('mem_b','trader.bob','link',1)")
+        db.execute("INSERT INTO payments (id, membership_id, status, total, usd_total, paid_at, received_at) VALUES "
+                   "('pay_2','mem_b','paid',990,990,'2026-12-01T12:00:00',1)")
+    from company.agents import wave3
+    monkeypatch.setattr(wave3, '_affiliate_settings', lambda ctx: (None, 'https://startuptrading.com/affiliates'))
+    run_agent('affiliate-manager', ctx(on, now=NOW, tmp=tmp_path))
+    report = next(i['body'] for i in items(on, 'affiliate-manager') if i['title'].startswith('Affiliate referrals'))
+    assert 'trader.bob' in report and '$990.00 net' in report and 'commission at' not in report
 
 
 def test_mentorship_intake_screens_and_leaves_support_alone(on, tmp_path):

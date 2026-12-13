@@ -966,6 +966,58 @@
   font-family: var(--display); font-stretch: 68%; font-weight: 800; text-transform: uppercase;
   line-height: .9; letter-spacing: -.005em; }
 
+/* ── Affiliate program (/affiliates) ─────────────────────────────────────── */
+.sut .sut-aff-cta { margin-top: 32px; }
+.sut .sut-aff-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 44px 0 0; max-width: 860px;
+  border-top: 1px solid var(--line-2); }
+.sut .sut-aff-facts > div { padding: 16px 20px 0 0; }
+.sut .sut-aff-facts dt { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sut .sut-aff-facts dd { margin: 6px 0 0; font: 600 18px/1.3 var(--sans); color: var(--text); letter-spacing: -.01em; }
+.sut .sut-aff-step-cta { margin-top: 18px; }
+.sut .sut-aff-builder { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.sut .sut-aff-form .sut-btn { width: 100%; }
+.sut .sut-aff-form input::placeholder { color: var(--muted); font-size: 13px; }
+.sut .sut-aff-msg b { font-size: 16px; word-break: break-all; }
+.sut .sut-aff-links { display: grid; gap: 10px; }
+.sut .sut-aff-links li { display: grid; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.sut .sut-aff-links li.is-ready { border-color: var(--line-2); }
+.sut .sut-aff-link-copy b { display: block; color: var(--text); font-weight: 600; }
+.sut .sut-aff-link-copy span { color: var(--text-2); font-size: 14px; }
+.sut .sut-aff-url { display: flex; align-items: center; gap: 12px; }
+.sut .sut-aff-url code { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--bg-2);
+  font: 500 13.5px/1.4 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.sut .sut-aff-links li.is-ready code { color: var(--text); }
+.sut .sut-aff-url .sut-btn { flex: none; min-width: 84px; }
+.sut .sut-btn[disabled] { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.sut .sut-aff-why { margin-top: 40px; }
+.sut .sut-aff-why code { font: 500 14px var(--mono); color: var(--text); }
+.sut .sut-aff-note { margin-top: 14px; }
+.sut .sut-aff-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.sut .sut-aff-rules > div { padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.sut .sut-aff-rules h3 { font-size: 22px; margin-bottom: 8px; }
+.sut .sut-aff-rules li { position: relative; padding: 14px 0 14px 30px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 15px; }
+.sut .sut-aff-rules li:first-child { border-top: 0; }
+.sut .sut-aff-rules li b { color: var(--text); font-weight: 600; }
+.sut .sut-aff-rules li::before { position: absolute; left: 0; top: 14px; font: 600 15px var(--mono); }
+.sut .sut-aff-do li::before { content: "✓"; color: var(--up); }
+.sut .sut-aff-dont li::before { content: "✕"; color: var(--down); }
+.sut .sut-aff-rules q { color: var(--text); quotes: "“" "”"; }
+.sut .sut-aff-posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sut .sut-aff-post { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
+.sut .sut-aff-post figcaption { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.sut .sut-aff-post p { white-space: pre-line; color: var(--text-2); font-size: 14.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.sut .sut-aff-post [data-aff-post-link] { color: var(--text); font-family: var(--mono); font-size: 13px; }
+.sut .sut-aff-post .sut-btn { margin-top: auto; align-self: flex-start; }
+.sut-fx .sut-aff-links li, .sut-fx .sut-aff-rules > div { background: var(--bg); }
+@media (max-width: 980px) {
+  .sut .sut-aff-builder, .sut .sut-aff-rules, .sut .sut-aff-posts { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sut .sut-aff-facts { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+  .sut .sut-aff-url { flex-direction: column; align-items: stretch; }
+  .sut .sut-aff-rules > div, .sut .sut-aff-post { padding: 20px; }
+}
+
 </style>
 <div class="sut sut-fx" id="top" data-page="calculator" data-tool-id="futures-position-size-calculator">
 <!-- Free futures position-size calculator + prop-firm risk planner
@@ -1091,6 +1143,7 @@
         <a href="https://startuptrading.com/free-tools">Free tools</a>
         <a href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
         <a href="https://activate.startuptrading.com/">Member activation</a>
+        <a href="https://startuptrading.com/affiliates">Affiliate program</a>
         <a href="mailto:contact@startuptrading.com">Support</a>
         <a href="https://startuptrading.com/policies-terms">Terms &amp; privacy</a>
         

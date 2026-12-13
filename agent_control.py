@@ -99,7 +99,7 @@ _ROSTER = [
     ('member-stories', 'Member Stories', 'retain', 'built', 2, 'Monthly', 'L0',
      'Process-only member quotes with permission and disclosure, review requests, Trading Wrapped cards.'),
     ('affiliate-manager', 'Affiliate Manager', 'retain', 'built', 3, 'Weekly', 'L1',
-     'The affiliate kit, code tracking and a payout report. Affiliate posts go through the same review.'),
+     'The affiliate kit, code tracking and a referral report to check against Whop (Whop pays affiliates). Affiliate posts go through the same review.'),
     ('mentorship-intake', 'Mentorship Intake', 'retain', 'built', 3, 'An application arrives', 'L1',
      'Screening summary, calendar slot and reminders. A person closes.'),
     # Trust
