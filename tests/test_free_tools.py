@@ -378,3 +378,15 @@ def test_form_space_reserved_only_until_sized():
     # Never clip the form by hiding its overflow.
     rule = re.search(r'\.sut-sub-form \{[^}]*\}', css).group(0)
     assert 'overflow' not in rule and 'scrolling' not in (SITE / 'build.py').read_text().split('def subscribe_html')[1].split('def membership_note_html')[0]
+
+
+@pytest.mark.parametrize('name', ['free_tools', 'calculator'])
+def test_indicator_form_offered_where_youtube_traffic_lands(name):
+    """The free indicator's email form sits on the pages YouTube links to, above the
+    optional updates sign-up, and is tagged with the page it was filled on. The
+    calculator itself still works without an email."""
+    b = load_build()
+    embed = b.render(CFG, name)[0]
+    form_id = b.ghl_form_id(CFG['indicator_form_url'])
+    assert f'data-form-id="{form_id}"' in embed and f'data-source-page="{name}"' in embed
+    assert embed.index(f'data-form-id="{form_id}"') < embed.index('id="subscribe"')
