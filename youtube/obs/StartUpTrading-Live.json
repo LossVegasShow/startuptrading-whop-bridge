@@ -1,0 +1,638 @@
+{
+  "name": "StartUpTrading Live",
+  "current_scene": "Starting [starting]",
+  "current_program_scene": "Starting [starting]",
+  "scene_order": [
+    {
+      "name": "Starting [starting]"
+    },
+    {
+      "name": "Chart"
+    },
+    {
+      "name": "Chart [scanner]"
+    },
+    {
+      "name": "Chart [atr]"
+    },
+    {
+      "name": "Break [brb]"
+    },
+    {
+      "name": "Ending [ending]"
+    }
+  ],
+  "sources": [
+    {
+      "id": "browser_source",
+      "versioned_id": "browser_source",
+      "name": "SUT Overlay",
+      "uuid": "7c0ba1a2-aee5-59cf-b12d-1e317e4e15e6",
+      "settings": {
+        "url": "https://activate.startuptrading.com/overlay/live",
+        "width": 1920,
+        "height": 1080,
+        "fps_custom": false,
+        "shutdown": false,
+        "restart_when_active": false,
+        "reroute_audio": false,
+        "webpage_control_level": 1,
+        "css": ""
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "window_capture",
+      "versioned_id": "window_capture",
+      "name": "Chart (NinjaTrader)",
+      "uuid": "60d9e578-1b26-5a94-83dc-cc1a1d9bf506",
+      "settings": {
+        "method": 0,
+        "cursor": false,
+        "client_area": true
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "dshow_input",
+      "versioned_id": "dshow_input",
+      "name": "Camera",
+      "uuid": "3e9315b1-9c91-5330-8981-c8621ddbae02",
+      "settings": {},
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Starting [starting]",
+      "uuid": "3be7063d-829c-5e12-9174-0264d49942a2",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "SUT Overlay",
+            "source_uuid": "7c0ba1a2-aee5-59cf-b12d-1e317e4e15e6",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Chart",
+      "uuid": "68261785-9de6-50ec-bdd6-09802f9d3984",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Chart (NinjaTrader)",
+            "source_uuid": "60d9e578-1b26-5a94-83dc-cc1a1d9bf506",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 60
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920,
+              "y": 840
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Camera",
+            "source_uuid": "3e9315b1-9c91-5330-8981-c8621ddbae02",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1504,
+              "y": 78
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 400,
+              "y": 225
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "SUT Overlay",
+            "source_uuid": "7c0ba1a2-aee5-59cf-b12d-1e317e4e15e6",
+            "id": 3,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Chart [scanner]",
+      "uuid": "19f72442-94cf-5516-817e-2cb125e91e72",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Chart (NinjaTrader)",
+            "source_uuid": "60d9e578-1b26-5a94-83dc-cc1a1d9bf506",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 60
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920,
+              "y": 840
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Camera",
+            "source_uuid": "3e9315b1-9c91-5330-8981-c8621ddbae02",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1504,
+              "y": 78
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 400,
+              "y": 225
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "SUT Overlay",
+            "source_uuid": "7c0ba1a2-aee5-59cf-b12d-1e317e4e15e6",
+            "id": 3,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Chart [atr]",
+      "uuid": "2bf611df-7f07-5e14-b240-9abeeda42f25",
+      "settings": {
+        "id_counter": 3,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "Chart (NinjaTrader)",
+            "source_uuid": "60d9e578-1b26-5a94-83dc-cc1a1d9bf506",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 60
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 1920,
+              "y": 840
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "Camera",
+            "source_uuid": "3e9315b1-9c91-5330-8981-c8621ddbae02",
+            "id": 2,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 1504,
+              "y": 78
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 2,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 400,
+              "y": 225
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          },
+          {
+            "name": "SUT Overlay",
+            "source_uuid": "7c0ba1a2-aee5-59cf-b12d-1e317e4e15e6",
+            "id": 3,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Break [brb]",
+      "uuid": "fc2cfb61-733d-57c4-8ba4-e6a217ed6558",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "SUT Overlay",
+            "source_uuid": "7c0ba1a2-aee5-59cf-b12d-1e317e4e15e6",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    },
+    {
+      "id": "scene",
+      "versioned_id": "scene",
+      "name": "Ending [ending]",
+      "uuid": "77c6d354-54a2-5483-9dee-290317f87dbf",
+      "settings": {
+        "id_counter": 1,
+        "custom_size": false,
+        "items": [
+          {
+            "name": "SUT Overlay",
+            "source_uuid": "7c0ba1a2-aee5-59cf-b12d-1e317e4e15e6",
+            "id": 1,
+            "visible": true,
+            "locked": false,
+            "rot": 0.0,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "align": 5,
+            "bounds_type": 0,
+            "bounds_align": 0,
+            "bounds": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "crop_left": 0,
+            "crop_top": 0,
+            "crop_right": 0,
+            "crop_bottom": 0,
+            "scale_filter": "disable",
+            "blend_method": "default",
+            "blend_type": "normal",
+            "private_settings": {}
+          }
+        ]
+      },
+      "enabled": true,
+      "flags": 0,
+      "volume": 1.0,
+      "balance": 0.5,
+      "mixers": 255,
+      "muted": false,
+      "sync": 0,
+      "monitoring_type": 0,
+      "deinterlace_mode": 0,
+      "deinterlace_field_order": 0,
+      "private_settings": {},
+      "hotkeys": {},
+      "filters": []
+    }
+  ],
+  "groups": [],
+  "transitions": [],
+  "current_transition": "Fade",
+  "transition_duration": 300,
+  "quick_transitions": [],
+  "saved_projectors": [],
+  "preview_locked": false,
+  "scaling_enabled": false,
+  "scaling_level": 0,
+  "scaling_off_x": 0.0,
+  "scaling_off_y": 0.0,
+  "virtual-camera": {
+    "type2": 3
+  },
+  "modules": {}
+}
