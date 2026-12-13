@@ -5,7 +5,7 @@
 • **ATR Order Automation** and the **Trend Scanner & Market Selector** for NinjaTrader 8, licensed automatically to your NinjaTrader account
 • 🔊 **Live squawk**: Jack talking through his own trading in real time, while he trades
 • The members-only channels: main trading chatroom, scanners, trade-plan videos, equities & options
-• New tools Jack releases, at no extra cost (sneak peeks in <#1581569735991107624>)
+• New tools Jack adds to the membership, at no extra cost (sneak peeks in <#1581569735991107624>)
 
 👉 **Join:** <https://startuptrading.com/join?utm_source=discord&utm_medium=social&utm_campaign=join_channel>
 

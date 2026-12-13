@@ -61,8 +61,8 @@ buttons that open Whop's hosted checkout. Nothing else changes.
    - Background colour `#07090d`.
    - **SEO:** title *Jack Gleason's NinjaTrader Futures Tools | StartUpTrading*.
      Description *ATR position sizing and trend scanning indicators for
-     NinjaTrader 8, licensed automatically. Every new tool, plus Jack's live
-     squawk while he trades. $99/mo.* Add a 1200×630 social
+     NinjaTrader 8, licensed automatically. New membership tools and Jack's live
+     squawk as he trades. $99/mo.* Add a 1200×630 social
      image (chart plus logo) once you have one.
    - **Tracking code:** paste the Google Analytics or Meta Pixel snippets into
      *Header tracking code* when you're ready. The page needs nothing else.

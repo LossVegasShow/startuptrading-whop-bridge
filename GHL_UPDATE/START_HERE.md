@@ -1,5 +1,12 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
+> **New, 13 December 2026: "new tools added to the membership".** The pages no longer promise "every new tool he builds, at no extra cost", and pricing no longer says "No tiers", so other membership levels or paid add-ons stay possible later. About 10 minutes:
+>
+> 1. **Pages:** paste `1-homepage.html` (Home), `1b-join.html` (Join) and `8-setup.html` (Setup) the same way as below. `4-free-tools.html`, `5-indicators.html`, `6-calculator.html` and `7-tradingview-planner.html` changed one line in their membership note; paste them too.
+> 2. **Home page description:** in **Settings → SEO Meta Data**, replace the description with the one under "One extra step on the homepage only" below.
+> 3. **Email:** paste `emails/D-ATR-Nurture-E3.html` into its template again.
+> 4. **Discord:** once the app has deployed, open `activate.startuptrading.com/admin/discord` and click **Update pinned posts from the repo** (it updates the #tool-releases pin and the join post).
+
 > **New, 13 December 2026: the free Discord door.** Everyone who joins the Discord now gets the free channels with no sign-up, so the site's "Join the free Discord" links go straight to Discord (through a tracked invite) instead of the Whop free plan, and the homepage shows the live member count ("Join 300+ futures traders", plus how many are online). About 10 minutes:
 >
 > 1. **Deploy the activation app first.** Done: it's live, and the count comes from its `/discord/stats` address.
@@ -62,7 +69,7 @@ that's already there.
 While you're editing the homepage, open **Settings** (gear icon) → **SEO Meta Data**, and replace the title and description:
 
 - **Title:** `Jack Gleason's NinjaTrader Futures Tools | StartUpTrading`
-- **Description:** `ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. Every new tool, plus Jack's live squawk while he trades. $99/mo.`
+- **Description:** `ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. New membership tools and Jack's live squawk as he trades. $99/mo.`
 
 Save, then Publish.
 

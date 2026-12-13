@@ -21,8 +21,9 @@ Must be true before Gate 1 (details in `PRODUCTION_LICENSING.md`):
 - [ ] Jack has confirmed how current members' 2067/2071 licenses were issued.
 - [ ] Whop: TSMS & Fibs removed from the product; Discord and masterclasses
       attached to both plans; promo codes set to first period only.
-- [ ] Copy sign-off (`sales-site/COPY_REVIEW.md`): "since 2008", "every new tool
-      included", masterclasses.
+- [ ] Copy sign-off (`sales-site/COPY_REVIEW.md`): "since 2008", masterclasses.
+      ("Every new tool included" was decided in December 2026: the copy now says
+      "new tools added to the membership", so tiers or add-ons stay possible.)
 
 ## Gate 1: Licensing on for everyone (still not promoted)
 
@@ -86,8 +87,8 @@ YouTube (the `video/` pipeline), and email to the free-indicator list.
 - **Titles and descriptions sized for search results:**
   - Homepage: *Futures Indicators for NinjaTrader 8 | StartUpTrading*.
     Description: *ATR position sizing and trend scanning indicators for
-    NinjaTrader 8, licensed automatically. Every new tool, Jack's trade room and
-    masterclasses. $99/mo.*
+    NinjaTrader 8, licensed automatically. New membership tools and Jack's live
+    squawk as he trades. $99/mo.*
   - Calculator: *Futures Position Size Calculator & Prop-Firm Risk Planner (Free)*.
 - **Structured data (JSON-LD) in the page code:** the business, the website, the
   membership as a product with both prices, the 10 FAQs, and the free calculator

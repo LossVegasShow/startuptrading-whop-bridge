@@ -108,7 +108,7 @@ def test_live_copy_from_the_production_site_is_kept():
     production project). A rebuild here must not put older copy back."""
     sales, join, start = render(), render('join'), render('start')
     assert "<h1>Jack's tools.<br>Your charts.<br>Always evolving.</h1>" in sales
-    assert 'data-play-video="demo"' in sales and 'Two tools today. Every tool Jack builds next.' in sales
+    assert 'data-play-video="demo"' in sales and 'Two tools today. More as Jack builds them.' in sales
     assert "<h1>Trade what's moving.</h1>" in join and '<h2 class="sut-display">Scan. Select. Size.</h2>' in join
     assert 'id="demo"' not in join and 'Always evolving' not in join
     assert "I trade what's moving." in start

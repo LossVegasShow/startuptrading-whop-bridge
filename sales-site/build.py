@@ -61,7 +61,7 @@ PAGES = {
     'sales': ('page.html', 'index.html', 'ghl-embed.html',
               "Jack Gleason's NinjaTrader Futures Tools | StartUpTrading",
               "ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. "
-              "Every new tool, plus Jack's live squawk while he trades. ${price_monthly}/mo."),
+              "New membership tools and Jack's live squawk as he trades. ${price_monthly}/mo."),
     # /join: the same offer told through Jack's method (Scan. Select. Size.).
     'join': ('join.html', 'join.html', 'join-embed.html',
              "Trade what's moving: Jack Gleason's NinjaTrader Tools",
@@ -355,8 +355,8 @@ def structured_data(name, cfg, body):
         app = {'@type': 'SoftwareApplication', 'name': 'StartUpTrading membership',
                'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Windows (NinjaTrader 8)',
                'description': 'Proprietary NinjaTrader 8 tools (ATR Order Automation and Trend Scanner & Market '
-                              'Selector) licensed automatically to the member\'s NinjaTrader account, every new tool as '
-                              'it is released, and a live squawk: real-time audio from Jack while he trades.',
+                              'Selector) licensed automatically to the member\'s NinjaTrader account, new tools as they are '
+                              'added to the membership, and a live squawk: real-time audio from Jack while he trades.',
                'url': site + '/', 'publisher': {'@id': site + '/#org'}, 'offers': offers}
         faq = [{'@type': 'Question', 'name': _text(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _text(a)}}
                for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', body, re.S)]
@@ -596,12 +596,12 @@ def membership_note_html(cfg, name=''):
                 '<p>Jack\'s method is <b>Scan. Select. Size.</b> These free tools do the sizing. The membership adds the '
                 'Trend Scanner &amp; Market Selector, which Jack uses to find the market that\'s actually moving before he '
                 'trades, and ATR Order Automation, which sizes the trade and places the stop and target in NinjaTrader 8 '
-                'as you enter. Plus his live squawk while he trades, and every new tool.</p>')
+                'as you enter. Plus his live squawk while he trades, and new tools as they\'re added.</p>')
     else:
         head = ('<p class="sut-eyebrow muted">Trade on NinjaTrader?</p>'
                 '<h3>The membership does this for you.</h3>'
                 '<p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, '
-                'alongside the Trend Scanner &amp; Market Selector and Jack\'s live squawk while he trades. Every new tool is included.</p>')
+                'alongside the Trend Scanner &amp; Market Selector and Jack\'s live squawk while he trades. New membership tools are included as they\'re released.</p>')
     if membership_open(cfg):
         link = (f'<a class="sut-btn sut-btn-ghost" href="{e(cfg["sales_page_url"])}" data-member-cta="free_page">'
                 f'See the membership <span class="sut-arrow" aria-hidden="true">→</span></a>')

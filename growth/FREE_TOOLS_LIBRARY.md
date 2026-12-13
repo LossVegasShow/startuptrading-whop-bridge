@@ -57,7 +57,7 @@ title and description too. Add a **social image** (1200×630) where marked.
 
 | Page | Title | Meta description | Social image |
 |---|---|---|---|
-| Home | Futures Indicators for NinjaTrader 8 \| StartUpTrading | ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. Every new tool, Jack's trade room and masterclasses. $99/mo. | Brand: "Jack's tools. Your charts." |
+| Home | Futures Indicators for NinjaTrader 8 \| StartUpTrading | ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. New membership tools and Jack's live squawk as he trades. $99/mo. | Brand: "Jack's tools. Your charts." |
 | /free-tools | Free Futures Trading Tools for TradingView & NinjaTrader | Free tools from futures trader Jack Gleason: an ATR position size planner for TradingView, a position size calculator and an ATR indicator for NinjaTrader 8. | Three tool cards |
 | /tradingview/atr-position-size-planner | ATR Position Size & Stop Planner for TradingView (Free) | Free TradingView indicator: set your dollar risk, place the stop by ATR and see how many futures contracts fit. Method, examples and limitations. | The planner on an ES chart |
 | /futures-position-size-calculator | Futures Position Size Calculator & Prop-Firm Risk Planner (Free) | Free futures position size calculator for ES, NQ, MES, MNQ, CL, GC and more. Size from ATR or a fixed stop, and plan risk per trade for a prop-firm drawdown. | The calculator |

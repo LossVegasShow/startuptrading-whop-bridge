@@ -22,6 +22,11 @@ RULES = [
     ('wrong_price', r'\$(?!99\b|990\b|82\.50\b)\d[\d,]*(?:\.\d+)?\s*(?:/\s*|a |per )(?:mo|month|yr|year)\b',
      'hold', 'Membership prices are $99 a month or $990 a year.'),
     ('old_annual_price', r'\$495\b', 'hold', 'The annual price is now $990.'),
+    ('all_new_tools', r'\b(?:every|all) (?:new |future )?tools? (?:jack|he|i|we) (?:builds?|releases?|makes?|creates?)\b|\bevery (?:new|future) tools?\b|\ball future tools\b',
+     'hold', 'Only tools added to the membership are included. Say "new tools added to the membership".'),
+    ('unannounced_tier', r'\b(?:pro|premium|vip|elite|higher|upper) (?:tier|membership)s?\b|\bmembership (?:tiers?|levels?)\b|\bno (?:tiers|upsells?)\b',
+     'hold', 'No tier or add-on beyond the membership is announced, and "no tiers" would become a broken promise. '
+     'See "Future tiers and add-ons" in the brand brief.'),
     ('prop_rule', r'\b(?:Apex|Topstep|TopStep|MyFundedFutures|Tradeify|Take Profit Trader|Lucid Trading|Bulenox)\b',
      'note', 'Prop-firm rules change often. Check the firm\'s current rules page before posting.'),
 ]

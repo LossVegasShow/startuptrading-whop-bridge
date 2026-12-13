@@ -7,7 +7,7 @@
   {"id": "included", "topic": "what's included", "popular": true, "q": "What is included in the membership?",
    "keywords": ["included", "include", "what do i get", "comes with", "whats in the membership", "benefits"],
    "examples": ["what do members get", "what comes with the membership", "what am i paying for"],
-   "a": "Two NinjaTrader 8 tools, licensed automatically to your NinjaTrader account: ATR Order Automation and the Trend Scanner & Market Selector. Plus the live squawk: real-time audio from Jack while he's actively trading. New tools Jack releases are included at no extra cost. Details: https://startuptrading.com/join"},
+   "a": "Two NinjaTrader 8 tools, licensed automatically to your NinjaTrader account: ATR Order Automation and the Trend Scanner & Market Selector. Plus the live squawk: real-time audio from Jack while he's actively trading. New tools Jack adds to the membership are included at no extra cost. Details: https://startuptrading.com/join"},
 
   {"id": "atr_orders", "topic": "the tools", "q": "What does ATR Order Automation do?",
    "keywords": ["atr order automation", "atr orders", "order automation", "automation", "auto stop", "stop and target"],
@@ -117,7 +117,7 @@
   {"id": "new_tools", "topic": "the tools", "q": "Do new tools cost extra?",
    "keywords": ["new tools", "new indicator", "future tools", "updates", "cost extra"],
    "examples": ["will i get new indicators", "are updates included"],
-   "a": "No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically. You'll get the download and import it the same way."},
+   "a": "New tools added to the membership don't. Each one is licensed to every active member's NinjaTrader account automatically, at no extra cost. You'll get the download and import it the same way."},
 
   {"id": "cancel", "topic": "cancelling", "popular": true, "q": "How do I cancel?",
    "keywords": ["cancel", "unsubscribe", "stop my membership", "end my membership"],

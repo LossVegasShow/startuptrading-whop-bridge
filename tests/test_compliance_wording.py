@@ -31,3 +31,24 @@ def test_faq_never_says_trade_signals(page):
 def test_footer_disclosure_wording():
     footer = (SITE / 'src' / '_footer.html').read_text(encoding='utf-8')
     assert 'Futures trading involves substantial risk of loss' in footer
+
+
+# The offer stays open to other membership levels or paid add-ons later (brand brief,
+# "Future tiers and add-ons"), so nothing customer-facing may promise every future tool
+# or rule out tiers. Same two rules the agents' checkers hold on.
+ROOT = SITE.parent
+OFFER_RULES = ('all_new_tools', 'unannounced_tier')
+CUSTOMER_FACING = sorted([*PAGES, *ROOT.glob('GHL_UPDATE/*.html'), *ROOT.glob('GHL_UPDATE/emails/*.html'),
+                          *ROOT.glob('marketing/ghl_emails/*.html'), *ROOT.glob('company/discord_content/*.md'),
+                          ROOT / 'company' / 'faq.json', ROOT / 'growth' / 'seo' / 'llms.txt'])
+
+
+@pytest.mark.parametrize('path', CUSTOMER_FACING, ids=lambda p: str(p.relative_to(ROOT)))
+def test_offer_leaves_room_for_tiers_and_add_ons(path):
+    import html
+    from company import facts
+    from marketing import compliance
+    text = html.unescape(path.read_text(encoding='utf-8'))
+    hits = [h['match'] for h in facts.check(text) if h['rule'] in OFFER_RULES]
+    hits += [h['match'] for h in compliance.check_text(text) if h['rule'] in OFFER_RULES]
+    assert hits == []

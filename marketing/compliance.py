@@ -37,6 +37,12 @@ BANNED = [
      'No pressure tactics.'),
     ('trade_call', r'\b(?:buy|sell|short|long) (?:now|here) at\b',
      'Trade calls cross into advice. Keep it educational.'),
+    # The offer: see "The offer" and "Future tiers and add-ons" in brand_brief.md.
+    ('all_new_tools', r'\b(?:every|all) (?:new |future )?tools? (?:jack|he|i|we) (?:builds?|releases?|makes?|creates?)\b|\bevery (?:new|future) tools?\b|\ball future tools\b',
+     'Only tools added to the membership are included. Say "new tools added to the membership".'),
+    ('unannounced_tier', r'\b(?:pro|premium|vip|elite|higher|upper) (?:tier|membership)s?\b|\bmembership (?:tiers?|levels?)\b|\bno (?:tiers|upsells?)\b',
+     'No tier or add-on beyond the membership is announced, and "no tiers" would become a broken promise. '
+     'See "Future tiers and add-ons" in the brand brief.'),
     # Spanish captions (clip desk)
     ('es_profit', r'\b(?:ganancias?|rentables?|rentabilidad|ingresos|garantizad[oa]s?|sin riesgo|hazte rico)\b',
      'Spanish: no profit, income or guarantee language.'),

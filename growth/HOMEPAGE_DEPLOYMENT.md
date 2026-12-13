@@ -64,7 +64,7 @@ Open the code element → select all → delete → paste the whole file → Sav
 ### 4. GHL: SEO settings (page → ⚙ Settings → SEO meta data / Social)
 **Join page (serves the homepage)**. This replaces the old "exclusive Discord community" description.
 - Title: `Futures Indicators for NinjaTrader 8 | StartUpTrading`
-- Description: `ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. Every new tool, Jack's trade room and masterclasses. $99/mo.`
+- Description: `ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. New membership tools and Jack's live squawk as he trades. $99/mo.`
 - Social / Open Graph title and description: the same two values. Social image: a 1200×630 image if you have one (none set yet).
 - Canonical (if GHL shows the field): `https://startuptrading.com/`
 - Indexing: **allowed**. The root must not be noindex.

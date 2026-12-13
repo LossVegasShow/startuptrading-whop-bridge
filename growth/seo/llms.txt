@@ -1,6 +1,6 @@
 # StartUpTrading
 
-> StartUpTrading is futures trader Jack Gleason's site. Jack trades futures live on NinjaTrader Live, NinjaTrader's YouTube show, several times a week, and builds the NinjaTrader 8 tools he trades with, built around ATR (Average True Range) position sizing. The homepage is the StartUpTrading membership: $99 a month or $495 a year for Jack's NinjaTrader 8 tools (licensed automatically), every new tool as it is released, and a live squawk (real-time audio from Jack while he trades). There are also free tools, a free indicator and a free Discord community. Everything on the site is education, not investment advice.
+> StartUpTrading is futures trader Jack Gleason's site. Jack trades futures live on NinjaTrader Live, NinjaTrader's YouTube show, several times a week, and builds the NinjaTrader 8 tools he trades with, built around ATR (Average True Range) position sizing. The homepage is the StartUpTrading membership: $99 a month or $990 a year for Jack's NinjaTrader 8 tools (licensed automatically), new tools as they are added to the membership, and a live squawk (real-time audio from Jack while he trades). There are also free tools, a free indicator and a free Discord community. Everything on the site is education, not investment advice.
 
 ## Key facts
 

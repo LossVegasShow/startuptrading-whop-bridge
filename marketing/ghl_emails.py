@@ -140,13 +140,13 @@ def e3():
                  'and the targets are on the chart before you\'re in.')
             + step(2, 'Trend Scanner &amp; Market Selector', 'Trend direction and strength for every market on your watchlist.')
             + step(3, 'The live squawk', 'Real-time audio while I trade. I go over ES and NQ, then whatever else is trending, and talk through the read as I go.')
-            + step(4, 'Every new tool', 'Every tool I build while you\'re a member, licensed to you automatically.'))
+            + step(4, 'New tools', 'Every tool I add to the membership while you\'re a member, licensed to you automatically.'))
     body = (p(f'Hey {FIRST},')
             + p('Here\'s everything on my screen when I trade, and what you get as a member:')
             + box(rows, 'STARTUPTRADING MEMBERSHIP')
             + p('Here are the first two working together on one chart, 30 seconds start to finish: '
                 + link(DEMO_VIDEO, 'watch the demo') + '.')
-            + p(f'It\'s {strong("$99 a month")}, or $990 for the year. No tiers, no setup fees. The indicators license to your '
+            + p(f'It\'s {strong("$99 a month")}, or $990 for the year. No setup fees. The indicators license to your '
                 f'NinjaTrader account automatically in about 3 minutes, and you can cancel anytime in Whop and keep access '
                 f'to the end of the period you paid for.')
             + button(JOIN, 'Here\'s the membership')

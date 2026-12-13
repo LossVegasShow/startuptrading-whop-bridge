@@ -11,8 +11,8 @@ This channel is also the place for feature ideas. Post yours here with:
 • the market and platform you trade (e.g. NQ on NinjaTrader 8)
 React 👍 to ideas you'd use too. Your suggestions help decide what we work on next.
 
-**✅ Included in your subscription**
-Every tool we plan to work on here will be included in the StartUpTrading subscription, at no extra cost.
+**✅ Membership tools**
+New tools added to the StartUpTrading membership are licensed to every member automatically, at no extra cost. When a tool is ready, its release note says how you get it.
 
 **🚀 Release notes**
 When something is ready, it's announced here: what's new, how to install or update it, and how to use it.

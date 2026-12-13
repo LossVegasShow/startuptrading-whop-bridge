@@ -33,8 +33,14 @@ the next run. Anything NOT in this file must not be stated as fact.
     every market on the watchlist.
 - Includes the live squawk: a real-time audio broadcast members can listen to
   while Jack is actively trading. It runs during his trading sessions, not 24/7.
-- There are no masterclasses, classes, courses or trade room (no screen share).
-  Never list or imply them.
+- New tools: each new tool Jack adds to the membership is licensed to every
+  active member automatically, at no extra cost. Say "new tools added to the
+  membership" or "new membership tools". Never say "every tool Jack builds",
+  "every new tool" or that all future tools are included: some may be offered
+  separately later (see "Future tiers and add-ons").
+- The membership today has no masterclasses, classes, courses or trade room
+  (no screen share). Never list or imply them. If a future tier adds any of
+  these, it is listed here first.
 - TSMS & Fibs is no longer part of the membership. Never list it as included.
 - Join page: https://startuptrading.com/join
 - Free entry point: Jack's free ATR indicator and risk calculator at
@@ -44,6 +50,22 @@ the next run. Anything NOT in this file must not be stated as fact.
   https://startuptrading.com/futures-position-size-calculator
 - Jack's Instagram: @trader (https://instagram.com/trader).
 - NinjaTrader 8 desktop (Windows) is required.
+
+## Future tiers and add-ons (internal: never state publicly)
+
+- The owner wants to keep room for more membership levels or paid add-ons
+  later. Nothing is decided, priced or announced.
+- Until a tier or add-on is listed under "The offer", never mention, tease or
+  hint at it: no "Pro tier", "premium plan", "VIP" or "coming soon to members".
+- When previewing a tool that isn't released yet (sneak peeks in
+  #tool-releases, videos, posts), don't say whether it will be in the
+  membership. Describe what it does; how members get it comes with the release.
+- Don't write "no tiers", "one plan" or "no upsells" either: true today, but
+  they would turn into broken promises.
+- [TO DECIDE WITH JACK] Until December 2026 the site promised "every new
+  tool he builds, licensed to you automatically at no extra cost". Decide
+  whether members who joined before then get future add-on tools free, before
+  any add-on is sold.
 
 ## Positioning
 
