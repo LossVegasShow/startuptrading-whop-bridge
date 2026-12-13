@@ -17,7 +17,8 @@ DAILY_BY_WEEKDAY = {0: ['ads-operator', 'affiliate-manager'],   # Monday
                     4: ['nurture-writer']}                     # Friday: The Process newsletter
 DAILY_FIRST_OF_MONTH = ['member-stories']
 NIGHTLY = ['data-plumber', 'search-desk', 'publisher', 'ops-sentinel']
-WEEKLY_EXTRA = {6: ['fact-keeper', 'brand-guardian', 'discord-concierge', 'reputation-watch', 'tool-builder',
+WEEKLY_EXTRA = {5: ['comment-desk'],  # Saturday: the week's four community posts
+                6: ['fact-keeper', 'brand-guardian', 'discord-concierge', 'reputation-watch', 'tool-builder',
                     'localizer']}  # Sunday
 
 

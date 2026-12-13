@@ -75,8 +75,10 @@ class CommentReplies(BaseModel):
 
 
 class CommunityPost(BaseModel):
-    text: str
-    kind: Literal['poll', 'question', 'tip', 'behind the scenes']
+    text: str = Field(description='The post text. For a poll, the question only.')
+    kind: Literal['sunday poll', 'monday chart', 'size it or skip it', 'stopped-out']
+    poll_options: List[str] = Field(default_factory=list, description='2 to 4 options, polls only. Empty otherwise.')
+    visual: str = Field('', description='What image goes with it (a chart Jack marks up, a Risk Card). Empty if none.')
 
 
 class CommunityPosts(BaseModel):

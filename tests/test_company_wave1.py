@@ -309,6 +309,24 @@ def test_comment_desk_drafts_only_new_unanswered_comments(tc, tmp_path):
     assert kinds == ['index', 'reply']
 
 
+def test_saturday_drafts_the_four_community_posts_for_next_week(tc, tmp_path):
+    yt = web_ok({'commentThreads': (200, json.dumps({'items': []}))})
+    posts = M.CommunityPosts(posts=[
+        M.CommunityPost(kind='sunday poll', text='Which market are you watching?', poll_options=['ES', 'NQ', 'Gold']),
+        M.CommunityPost(kind='monday chart', text='The NQ level for the week.', visual='NQ daily, level marked'),
+        M.CommunityPost(kind='size it or skip it', text='50k account, 24 tick stop on MES. Size it or skip it?'),
+        M.CommunityPost(kind='stopped-out', text='Stopped out for 16 ticks, the planned risk.')])
+    saturday = NOW + 2 * 86400  # Sat 5 Dec
+    r = run_agent('comment-desk', ctx(tc, client=FakeClient({M.CommunityPosts: posts}),
+                                      env={'YT_API_KEY': 'k', 'YT_CHANNEL_ID': 'CHAN'}, http=yt, now=saturday,
+                                      tmp=tmp_path))
+    assert r.status == 'done'
+    titles = sorted(i['title'] for i in items(tc, 'comment-desk'))
+    assert titles == ['Community post, Fri 11 Dec (stopped-out)', 'Community post, Mon 07 Dec (monday chart)',
+                      'Community post, Sun 06 Dec (sunday poll)', 'Community post, Wed 09 Dec (size it or skip it)']
+    assert 'comment-desk' in command.run_night(ctx(tc, now=saturday, tmp=tmp_path))
+
+
 def test_search_desk_rotates_keywords(tc, tmp_path):
     def night(kw):
         return M.SearchNight(pages=[M.AnswerPage(keyword=k, title=f'About {k}', slug='s', meta_description='m',
