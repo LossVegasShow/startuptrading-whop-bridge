@@ -201,6 +201,28 @@ def test_builder_script_loads_only_on_the_affiliate_page():
 
 # --- Footer and GoHighLevel -------------------------------------------------------------------
 
+NAV_PAGES = ('sales', 'join', 'free_tools', 'tv_atr', 'calculator', 'indicators', 'affiliates')
+
+
+def nav_links(embed):
+    nav = re.search(r'<nav class="sut-links" aria-label="Main">(.*?)</nav>', embed, re.S).group(1)
+    return re.findall(r'<a href="([^"]+)"([^>]*)>([^<]+)</a>', nav)
+
+
+@pytest.mark.parametrize('name', NAV_PAGES)
+def test_main_menu_links_to_the_program(name):
+    links = nav_links(load_build().render(CFG, name)[0])
+    aff = [(href, attr) for href, attr, label in links if label == 'Affiliates']
+    assert aff == [(CFG['affiliates_url'], ' aria-current="page"' if name == 'affiliates' else '')], name
+    assert links[-1][2] == 'Affiliates'                       # last menu item, before the Become a Member button
+
+
+def test_menu_link_shows_even_before_the_membership_opens_and_hides_without_a_url():
+    b = load_build()
+    assert 'Affiliates' in [l for _, _, l in nav_links(b.render(dict(CFG, membership_open=''), 'free_tools')[0])]
+    assert 'Affiliates' not in [l for _, _, l in nav_links(b.render(dict(CFG, affiliates_url=''), 'sales')[0])]
+
+
 def test_every_page_links_to_the_program_in_the_footer():
     b = load_build()
     for name in b.PAGES:

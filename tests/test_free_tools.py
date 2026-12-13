@@ -105,7 +105,7 @@ def nav(embed):
 def test_sales_nav_has_every_item_and_anchors_exist():
     embed = page('sales')
     labels = [label for _, label in nav(embed)]
-    assert labels == ['Technology', 'Free Tools', 'Live Squawk', 'About Jack', 'Become a Member']
+    assert labels == ['Technology', 'Free Tools', 'Live Squawk', 'About Jack', 'Affiliates', 'Become a Member']
     for href, _ in nav(embed):
         if href.startswith('#'):
             assert f'id="{href[1:]}"' in embed, href

@@ -73,7 +73,14 @@
 .sut .sut-logo .sut-mark { flex: none; width: 26px; height: 24px; margin-right: 2px; }
 .sut-links { display: flex; gap: 26px; margin-left: auto; }
 .sut .sut-links a { color: var(--text-2); text-decoration: none; font-size: 14px; }
-.sut .sut-links a:hover { color: var(--text); }
+.sut .sut-links a:hover, .sut .sut-links a[aria-current="page"] { color: var(--text); }
+.sut .sut-links a { white-space: nowrap; }
+/* Narrow desktops (just above the 980px cut-off): tighter spacing so the menu stays on one line. */
+@media (min-width: 981px) and (max-width: 1120px) {
+  .sut-nav-in { gap: 20px; }
+  .sut-links { gap: 16px; }
+  .sut .sut-links a { font-size: 13.5px; }
+}
 
 /* Hero */
 .sut-hero { position: relative; padding: 84px 0 72px; border-bottom: 1px solid var(--line); isolation: isolate; }

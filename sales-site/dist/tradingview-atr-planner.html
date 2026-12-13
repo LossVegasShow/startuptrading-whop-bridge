@@ -103,7 +103,14 @@
 .sut .sut-logo .sut-mark { flex: none; width: 26px; height: 24px; margin-right: 2px; }
 .sut-links { display: flex; gap: 26px; margin-left: auto; }
 .sut .sut-links a { color: var(--text-2); text-decoration: none; font-size: 14px; }
-.sut .sut-links a:hover { color: var(--text); }
+.sut .sut-links a:hover, .sut .sut-links a[aria-current="page"] { color: var(--text); }
+.sut .sut-links a { white-space: nowrap; }
+/* Narrow desktops (just above the 980px cut-off): tighter spacing so the menu stays on one line. */
+@media (min-width: 981px) and (max-width: 1120px) {
+  .sut-nav-in { gap: 20px; }
+  .sut-links { gap: 16px; }
+  .sut .sut-links a { font-size: 13.5px; }
+}
 
 /* Hero */
 .sut-hero { position: relative; padding: 84px 0 72px; border-bottom: 1px solid var(--line); isolation: isolate; }
@@ -1027,7 +1034,7 @@
 <header class="sut-nav">
   <div class="sut-wrap sut-nav-in">
     <a class="sut-logo" href="https://startuptrading.com/" aria-label="Jack Gleason, StartUpTrading home"><svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></a>
-    <nav class="sut-links" aria-label="Main"><a href="https://startuptrading.com/#indicators">Technology</a><a href="https://startuptrading.com/free-tools">Free Tools</a><a href="https://startuptrading.com/#squawk">Live Squawk</a><a href="https://startuptrading.com/#jack">About Jack</a></nav>
+    <nav class="sut-links" aria-label="Main"><a href="https://startuptrading.com/#indicators">Technology</a><a href="https://startuptrading.com/free-tools">Free Tools</a><a href="https://startuptrading.com/#squawk">Live Squawk</a><a href="https://startuptrading.com/#jack">About Jack</a><a href="https://startuptrading.com/affiliates">Affiliates</a></nav>
     <a class="sut-btn sut-btn-sm" href="https://startuptrading.com/#pricing" data-member-cta="nav">Become a Member</a>
   </div>
 </header>

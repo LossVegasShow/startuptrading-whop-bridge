@@ -433,7 +433,7 @@ def main():
 
 
 NAV_HOME_ANCHORS = (('Technology', '#indicators'), ('Free Tools', None), ('Education', None),
-                    ('Live Squawk', '#squawk'), ('About Jack', '#jack'))
+                    ('Live Squawk', '#squawk'), ('About Jack', '#jack'), ('Affiliates', None))
 
 
 def membership_open(cfg):
@@ -445,7 +445,8 @@ def nav_html(cfg, name):
     other pages they point at the sales page, but only once the membership is
     open (membership_open); until then free pages link only to free resources.
     Education appears only when learn_url is set (there are no classes on the
-    sales page), so there are never links to pages that don't exist."""
+    sales page), so there are never links to pages that don't exist. Affiliates
+    appears whenever affiliates_url is set, membership open or not."""
     e = lambda v: html.escape(v, quote=True)
     on_sales = name in SALES_PAGES
     sales = '' if on_sales else cfg['sales_page_url']
@@ -457,6 +458,9 @@ def nav_html(cfg, name):
         elif label == 'Education':
             if cfg.get('learn_url'):
                 links.append((label, cfg['learn_url'], ''))
+        elif label == 'Affiliates':
+            if cfg.get('affiliates_url'):
+                links.append((label, cfg['affiliates_url'], ' aria-current="page"' if name == 'affiliates' else ''))
         elif show_sales:
             links.append((label, sales + anchor, ''))
     items = ''.join(f'<a href="{e(href)}"{attr}>{label}</a>' for label, href, attr in links)

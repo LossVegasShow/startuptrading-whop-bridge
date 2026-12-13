@@ -100,8 +100,12 @@ same value, so `AFFILIATE_RATE` isn't needed.
 3. **Settings → SEO Meta Data:**
    - **Title:** `StartUpTrading Affiliate Program: Share Jack's Tools`
    - **Description:** `Join StartUpTrading's affiliate program on Whop. Share Jack Gleason's futures tools and free calculators, and Whop pays your commission automatically.`
-4. *(Optional)* Re-paste pages 1–8 from `GHL_UPDATE/` the usual way (`START_HERE.md`).
-   The only change on them is an **Affiliate program** link in the footer.
+4. Re-paste the pages with the top menu, so **Affiliates** shows there: `1-homepage`,
+   `1b-join`, `4-free-tools`, `5-indicators`, `6-calculator` and `7-tradingview-planner`
+   from `GHL_UPDATE/`, the usual way (`START_HERE.md`). They also get an **Affiliate
+   program** footer link. `2-welcome`, `3-start` and `8-setup` only gain the footer link.
+   On phones the menu links are hidden (only the logo and Become a Member show), so phone
+   visitors find the program through the footer.
 
 ### 4. Test before announcing (about 20 minutes)
 
