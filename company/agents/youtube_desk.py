@@ -116,13 +116,19 @@ def _field(body, label):
     return m.group(1).strip() if m else ''
 
 
+# Layout B (chosen Dec 13): the headline is "MY ES PLAN / AT 6,850", with a LIVE 8:00 CT badge at the bottom.
+LIVE_BADGE = '<div class="livebar"><span class="redlive"><i></i>LIVE 8:00 CT</span></div>'
+SHOW_LABEL = 'The Moving Market'
+
+
 def thumbnail_params(market, level):
     market = (market or 'ES').upper()[:7]
-    words = f'{market}|{level.upper()}' if level else f'{market}|LIVE PLAN'
+    level = (level or '').upper().strip()
+    second = (f'AT {level}' if level[:1].isdigit() else level) if level else 'LIVE TODAY'
+    words = f'MY {market} PLAN|{second}'
     if (ASSETS / 'thumb-v3.html').exists():  # the v4 live template
         return 'thumb-v3.html', {'series': 'live', 'words': words, 'm': market, 'bg': 'plates/live.jpg',
-                                 'face': 'jack-sitting-upper.webp', 'sit': 1, 'frame': 0,
-                                 'viz': 0}  # the template's live bar has fixed sample market reads; leave them off
+                                 'face': 'jack-sitting-upper.webp', 'sit': 1, 'frame': 0}
     return 'thumbnail.html', {'words': words.replace('|', ' '), 'market': market}
 
 
@@ -140,6 +146,14 @@ def render_png(page, params):
         pg.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort())
         pg.goto(url)
         pg.wait_for_timeout(800)
+        if page == 'thumb-v3.html':
+            # The template's live bar carries fixed sample market reads; show only the LIVE badge, and the show name.
+            pg.evaluate("""([badge, label]) => {
+                const v = document.getElementById('viz'); if (v) { v.innerHTML = badge; v.style.display = ''; }
+                const s = document.querySelector('#top .series');
+                if (s) s.lastChild.textContent = label;
+            }""", [LIVE_BADGE, SHOW_LABEL])
+            pg.wait_for_timeout(150)
         png = pg.screenshot(type='png')
         b.close()
     return png
@@ -175,6 +189,8 @@ def live_thumbnail(ctx):
     if '$' in level:
         level = ''
     page, params = thumbnail_params(market, level)
+    if page != 'thumb-v3.html':
+        raise Skip('The v4 live thumbnail template (youtube/assets/thumb-v3.html, PR #82) is not on main yet')
     png = render_png(page, params)
     ctx.api('POST', f'/api/agents/uploads/live-thumbnail?day={day.isoformat()}',
             {'mime': 'image/png', 'data': base64.b64encode(png).decode()})
