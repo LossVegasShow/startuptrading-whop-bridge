@@ -146,13 +146,14 @@ def test_free_pages_offer_the_free_community():
         assert f'data-community-cta="{name}"' in embed and 'Join the free Discord' in embed, name
     import re
     markup = lambda h: re.sub(r'<script.*?</script>', '', h, flags=re.S)
-    sales = markup(b.render(cfg, 'sales')[0])
-    for place in ('hero', 'channel_preview', 'pricing', 'faq', 'footer'):
-        assert f'data-community-cta="{place}"' in sales, place
-    # The live member count has a static label to fall back on, and the hero asks the app for the live numbers.
-    assert f'<span data-discord-members>{cfg["discord_members_label"]}</span>' in sales
-    assert f'data-discord-stats="{cfg["activation_url"]}discord/stats"' in sales
-    assert 'free-tools-help' not in sales and 'chart-reviews' not in sales      # only channels that exist
+    for page in ('join', 'sales'):         # /join sells the same membership, so it has the same doors
+        sales = markup(b.render(cfg, page)[0])
+        for place in ('hero', 'channel_preview', 'pricing', 'faq', 'footer'):
+            assert f'data-community-cta="{place}"' in sales, (page, place)
+        # The live member count has a static label to fall back on, and the hero asks the app for the live numbers.
+        assert f'<span data-discord-members>{cfg["discord_members_label"]}</span>' in sales, page
+        assert f'data-discord-stats="{cfg["activation_url"]}discord/stats"' in sales, page
+        assert 'free-tools-help' not in sales and 'chart-reviews' not in sales, page     # only channels that exist
     # Free entry to the Discord; the live squawk stays paid.
     assert 'Free Discord community</th><td class="yes">✓</td><td class="yes">✓</td>' in sales
     assert 'Live squawk with Jack</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td>' in sales

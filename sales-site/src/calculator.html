@@ -52,15 +52,16 @@
   </div>
 
   <div class="sut-wrap">
-    <div class="sut-calc-cta">
+    <div class="sut-calc-cta sut-calc-cta-form">
       <div>
         <h3>Want this on your chart, automatically?</h3>
-        <p>Jack's free ATR indicator for NinjaTrader shows the ATR and the size for every trade, live. No card needed.</p>
+        <p>Jack's free ATR indicator for NinjaTrader shows the ATR and the size for every trade, live. No card needed. Tell us where to send it.</p>
+        <div class="sut-cta-row">
+          <a class="sut-btn sut-btn-ghost" href="{{free_url_calc}}" data-free>About the free indicator <span class="sut-arrow" aria-hidden="true">→</span></a><!--if:membership_open-->
+          <a class="sut-btn sut-btn-ghost" href="{{sales_page_url}}#pricing">See the membership</a><!--endif:membership_open-->
+        </div>
       </div>
-      <div class="sut-cta-row">
-        <a class="sut-btn" href="{{free_url_calc}}" data-free>Get the free indicator <span class="sut-arrow" aria-hidden="true">→</span></a><!--if:membership_open-->
-        <a class="sut-btn sut-btn-ghost" href="{{sales_page_url}}#pricing">See the membership</a><!--endif:membership_open-->
-      </div>
+      <div class="sut-ind-frame">{{indicator_form}}</div>
     </div>
   </div>
 </section>

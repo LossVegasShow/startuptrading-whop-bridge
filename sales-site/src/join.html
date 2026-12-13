@@ -1,0 +1,331 @@
+<div class="sut" id="top" data-page="join">
+<!-- StartUpTrading join page (GHL path /join): the sales page told through Jack's method,
+     Scan. Select. Size. Same offer and checkout as page.html; keep the two in step.
+     Built by sales-site/build.py; edit src/, not dist/.
+     Tool frames are labelled illustrations until real captures are set
+     (scanner_media_url / atr_media_url). See sales-site/COPY_REVIEW.md for every
+     claim that needs Jack's sign-off. -->
+
+{{nav}}
+
+<section class="sut-hero">
+  <div class="sut-wrap sut-hero-grid">
+    <div class="sut-hero-copy">
+      <p class="sut-eyebrow">Scan · Select · Size</p>
+      <h1>Trade what's moving.</h1>
+      <p class="sut-lead">Most traders pick a market and wait for it to move. Jack Gleason, a futures trader since 2008, does it the other way round: before he trades, he scans every market, picks the one that's already moving, and sizes it from ATR. The membership gets you the NinjaTrader&nbsp;8 tools he built to do exactly that, and a live squawk: his voice, in real time, while he trades.</p>
+      <div class="sut-cta-row">
+        <a class="sut-btn sut-btn-lg" href="{{cta_href}}"{{cta_attr}} data-member-cta="hero">Join for ${{price_monthly}}/month <span class="sut-arrow" aria-hidden="true">→</span></a>
+        <a class="sut-btn sut-btn-ghost sut-btn-lg" href="{{calculator_url}}">Try the free calculator</a>
+      </div>
+      <ul class="sut-assure">
+        <li>Cancel anytime</li><li>Secure checkout by Whop</li><li>Licensed in about 3 minutes</li>
+      </ul>
+      <!--if:community_join_url--><p class="sut-hero-community" data-discord-stats="{{activation_url}}discord/stats">Not ready to join? <a href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="hero">Join <span data-discord-members>{{discord_members_label}}</span> futures traders in the free Discord <span aria-hidden="true">↗</span></a><span class="sut-online" data-discord-online hidden></span></p><!--endif:community_join_url-->
+    </div>
+
+    <figure class="sut-hero-portrait">
+      <!--if:jack_hero_url--><img class="sut-hero-jack" src="{{jack_hero_src}}" alt="Jack Gleason" width="541" height="630" fetchpriority="high"><!--endif:jack_hero_url-->
+      <figcaption class="sut-riskcard">
+        <span class="sut-riskcard-label"><b>Risk card</b><em>MES · example</em></span>
+        <span><i>Stop</i>12 pts</span><span><i>Size</i>3</span><span class="is-key"><i>Risk</i>$180</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sut-section sut-method" id="method">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">The method</p>
+      <h2 class="sut-display">Scan. Select. Size.</h2>
+      <p class="sut-lead">The market you choose decides more than the setup you use. So Jack chooses it first, before he looks at a single setup.</p>
+    </div>
+    <ol class="sut-steps sut-method-steps" data-reveal>
+      <li><span>Step 1</span><h3>Scan every market</h3><p>Before the open, check trend strength and direction across the whole watchlist: indexes, energy, metals, currencies, bonds.</p></li>
+      <li><span>Step 2</span><h3>Select what's moving</h3><p>Trade the one or two markets with real momentum. Leave the quiet ones alone: no waiting for them, no forcing a setup.</p></li>
+      <li><span>Step 3</span><h3>Size it from the market</h3><p>Decide the dollar risk first, let ATR set the stop, and let the stop set the size. Try it below.</p></li>
+    </ol>
+    <div class="sut-demo" data-atr-demo data-reveal>
+      <div class="sut-demo-copy">
+        <p class="sut-eyebrow">Step 3, live: drag ATR</p>
+        <h3>The same dollar risk in a fast market or a slow one.</h3>
+        <p>The stop sits 1.5&nbsp;×&nbsp;ATR away and the size adjusts, so a losing trade costs the same either way. ATR Order Automation does this on every entry.</p>
+      </div>
+      <div class="sut-demo-panel">
+        <div class="sut-demo-ctl">
+          <label>Risk per trade
+            <select data-k="risk"><option value="180" selected>$180</option><option value="300">$300</option><option value="500">$500</option><option value="1000">$1,000</option></select></label>
+          <label>Market
+            <select data-k="pv"><option value="5" selected>MES · $5/pt</option><option value="2">MNQ · $2/pt</option><option value="50">ES · $50/pt</option><option value="20">NQ · $20/pt</option></select></label>
+        </div>
+        <label class="sut-demo-range"><span>ATR <output data-o="atr">8.00</output> pts</span>
+          <input type="range" min="2" max="40" step="0.25" value="8" data-k="atr" aria-label="ATR in points"></label>
+        <div class="sut-demo-out">
+          <div><span>Stop</span><b data-o="stop">12.00 pts</b></div>
+          <div><span>Risk / contract</span><b data-o="per">$60</b></div>
+          <div class="is-key"><span>Contracts</span><b data-o="n">3</b></div>
+          <div><span>Risk used</span><b data-o="used">$180</b></div>
+        </div>
+        <div class="sut-demo-blocks" data-o="blocks" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="sut-demo-note" data-o="note">Rounded down, so a loss never costs more than $180. Example only, not a recommendation.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="sut-section sut-alt" id="indicators">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">The tools</p>
+      <h2 class="sut-display">Two tools. One method.</h2>
+    </div>
+
+    <article class="sut-ind">
+      <div class="sut-ind-copy">
+        <p class="sut-tag">Steps 1 and 2 · Scan and select</p>
+        <h3>Trend Scanner &amp; Market Selector</h3>
+        <p>Trend strength and direction for every market on your watchlist, so the session starts on what is moving and the quiet markets get left alone. It tells you where to look, not when to buy or sell.</p>
+      </div>
+      <figure class="sut-frame sut-win" data-reveal>
+        <div class="sut-frame-bar"><em>NinjaTrader 8 · StartUpTrading Scanner</em><i class="sut-win-tag">Illustration</i></div>
+        <!--if:scanner_media_url-->{{scanner_media}}<!--endif:scanner_media_url--><!--ifnot:scanner_media_url-->
+        <div class="sut-scan">
+          <div class="sut-scan-head"><span>Market</span><span>Direction</span><span>Trend strength</span></div>
+          <div class="sut-scan-row"><b>ES</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:72%"><i></i></span><span class="sut-scan-n">72</span></div>
+          <div class="sut-scan-row"><b>NQ</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:81%"><i></i></span><span class="sut-scan-n">81</span></div>
+          <div class="sut-scan-row"><b>CL</b><em class="is-bear">Bearish</em><span class="sut-meter is-bear" style="--v:64%"><i></i></span><span class="sut-scan-n">64</span></div>
+          <div class="sut-scan-row"><b>GC</b><em class="is-flat">Neutral</em><span class="sut-meter is-flat" style="--v:34%"><i></i></span><span class="sut-scan-n">34</span></div>
+          <div class="sut-scan-row"><b>RTY</b><em class="is-bear">Bearish</em><span class="sut-meter is-bear" style="--v:55%"><i></i></span><span class="sut-scan-n">55</span></div>
+          <div class="sut-scan-row"><b>YM</b><em class="is-bull">Bullish</em><span class="sut-meter" style="--v:47%"><i></i></span><span class="sut-scan-n">47</span></div>
+          <div class="sut-scan-foot"><span>Session split</span><span class="sut-split"><i class="is-bull" style="flex:3"></i><i class="is-flat" style="flex:1"></i><i class="is-bear" style="flex:2"></i></span><span>3 · 1 · 2</span></div>
+        </div><!--endifnot:scanner_media_url-->
+      </figure>
+    </article>
+
+    <article class="sut-ind sut-ind-flip">
+      <div class="sut-ind-copy">
+        <p class="sut-tag">Step 3 · Size</p>
+        <h3>ATR Order Automation</h3>
+        <p>Sizes the position from your dollar risk and the market's ATR, then places your stop and target in NinjaTrader as you enter.</p>
+      </div>
+      <figure class="sut-frame sut-win" data-reveal>
+        <div class="sut-frame-bar"><em>NinjaTrader 8 · MES · SUT ATR Orders</em><i class="sut-win-tag">Illustration</i></div>
+        <!--if:atr_media_url-->{{atr_media}}<!--endif:atr_media_url--><!--ifnot:atr_media_url-->
+        <div class="sut-frame-body"><canvas class="sut-tool-fx" data-fx-chart="bracket" aria-label="Illustration: a long entry on MES with the stop 1.5 ATR below and the target at 2R, sized to $180 risk" role="img"></canvas>{{candles}}</div><!--endifnot:atr_media_url-->
+      </figure>
+    </article>
+
+    <p class="sut-grow-line"><b>Every new tool, included.</b> When Jack builds one for his own trading, it is licensed to every member's NinjaTrader automatically.</p>
+  </div>
+</section>
+
+<section class="sut-section" id="squawk">
+  <div class="sut-wrap sut-room">
+    <div>
+      <p class="sut-eyebrow">The live squawk</p>
+      <h2 class="sut-display">Hear his read as he trades.</h2>
+      <p class="sut-lead">When Jack is trading, members can listen in. The live squawk is a real-time audio feed of his process as it happens: which markets are moving, what he's watching, where his risk sits, and why he's in or out. Leave it running beside your own charts.</p>
+    </div>
+    <figure class="sut-frame sut-win sut-server" data-reveal>
+      <div class="sut-frame-bar"><em>{{discord_name}}</em><i class="sut-win-tag">Channel preview</i></div>
+      <div class="sut-server-body">
+        <p class="sut-server-group">Members only</p>
+        <ul>
+          <li><b>🔊 live-squawk</b><span>Real-time audio from Jack while he's actively trading</span><i class="sut-lockchip">Members</i></li>
+          <li><b># main-trading-chatroom</b><span>Members and Jack talking through the session</span><i class="sut-lockchip">Members</i></li>
+          <li><b># tradeplan-videos</b><span>Jack's trade-plan videos</span><i class="sut-lockchip">Members</i></li>
+        </ul>
+        <p class="sut-server-group">Free for everyone, no sign-up</p>
+        <ul>
+          <li><b># market-talk</b><span>Futures markets, setups and risk</span><i class="sut-openchip">Free</i></li>
+          <li><b># questions</b><span>Questions about the free tools and the membership</span><i class="sut-openchip">Free</i></li>
+          <li><b># tool-releases</b><span>Sneak peeks of the tools Jack is building</span><i class="sut-openchip">Free</i></li>
+        </ul>
+    </div>
+    <!--if:community_join_url--><div class="sut-server-cta"><a class="sut-btn sut-btn-ghost" href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="channel_preview"><span>Join <span data-discord-members>{{discord_members_label}}</span> traders free</span> <span class="sut-arrow" aria-hidden="true">↗</span></a></div><!--endif:community_join_url-->
+    </figure>
+  </div>
+</section>
+
+<section class="sut-section sut-alt" id="jack">
+  <div class="sut-wrap sut-jack">
+    <div>
+      <p class="sut-eyebrow">Who built it</p>
+      <h2 class="sut-display">A trader first. Then a tool builder.</h2>
+      <p class="sut-lead">Jack lost his first $5,000 not knowing how big a trade should be. Every tool he has built since answers that question. He scans every market before the open, goes over ES and NQ every session, and trades whichever market is moving cleanest. He shows the losing trades too.</p>
+      <!--if:youtube_url--><p class="sut-yt"><a href="{{youtube_url}}" target="_blank" rel="noopener">Watch Jack trade on YouTube <span aria-hidden="true">↗</span></a></p><!--endif:youtube_url-->
+    </div>
+    <dl class="sut-cred-list" data-reveal>
+      <div><dt>2008</dt><dd>First trade</dd></div>
+      <div><dt>2012</dt><dd>His own show on tastytrade</dd></div>
+      <div><dt>Series 56</dt><dd>Earned at a proprietary trading firm</dd></div>
+      <div><dt>NT Live</dt><dd>Trades on NinjaTrader's live show</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sut-section sut-alt" id="pricing">
+  <div class="sut-wrap">
+    <div class="sut-head sut-price-intro">
+      <p class="sut-eyebrow">Pricing</p>
+      <h2 class="sut-display">${{price_monthly}} a month.<br><span class="sut-accent">Everything.</span></h2>
+      <p class="sut-lead">Or ${{price_annual}} a year. No tiers, no setup fees. Cancel anytime in Whop and keep access to the end of the period you paid for.</p>
+    </div>
+
+    <div class="sut-price-grid">
+      <!-- Billing toggle: CSS-only (radio + sibling selectors). These inputs sit
+           before the plan card and the checkout so they can switch both. -->
+      <input class="sut-bill-in" type="radio" name="sut-billing" id="sut-bill-m" checked>
+      <input class="sut-bill-in" type="radio" name="sut-billing" id="sut-bill-y">
+
+      <div class="sut-price" data-reveal>
+        <div class="sut-price-buy">
+        <div class="sut-toggle" role="group" aria-label="Billing period">
+          <label for="sut-bill-m" class="sut-toggle-m">Monthly</label>
+          <label for="sut-bill-y" class="sut-toggle-y">Annual <em>Save {{annual_savings_pct}}%</em></label>
+        </div>
+        <div class="sut-price-head">
+          <span class="sut-tag">StartUpTrading membership</span>
+          <p class="sut-amount sut-m"><b>${{price_monthly}}</b><span>/month</span></p>
+          <p class="sut-amount sut-y"><b>${{price_annual}}</b><span>/year</span></p>
+          <p class="sut-per sut-m">Billed monthly. Or ${{price_annual}} a year, about {{annual_savings_pct}}% less.</p>
+          <p class="sut-per sut-y">Works out to ${{price_annual_per_month}}/month, billed once a year.</p>
+        </div>
+        <!--ifnot:embed_checkout-->
+        <a class="sut-btn sut-btn-lg sut-btn-block sut-m" href="{{checkout_url}}" data-checkout>Join monthly <span class="sut-arrow" aria-hidden="true">→</span></a>
+        <a class="sut-btn sut-btn-lg sut-btn-block sut-y" href="{{checkout_url_annual}}" data-checkout data-plan="annual">Join annually <span class="sut-arrow" aria-hidden="true">→</span></a>
+        <!--endifnot:embed_checkout-->
+        <p class="sut-fine sut-m"><span class="sut-lock" aria-hidden="true"></span>Secure checkout by Whop. Cancel anytime.</p>
+        <p class="sut-fine sut-y"><span class="sut-lock" aria-hidden="true"></span>Secure checkout by Whop. Cancel anytime; access runs to the end of the year.</p>
+        </div>
+        <div class="sut-price-incl">
+          <p class="sut-tag">Included</p>
+          <ul class="sut-ticks">
+            <li>Trend Scanner &amp; Market Selector: scan and select</li>
+            <li>ATR Order Automation: size, stop and target</li>
+            <li>Every new tool as it's released</li>
+            <li>Live squawk: hear Jack in real time while he trades</li>
+            <li>Automatic licensing to your NinjaTrader account</li>
+          </ul>
+        </div>
+      </div>
+
+      <!--ifnot:embed_checkout-->
+      <div class="sut-after" data-reveal>
+        <h3>After you join</h3>
+        <ol>
+          <li><b>Pay on Whop</b><span>Card or wallet on Whop's secure checkout. Your receipt and Discord access arrive straight away.</span></li>
+          <li><b>Activate in about three minutes</b><span>You come back here, sign in and confirm your NinjaTrader email with a 6-digit code. No password needed.</span></li>
+          <li><b>Trade with the tools</b><span>Download, import and open them from New → StartupTrading. New tools are licensed to you automatically.</span></li>
+        </ol>
+      </div>
+      <!--endifnot:embed_checkout-->
+      <!--if:embed_checkout-->
+      <div class="sut-checkout" id="checkout">
+        <div class="sut-checkout-head">
+          <span class="sut-tag"><span class="sut-lock" aria-hidden="true"></span>Secure checkout</span>
+          <span class="sut-checkout-plan sut-m">Monthly · ${{price_monthly}}</span>
+          <span class="sut-checkout-plan sut-y">Annual · ${{price_annual}}</span>
+        </div>
+        <!-- Whop embedded checkout. The hidden plan stays rendered (collapsed, not
+             display:none) so its iframe is sized correctly when you switch. After
+             payment Whop sends the buyer straight to the activation page. -->
+        <div class="sut-embed sut-m">
+          <div class="sut-embed-loading" aria-hidden="true">Loading secure checkout…</div>
+          <div data-whop-checkout-plan-id="{{plan_monthly}}" data-whop-checkout-theme="dark"
+               data-whop-checkout-theme-accent-color="{{whop_accent_color}}"
+               data-whop-checkout-return-url="{{thank_you_url}}"></div>
+        </div>
+        <div class="sut-embed sut-y">
+          <div class="sut-embed-loading" aria-hidden="true">Loading secure checkout…</div>
+          <div data-whop-checkout-plan-id="{{plan_annual}}" data-whop-checkout-theme="dark"
+               data-whop-checkout-theme-accent-color="{{whop_accent_color}}"
+               data-whop-checkout-return-url="{{thank_you_url}}"></div>
+        </div>
+        <p class="sut-fine sut-checkout-fallback">
+          Payments are processed by Whop. Checkout not loading?
+          <a class="sut-m" href="{{checkout_url}}" data-checkout target="_blank" rel="noopener">Open it on Whop ↗</a><a class="sut-y" href="{{checkout_url_annual}}" data-checkout data-plan="annual" target="_blank" rel="noopener">Open it on Whop ↗</a>
+        </p>
+      </div>
+      <!--endif:embed_checkout-->
+    </div>
+
+    <!--if:free_indicator_url-->
+    <aside class="sut-free" aria-labelledby="free-title" data-reveal>
+      <div class="sut-free-copy">
+        <p class="sut-eyebrow muted">Not ready yet?</p>
+        <h3 id="free-title">Start with Jack's free {{free_indicator_name}}.</h3>
+        <p>Put it on your own charts, see how Jack builds his tools, and upgrade when you're ready. Free, no card needed.</p>
+        <div class="sut-cta-row">
+          <a class="sut-btn sut-btn-ghost" href="{{free_url_pricing}}" data-free="pricing">Get the free indicator <span class="sut-arrow" aria-hidden="true">→</span></a>
+          <!--if:community_join_url--><a class="sut-btn sut-btn-ghost" href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="pricing">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a><!--endif:community_join_url-->
+        </div>
+      </div>
+      <table class="sut-compare">
+        <caption class="sut-sr">What's free and what the membership adds</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">Membership</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">{{free_indicator_name}}</th><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">ATR Order Automation</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Trend Scanner &amp; Market Selector</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Every new tool as released</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td></tr>
+          <!--if:community_join_url--><tr><th scope="row">Free Discord community</th><td class="yes">✓</td><td class="yes">✓</td></tr><!--endif:community_join_url-->
+          <tr><th scope="row">Live squawk with Jack</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Walkthroughs &amp; setup help</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </aside>
+    <!--endif:free_indicator_url-->
+  </div>
+</section>
+
+<section class="sut-section" id="faq">
+  <div class="sut-wrap sut-faq-grid">
+    <div>
+      <h2 class="sut-display">Before you join.</h2>
+      <p class="sut-lead">Something else? Email <a href="mailto:{{support_email}}">{{support_email}}</a>.</p>
+    </div>
+    <div class="sut-faq" data-reveal>
+      <details><summary>What do I need to use the tools?</summary><p>NinjaTrader 8 on a Windows computer and a NinjaTrader account, which is free to create. Your existing account works too.</p></details>
+      <details><summary>Do you need my NinjaTrader password?</summary><p>Never. We only need the email address on your account, confirmed with a one-time code.</p></details>
+      <details><summary>Do new tools cost extra?</summary><p>No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically.</p></details>
+      <details><summary>I already bought ATR Order Automation or the Trend Scanner. Can I join?</summary><p>Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account.</p></details>
+      <details><summary>What happens if I cancel?</summary><p>You keep everything to the end of the period you've paid for. Then the tools deactivate and the live squawk and members-only channels close. Rejoin anytime.</p></details>
+      <!--if:community_join_url--><details><summary>Is there a free community?</summary><p>Yes. The <a href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="faq">free StartUpTrading Discord</a> is open to everyone, with no sign-up: chat in #market-talk, ask in #questions, and see announcements and sneak peeks of new tools. Members get the live squawk and the members' channels on top.</p></details><!--endif:community_join_url-->
+      <!--if:free_indicator_url--><details><summary>Can I try something before I pay?</summary><p>Yes. Jack's {{free_indicator_name}} is free. <a href="{{free_url_faq}}" data-free="faq">Get it here</a>, use it on your charts, and join when you want the full toolkit.</p></details><!--endif:free_indicator_url-->
+      <details><summary>What is the live squawk?</summary><p>A real-time audio broadcast. While Jack is actively trading, he talks through what he sees and what he's doing, and members can listen in live. It runs during his trading sessions, so it's on when he's trading, not around the clock.</p></details>
+      <details><summary>Is any of this financial advice?</summary><p>No. They're analysis and order-management tools, and the live squawk is Jack talking through his own trading for education. It isn't a recommendation to take any trade. You make your own trading decisions, and your results depend on them and on the market.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sut-final">
+  <div class="sut-wrap sut-final-in" data-reveal>
+    <h2 class="sut-display">Trade what's <span class="sut-accent">moving.</span></h2>
+    <div class="sut-final-act">
+      <a class="sut-btn sut-btn-lg sut-btn-ink" href="{{cta_href}}"{{cta_attr}} data-member-cta="final">Join StartUpTrading <span class="sut-arrow" aria-hidden="true">→</span></a>
+      <p class="sut-fine">Already a member? <a href="{{activation_url}}">Activate your trading tools</a>.<!--if:free_indicator_url--> Not ready? <a href="{{free_url_final}}" data-free="final">Start with the free {{free_indicator_name}}</a>.<!--endif:free_indicator_url--></p>
+    </div>
+  </div>
+</section>
+
+<!--if:exit_offer-->
+<div class="sut-exit" id="sut-exit" hidden>
+  <div class="sut-exit-backdrop" data-exit-close></div>
+  <div class="sut-exit-card" role="dialog" aria-modal="true" aria-labelledby="sut-exit-title">
+    <button class="sut-exit-x" type="button" data-exit-close aria-label="Close">×</button>
+    <p class="sut-eyebrow">Before you go</p>
+    <h3 id="sut-exit-title">Take Jack's {{free_indicator_name}} with you. Free.</h3>
+    <p>Not ready for the membership? Start with the free indicator on your own charts. No card, no commitment.</p>
+    <div class="sut-exit-actions">
+      <a class="sut-btn" href="{{free_url_exit}}" data-free="exit">Get the free indicator <span class="sut-arrow" aria-hidden="true">→</span></a>
+      <button class="sut-btn sut-btn-ghost" type="button" data-exit-close>No thanks</button>
+    </div>
+  </div>
+</div>
+<!--endif:exit_offer-->
+
+<!--include:_footer.html-->
+</div>

@@ -23,6 +23,8 @@ const {chromium} = require('playwright');
 const fs = require('fs');
 // The page is passed as a file: inline it would exceed the OS limit on one argument.
 const [html, outPath] = [fs.readFileSync(process.argv[2], 'utf8'), process.argv[3]];
+// The optional email form. Some pages (the calculator) also carry the free indicator's own form.
+const SEL = '#subscribe iframe[data-ghl-form]';
 const FAKE_FORM = `<!doctype html><body style="margin:0;background:#141922;height:500px">
 <script>
   window.addEventListener('message', function (e) {
@@ -54,12 +56,12 @@ const FAKE_FORM = `<!doctype html><body style="margin:0;background:#141922;heigh
     });
     await p.goto('https://page.test/tools?utm_source=youtube&utm_medium=social&utm_campaign=risk_lab&a=jackaff');
     await p.waitForTimeout(300);
-    const before = await p.evaluate(() => document.querySelector('iframe[data-ghl-form]').getAttribute('src'));
+    const before = await p.evaluate(SEL => document.querySelector(SEL).getAttribute('src'), SEL);
     await p.evaluate(() => document.querySelector('#subscribe').scrollIntoView());
-    await p.waitForFunction(() => !!document.querySelector('iframe[data-ghl-form]').getAttribute('src'));
+    await p.waitForFunction(SEL => !!document.querySelector(SEL).getAttribute('src'), SEL);
     await p.waitForTimeout(500);
-    const src = await p.evaluate(() => document.querySelector('iframe[data-ghl-form]').getAttribute('src'));
-    const frame = p.frames().find(f => f.url().includes('/widget/form/'));
+    const src = await p.evaluate(SEL => document.querySelector(SEL).getAttribute('src'), SEL);
+    const frame = p.frames().find(f => f.url().includes('/widget/form/TEST123'));
     // A fake success message from the page itself must not count.
     await p.evaluate(() => window.postMessage(['set-sticky-contacts', 'embedded_iframe_inline-TEST123', 'inline-TEST123'], '*'));
     await frame.evaluate(() => window.postMessage('submit', '*'));
@@ -67,15 +69,15 @@ const FAKE_FORM = `<!doctype html><body style="margin:0;background:#141922;heigh
     await p.waitForTimeout(400);
     // Sizing: the form's own reports (load, validation messages, then the short thank-you).
     const heightAt = async n => { await frame.evaluate(v => window.postMessage(v, '*'), n); await p.waitForTimeout(150);
-      return p.evaluate(() => document.querySelector('iframe[data-ghl-form]').getBoundingClientRect().height); };
-    const sizes = {load: await p.evaluate(() => document.querySelector('iframe[data-ghl-form]').getBoundingClientRect().height),
+      return p.evaluate(SEL => document.querySelector(SEL).getBoundingClientRect().height, SEL); };
+    const sizes = {load: await p.evaluate(SEL => document.querySelector(SEL).getBoundingClientRect().height, SEL),
                    validation: await heightAt(720), thanks: await heightAt(180)};
     const events = await p.evaluate(() => dataLayer.map(e => e.event));
     const subscribe = await p.evaluate(() => dataLayer.filter(e => e.event === 'email_subscribe'));
-    const box = await p.evaluate(() => {
-      const r = document.querySelector('iframe[data-ghl-form]').getBoundingClientRect();
+    const box = await p.evaluate(SEL => {
+      const r = document.querySelector(SEL).getBoundingClientRect();
       return {width: r.width, height: r.height, docWidth: document.documentElement.scrollWidth, vw: innerWidth};
-    });
+    }, SEL);
     out[width] = {before, src, events, subscribe, embedLoads: embedLoads.length, box, sizes};
     await p.close();
   }
