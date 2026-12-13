@@ -1,0 +1,67 @@
+/* Shared look for the v3 channel art (banner-v3, thumb-v3): the live overlay's terminal language,
+   pushed to print quality. Grain, light leak, glowing price line, camera brackets, glass cards. */
+@font-face { font-family: "Geist"; src: url(../../static/fonts/geist.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url(../../static/fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Archivo"; src: url(../../static/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+:root { --bg:#050505; --line:#161616; --text:#ededeb; --text-2:#b4b4b0; --muted:#8c8c88; --accent:#ff6a1a; --accent-hi:#ff8a47;
+  --up:#3ddc97; --down:#ff6b6b; --glass:rgba(14,14,14,.72); --hair:rgba(255,255,255,.09); --series:#ff6a1a;
+  --mono:"Geist Mono", ui-monospace, monospace; --display:"Archivo", Inter, sans-serif; --sans:"Geist", Inter, sans-serif; }
+html, body { margin:0; overflow:hidden; background:var(--bg); }
+* { box-sizing:border-box; }
+.art { position:relative; overflow:hidden; font-family:var(--sans); color:var(--text); background:var(--bg); }
+.art > .grid { position:absolute; inset:0; background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0/var(--g,64px) var(--g,64px),
+  linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/var(--g,64px) var(--g,64px);
+  -webkit-mask-image:radial-gradient(70% 80% at var(--gx,40%) 50%, #000 20%, transparent 85%); mask-image:radial-gradient(70% 80% at var(--gx,40%) 50%, #000 20%, transparent 85%); }
+.art > .leak { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; }
+.art > .grain { position:absolute; inset:-50%; opacity:.11; mix-blend-mode:overlay; pointer-events:none; z-index:20;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.art > .vignette { position:absolute; inset:0; pointer-events:none; z-index:19; background:radial-gradient(110% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.7) 100%); }
+svg.line { position:absolute; inset:0; width:100%; height:100%; }
+
+/* Camera frame (from the overlay's cam window) */
+.frame { position:absolute; }
+.frame .c { position:absolute; width:var(--cs,44px); height:var(--cs,44px); border:0 solid var(--accent); z-index:6; }
+.frame .c.tl { left:0; top:0; border-left-width:var(--cw,5px); border-top-width:var(--cw,5px); }
+.frame .c.tr { right:0; top:0; border-right-width:var(--cw,5px); border-top-width:var(--cw,5px); }
+.frame .c.bl { left:0; bottom:0; border-left-width:var(--cw,5px); border-bottom-width:var(--cw,5px); }
+.frame .c.br { right:0; bottom:0; border-right-width:var(--cw,5px); border-bottom-width:var(--cw,5px); }
+.frame .jack { position:absolute; left:50%; transform:translateX(-50%); z-index:4; }
+.frame .jack img { height:100%; display:block; filter:contrast(1.06) saturate(.92) drop-shadow(0 0 1.5px rgba(255,150,90,.95)) drop-shadow(0 0 26px rgba(255,106,26,.5)); }
+.rec { display:inline-flex; align-items:center; gap:10px; font:700 var(--rs,18px)/1 var(--mono); letter-spacing:.14em; color:var(--text); }
+.rec i { width:.62em; height:.62em; border-radius:50%; background:#ff3b3b; box-shadow:0 0 12px #ff3b3b; display:inline-block; }
+
+/* Glass card (overlay's plan card) */
+.glass { background:var(--glass); border:1px solid var(--hair); border-radius:14px; backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px rgba(0,0,0,.65); }
+.eyebrow { font:700 var(--es,14px)/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+.eyebrow .dim { color:var(--muted); }
+.row { display:flex; justify-content:space-between; align-items:baseline; gap:28px; font-family:var(--mono); }
+.row .k { color:var(--muted); font-weight:500; }
+.row .v { color:var(--text); font-weight:700; }
+.row .v small { color:var(--muted); font-weight:500; }
+
+/* Trend chips */
+.chip { display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid var(--hair); border-radius:8px; background:rgba(12,12,12,.8);
+  font:700 var(--cs2,15px)/1 var(--mono); letter-spacing:.04em; color:var(--text); }
+.chip .tri { width:0; height:0; border-left:.4em solid transparent; border-right:.4em solid transparent; }
+.chip.up { border-color:rgba(61,220,151,.35); } .chip.up .tri { border-bottom:.62em solid var(--up); }
+.chip.down { border-color:rgba(255,107,107,.35); } .chip.down .tri { border-top:.62em solid var(--down); }
+.chip .st { font-weight:500; font-size:.78em; letter-spacing:.08em; color:var(--muted); }
+.livepill { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border-radius:999px; border:1px solid rgba(61,220,151,.4); background:rgba(61,220,151,.08);
+  font:700 var(--cs2,15px)/1 var(--mono); letter-spacing:.12em; color:var(--up); text-transform:uppercase; }
+.livepill i { width:.55em; height:.55em; border-radius:50%; background:var(--up); box-shadow:0 0 10px var(--up); display:inline-block; }
+
+/* Orange CTA (overlay's hero card) */
+.hero { position:relative; overflow:hidden; background:linear-gradient(135deg, #ff7a2e 0%, #ff6a1a 45%, #f45a0c 100%); color:#0a0a0a; border-radius:16px;
+  box-shadow:0 0 0 1px rgba(255,160,110,.5) inset, 0 20px 60px rgba(255,106,26,.32); }
+.hero::after { content:""; position:absolute; top:0; bottom:0; left:-30%; width:30%; transform:skewX(-20deg);
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); left:58%; }
+.hero .eyebrow { color:rgba(10,10,10,.7); }
+.hero .url { display:inline-flex; align-items:center; gap:12px; background:#0a0a0a; color:#fff; border-radius:9px; font:700 var(--us,22px)/1 var(--mono); }
+.hero .url svg { width:.95em; height:.95em; fill:none; stroke:var(--accent); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+
+.headline { font:900 var(--hs,150px)/.86 var(--display); font-stretch:75%; text-transform:uppercase; letter-spacing:-.008em; color:#f6f6f4; }
+.headline .l { display:block; width:max-content; white-space:nowrap; }
+.headline .a { color:var(--accent); text-shadow:0 0 40px rgba(255,106,26,.45); }
+.mark { display:inline-block; }
