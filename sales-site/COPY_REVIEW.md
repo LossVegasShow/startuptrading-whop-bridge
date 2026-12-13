@@ -73,3 +73,20 @@ products.json, the existing page). Please confirm or correct:
   the TradingView planner on an ES chart (size panel, entry/stop/2R lines, arithmetic as in the script),
   the NinjaTrader Control Center Tools → Import → NinjaScript Add-On menu (/setup), and an ES chart with
   ATR brackets (/setup step 4). Replace with real screenshots whenever Jack has them.
+
+## Hero rewrite (2026-12-13): for Jack's sign-off
+
+The hero went back to the earlier headline, **"Jack's tools. Your charts. Always evolving."**, so the
+first thing a visitor reads is why this is a membership and not a one-off purchase: the toolkit keeps growing.
+
+- **Eyebrow:** "Trading futures since 2008 · Built for NinjaTrader 8" (2a: confirm the start year).
+- **Lead:** "Every trade sized from your risk, not your mood, with the tools Jack Gleason built for his own account."
+  This describes what the tool does (size from a set dollar risk), not a result.
+- **Value stack:** one click sets contracts, stop and target from live ATR; a trend read before the open;
+  the live squawk; "Every new tool he builds, licensed to you automatically at no extra cost" (2b: this is
+  a firm promise).
+- **Second button:** "Watch the 30-second demo" scrolls to the demo and plays it (GA4 `video_play`,
+  placement `sales_demo_from_hero`). With no `demo_video_id` it falls back to "Try the free calculator".
+- **Tools section:** "Two tools today. Every tool Jack builds next." restates the growing-toolkit promise.
+- **Test it:** an alternative headline worth an A/B test later is "Know your size before you click."
+  Compare `checkout_intent` (placement `hero`) per visitor over two weeks before keeping either.

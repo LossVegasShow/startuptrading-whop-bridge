@@ -908,6 +908,14 @@
 .sut .sut-demo-video { margin-top: 40px; }
 @media (max-width: 760px) { .sut-video-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
 .sut-menu-drop-first { margin-left: 8px; }
+/* Hero value stack (Dec 2026): what the membership gives you, under the lead */
+.sut .sut-hero-copy h1 { font-size: clamp(44px, 5.2vw, 74px); margin: 18px 0 18px; }
+.sut .sut-hero-copy .sut-lead { max-width: 600px; }
+.sut .sut-hero-stack { margin: 20px 0 0; gap: 7px; max-width: 600px; }
+.sut .sut-hero-stack li { font-size: 15.5px; line-height: 1.45; }
+.sut .sut-hero-stack li b { color: var(--text); font-weight: 600; }
+.sut .sut-hero-copy .sut-cta-row { margin-top: 28px; }
+.sut .sut-btn-play { margin-right: 9px; color: var(--accent); flex: none; }
 
 </style>
 <div class="sut sut-fx" id="top" data-page="indicators" data-tool-id="atr-expansion-bar">
@@ -1715,6 +1723,20 @@ function sutSizerHeight(data, iframeId) {
       box.appendChild(f);
       b.parentNode.replaceChild(box, b);
       track(b.getAttribute('data-yt-place') || '', id, 'video_play');
+      return;
+    }
+    // A "Watch the demo" button elsewhere on the page (the sales hero): scroll to the
+    // video and start it, counted as a play from that button. Without JavaScript the
+    // link still jumps to the video.
+    var go = ev.target.closest && ev.target.closest('.sut a[data-play-video]');
+    if (go) {
+      var target = document.getElementById(go.getAttribute('data-play-video'));
+      var poster = target && target.querySelector('.sut-video-poster[data-yt]');
+      if (!poster) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      poster.setAttribute('data-yt-place', (poster.getAttribute('data-yt-place') || 'video') + '_from_hero');
+      poster.click();
       return;
     }
     var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');

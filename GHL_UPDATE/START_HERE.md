@@ -2,7 +2,7 @@
 
 > **New, 13 December 2026: Jack's videos, and where the tools live.** Both tools now open from **New → StartupTrading** in the NinjaTrader Control Center (as Jack shows in the welcome video), and the pages and emails say so. If the earlier update below is already done, this is all you need (about 10 minutes):
 >
-> 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional.
+> 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional. The homepage also has a new top section, "Jack's tools. Your charts. Always evolving.", with a "Watch the 30-second demo" button. If you already pasted `1-homepage.html` before 13 December evening, paste it once more.
 > 2. **Emails:** paste `emails/D-ATR-Nurture-E3.html` and `emails/J-reply-LIST.html` into their templates again (each now links the 30-second demo).
 > 3. **Discord:** the app has already deployed, so open `activate.startuptrading.com/admin/discord` and click **Update pinned posts from the repo**. The concierge bot corrects the #start-here guide and posts and pins the welcome video.
 > 4. **YouTube:** both videos must be **Public** or **Unlisted** (not Private), with embedding allowed (YouTube Studio → the video → **Details** → **Show more** → **Allow embedding** ticked). Otherwise the pages show "Video unavailable" when someone clicks play.

@@ -908,6 +908,14 @@
 .sut .sut-demo-video { margin-top: 40px; }
 @media (max-width: 760px) { .sut-video-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
 .sut-menu-drop-first { margin-left: 8px; }
+/* Hero value stack (Dec 2026): what the membership gives you, under the lead */
+.sut .sut-hero-copy h1 { font-size: clamp(44px, 5.2vw, 74px); margin: 18px 0 18px; }
+.sut .sut-hero-copy .sut-lead { max-width: 600px; }
+.sut .sut-hero-stack { margin: 20px 0 0; gap: 7px; max-width: 600px; }
+.sut .sut-hero-stack li { font-size: 15.5px; line-height: 1.45; }
+.sut .sut-hero-stack li b { color: var(--text); font-weight: 600; }
+.sut .sut-hero-copy .sut-cta-row { margin-top: 28px; }
+.sut .sut-btn-play { margin-right: 9px; color: var(--accent); flex: none; }
 
 </style>
 <div class="sut sut-fx" id="top">
@@ -929,15 +937,21 @@
   <canvas class="sut-hero-fx" aria-hidden="true"></canvas>
   <div class="sut-wrap sut-hero-grid">
     <div class="sut-hero-copy">
-      <p class="sut-eyebrow">ES · NQ · and whatever is trending</p>
-      <h1>Every trade starts with the risk.</h1>
-      <p class="sut-lead">Jack Gleason has traded futures since 2008. He sizes every trade from ATR, on real charts, with the NinjaTrader&nbsp;8 tools he built for his own account. The membership gets you those tools, and a live squawk: his voice, in real time, while he trades.</p>
+      <p class="sut-eyebrow">Trading futures since 2008 · Built for NinjaTrader&nbsp;8</p>
+      <h1>Jack's tools.<br>Your charts.<br>Always evolving.</h1>
+      <p class="sut-lead">Every trade sized from your risk, not your mood, with the tools Jack Gleason built for his own account.</p>
+      <ul class="sut-ticks sut-hero-stack">
+        <li><span><b>One click</b> sets the contracts, stop and target from live ATR.</span></li>
+        <li><span><b>A trend read before the open</b> on every market on your watchlist.</span></li>
+        <li><span><b>Jack's live squawk.</b> Hear his read in real time while he trades.</span></li>
+        <li><span><b>Every new tool he builds,</b> licensed to you automatically at no extra cost.</span></li>
+      </ul>
       <div class="sut-cta-row">
         <a class="sut-btn sut-btn-lg" href="https://whop.com/checkout/plan_qSXeS0xoDapGU/" data-checkout data-member-cta="hero">Join for $99/month <span class="sut-arrow" aria-hidden="true">→</span></a>
-        <a class="sut-btn sut-btn-ghost sut-btn-lg" href="https://startuptrading.com/futures-position-size-calculator">Try the free calculator</a>
+        <a class="sut-btn sut-btn-ghost sut-btn-lg" href="#demo" data-play-video="demo"><svg class="sut-btn-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Watch the 30-second demo</a>
       </div>
       <ul class="sut-assure">
-        <li>Cancel anytime</li><li>Secure checkout by Whop</li><li>Licensed in about 3 minutes</li>
+        <li>Cancel anytime</li><li>Licensed in about 3 minutes</li><li>Secure checkout by Whop</li>
       </ul>
       <p class="sut-hero-community">Not ready to join? <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="hero">Join the free Discord <span aria-hidden="true">↗</span></a></p>
     </div>
@@ -1039,7 +1053,7 @@
       <figure class="sut-video" data-reveal><button type="button" class="sut-video-poster" data-yt="AdMlHqvsOvM" data-yt-place="sales_demo" data-yt-title="Trend Scanner and ATR Order Automation in NinjaTrader 8: 30-second demo" aria-label="Play video: Trend Scanner and ATR Order Automation in NinjaTrader 8: 30-second demo (0:30)"><img src="https://i.ytimg.com/vi/AdMlHqvsOvM/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/AdMlHqvsOvM/hqdefault.jpg'"><span class="sut-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="sut-video-len" aria-hidden="true">0:30</span></button><figcaption><a href="https://youtu.be/AdMlHqvsOvM" target="_blank" rel="noopener" data-yt-out="sales_demo">Watch on YouTube <span aria-hidden="true">↗</span></a></figcaption></figure>
     </article>
 
-    <p class="sut-grow-line"><b>Every new tool, included.</b> When Jack builds one for his own trading, it is licensed to every member's NinjaTrader automatically.</p>
+    <p class="sut-grow-line"><b>Two tools today. Every tool Jack builds next.</b> When he builds a new one for his own trading, it's licensed to every member's NinjaTrader automatically, at no extra cost, for as long as you're a member. Your toolkit keeps growing without another purchase.</p>
   </div>
 </section>
 
@@ -1960,6 +1974,20 @@ function sutSizerHeight(data, iframeId) {
       box.appendChild(f);
       b.parentNode.replaceChild(box, b);
       track(b.getAttribute('data-yt-place') || '', id, 'video_play');
+      return;
+    }
+    // A "Watch the demo" button elsewhere on the page (the sales hero): scroll to the
+    // video and start it, counted as a play from that button. Without JavaScript the
+    // link still jumps to the video.
+    var go = ev.target.closest && ev.target.closest('.sut a[data-play-video]');
+    if (go) {
+      var target = document.getElementById(go.getAttribute('data-play-video'));
+      var poster = target && target.querySelector('.sut-video-poster[data-yt]');
+      if (!poster) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      poster.setAttribute('data-yt-place', (poster.getAttribute('data-yt-place') || 'video') + '_from_hero');
+      poster.click();
       return;
     }
     var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');

@@ -167,6 +167,20 @@
       track(b.getAttribute('data-yt-place') || '', id, 'video_play');
       return;
     }
+    // A "Watch the demo" button elsewhere on the page (the sales hero): scroll to the
+    // video and start it, counted as a play from that button. Without JavaScript the
+    // link still jumps to the video.
+    var go = ev.target.closest && ev.target.closest('.sut a[data-play-video]');
+    if (go) {
+      var target = document.getElementById(go.getAttribute('data-play-video'));
+      var poster = target && target.querySelector('.sut-video-poster[data-yt]');
+      if (!poster) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      poster.setAttribute('data-yt-place', (poster.getAttribute('data-yt-place') || 'video') + '_from_hero');
+      poster.click();
+      return;
+    }
     var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');
     if (a) track(a.getAttribute('data-yt-out'), (a.href.split('youtu.be/')[1] || '').slice(0, 11), 'video_outbound');
   });

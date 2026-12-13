@@ -46,6 +46,25 @@ def test_blank_ids_remove_the_sections():
         assert 'id="walkthrough"' not in b.render(cfg, page)[0]
 
 
+def test_hero_demo_button_plays_the_demo_or_falls_back_to_the_calculator():
+    b = load_build()
+    hero = lambda cfg: b.render(cfg, 'sales')[0].split('<section class="sut-section sut-method"')[0]
+    on = hero(site_cfg())
+    assert 'href="#demo" data-play-video="demo"' in on and 'Watch the 30-second demo' in on
+    assert 'Try the free calculator' not in on
+    off = hero(site_cfg(demo_video_id=''))
+    assert 'data-play-video' not in off and 'Try the free calculator' in off
+    js = (SITE / 'src' / 'app.js').read_text()
+    assert "a[data-play-video]" in js and "_from_hero" in js   # a hero click is counted apart from a direct play
+
+
+def test_hero_sells_the_growing_membership():
+    embed, _ = load_build().render(site_cfg(), 'sales')
+    hero = embed.split('<section class="sut-section sut-method"')[0]
+    assert "Always evolving." in hero and 'Every new tool he builds' in hero and 'live squawk' in hero
+    assert 'since 2008' in hero
+
+
 def test_bad_video_id_fails_the_build():
     with pytest.raises(ValueError):
         load_build().render(site_cfg(demo_video_id='https://youtu.be/AdMlHqvsOvM'), 'sales')
