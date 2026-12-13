@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Thumbnail v3, 1280x720. The live overlay's terminal look: camera brackets, glass plan card, glowing price line.
+     Parameters:
+       series  risk | small | prop | live | friday | event | story | tools
+       words   headline; "|" starts the orange line: HOW MANY|CONTRACTS?       (required)
+       ep      episode label, e.g. 01 or #1                                    (optional)
+       face    cut-out photo of Jack, transparent PNG/WebP                     (default: brand hero cut-out)
+       m, stop, qty   market, stop in ticks, contracts for the series card     (optional)
+       tag     override the series card's main value                           (optional)
+       flip    1 = Jack on the left                                            (optional)
+     The bottom-right corner stays clear for YouTube's duration badge. Ticks only, never dollars. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="v3.css">
+<style>
+  html, body { width:1280px; height:720px; }
+  .art { width:1280px; height:720px; --g:56px; --gx:35%; }
+  .leak { background:
+      radial-gradient(42% 62% at 80% 52%, rgba(255,106,26,.42) 0%, rgba(255,106,26,.10) 45%, transparent 72%),
+      radial-gradient(40% 40% at 4% 0%, color-mix(in srgb, var(--series) 22%, transparent) 0%, transparent 70%); }
+  .flip .leak { background:
+      radial-gradient(42% 62% at 20% 52%, rgba(255,106,26,.42) 0%, rgba(255,106,26,.10) 45%, transparent 72%),
+      radial-gradient(40% 40% at 96% 0%, color-mix(in srgb, var(--series) 22%, transparent) 0%, transparent 70%); }
+  svg.line { z-index:1; }
+  .plate { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; filter:contrast(1.05) saturate(1.05); }
+  .hasplate .grid, .hasplate svg.line { display:none; }
+  .hasplate .leak { opacity:.35; }
+  .hasplate .art::before, .hasplate::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(100deg, rgba(5,5,5,.78) 0%, rgba(5,5,5,.35) 42%, transparent 60%); }
+  .jh-sit .jackimg { height:660px; right:-20px; }
+
+  .top { position:absolute; left:48px; right:48px; top:34px; z-index:8; display:flex; align-items:center; gap:14px; }
+  .flip .top { flex-direction:row-reverse; }
+  .top .mark { width:30px; height:28px; }
+  .series { display:inline-flex; align-items:center; gap:10px; padding:9px 14px 8px; border-radius:8px; background:rgba(12,12,12,.85); border:1px solid var(--hair);
+    font:700 20px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text); }
+  .series i { width:10px; height:10px; border-radius:2px; background:var(--series); box-shadow:0 0 12px var(--series); }
+  .ep { font:600 20px/1 var(--mono); letter-spacing:.14em; color:var(--muted); }
+
+  .frame { right:44px; top:92px; width:440px; height:560px; z-index:3; --cs:46px; --cw:5px; }
+  .flip .frame { right:auto; left:44px; }
+  .jackimg { position:absolute; right:0; bottom:0; height:690px; z-index:5; }
+  .jackimg img { height:100%; display:block; filter:contrast(1.06) saturate(.9) drop-shadow(0 0 1.5px rgba(255,150,90,.95)) drop-shadow(0 0 30px rgba(255,106,26,.5)) drop-shadow(-30px 10px 40px rgba(0,0,0,.85)); }
+  .flip .jackimg { right:auto; left:0; } .flip .jackimg img { transform:scaleX(-1); }
+
+  .headline { position:absolute; left:46px; top:96px; z-index:7; --hs:150px; text-shadow:0 6px 30px rgba(0,0,0,.9); }
+  .flip .headline { left:auto; right:46px; text-align:right; }
+  .flip .headline .l { margin-left:auto; }
+
+  .viz { position:absolute; left:48px; bottom:46px; z-index:7; transform:scale(1.22); transform-origin:left bottom; }
+  .flip .viz { left:auto; right:168px; transform-origin:right bottom; }
+  .plan { width:440px; padding:20px 24px 16px; --es:15px; }
+  .plan .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .plan .mk { font:700 15px/1 var(--mono); padding:5px 8px; border-radius:5px; background:#1d1d1d; color:var(--text); letter-spacing:.08em; }
+  .plan .row { font-size:24px; padding:9px 0; border-top:1px solid rgba(255,255,255,.06); }
+  .plan .row .v { font-size:30px; }
+  .plan .foot { margin-top:10px; font:600 12px/1 var(--mono); letter-spacing:.16em; color:var(--muted); text-transform:uppercase; }
+  .plan::before { content:""; position:absolute; left:0; top:16px; bottom:16px; width:4px; border-radius:0 3px 3px 0; background:var(--series); box-shadow:0 0 14px var(--series); }
+  .plan { position:relative; }
+  .big { color:var(--accent) !important; text-shadow:0 0 24px rgba(255,106,26,.5); }
+
+  .ladder { display:flex; gap:12px; align-items:flex-end; }
+  .ladder .glass { padding:16px 20px 14px; text-align:center; font:600 20px/1 var(--mono); color:var(--muted); }
+  .ladder b { display:block; font:900 50px/1 var(--display); font-stretch:78%; color:var(--text); margin-bottom:8px; }
+  .ladder .hot { border-color:var(--series); box-shadow:0 0 0 1px var(--series), 0 0 40px color-mix(in srgb, var(--series) 45%, transparent); color:var(--series); }
+  .ladder .hot b { color:var(--series); }
+
+  .viz .stamp { position:absolute; right:-60px; top:-66px; z-index:2; display:inline-block; transform:rotate(-8deg); border:6px solid var(--up); color:var(--up); border-radius:12px; padding:12px 22px 8px;
+    font:900 50px/.92 var(--display); font-stretch:80%; text-transform:uppercase; background:rgba(5,5,5,.7);
+    box-shadow:0 0 30px rgba(61,220,151,.25), 0 20px 40px rgba(0,0,0,.7); text-shadow:0 0 20px rgba(61,220,151,.45); }
+
+  .meter { height:16px; border-radius:8px; background:#1a1a1a; overflow:hidden; margin-top:10px; border:1px solid rgba(255,255,255,.06); }
+  .meter b { display:block; height:100%; width:var(--p,40%); background:linear-gradient(90deg, #ff6b6b, var(--series)); box-shadow:0 0 18px var(--series); }
+
+  .livebar { display:flex; gap:10px; align-items:center; --cs2:22px; }
+  .redlive { display:inline-flex; align-items:center; gap:10px; padding:11px 18px; border-radius:999px; background:#e11d1d; color:#fff; font:700 24px/1 var(--mono); letter-spacing:.12em; box-shadow:0 0 34px rgba(225,29,29,.6); }
+  .redlive i { width:12px; height:12px; border-radius:50%; background:#fff; display:inline-block; }
+
+  .rule { position:absolute; left:0; right:0; bottom:0; height:8px; z-index:21; background:linear-gradient(90deg, var(--accent), var(--accent-hi) 50%, var(--accent)); box-shadow:0 0 24px rgba(255,106,26,.6); }
+</style>
+</head>
+<body>
+<div class="art" id="t">
+  <img class="plate" id="plate" alt="" hidden><div class="grid"></div>
+  <div class="leak"></div>
+  <svg class="line" id="line" viewBox="0 0 1280 720" preserveAspectRatio="none"></svg>
+  <div class="frame" id="frame"><div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div></div>
+  <div class="jackimg" id="face"></div>
+  <div class="top" id="top"></div>
+  <div class="headline" id="words"></div>
+  <div class="viz" id="viz"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <div class="rule"></div>
+</div>
+<script src="v3.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), $ = function (i) { return document.getElementById(i); }, esc = V3.esc;
+  var SERIES = {
+    risk:   { name: 'Risk & Sizing',      color: '#ff6a1a' },
+    small:  { name: 'Small Accounts',     color: '#ffb020' },
+    prop:   { name: 'Prop-Firm Survival', color: '#7aa2ff' },
+    live:   { name: 'Size It Live',       color: '#ff4d4d' },
+    friday: { name: 'Stopped-Out Friday', color: '#3ddc97' },
+    event:  { name: 'CPI Day',            color: '#c084fc' },
+    story:  { name: "Trader's Story",     color: '#ededeb' },
+    tools:  { name: 'NinjaTrader Tools',  color: '#22d3ee' }
+  };
+  var key = SERIES[q.get('series')] ? q.get('series') : 'risk', S = SERIES[key], flip = q.get('flip') === '1';
+  var m = (q.get('m') || 'ES').toUpperCase().slice(0, 7), stop = q.get('stop') || '24', qty = q.get('qty'), tag = q.get('tag');
+  document.documentElement.style.setProperty('--series', S.color);
+  if (flip) $('t').classList.add('flip');
+  if (q.get('bg')) { $('plate').src = q.get('bg'); $('plate').hidden = false; $('t').classList.add('hasplate'); }
+  if (q.get('sit') === '1') $('t').classList.add('jh-sit');
+  if (q.get('viz') === '0') $('viz').style.display = 'none';
+  if (q.get('frame') === '0') $('frame').style.display = 'none';
+
+  $('top').innerHTML = V3.mark() + '<span class="series"><i></i>' + esc(S.name) + '</span>' + (q.get('ep') ? '<span class="ep">EP ' + esc(q.get('ep').replace(/^ep\s*/i, '').slice(0, 6)) + '</span>' : '');
+  $('face').innerHTML = '<img alt="" src="' + esc(q.get('face') || '../../static/brand/jack-hero.webp') + '">';
+
+  var w = (q.get('words') || 'YOUR|WORDS').slice(0, 40).split('|');
+  $('words').innerHTML = '<span class="l">' + esc(w[0]) + '</span>' + (w[1] ? '<span class="l a">' + esc(w[1]) + '</span>' : '');
+  var fs = 164; $('words').style.setProperty('--hs', fs + 'px'); while (fs > 90 && Array.prototype.some.call($('words').children, function (l) { return l.getBoundingClientRect().width > 740; })) { fs -= 4; $('words').style.setProperty('--hs', fs + 'px'); }
+
+  var plan = function (eyebrow, rows, foot) {
+    return '<div class="glass plan"><div class="head"><span class="eyebrow">' + eyebrow + '</span><span class="mk">' + esc(m) + '</span></div>' +
+      rows.map(function (r) { return '<div class="row"><span class="k">' + r[0] + '</span><span class="v' + (r[2] ? ' big' : '') + '">' + r[1] + '</span></div>'; }).join('') +
+      (foot ? '<div class="foot">' + foot + '</div>' : '') + '</div>';
+  };
+  var v = '', line = { w: 1280, h: 720, seed: 11, n: 34, y0: 470, amp: 34, x0: flip ? 420 : 0, x1: flip ? 1280 : 860, candles: true, sw: 4 };
+  if (key === 'risk') { v = plan('This trade · <span class="dim">plan</span>', [['Stop', esc(stop) + ' <small>ticks</small>'], ['Size', esc(qty ? qty + ' ct' : (tag || '?')), true]], 'Risk first. Stop second. Size last.'); line.stopY = 540; line.seed = 21; }
+  if (key === 'small') { v = '<div class="ladder"><div class="glass"><b>ES</b>1×</div><div class="glass"><b>MES</b>1/10</div><div class="glass hot"><b>' + esc(tag || 'E-NANO') + '</b>1/100</div></div>'; line.amp = 20; line.seed = 5; }
+  if (key === 'prop') { v = '<div class="glass plan"><div class="head"><span class="eyebrow" style="color:#7aa2ff">Trailing drawdown</span><span class="mk">EVAL</span></div><div class="row"><span class="k">Buffer left</span><span class="v">' + esc(tag || '40%') + '</span></div><div class="meter" style="--p:' + esc(tag || '40%') + '"><b></b></div><div class="foot" style="margin-top:14px">It moves up. It never moves down.</div></div>';
+    line.seed = 3; line.drift = -5; line.extra = function (pts) { return '<polyline points="' + pts.map(function (p, i) { return p[0] + ',' + (Math.min(700, p[1] + 90 - i * 0.6)); }).join(' ') + '" fill="none" stroke="#7aa2ff" stroke-width="3" stroke-dasharray="12 8" opacity=".85"/>'; }; }
+  if (key === 'live') { v = '<div class="livebar"><span class="redlive"><i></i>LIVE</span><span class="chip up"><span class="tri"></span>ES <span class="st">strong</span></span><span class="chip up"><span class="tri"></span>NQ <span class="st">moderate</span></span></div>'; line.seed = 9; line.drift = -2; }
+  if (key === 'friday') { v = '<div style="position:relative"><div class="stamp">' + esc(tag || 'Good loss') + '</div>' + plan('This trade · <span class="dim">result</span>', [['Stopped out', '−' + esc(stop) + ' <small>ticks</small>'], ['Versus plan', 'Exact', true]], '') + '</div>'; line.seed = 33; line.stopY = 560; line.drift = 3; }
+  if (key === 'event') { v = plan('CPI · <span class="dim">8:30 ET</span>', [['ATR before', '1×'], ['ATR after', esc(tag || '2×'), true]], 'Same stop. Smaller size.'); line.seed = 17; line.shock = { i: 22, dy: 150 }; line.amp = 26; }
+  if ((key === 'story' || key === 'tools') && tag) v = '<div class="glass plan"><div class="head"><span class="eyebrow">' + esc(S.name) + '</span></div><div class="row"><span class="v big">' + esc(tag) + '</span></div></div>';
+  $('viz').innerHTML = v;
+  if (key === 'event') line.extra = function (pts) { var x = pts[22][0]; return '<rect x="' + (x - 14) + '" y="0" width="28" height="720" fill="#c084fc" opacity=".12"/>'; };
+  V3.line($('line'), line);
+})();
+</script>
+</body>
+</html>

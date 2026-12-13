@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- End screen v2, 1920x1080, the last 20 seconds of every video.
+     The dashed boxes match where to place YouTube's end-screen elements in Studio:
+     left box = "Best for viewer" or a chosen video, right box = the series playlist, circle = Subscribe.
+     Parameter: next = the line above the boxes (default: Watch this next). -->
+<html lang="en"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Geist";src:url(../../static/fonts/geist.woff2) format("woff2");font-weight:100 900}@font-face{font-family:"Geist Mono";src:url(../../static/fonts/geist-mono.woff2) format("woff2");font-weight:100 900}@font-face{font-family:"Archivo";src:url(../../static/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#050505}
+.e{position:relative;width:1920px;height:1080px;font-family:"Geist",Inter,sans-serif;color:#ededeb;
+ background:radial-gradient(50% 45% at 50% 85%,rgba(255,106,26,.22) 0%,transparent 70%),linear-gradient(#171717 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#171717 1px,transparent 1px) 0 0/64px 64px,#050505}
+.top{position:absolute;left:0;right:0;top:92px;text-align:center}
+.k{font:600 24px/1 "Geist Mono",monospace;letter-spacing:.2em;color:#ff6a1a;display:flex;align-items:center;justify-content:center;gap:14px}
+.k svg{width:30px;height:28px}
+.h{margin-top:22px;font:900 96px/.9 "Archivo",sans-serif;font-stretch:75%;text-transform:uppercase;color:#f4f4f2}
+.h span{color:#ff6a1a}
+.slot{position:absolute;top:330px;width:720px;height:405px;border:3px dashed #3a3a38;border-radius:18px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;box-sizing:border-box;color:#5a5a57;font:600 22px "Geist Mono",monospace;letter-spacing:.16em;background:rgba(10,10,10,.6)}
+.s1{left:180px}.s2{right:180px}
+.sub{position:absolute;left:50%;top:790px;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;border:3px dashed #ff6a1a;box-shadow:0 0 60px rgba(255,106,26,.35)}
+.arrow{position:absolute;top:868px;font:700 26px "Geist Mono",monospace;letter-spacing:.12em;color:#b4b4b0}
+.arrow.l{right:calc(50% + 130px)}.arrow.r{left:calc(50% + 130px)}
+.arrow b{color:#ff6a1a}
+.rule{position:absolute;left:0;right:0;bottom:0;height:8px;background:#ff6a1a}
+</style></head><body><div class="e">
+<div class="top"><div class="k"><svg viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#ff6a1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#ff6a1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>JACK GLEASON · STARTUPTRADING</div><div class="h" id="h">Watch this <span>next</span></div></div>
+<div class="slot s1">NEXT VIDEO</div><div class="slot s2">SERIES PLAYLIST</div>
+<div class="arrow l">LIVE WEEKDAYS <b>9:00 ET</b></div><div class="sub"></div><div class="arrow r"><b>SUBSCRIBE</b> · RISK FIRST</div>
+<div class="rule"></div>
+</div><script>var n=new URLSearchParams(location.search).get('next');if(n)document.getElementById('h').textContent=n.slice(0,40);</script></body></html>

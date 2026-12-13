@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Channel banner v3, 2560x1440. The live overlay's terminal bar, camera frame and plan card, at banner scale.
+     Everything that must be read sits inside the 1546x423 safe area (left 507, top 508), shown on every device.
+     Desktop shows the full-width 2560x423 strip; TV shows the whole image. ?guide=1 outlines both. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="v3.css">
+<style>
+  html, body { width:2560px; height:1440px; }
+  .art { width:2560px; height:1440px; --g:72px; --gx:50%; }
+  .leak { background:
+      radial-gradient(16% 34% at 70% 50%, rgba(255,106,26,.48) 0%, rgba(255,106,26,.10) 55%, transparent 80%),
+      radial-gradient(30% 22% at 30% 50%, rgba(255,106,26,.08) 0%, transparent 80%); }
+  .art > .vignette { background:linear-gradient(180deg, rgba(5,5,5,.92) 0%, transparent 32%, transparent 68%, rgba(5,5,5,.95) 100%), linear-gradient(90deg, rgba(5,5,5,.8) 0%, transparent 16%, transparent 84%, rgba(5,5,5,.8) 100%); }
+  .ghost { position:absolute; left:0; right:0; top:1060px; text-align:center; font:900 176px/1 var(--display); font-stretch:75%; letter-spacing:.02em; color:transparent; -webkit-text-stroke:2px rgba(255,255,255,.05); white-space:nowrap; z-index:1; }
+  .ghost.t { top:170px; }
+
+  .side { position:absolute; top:508px; height:423px; width:400px; z-index:6; display:flex; flex-direction:column; justify-content:center; gap:18px; font:600 22px/1.25 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#5d5d5a; }
+  .side.l { left:70px; } .side.r { right:70px; align-items:flex-end; text-align:right; }
+  .side b { color:var(--accent); font-weight:600; }
+  .side .chip { --cs2:22px; }
+
+  .safe { position:absolute; left:507px; top:508px; width:1546px; height:423px; z-index:6; }
+  .bar { position:absolute; left:0; top:4px; right:500px; display:flex; align-items:center; gap:16px; --cs2:19px; }
+  .bar .mark { width:36px; height:33px; }
+  .bar .nm { font:800 27px/1 var(--sans); letter-spacing:-.01em; text-transform:uppercase; }
+  .bar .sub { font:500 22px/1 var(--sans); color:var(--muted); }
+  .bar .sep { width:1px; height:26px; background:var(--hair); }
+
+  .headline { position:absolute; left:-4px; top:74px; --hs:98px; line-height:.9; text-shadow:0 8px 40px rgba(0,0,0,.9); }
+  .ctas { position:absolute; left:0; bottom:6px; display:flex; gap:16px; align-items:stretch; }
+  .hero { display:flex; align-items:center; gap:18px; padding:14px 14px 14px 24px; --us:21px; }
+  .hero .t { position:relative; z-index:1; }
+  .hero .eyebrow { --es:14px; }
+  .hero .tt { margin-top:7px; font:800 28px/1 var(--display); font-stretch:82%; text-transform:uppercase; white-space:nowrap; }
+  .hero .url { position:relative; z-index:1; padding:14px 18px; }
+  .sched { display:flex; flex-direction:column; justify-content:center; padding:0 26px; }
+  .sched .v { margin-top:8px; font:700 27px/1 var(--mono); color:var(--text); }
+  .sched .v small { color:var(--muted); font-weight:500; }
+
+  .frame { right:6px; top:0; width:470px; height:423px; --cs:46px; --cw:5px; }
+  .jackimg { position:absolute; right:-14px; top:-14px; height:560px; z-index:5; -webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 94%); mask-image:linear-gradient(180deg,#000 66%,transparent 94%); }
+  .jackimg img { height:100%; display:block; filter:contrast(1.06) saturate(.9) drop-shadow(0 0 1.5px rgba(255,150,90,.95)) drop-shadow(0 0 36px rgba(255,106,26,.5)); }
+  .tagname { position:absolute; right:22px; bottom:20px; z-index:7; padding:12px 16px 11px; min-width:0; }
+  .tagname .n { font:800 24px/1 var(--sans); text-transform:uppercase; letter-spacing:.01em; }
+  .tagname .s { margin-top:6px; font:600 14px/1 var(--mono); letter-spacing:.16em; color:var(--muted); text-transform:uppercase; }
+  .tagname .sq { margin-top:8px; display:flex; align-items:center; gap:8px; font:700 13px/1 var(--mono); letter-spacing:.14em; color:var(--accent); text-transform:uppercase; }
+  .eq { display:inline-flex; align-items:flex-end; gap:2px; height:13px; } .eq b { width:3px; background:var(--accent); border-radius:1px; }
+  .rec { position:absolute; right:30px; top:24px; z-index:7; --rs:17px; }
+
+  .plan { position:absolute; right:440px; top:150px; z-index:7; width:330px; padding:16px 20px 12px; }
+  .plan::before { content:""; position:absolute; left:0; top:14px; bottom:14px; width:4px; border-radius:0 3px 3px 0; background:var(--accent); box-shadow:0 0 14px var(--accent); }
+  .plan .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .plan .mk { font:700 13px/1 var(--mono); padding:4px 7px; border-radius:5px; background:#1d1d1d; letter-spacing:.08em; }
+  .plan .row { font-size:18px; padding:7px 0; border-top:1px solid rgba(255,255,255,.06); }
+  .plan .row .v { font-size:22px; }
+  .plan .foot { margin-top:7px; font:600 11px/1 var(--mono); letter-spacing:.16em; color:var(--muted); text-transform:uppercase; }
+
+  .plate { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .hasplate .grid, .hasplate svg.line, .hasplate .ghost { display:none; }
+  .hasplate .leak { opacity:.25; }
+  .hasplate .side.r { display:none; }
+  .hasplate::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, transparent 0%, rgba(5,5,5,.55) 22%, rgba(5,5,5,.55) 48%, transparent 66%); }
+  .rule { position:absolute; left:0; right:0; top:929px; height:3px; z-index:3; background:linear-gradient(90deg, transparent, var(--accent) 18%, var(--accent-hi) 50%, var(--accent) 82%, transparent); box-shadow:0 0 30px rgba(255,106,26,.7); }
+  .guide, .guide2 { position:absolute; display:none; z-index:30; }
+  .guide { left:507px; top:508px; width:1546px; height:423px; outline:4px dashed rgba(255,255,255,.75); }
+  .guide2 { left:0; top:508px; width:2560px; height:423px; outline:4px dashed rgba(122,162,255,.75); outline-offset:-4px; }
+  .show-guide .guide, .show-guide .guide2 { display:block; }
+  .show-guide .guide::after { content:"SAFE AREA · ALL DEVICES"; position:absolute; left:10px; top:-44px; font:700 26px var(--mono); color:#fff; }
+  .show-guide .guide2::after { content:"DESKTOP"; position:absolute; left:20px; top:-44px; font:700 26px var(--mono); color:#7aa2ff; }
+</style>
+</head>
+<body>
+<div class="art" id="b">
+  <img class="plate" id="plate" alt="" hidden><div class="grid"></div>
+  <div class="leak"></div>
+  <div class="ghost t">RISK FIRST · STOP SECOND · SIZE LAST</div>
+  <svg class="line" id="line" viewBox="0 0 2560 1440" preserveAspectRatio="none"></svg>
+  <div class="ghost">PROCESS OVER PREDICTIONS</div>
+  <div class="rule"></div>
+
+  <div class="side l">
+    <div>Today's trend read</div>
+    <div><span class="chip up"><span class="tri"></span>ES <span class="st">strong</span></span></div>
+    <div><span class="chip up"><span class="tri"></span>NQ <span class="st">moderate</span></span></div>
+    <div><span class="chip down"><span class="tri"></span>CL <span class="st">weak</span></span></div>
+  </div>
+  <div class="side r">
+    <div>New York</div>
+    <div style="font:700 54px/1 var(--mono);letter-spacing:.02em;color:#d8d8d4">09:00<span style="font-size:24px;color:#6a6a66"> ET</span></div>
+    <div>Ticks, not dollars</div>
+    <div>Since <b>2008</b></div>
+  </div>
+
+  <div class="safe">
+    <div class="bar" id="bar">
+      <span id="mk"></span><span class="nm">Jack Gleason</span><span class="sub">StartUpTrading</span><span class="sep"></span>
+      <span class="livepill"><i></i>Live futures · weekdays 9:00 ET</span>
+    </div>
+    <div class="headline"><span class="l">Risk first. Stop second.</span><span class="l a">Size last.</span></div>
+    <div class="ctas">
+      <div class="hero">
+        <div class="t"><div class="eyebrow">Free · no card needed</div><div class="tt">Jack's ATR indicator + risk calculator</div></div>
+        <div class="url">startuptrading.com/live <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+          </div>
+
+    <div class="frame"><div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div></div>
+    <div class="jackimg"><img alt="" src="../../static/brand/jack-hero.webp"></div>
+    <div class="rec" id="rec"><i></i>LIVE</div>
+    <div class="glass tagname"><div class="n">Jack Gleason</div><div class="s">Trading futures since 2008</div></div>
+  </div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <div class="guide2"></div><div class="guide"></div>
+</div>
+<script src="v3.js"></script>
+<script>
+(function () {
+  document.getElementById('mk').innerHTML = V3.mark();
+  var qq = new URLSearchParams(location.search);
+  if (qq.get('bg')) { var pl = document.getElementById('plate'); pl.src = qq.get('bg'); pl.hidden = false; document.getElementById('b').classList.add('hasplate'); }
+  if (qq.get('face')) document.querySelector('.jackimg img').src = qq.get('face');
+  document.getElementById('rec').className = 'rec';
+  V3.line(document.getElementById('line'), { w: 2560, h: 1440, seed: 41, n: 70, y0: 820, amp: 46, drift: -1.6, x0: 0, x1: 2560, candles: true, sw: 5, blur: 14, dot: false, stopY: 905 });
+  if (new URLSearchParams(location.search).get('guide') === '1') document.getElementById('b').classList.add('show-guide');
+})();
+</script>
+</body>
+</html>
