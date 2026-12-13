@@ -3,6 +3,7 @@ page for old links. Logo and Home links go to the root; canonical, Open Graph an
 structured data name the root; GTM classifies both as the membership sales page."""
 import json
 import re
+from urllib.parse import urlsplit
 import shutil
 import subprocess
 
@@ -38,7 +39,8 @@ def test_sales_page_canonical_og_and_structured_data_name_the_root():
 def test_no_page_links_to_join_and_the_logo_goes_home(name):
     embed = render(name)[0]
     hrefs = re.findall(r'href="([^"]+)"', re.sub(r'<script.*?</script>', '', embed, flags=re.S))
-    assert not [h for h in hrefs if '/join' in h], name
+    # The /join page itself, not other routes that contain the word (e.g. the tracked Discord invite).
+    assert not [h for h in hrefs if urlsplit(h).path.rstrip('/') == '/join'], name
     logo = re.search(r'<a class="sut-logo"[^>]*href="([^"]+)"', embed)
     if logo:
         assert logo.group(1) in ('#top', ROOT), (name, logo.group(1))

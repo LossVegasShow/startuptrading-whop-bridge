@@ -552,9 +552,8 @@ def hero_image_src(cfg):
 
 
 def community_note_html(cfg, name):
-    """The free StartUpTrading Community (Discord) offer on free pages. A separate,
-    free Whop product: joining never grants indicator licenses or the paid offer.
-    Omitted until community_join_url is set."""
+    """The free StartUpTrading Discord offer on free pages: a direct invite, no sign-up. Joining never
+    grants indicator licenses or the paid offer. Omitted until community_join_url is set."""
     url = cfg.get('community_join_url', '')
     if not url:
         return ''
@@ -562,8 +561,9 @@ def community_note_html(cfg, name):
     return ('<aside class="sut-free sut-community-note"><div class="sut-free-copy">'
             '<p class="sut-eyebrow muted">Free community</p>'
             '<h3>Talk risk with other futures traders.</h3>'
-            '<p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. '
-            'Members get the live squawk and members-only channels on top. Free, through Whop.</p>'
+            f'<p>Join <span data-discord-members>{e(cfg.get("discord_members_label") or "the")}</span> futures traders in the free '
+            'StartUpTrading Discord: market talk, help with the free tools and announcements from Jack. No sign-up: open Discord '
+            "and you're in. Members get the live squawk and members-only channels on top.</p>"
             f'<a class="sut-btn sut-btn-ghost" href="{e(url)}" target="_blank" rel="noopener" data-community-cta="{e(name)}">'
             'Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a></div></aside>')
 

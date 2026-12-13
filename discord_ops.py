@@ -442,6 +442,28 @@ async def live_numbers(cfg, connect, client, now=None, max_age=600):
     return out
 
 
+async def public_counts(cfg, connect, client, now=None, max_age=600):
+    """Server size for the website: member and online counts from the public invite data (no bot
+    token, no personal data), cached for 10 minutes. On a failed request the last good numbers are
+    kept. Returns {'members', 'online', 'at'} or None if there have never been any."""
+    now = int(now or time.time())
+    with connect(cfg) as db:
+        cached = _get(db, 'discord_public_counts', {})
+    if cached and now - cached.get('at', 0) < max_age:
+        return cached
+    try:
+        r = await client.get(f"{API}/invites/{srv.INVITES['website']}", params={'with_counts': 'true'},
+                             headers={'User-Agent': UA})
+        data = r.json() if r.status_code < 300 else {}
+        members, online = int(data['approximate_member_count']), int(data['approximate_presence_count'])
+    except Exception:
+        return cached or None
+    out = {'members': members, 'online': online, 'at': now}
+    with connect(cfg) as db:
+        _put(db, 'discord_public_counts', out, now)
+    return out
+
+
 def trend(db, days, now=None):
     """Change in paid and Community head counts over the last N days, from the daily snapshots."""
     now = int(now or time.time())

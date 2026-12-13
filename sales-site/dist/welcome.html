@@ -462,6 +462,10 @@
   filter: drop-shadow(0 24px 40px rgba(0,0,0,.55)); pointer-events: none; user-select: none; }
 .sut .sut-hero-community { margin: 18px 0 0; font-size: 14.5px; color: var(--text-2); }
 .sut .sut-hero-community a { font-weight: 600; }
+.sut .sut-online { margin-left: 12px; white-space: nowrap; }
+.sut .sut-online::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px;
+  border-radius: 50%; background: #3ba55d; vertical-align: 1px; }
+.sut .sut-server-cta { padding: 14px 18px 18px; }
 @media (max-width: 980px) {
   .sut-hero-portrait { min-height: 380px; }
 }
@@ -1762,6 +1766,27 @@ function sutSizerHeight(data, iframeId) {
     var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');
     if (a) track(a.getAttribute('data-yt-out'), (a.href.split('youtu.be/')[1] || '').slice(0, 11), 'video_outbound');
   });
+})();
+(function () {
+  // Live size of the free Discord: the activation app serves the member and online counts (cached
+  // 10 minutes). Until they arrive, or if they don't, the page keeps the label it was built with.
+  var src = document.querySelector('.sut [data-discord-stats]');
+  if (!src || !window.fetch) return;
+  fetch(src.getAttribute('data-discord-stats'), { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) {
+      if (d && d.members >= 50) {
+        var label = Math.floor(d.members / 50) * 50 + '+';
+        document.querySelectorAll('.sut [data-discord-members]').forEach(function (n) { n.textContent = label; });
+      }
+      if (d && d.online >= 10) {
+        document.querySelectorAll('.sut [data-discord-online]').forEach(function (n) {
+          n.textContent = d.online + ' online now';
+          n.hidden = false;
+        });
+      }
+    })
+    .catch(function () {});
 })();
 
 (function () {

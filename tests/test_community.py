@@ -138,15 +138,21 @@ def test_upgrading_member_can_still_activate_paid_tools():
 def test_free_pages_offer_the_free_community():
     b = load_build()
     cfg = json.loads((SITE / 'site.config.json').read_text())
-    assert cfg['community_join_url'] == f'https://whop.com/checkout/{COMMUNITY_PLAN_ID}/'
+    # The free door is a direct, tracked Discord invite (no sign-up); the Whop free plan stays as the email route
+    # and is offered inside Discord, not as the site's way in.
+    assert cfg['community_join_url'] == 'https://activate.startuptrading.com/discord/join/website'
     for name in ('free_tools', 'calculator', 'tv_atr'):
         embed = b.render(cfg, name)[0]
         assert f'data-community-cta="{name}"' in embed and 'Join the free Discord' in embed, name
     import re
     markup = lambda h: re.sub(r'<script.*?</script>', '', h, flags=re.S)
     sales = markup(b.render(cfg, 'sales')[0])
-    for place in ('hero', 'pricing', 'faq', 'footer'):
+    for place in ('hero', 'channel_preview', 'pricing', 'faq', 'footer'):
         assert f'data-community-cta="{place}"' in sales, place
+    # The live member count has a static label to fall back on, and the hero asks the app for the live numbers.
+    assert f'<span data-discord-members>{cfg["discord_members_label"]}</span>' in sales
+    assert f'data-discord-stats="{cfg["activation_url"]}discord/stats"' in sales
+    assert 'free-tools-help' not in sales and 'chart-reviews' not in sales      # only channels that exist
     # Free entry to the Discord; the live squawk stays paid.
     assert 'Free Discord community</th><td class="yes">✓</td><td class="yes">✓</td>' in sales
     assert 'Live squawk with Jack</th><td class="no"><span aria-hidden="true">✕</span><span class="sut-sr">Not included</span></td><td class="yes">✓</td>' in sales

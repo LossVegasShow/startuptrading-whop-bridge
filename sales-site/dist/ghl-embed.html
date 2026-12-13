@@ -447,6 +447,10 @@
   filter: drop-shadow(0 24px 40px rgba(0,0,0,.55)); pointer-events: none; user-select: none; }
 .sut .sut-hero-community { margin: 18px 0 0; font-size: 14.5px; color: var(--text-2); }
 .sut .sut-hero-community a { font-weight: 600; }
+.sut .sut-online { margin-left: 12px; white-space: nowrap; }
+.sut .sut-online::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px;
+  border-radius: 50%; background: #3ba55d; vertical-align: 1px; }
+.sut .sut-server-cta { padding: 14px 18px 18px; }
 @media (max-width: 980px) {
   .sut-hero-portrait { min-height: 380px; }
 }
@@ -939,7 +943,7 @@
       <ul class="sut-assure">
         <li>Cancel anytime</li><li>Secure checkout by Whop</li><li>Licensed in about 3 minutes</li>
       </ul>
-      <p class="sut-hero-community">Not ready to join? <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="hero">Join the free Discord <span aria-hidden="true">↗</span></a></p>
+      <p class="sut-hero-community" data-discord-stats="https://activate.startuptrading.com/discord/stats">Not ready to join? <a href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="hero">Join <span data-discord-members>300+</span> futures traders in the free Discord <span aria-hidden="true">↗</span></a><span class="sut-online" data-discord-online hidden></span></p>
     </div>
 
     <figure class="sut-hero-portrait">
@@ -1056,15 +1060,17 @@
         <p class="sut-server-group">Members only</p>
         <ul>
           <li><b>🔊 live-squawk</b><span>Real-time audio from Jack while he's actively trading</span><i class="sut-lockchip">Members</i></li>
-          <li><b># chart-reviews</b><span>Post your chart, talk it through with traders on the same tools</span><i class="sut-lockchip">Members</i></li>
-          <li><b># tool-releases</b><span>New tools, updates and how to use them</span><i class="sut-lockchip">Members</i></li>
+          <li><b># main-trading-chatroom</b><span>Members and Jack talking through the session</span><i class="sut-lockchip">Members</i></li>
+          <li><b># tradeplan-videos</b><span>Jack's trade-plan videos</span><i class="sut-lockchip">Members</i></li>
         </ul>
-        <p class="sut-server-group">Free community</p>
+        <p class="sut-server-group">Free for everyone, no sign-up</p>
         <ul>
-          <li><b># free-tools-help</b><span>Questions about the free indicator and calculators</span><i class="sut-openchip">Free</i></li>
-          <li><b># market-talk</b><span>General futures discussion and announcements</span><i class="sut-openchip">Free</i></li>
+          <li><b># market-talk</b><span>Futures markets, setups and risk</span><i class="sut-openchip">Free</i></li>
+          <li><b># questions</b><span>Questions about the free tools and the membership</span><i class="sut-openchip">Free</i></li>
+          <li><b># tool-releases</b><span>Sneak peeks of the tools Jack is building</span><i class="sut-openchip">Free</i></li>
         </ul>
-      </div>
+    </div>
+    <div class="sut-server-cta"><a class="sut-btn sut-btn-ghost" href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="channel_preview"><span>Join <span data-discord-members>300+</span> traders free</span> <span class="sut-arrow" aria-hidden="true">↗</span></a></div>
     </figure>
   </div>
 </section>
@@ -1153,7 +1159,7 @@
         <p>Put it on your own charts, see how Jack builds his tools, and upgrade when you're ready. Free, no card needed.</p>
         <div class="sut-cta-row">
           <a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=not_ready&amp;utm_content=pricing" data-free="pricing">Get the free indicator <span class="sut-arrow" aria-hidden="true">→</span></a>
-          <a class="sut-btn sut-btn-ghost" href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="pricing">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a>
+          <a class="sut-btn sut-btn-ghost" href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="pricing">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <table class="sut-compare">
@@ -1186,7 +1192,7 @@
       <details><summary>Do new tools cost extra?</summary><p>No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically.</p></details>
       <details><summary>I already bought ATR Order Automation or the Trend Scanner. Can I join?</summary><p>Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account.</p></details>
       <details><summary>What happens if I cancel?</summary><p>You keep everything to the end of the period you've paid for. Then the tools deactivate and the live squawk and members-only channels close. Rejoin anytime.</p></details>
-      <details><summary>Is there a free community?</summary><p>Yes. The <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="faq">free StartUpTrading Discord</a> has help with Jack's free tools, market talk and announcements. Members get the live squawk on top.</p></details>
+      <details><summary>Is there a free community?</summary><p>Yes. The <a href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="faq">free StartUpTrading Discord</a> is open to everyone, with no sign-up: chat in #market-talk, ask in #questions, and see announcements and sneak peeks of new tools. Members get the live squawk and the members' channels on top.</p></details>
       <details><summary>Can I try something before I pay?</summary><p>Yes. Jack's ATR Expansion Bar Indicator is free. <a href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=not_ready&amp;utm_content=faq" data-free="faq">Get it here</a>, use it on your charts, and join when you want the full toolkit.</p></details>
       <details><summary>What is the live squawk?</summary><p>A real-time audio broadcast. While Jack is actively trading, he talks through what he sees and what he's doing, and members can listen in live. It runs during his trading sessions, so it's on when he's trading, not around the clock.</p></details>
       <details><summary>Is any of this financial advice?</summary><p>No. They're analysis and order-management tools, and the live squawk is Jack talking through his own trading for education. It isn't a recommendation to take any trade. You make your own trading decisions, and your results depend on them and on the market.</p></details>
@@ -1226,7 +1232,7 @@
       <span class="sut-logo"><svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></span>
       <nav aria-label="Footer">
         <a href="https://startuptrading.com/free-tools">Free tools</a>
-        <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
+        <a href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
         <a href="https://activate.startuptrading.com/">Member activation</a>
         <a href="mailto:contact@startuptrading.com">Support</a>
         <a href="https://startuptrading.com/policies-terms">Terms &amp; privacy</a>
@@ -1244,7 +1250,7 @@
 
 </div>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://startuptrading.com/#org","name":"StartUpTrading","url":"https://startuptrading.com/","sameAs":["https://x.com/jackgleason","https://www.tradingview.com/u/Jack_Gleason/"],"founder":{"@id":"https://startuptrading.com/#jack"}},{"@type":"Person","@id":"https://startuptrading.com/#jack","name":"Jack Gleason","jobTitle":"Futures trader","worksFor":{"@id":"https://startuptrading.com/#org"},"url":"https://startuptrading.com/","sameAs":["https://x.com/jackgleason","https://www.tradingview.com/u/Jack_Gleason/"]},{"@type":"WebSite","@id":"https://startuptrading.com/#site","name":"StartUpTrading","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"}},{"@type":"SoftwareApplication","name":"StartUpTrading membership","applicationCategory":"FinanceApplication","operatingSystem":"Windows (NinjaTrader 8)","description":"Proprietary NinjaTrader 8 tools (ATR Order Automation and Trend Scanner & Market Selector) licensed automatically to the member's NinjaTrader account, every new tool as it is released, and a live squawk: real-time audio from Jack while he trades.","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"},"offers":[{"@type":"Offer","name":"Monthly membership","price":"99","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"99","priceCurrency":"USD","billingDuration":1,"unitCode":"MON"}},{"@type":"Offer","name":"Annual membership","price":"990","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"990","priceCurrency":"USD","billingDuration":1,"unitCode":"ANN"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to use the tools?","acceptedAnswer":{"@type":"Answer","text":"NinjaTrader 8 on a Windows computer and a NinjaTrader account, which is free to create. Your existing account works too."}},{"@type":"Question","name":"Do you need my NinjaTrader password?","acceptedAnswer":{"@type":"Answer","text":"Never. We only need the email address on your account, confirmed with a one-time code."}},{"@type":"Question","name":"Do new tools cost extra?","acceptedAnswer":{"@type":"Answer","text":"No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically."}},{"@type":"Question","name":"I already bought ATR Order Automation or the Trend Scanner. Can I join?","acceptedAnswer":{"@type":"Answer","text":"Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account."}},{"@type":"Question","name":"What happens if I cancel?","acceptedAnswer":{"@type":"Answer","text":"You keep everything to the end of the period you've paid for. Then the tools deactivate and the live squawk and members-only channels close. Rejoin anytime."}},{"@type":"Question","name":"Is there a free community?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free StartUpTrading Discord has help with Jack's free tools, market talk and announcements. Members get the live squawk on top."}},{"@type":"Question","name":"Can I try something before I pay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Jack's ATR Expansion Bar Indicator is free. Get it here , use it on your charts, and join when you want the full toolkit."}},{"@type":"Question","name":"What is the live squawk?","acceptedAnswer":{"@type":"Answer","text":"A real-time audio broadcast. While Jack is actively trading, he talks through what he sees and what he's doing, and members can listen in live. It runs during his trading sessions, so it's on when he's trading, not around the clock."}},{"@type":"Question","name":"Is any of this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. They're analysis and order-management tools, and the live squawk is Jack talking through his own trading for education. It isn't a recommendation to take any trade. You make your own trading decisions, and your results depend on them and on the market."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://startuptrading.com/#org","name":"StartUpTrading","url":"https://startuptrading.com/","sameAs":["https://x.com/jackgleason","https://www.tradingview.com/u/Jack_Gleason/"],"founder":{"@id":"https://startuptrading.com/#jack"}},{"@type":"Person","@id":"https://startuptrading.com/#jack","name":"Jack Gleason","jobTitle":"Futures trader","worksFor":{"@id":"https://startuptrading.com/#org"},"url":"https://startuptrading.com/","sameAs":["https://x.com/jackgleason","https://www.tradingview.com/u/Jack_Gleason/"]},{"@type":"WebSite","@id":"https://startuptrading.com/#site","name":"StartUpTrading","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"}},{"@type":"SoftwareApplication","name":"StartUpTrading membership","applicationCategory":"FinanceApplication","operatingSystem":"Windows (NinjaTrader 8)","description":"Proprietary NinjaTrader 8 tools (ATR Order Automation and Trend Scanner & Market Selector) licensed automatically to the member's NinjaTrader account, every new tool as it is released, and a live squawk: real-time audio from Jack while he trades.","url":"https://startuptrading.com/","publisher":{"@id":"https://startuptrading.com/#org"},"offers":[{"@type":"Offer","name":"Monthly membership","price":"99","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"99","priceCurrency":"USD","billingDuration":1,"unitCode":"MON"}},{"@type":"Offer","name":"Annual membership","price":"990","priceCurrency":"USD","url":"https://startuptrading.com/#pricing","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"990","priceCurrency":"USD","billingDuration":1,"unitCode":"ANN"}}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need to use the tools?","acceptedAnswer":{"@type":"Answer","text":"NinjaTrader 8 on a Windows computer and a NinjaTrader account, which is free to create. Your existing account works too."}},{"@type":"Question","name":"Do you need my NinjaTrader password?","acceptedAnswer":{"@type":"Answer","text":"Never. We only need the email address on your account, confirmed with a one-time code."}},{"@type":"Question","name":"Do new tools cost extra?","acceptedAnswer":{"@type":"Answer","text":"No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically."}},{"@type":"Question","name":"I already bought ATR Order Automation or the Trend Scanner. Can I join?","acceptedAnswer":{"@type":"Answer","text":"Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account."}},{"@type":"Question","name":"What happens if I cancel?","acceptedAnswer":{"@type":"Answer","text":"You keep everything to the end of the period you've paid for. Then the tools deactivate and the live squawk and members-only channels close. Rejoin anytime."}},{"@type":"Question","name":"Is there a free community?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free StartUpTrading Discord is open to everyone, with no sign-up: chat in #market-talk, ask in #questions, and see announcements and sneak peeks of new tools. Members get the live squawk and the members' channels on top."}},{"@type":"Question","name":"Can I try something before I pay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Jack's ATR Expansion Bar Indicator is free. Get it here , use it on your charts, and join when you want the full toolkit."}},{"@type":"Question","name":"What is the live squawk?","acceptedAnswer":{"@type":"Answer","text":"A real-time audio broadcast. While Jack is actively trading, he talks through what he sees and what he's doing, and members can listen in live. It runs during his trading sessions, so it's on when he's trading, not around the clock."}},{"@type":"Question","name":"Is any of this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. They're analysis and order-management tools, and the live squawk is Jack talking through his own trading for education. It isn't a recommendation to take any trade. You make your own trading decisions, and your results depend on them and on the market."}}]}]}</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
@@ -1965,6 +1971,27 @@ function sutSizerHeight(data, iframeId) {
     var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');
     if (a) track(a.getAttribute('data-yt-out'), (a.href.split('youtu.be/')[1] || '').slice(0, 11), 'video_outbound');
   });
+})();
+(function () {
+  // Live size of the free Discord: the activation app serves the member and online counts (cached
+  // 10 minutes). Until they arrive, or if they don't, the page keeps the label it was built with.
+  var src = document.querySelector('.sut [data-discord-stats]');
+  if (!src || !window.fetch) return;
+  fetch(src.getAttribute('data-discord-stats'), { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) {
+      if (d && d.members >= 50) {
+        var label = Math.floor(d.members / 50) * 50 + '+';
+        document.querySelectorAll('.sut [data-discord-members]').forEach(function (n) { n.textContent = label; });
+      }
+      if (d && d.online >= 10) {
+        document.querySelectorAll('.sut [data-discord-online]').forEach(function (n) {
+          n.textContent = d.online + ' online now';
+          n.hidden = false;
+        });
+      }
+    })
+    .catch(function () {});
 })();
 
 (function () {

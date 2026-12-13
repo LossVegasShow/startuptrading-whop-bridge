@@ -1468,6 +1468,16 @@ async def admin_discord_weekly(request:Request):
     with connect(cfg) as db:made=discord_ops.add_weekly(db)
     return _back('Drafts added: '+', '.join(made) if made else 'Next week\'s drafts already exist.')
 
+@app.get('/discord/stats')
+async def discord_stats():
+    """Public server size for the website's free Discord line: {"members": n, "online": n}, cached 10 minutes.
+    An empty object when Discord can't be reached, so the page keeps its static text."""
+    try:
+        async with httpx.AsyncClient(timeout=8) as client:n=await discord_ops.public_counts(cfg,connect,client)
+    except Exception:n=None
+    body={'members':n['members'],'online':n['online']} if n else {}
+    return JSONResponse(body,headers={'Access-Control-Allow-Origin':'*'})
+
 @app.get('/discord/join/{source}')
 def discord_join(source:str):
     """Tracked Discord invite: counts the click (no personal data), then goes to that source's invite."""
