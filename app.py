@@ -130,6 +130,7 @@ def check_csrf(request,token,provided):
 def site_links():
     return {'support_email':cfg.support_email,'discord_url':cfg.discord_url,'checkout_url':cfg.checkout_url,
             'whop_hub_url':cfg.whop_hub_url,'setup_url':cfg.indicator_setup_url,
+            'welcome_video_url':getattr(cfg,'welcome_video_url',''),
             'affiliate':cfg.affiliate_url or 'https://ninjatrader.com/'}
 
 def page(request,template,status_code=200,**kw):
@@ -1448,6 +1449,18 @@ async def admin_discord_post(request:Request,post_id:int):
             else:raise discord_ops.OpsError('Unknown action.')
         return _back(done)
     except discord_ops.OpsError as exc:return _back(err=str(exc))
+
+@app.post('/admin/discord/sync-pins')
+async def admin_discord_sync_pins(request:Request):
+    """Has the concierge bot edit its pinned posts to match company/discord_content and post new ones."""
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:report=await discord_ops.sync_pins(cfg,connect,client)
+    except discord_ops.OpsError as exc:return _back(err=str(exc))
+    changed=[f'{f} in #{c}: {o}' for f,c,o in report if o!='unchanged']
+    problems=[x for x in changed if 'error' in x or 'failed' in x or 'skipped' in x]
+    text=('Pinned posts: '+('; '.join(changed) if changed else 'all already up to date')+'.')
+    return _back(err=text) if problems else _back(text)
 
 @app.post('/admin/discord/weekly')
 async def admin_discord_weekly(request:Request):

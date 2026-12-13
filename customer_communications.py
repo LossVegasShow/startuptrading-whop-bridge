@@ -115,8 +115,9 @@ def activation_message(c,cfg):
     lines.extend('- '+name for name in INDICATORS.values())
     lines += ['', 'Getting started:',
         '1. Install or open NinjaTrader Desktop and sign in with your own NinjaTrader account.',
-        '2. Follow the StartUpTrading setup instructions for the indicator download/import and chart configuration:',
+        '2. Follow the StartUpTrading setup instructions to download and import both tools, then restart NinjaTrader and open them from New > StartupTrading in the Control Center:',
         cfg.indicator_setup_url,
+        *(['   Or watch Jack do it (1:55): '+cfg.welcome_video_url] if email_templates.youtube_id(getattr(cfg,'welcome_video_url','')) else []),
         '3. If your indicators do not appear, contact StartUpTrading support before purchasing another subscription.',
         *(['', 'Join the members Discord: '+cfg.discord_url] if cfg.discord_url else []),
         '', 'Your access is tied to your active StartUpTrading Whop membership.',
@@ -148,7 +149,8 @@ async def send_activation_email(cfg,cid):
         'subject':'Your StartUpTrading NinjaTrader indicators are ready',
         'text':activation_message(c,cfg),
         'html':email_templates.activation_email(c['nt_email'],list(INDICATORS.values()),cfg.indicator_setup_url,
-                                                cfg.discord_url,cfg.support_email)}
+                                                cfg.discord_url,cfg.support_email,
+                                                getattr(cfg,'welcome_video_url',''))}
     email_templates.with_reply_to(payload,cfg)
     try:
         async with httpx.AsyncClient(timeout=18) as client:

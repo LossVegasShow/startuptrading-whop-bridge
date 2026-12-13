@@ -12,12 +12,12 @@
   {"id": "atr_orders", "topic": "the tools", "q": "What does ATR Order Automation do?",
    "keywords": ["atr order automation", "atr orders", "order automation", "automation", "auto stop", "stop and target"],
    "examples": ["what is the atr strategy", "does it place my stop automatically", "what does the order tool do"],
-   "a": "ATR Order Automation sizes each trade from ATR and places the stop and target automatically. In NinjaTrader it's in the chart's Strategies list, in the StartupTrading folder. It manages orders; it doesn't decide when or which way to trade."},
+   "a": "ATR Order Automation sizes each trade from ATR and places the stop and target automatically. In NinjaTrader, open New → StartupTrading in the Control Center; it's the Trading Station view, where you set your risk and click Enable orders. It manages orders; it doesn't decide when or which way to trade."},
 
   {"id": "scanner", "topic": "the tools", "q": "What does the Trend Scanner & Market Selector do?",
    "keywords": ["trend scanner", "market selector", "scanner", "which market", "trend strength"],
    "examples": ["what is the scanner", "how do i know which market to trade", "what does the trend tool show"],
-   "a": "The Trend Scanner & Market Selector shows daily trend strength and direction for every market on your watchlist, so you can see which markets are moving and how strongly. In NinjaTrader it's under Indicators, in the StartupTrading folder."},
+   "a": "The Trend Scanner & Market Selector shows daily trend strength and direction for every market on your watchlist, so you can see which markets are moving and how strongly. In NinjaTrader, open New → StartupTrading in the Control Center; it's the Scanner view."},
 
   {"id": "squawk", "topic": "the live squawk", "popular": true, "q": "What is the live squawk?",
    "keywords": ["squawk", "live audio", "listen live", "hear jack"],
@@ -97,7 +97,7 @@
   {"id": "cant_find", "topic": "troubleshooting", "q": "I can't find a tool after importing",
    "keywords": ["cant find", "missing", "where is", "not showing", "dont see", "doesnt show"],
    "examples": ["where is the scanner after import", "the strategy isn't showing up", "i can't see the indicator"],
-   "a": "Restart NinjaTrader, then look in the StartupTrading folder: ATR Order Automation is under the chart's Strategies list, the Trend Scanner under Indicators. If it still isn't there, import the .zip again and email contact@startuptrading.com"},
+   "a": "Restart NinjaTrader, then open New → StartupTrading in the Control Center: both tools are in that window (ATR Order Automation is the Trading Station view, the Trend Scanner is the Scanner view). If it still isn't there, import the .zip again and email contact@startuptrading.com"},
 
   {"id": "other_computer", "topic": "troubleshooting", "q": "Can I use the tools on another computer?",
    "keywords": ["another computer", "second computer", "new computer", "other pc", "new laptop", "two computers"],

@@ -20,9 +20,20 @@
     <div class="sut-cta-row">
       <a class="sut-btn sut-btn-lg" href="{{activation_url}}">Activate my trading tools <span class="sut-arrow" aria-hidden="true">→</span></a>
     </div>
-    <p class="sut-fine">Takes about 3 minutes. Have the email you use for NinjaTrader handy.</p>
+    <p class="sut-fine">Takes about 3 minutes. Have the email you use for NinjaTrader handy.<!--if:welcome_video_id--> Or <a href="#walkthrough">watch Jack do it first</a>.<!--endif:welcome_video_id--></p>
   </div>
 </section>
+
+<!--if:welcome_video_id--><section class="sut-section sut-video-band" id="walkthrough">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">From Jack · 1:55</p>
+      <h2 class="sut-display">Watch this first.</h2>
+      <p class="sut-lead">Jack walks you through all three steps: activate your licenses, import the tools into NinjaTrader&nbsp;8, and connect Discord. Do them in order.</p>
+    </div>
+    {{welcome_video}}
+  </div>
+</section><!--endif:welcome_video_id-->
 
 <section class="sut-section sut-welcome-steps">
   <div class="sut-wrap">
@@ -59,7 +70,7 @@
         <span class="sut-next-n">04</span>
         <div>
           <h3>Add the indicators to a chart</h3>
-          <p>As soon as activation finishes, we email install instructions to your NinjaTrader address. Open NinjaTrader, follow the guide, and add them to a chart.</p>
+          <p>As soon as activation finishes, we email install instructions to your NinjaTrader address. Open NinjaTrader, follow the guide, and open both from <b>New → StartupTrading</b>.</p>
           <a class="sut-btn sut-btn-ghost" href="{{setup_url}}">Open the install guide <span class="sut-arrow" aria-hidden="true">→</span></a>
         </div>
       </li>

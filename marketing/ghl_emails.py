@@ -21,6 +21,7 @@ CALC = SITE + '/futures-position-size-calculator'
 FREE_TOOLS = SITE + '/free-tools'
 DOWNLOAD = 'https://drive.google.com/file/d/1X0ZavYPa4seN_MATphuPLrGp3M8cAT0W/view'
 SETUP_VIDEO = 'https://vimeo.com/1204064533'
+DEMO_VIDEO = 'https://youtu.be/AdMlHqvsOvM'   # 30-second demo: Trend Scanner + ATR Order Automation
 SUPPORT = 'contact@startuptrading.com'
 RISK = ('Futures trading involves substantial risk of loss and is not suitable for every investor. '
         'Education only, not financial advice.')
@@ -143,6 +144,8 @@ def e3():
     body = (p(f'Hey {FIRST},')
             + p('Here\'s everything on my screen when I trade, and what you get as a member:')
             + box(rows, 'STARTUPTRADING MEMBERSHIP')
+            + p('Here are the first two working together on one chart, 30 seconds start to finish: '
+                + link(DEMO_VIDEO, 'watch the demo') + '.')
             + p(f'It\'s {strong("$99 a month")}, or $990 for the year. No tiers, no setup fees. The indicators license to your '
                 f'NinjaTrader account automatically in about 3 minutes, and you can cancel anytime in Whop and keep access '
                 f'to the end of the period you paid for.')
@@ -213,8 +216,11 @@ def reply_calc():
 
 
 def reply_list():
-    return keyword_reply("What's in the membership", 'Any questions, just reply.',
-                         JOIN, "See what's included")
+    subject = "What's in the membership"
+    body = (p(f'Hey {FIRST}, here you go:') + p(link(JOIN, "See what's included"))
+            + p('And here are both tools on one chart in 30 seconds: ' + link(DEMO_VIDEO, 'watch the demo') + '.')
+            + p('Any questions, just reply.'))
+    return (subject, '', shell(subject, '', '', body))
 
 
 EMAILS = {

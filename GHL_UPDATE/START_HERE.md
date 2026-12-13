@@ -1,6 +1,14 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
-About 15 minutes. There are 7 pages in this folder, plus 10 emails in the `emails` folder.
+> **New, 13 December 2026: Jack's videos, and where the tools live.** Both tools now open from **New → StartupTrading** in the NinjaTrader Control Center (as Jack shows in the welcome video), and the pages and emails say so. If the earlier update below is already done, this is all you need (about 10 minutes):
+>
+> 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional.
+> 2. **Emails:** paste `emails/D-ATR-Nurture-E3.html` and `emails/J-reply-LIST.html` into their templates again (each now links the 30-second demo).
+> 3. **Discord:** once the app has deployed, open `activate.startuptrading.com/admin/discord` and click **Update pinned posts from the repo**. The concierge bot corrects the #start-here guide and posts and pins the welcome video.
+>
+> The activation app's emails, its "you're activated" screen and the concierge's /faq answers update by themselves when the app deploys.
+
+About 15 minutes. There are 8 pages in this folder, plus 10 emails in the `emails` folder.
 Do them in order, and if you're short on time, do **1 and 2 first**.
 Those are the pages buyers see.
 
@@ -31,11 +39,11 @@ that's already there.
 | `5-indicators.html` | The free indicator page, `startuptrading.com/indicators-page`. It's not in the "Trade Tools for Traders" website, so see the note below. |
 | `6-calculator.html` | **Futures Position Size Calculator** |
 | `7-tradingview-planner.html` | **TradingView ATR Position Size...** |
+| `8-setup.html` | **Setup** (the install guide, `startuptrading.com/setup`) |
 
 **Tips:**
 - Paste the **whole** file, start to finish. Don't change anything in it.
 - The editor may show a blank or grey box instead of the page. That's normal. Click **Preview** to see the real page.
-- **Setup** doesn't need any changes. Leave it as it is.
 - **Finding the indicator page (file 5):** it's live at startuptrading.com/indicators-page, but it lives somewhere else in GHL. Check **Sites → Funnels** first, then your other websites, for a page whose title is "Free ATR Indicator for NinjaTrader". Search for "indicator" if you have a lot of pages. Update it the same way.
 
 ### One extra step on the homepage only

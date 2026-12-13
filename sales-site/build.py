@@ -142,6 +142,31 @@ def tape_html():
             f'<div class="sut-tape-track"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></div>')
 
 
+YT_ID = re.compile(r'^[A-Za-z0-9_-]{11}$')
+
+
+def video_html(video_id, title, length, place):
+    """A YouTube video as a click-to-play poster: the thumbnail and a play button.
+    Nothing loads from YouTube until it's clicked (app.js swaps in a youtube-nocookie
+    player and counts a video_play event). Empty when no video ID is configured."""
+    vid = (video_id or '').strip()
+    if not vid:
+        return ''
+    if not YT_ID.match(vid):
+        raise ValueError(f'"{vid}" is not a YouTube video ID (11 characters, e.g. the part after youtu.be/)')
+    t = html.escape(title, quote=True)
+    return (f'<figure class="sut-video" data-reveal>'
+            f'<button type="button" class="sut-video-poster" data-yt="{vid}" data-yt-place="{html.escape(place, quote=True)}" '
+            f'data-yt-title="{t}" aria-label="Play video: {t} ({length})">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" '
+            f'decoding="async" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{vid}/hqdefault.jpg\'">'
+            f'<span class="sut-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26">'
+            f'<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>'
+            f'<span class="sut-video-len" aria-hidden="true">{length}</span></button>'
+            f'<figcaption><a href="https://youtu.be/{vid}" target="_blank" rel="noopener" data-yt-out="{html.escape(place, quote=True)}">'
+            f'Watch on YouTube <span aria-hidden="true">↗</span></a></figcaption></figure>')
+
+
 def media_html(url, label):
     """A real tool capture for a demo frame: a muted looping video (played only while
     on screen, see fx.js) or an image. Empty when no capture is configured."""
@@ -181,6 +206,10 @@ def render(cfg, name='sales'):
     values['candles'] = candles()
     values['scanner_media'] = media_html(cfg.get('scanner_media_url', ''), 'Trend Scanner & Market Selector in NinjaTrader 8')
     values['atr_media'] = media_html(cfg.get('atr_media_url', ''), 'ATR Order Automation placing ATR-based brackets in NinjaTrader 8')
+    values['demo_video'] = video_html(cfg.get('demo_video_id', ''),
+                                      'Trend Scanner and ATR Order Automation in NinjaTrader 8: 30-second demo', '0:30', 'sales_demo')
+    values['welcome_video'] = video_html(cfg.get('welcome_video_id', ''),
+                                         "Jack's setup walkthrough: activate, install, connect Discord", '1:55', f'{name}_walkthrough')
     values['nav'] = nav_html(cfg, name) + ('\n' + tape_html() if fx_on else '')
     values['tool_filters'], values['tool_cards'] = directory_html(cfg)
     values['subscribe'] = subscribe_html(cfg, name)
@@ -577,8 +606,8 @@ def product_downloads_html(cfg):
                       f'<small>Set download_url for this product in products.json.</small></div>')
         items.append(f'<li><b>{e(p["name"])}</b><span>{e(p["file"])}</span>{action}</li>')
         menu, _, folder = p['ninjatrader_location'].partition(', ')
-        where.append(f'<li><b>{e(p["name"])}</b>: right-click the chart, choose <b>{e(menu)}…</b>, open the '
-                     f'<b>{e(folder.replace(" folder", ""))}</b> folder and add <b>{e(p["ninjatrader_name"])}</b>.</li>')
+        where.append(f'<li><b>{e(p["name"])}</b> ({e(p["ninjatrader_name"])}): the <b>{e(p["ninjatrader_view"])}</b> '
+                     f'view, under <b>{e(menu)} → {e(folder)}</b>.</li>')
     return (f'<ul class="sut-downloads">{"".join(items)}</ul>', f'<ul class="sut-list-plain">{"".join(where)}</ul>')
 
 

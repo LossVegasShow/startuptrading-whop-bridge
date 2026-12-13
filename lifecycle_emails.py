@@ -92,12 +92,16 @@ def render(kind, c, cfg):
     activate = cfg.public_base_url + '/'
     rejoin = cfg.checkout_url or activate
     support = cfg.support_email
+    welcome_video = getattr(cfg, 'welcome_video_url', '')
+    demo_video = getattr(cfg, 'demo_video_url', '')
     if kind == 'activation_reminder_1':
         return ('Your StartUpTrading indicators are waiting',
-                email_templates.reminder_email(first=True, activation_url=activate, support_email=support))
+                email_templates.reminder_email(first=True, activation_url=activate, support_email=support,
+                                               video_url=welcome_video))
     if kind == 'activation_reminder_2':
         return ('Need a hand activating your indicators?',
-                email_templates.reminder_email(first=False, activation_url=activate, support_email=support))
+                email_templates.reminder_email(first=False, activation_url=activate, support_email=support,
+                                               video_url=welcome_video))
     if kind == 'access_ending':
         when = _date(c.get('paid_through'))
         return (f'Your StartUpTrading access ends on {when}',
@@ -107,7 +111,7 @@ def render(kind, c, cfg):
                 email_templates.ended_email(rejoin, support))
     if kind == 'win_back':
         return ('Quick question before you go',
-                email_templates.winback_email(rejoin, support))
+                email_templates.winback_email(rejoin, support, demo_video))
     raise ValueError(kind)
 
 
