@@ -897,9 +897,18 @@
 .sut-ind-points b { color: var(--text); font-weight: 600; }
 .sut-ind-points span { color: var(--text-2); font-size: 15px; }
 .sut .sut-ind-form { position: relative; z-index: 1; background: #0b0b0b; border: 1px solid var(--line-2); border-left: 3px solid var(--accent); padding: 32px; }
-.sut-ind-form h2 { font-size: 26px; margin: 10px 0 8px; }
+.sut-ind-form h2, .sut-ind-form h3 { font-size: 26px; margin: 10px 0 8px; }
 .sut-ind-frame { margin-top: 16px; min-height: 360px; }
 .sut-ind-frame iframe { width: 100%; border: 0; min-height: 360px; background: transparent; }
+/* Free Tools: the indicator offer under the hero, as compact as the tool cards around it */
+.sut .sut-ft-offer { padding: 72px 0; }
+.sut .sut-ft-offer .sut-ind-hero-grid { padding-bottom: 0; align-items: center; }
+.sut .sut-ft-offer .sut-ind-frame { margin-top: 8px; }
+.sut .sut-ft-offer .sut-ind-frame, .sut .sut-ft-offer .sut-ind-frame iframe { min-height: 280px; }
+.sut .sut-calc-cta-form { align-items: flex-start; }
+.sut .sut-calc-cta-form > div:first-child { flex: 1 1 50%; }
+.sut .sut-calc-cta-form .sut-cta-row { margin-top: 16px; }
+.sut .sut-calc-cta-form .sut-ind-frame { flex: 1 1 50%; width: 100%; margin-top: 0; }
 .sut .sut-ind-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
 .sut .sut-ind-why .sut-head { margin: 0; }
 .sut-ind-platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -913,7 +922,7 @@
   .sut .sut-ind-hero-grid, .sut .sut-ind-why { grid-template-columns: 1fr; gap: 36px; }
   .sut-ind-platforms { grid-template-columns: 1fr; }
 }
-@media (max-width: 760px) { .sut .sut-ind-form { padding: 22px; } }
+@media (max-width: 760px) { .sut .sut-ind-form { padding: 22px; } .sut .sut-ft-offer { padding: 48px 0; } }
 .sut-ind-hero h1 { font-size: clamp(40px, 5.4vw, 76px); }
 /* Tool cards: the secondary link sits above the button so every card's button lines up at the bottom */
 .sut .sut-tool { display: flex; flex-direction: column; }
@@ -1002,15 +1011,16 @@
   </div>
 
   <div class="sut-wrap">
-    <div class="sut-calc-cta">
+    <div class="sut-calc-cta sut-calc-cta-form">
       <div>
         <h3>Want this on your chart, automatically?</h3>
-        <p>Jack's free ATR indicator for NinjaTrader shows the ATR and the size for every trade, live. No card needed.</p>
+        <p>Jack's free ATR indicator for NinjaTrader shows the ATR and the size for every trade, live. No card needed. Tell us where to send it.</p>
+        <div class="sut-cta-row">
+          <a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=calculator&amp;utm_content=calculator" data-free>About the free indicator <span class="sut-arrow" aria-hidden="true">→</span></a>
+          <a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/#pricing">See the membership</a>
+        </div>
       </div>
-      <div class="sut-cta-row">
-        <a class="sut-btn" href="https://startuptrading.com/indicators?utm_source=startuptrading&amp;utm_medium=sales_page&amp;utm_campaign=calculator&amp;utm_content=calculator" data-free>Get the free indicator <span class="sut-arrow" aria-hidden="true">→</span></a>
-        <a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/#pricing">See the membership</a>
-      </div>
+      <div class="sut-ind-frame"><iframe class="sut-sub-form" data-ghl-form data-sut-src="https://api.leadconnectorhq.com/widget/form/J32qFmAWcDuzhOg4hjVl" data-source-page="calculator" data-interest="ninjatrader" data-tool-id="futures-position-size-calculator" id="inline-J32qFmAWcDuzhOg4hjVl" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Free ATR indicator" data-height="360" data-layout-iframe-id="inline-J32qFmAWcDuzhOg4hjVl" data-form-id="J32qFmAWcDuzhOg4hjVl" data-cookie-consent="true" data-cookie-consent-provider="auto" title="Get the free ATR indicator"></iframe><noscript><a class="sut-btn sut-btn-ghost" href="https://api.leadconnectorhq.com/widget/form/J32qFmAWcDuzhOg4hjVl?source_page=calculator&amp;interest=ninjatrader" target="_blank" rel="noopener">Open the sign-up form</a></noscript></div>
     </div>
   </div>
 </section>
