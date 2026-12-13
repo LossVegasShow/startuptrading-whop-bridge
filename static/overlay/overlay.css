@@ -435,3 +435,9 @@ ul { list-style: none; }
 .stage[data-scene="starting"] .scene-starting .full-face,
 .stage[data-scene="ending"] .scene-ending .full-face { animation: face 1.1s var(--ease) both; }
 .scene-ending .full-face.portrait { right: -40px; height: 860px; }
+
+/* Jack in a lounge chair (real seated photo; chair and rim light added in Higgsfield) */
+.full-face.chair, .scene-starting .full-face.chair, .scene-ending .full-face.chair { right: 40px; bottom: 0; height: 900px; z-index: 3;
+  filter: drop-shadow(0 0 30px rgba(255,106,26,.22)) drop-shadow(-30px 0 50px rgba(0,0,0,.7));
+  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
+.full-face.chair.noir { filter: grayscale(1) drop-shadow(0 0 2px rgba(255,140,70,.9)) drop-shadow(0 0 30px rgba(255,106,26,.35)) drop-shadow(-30px 0 50px rgba(0,0,0,.7)); }
