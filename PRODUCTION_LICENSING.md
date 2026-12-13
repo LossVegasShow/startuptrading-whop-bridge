@@ -225,7 +225,7 @@ so new buyers get reminders without a manual release.
 - [ ] Remove TSMS & Fibs from the StartUpTrading product's description, images and
       any delivery (apps, files, links) attached to the membership.
 - [ ] Make sure the **Discord** and the **masterclass** are attached to the
-      $99/month and $495/year plans, so Whop grants both at checkout. Test with a
+      $99/month and $990/year plans, so Whop grants both at checkout. Test with a
       100%-off code.
 - [ ] Post-purchase redirect: `https://startuptrading.com/welcome`.
 - [ ] Promo codes: first period only.

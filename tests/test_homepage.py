@@ -80,3 +80,11 @@ def test_gtm_classifies_root_and_join_as_the_sales_page():
 def test_affiliate_script_decorates_root_and_join():
     js = (SITE / 'src' / 'affiliate.js').read_text()
     assert r'/^\/(join\/?)?$/' in js
+
+
+def test_llms_txt_quotes_the_current_prices():
+    """AI answer engines read /llms.txt; it must quote the prices the site actually sells."""
+    text = (SITE.parent / 'growth' / 'seo' / 'llms.txt').read_text()
+    assert '$495' not in text
+    assert f"${CFG['price_monthly']} a month or ${CFG['price_annual']} a year" in text
+    assert f"(${CFG['price_monthly']}/mo or ${CFG['price_annual']}/yr)" in text
