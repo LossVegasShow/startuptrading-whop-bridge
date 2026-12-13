@@ -936,13 +936,6 @@
 /* Method steps (Scan. Select. Size.) above the ATR demo */
 .sut-method-steps { margin: 8px 0 64px; padding: 0; list-style: none; }
 
-/* Method pages (Dec 2026, as on the production site): page titles use the same condensed
-   uppercase display face as section titles. The homepage and calculator keep their own.
-   :where keeps this as weak as a plain ".sut h1", so more specific rules still win. */
-.sut:where([data-page="join"], [data-page="start"], [data-page="indicators"], [data-page="tv_atr"]) h1 {
-  font-family: var(--display); font-stretch: 68%; font-weight: 800; text-transform: uppercase;
-  line-height: .9; letter-spacing: -.005em; }
-
 /* ── Affiliate program (/affiliates) ─────────────────────────────────────── */
 .sut .sut-aff-cta { margin-top: 32px; }
 .sut .sut-aff-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 44px 0 0; max-width: 860px;
@@ -994,6 +987,29 @@
   .sut .sut-aff-url { flex-direction: column; align-items: stretch; }
   .sut .sut-aff-rules > div, .sut .sut-aff-post { padding: 20px; }
 }
+
+/* ── One headline face on every page (Dec 2026) ──────────────────────────
+   Every heading (page titles, section titles, card, step and form titles) uses
+   the condensed uppercase Archivo of the section titles ("Two tools. One rule.").
+   Geist stays for everything you read: leads, body, buttons, FAQ questions.
+   Last in the file so it beats the older ".sut h1" rules above; titles that were
+   sized for Geist get sizes that suit the narrower face. */
+.sut h1, .sut h2, .sut h3 {
+  font-family: var(--display); font-stretch: 68%; font-weight: 800; text-transform: uppercase;
+  letter-spacing: -.005em; }
+.sut h1, .sut h2 { line-height: .9; }
+.sut h3 { line-height: 1; }
+.sut .sut-calc-h { font-size: 28px; letter-spacing: -.005em; }
+.sut .sut-ind-copy h3 { font-size: clamp(30px, 3vw, 44px); }
+.sut .sut-demo-copy h3, .sut .sut-calc-cta h3 { font-size: clamp(28px, 2.6vw, 36px); }
+.sut .sut-ind-form h2, .sut .sut-ind-form h3 { font-size: 32px; }
+.sut .sut-free h3, .sut .sut-exit-card h3, .sut .sut-aff-rules h3, .sut .sut-legal h2 { font-size: 28px; }
+.sut .sut-steps h3, .sut .sut-tool h3, .sut .sut-card h3, .sut .sut-after h3, .sut .sut-calc-table-h { font-size: 26px; }
+.sut .sut-next h3 { font-size: 24px; }
+.sut .sut-help h3 { font-size: 22px; }
+/* The narrow-hero pages (free tools, welcome, setup) cap their copy at 760px; the caps
+   title gets more room so "Free trading technology" stays on one line, as it did in Geist. */
+.sut .sut-welcome-in > h1 { max-width: 1000px; }
 
 </style>
 <div class="sut sut-fx" id="top" data-page="affiliates">

@@ -1,5 +1,7 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
+> **New, 13 December 2026: one headline style on every page.** Every heading on the site (page titles, section titles, card and step titles) now uses the same bold, condensed capitals as "Two tools. One rule.". The words are exactly the same; only the lettering changed. Re-paste all 10 pages the usual way so they match: `1-homepage.html` (Home), `1b-join.html` (Join), `2-welcome.html` (Welcome), `3-start.html` (Start), `4-free-tools.html` (Free Tools), `5-indicators.html` (Indicators), `6-calculator.html` (Calculator), `7-tradingview-planner.html` (TradingView planner), `8-setup.html` (Setup) and `9-affiliates.html` (Affiliates). Paste each into its own page's Code element, replacing what's there, then Save and Publish. Nothing changes in Whop or the emails.
+
 > **New, 13 December 2026: the affiliate program page.** A new page, `startuptrading.com/affiliates`, where anyone can join the affiliate program and make their links. Full steps, including the Whop settings to do first, are in `AFFILIATES.md` (step 3). In short, about 10 minutes:
 >
 > 1. **New page:** in the same website as Home, **Add page** named *Affiliates* with path `affiliates`, add a **Code** element and paste `9-affiliates.html` into it. Save, then Publish. Set its SEO title and description from `AFFILIATES.md`.
