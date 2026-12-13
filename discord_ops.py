@@ -18,6 +18,7 @@ import hashlib
 import json
 import re
 import time
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from company import discord_server as srv
@@ -319,6 +320,75 @@ async def publish_due(cfg, connect, client, now=None):
                 if p.get('ping'):
                     ping_record(db, p['ping'], p['text'], f"post {p['id']}", now)
     return done
+
+
+# ---- pinned posts kept in the repo -----------------------------------------------------------
+# company/discord_content/*.md hold the bot's pinned posts (#start-here guide, channel pins);
+# published.json lists where each one lives. sync_pins() makes Discord match the files: it edits
+# a post whose text changed, and posts (and pins) an entry that has no message yet. Message IDs
+# of posts it creates are kept in control_state, because the deployed repo is read-only.
+
+CONTENT = Path(__file__).resolve().parent / 'company' / 'discord_content'
+PIN_IDS = 'discord_pinned_ids'
+
+
+def pinned_entries():
+    return json.loads((CONTENT / 'published.json').read_text())
+
+
+def _pin_key(e):
+    return f"{e['channel_id']}:{e['file']}"
+
+
+async def sync_pins(cfg, connect, client, now=None):
+    """Bring the bot's pinned posts in line with company/discord_content. Returns
+    [(file, channel, outcome)] where outcome is unchanged / updated / posted / an error."""
+    if not cfg.discord_bot_token:
+        raise OpsError('DISCORD_BOT_TOKEN is not set, so the bot cannot edit its posts.')
+    h = {'Authorization': f'Bot {cfg.discord_bot_token}', 'User-Agent': UA}
+    with connect(cfg) as db:
+        ids = _get(db, PIN_IDS, {})
+    report = []
+    for e in pinned_entries():
+        text = (CONTENT / e['file']).read_text().strip()
+        if compliance.check_text(text) or not compliance.has_risk_line(text) or len(text) > 2000:
+            report.append((e['file'], e['channel'], 'skipped: fails the brand rules'))
+            continue
+        cid, mid = e['channel_id'], ids.get(_pin_key(e)) or e.get('message_id')
+        body = {'content': text, 'allowed_mentions': {'parse': []}}
+        try:
+            if mid:
+                r = await client.get(f'{API}/channels/{cid}/messages/{mid}', headers=h)
+                if r.status_code == 404:
+                    mid = None                       # deleted in Discord: post it again below
+                elif r.status_code >= 300:
+                    report.append((e['file'], e['channel'], f'error: Discord said {r.status_code}'))
+                    continue
+                elif (r.json().get('content') or '').strip() == text:
+                    report.append((e['file'], e['channel'], 'unchanged'))
+                    continue
+                else:
+                    r = await client.patch(f'{API}/channels/{cid}/messages/{mid}', headers=h, json=body)
+                    report.append((e['file'], e['channel'],
+                                   'updated' if r.status_code < 300 else f'error: Discord said {r.status_code}'))
+                    continue
+            r = await client.post(f'{API}/channels/{cid}/messages', headers=h, json=body)
+            if r.status_code >= 300:
+                report.append((e['file'], e['channel'], f'error: Discord said {r.status_code}'))
+                continue
+            new_id = str(r.json().get('id', ''))
+            with connect(cfg) as db:
+                ids = _get(db, PIN_IDS, {})
+                ids[_pin_key(e)] = new_id
+                _put(db, PIN_IDS, ids, now)
+            outcome = 'posted'
+            if e.get('pinned'):
+                p = await client.put(f'{API}/channels/{cid}/pins/{new_id}', headers=h)
+                outcome = 'posted and pinned' if p.status_code < 300 else f'posted, but pinning failed ({p.status_code})'
+            report.append((e['file'], e['channel'], outcome))
+        except Exception as exc:
+            report.append((e['file'], e['channel'], 'error: request failed (' + type(exc).__name__ + ')'))
+    return report
 
 
 # ---- usage counters --------------------------------------------------------------------------

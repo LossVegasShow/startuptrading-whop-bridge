@@ -1,12 +1,12 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
-> **New, 12 December 2026: Jack's two videos.** If the earlier update below is already done, this is all you need (about 10 minutes):
+> **New, 13 December 2026: Jack's videos, and where the tools live.** Both tools now open from **New → StartupTrading** in the NinjaTrader Control Center (as Jack shows in the welcome video), and the pages and emails say so. If the earlier update below is already done, this is all you need (about 10 minutes):
 >
-> 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and the new `8-setup.html` (Setup) the same way as below. The homepage gets the 30-second demo under the two tools; Welcome and Setup get Jack's setup walkthrough. The other pages only changed behind the scenes, so re-pasting them is optional.
+> 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional.
 > 2. **Emails:** paste `emails/D-ATR-Nurture-E3.html` and `emails/J-reply-LIST.html` into their templates again (each now links the 30-second demo).
-> 3. **Discord:** the #start-here pins were posted by the bot, so they can't be edited by hand. Instead, post the text in `company/discord_content/start_here_video.md` as a new message in #start-here (paste the link as it is, so Discord shows the video player), then pin it.
+> 3. **Discord:** once the app has deployed, open `activate.startuptrading.com/admin/discord` and click **Update pinned posts from the repo**. The concierge bot corrects the #start-here guide and posts and pins the welcome video.
 >
-> The activation app's emails and its "you're activated" screen pick up the videos automatically when the app is next deployed.
+> The activation app's emails, its "you're activated" screen and the concierge's /faq answers update by themselves when the app deploys.
 
 About 15 minutes. There are 8 pages in this folder, plus 10 emails in the `emails` folder.
 Do them in order, and if you're short on time, do **1 and 2 first**.

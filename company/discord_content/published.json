@@ -61,5 +61,12 @@
   "channel_id": "1315888141848281098",
   "message_id": "1580381911631659071",
   "pinned": true
+ },
+ {
+  "file": "start_here_video.md",
+  "channel": "start-here",
+  "channel_id": "705823220837777470",
+  "message_id": null,
+  "pinned": true
  }
 ]

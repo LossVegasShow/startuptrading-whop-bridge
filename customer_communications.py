@@ -115,7 +115,7 @@ def activation_message(c,cfg):
     lines.extend('- '+name for name in INDICATORS.values())
     lines += ['', 'Getting started:',
         '1. Install or open NinjaTrader Desktop and sign in with your own NinjaTrader account.',
-        '2. Follow the StartUpTrading setup instructions for the indicator download/import and chart configuration:',
+        '2. Follow the StartUpTrading setup instructions to download and import both tools, then restart NinjaTrader and open them from New > StartupTrading in the Control Center:',
         cfg.indicator_setup_url,
         *(['   Or watch Jack do it (1:55): '+cfg.welcome_video_url] if email_templates.youtube_id(getattr(cfg,'welcome_video_url','')) else []),
         '3. If your indicators do not appear, contact StartUpTrading support before purchasing another subscription.',

@@ -58,6 +58,7 @@
 <p class="muted">Drafts → approve → published at the scheduled time (New York time). Editing an approved post sends it back to draft.
   The risk line, affiliate disclosure (prop posts) and member-sample line (samples) are added automatically. Queue:
   {% for s, n in stats.queue.items() if n %}{{ s }} {{ n }}{{ ' · ' if not loop.last }}{% endfor %}</p>
+<form method="post" action="/admin/discord/sync-pins"><button class="secondary"{% if not token %} disabled{% endif %}>Update pinned posts from the repo (#start-here guide and channel pins)</button></form>
 <form method="post" action="/admin/discord/weekly"><button class="secondary">Add next week's drafts (Monday week ahead, Friday process review)</button></form>
 
 {% for p in posts %}

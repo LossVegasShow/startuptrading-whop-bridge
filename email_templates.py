@@ -68,7 +68,7 @@ def activation_email(nt_email, indicator_names, setup_url, discord_url='', suppo
 {video_block(video_url, "Watch Jack import the tools and connect Discord", "1:55")}<ol style="margin:0 0 24px;padding-left:20px;color:#b4b4b0">
 <li style="margin-bottom:6px">Open NinjaTrader and sign in with {escape(nt_email)}.</li>
 <li style="margin-bottom:6px">Follow the install guide to import the indicators.</li>
-<li>Add them to a chart. If one doesn't show up, restart NinjaTrader once before contacting support.</li></ol>
+<li>Restart NinjaTrader, then open both from <b>New &rarr; StartupTrading</b> in the Control Center. If they don't show up, restart once more before contacting support.</li></ol>
 <a href="{escape(setup_url)}" style="display:inline-block;padding:13px 20px;background:{ACCENT};border-radius:999px;
 color:#0a0a0a;font:600 14.5px {SANS};text-decoration:none">Open install guide &rarr;</a>{discord}
 <p style="margin:26px 0 0;font-size:13.5px;color:{MUTED}">Access stays active while your Whop membership is active.
