@@ -17,6 +17,7 @@ plan" tab); this folder is what the team works from.
 | `assets/banner.html`, `avatar.html`, `end-screen.html` | Channel art templates |
 | `assets/banner-v2.html`, `avatar-v2.html`, `end-screen-v2.html` | Channel art v2: brand fonts, Jack cut-out, live-schedule CTAs. Avatar and end screen v2 are current |
 | `assets/banner-v3.html`, `thumb-v3.html`, `v3.css`, `v3.js` | Channel art v3/v4 (current): the live overlay's look (camera brackets, glass plan card, trend chips). Add `bg=plates/<name>.jpg` for the Higgsfield background plates (v4) and `face=jack-sitting-upper.webp&sit=1` for the seated photo. Upload `out/banner-v4.png` and `out/thumb-v4-*.png` |
+| `assets/banner-v5.html` | Banner v5 (current, upload `out/banner-v5.png`): "Trade the market that's moving.", morning-scan panel, Higgsfield plate `plates/scan.jpg`, cigarette-free `jack-seated-waistup.webp` |
 | `assets/plates/` | Higgsfield-generated background plates (no people; Jack is always a real photo composited on top) |
 | `assets/thumb-v2.html` | Thumbnail v2, one look per series: `?series=friday&ep=%231&words=EVERY%20LOSS%7CTHIS%20WEEK&stop=24`. Series: `risk small prop live friday event story tools`; `\|` starts the orange line; `face=` swaps the photo |
 | `lesson_desk.py` | The Lesson desk: drafts the next Lesson packages from `ideas.csv` |

@@ -17,6 +17,8 @@
   {"out": "banner-v3-safe-area-guide.png", "page": "banner-v3.html", "params": {"guide": 1}, "w": 2560, "h": 1440, "wait": 500},
   {"out": "banner-v4.png", "page": "banner-v3.html", "params": {"bg": "plates/banner.jpg"}, "w": 2560, "h": 1440, "wait": 800},
   {"out": "banner-v4-safe-area-guide.png", "page": "banner-v3.html", "params": {"bg": "plates/banner.jpg", "guide": 1}, "w": 2560, "h": 1440, "wait": 800},
+  {"out": "banner-v5.png", "page": "banner-v5.html", "params": {"bg": "plates/scan.jpg"}, "w": 2560, "h": 1440, "wait": 800},
+  {"out": "banner-v5-safe-area-guide.png", "page": "banner-v5.html", "params": {"bg": "plates/scan.jpg", "guide": 1}, "w": 2560, "h": 1440, "wait": 800},
   {"out": "thumb-v3-risk.png", "page": "thumb-v3.html", "params": {"series": "risk", "ep": "01", "words": "HOW MANY|CONTRACTS?", "m": "ES", "stop": 24}, "w": 1280, "h": 720, "wait": 500},
   {"out": "thumb-v3-small.png", "page": "thumb-v3.html", "params": {"series": "small", "ep": "03", "words": "1/100TH|OF AN ES", "flip": 1}, "w": 1280, "h": 720, "wait": 500},
   {"out": "thumb-v3-prop.png", "page": "thumb-v3.html", "params": {"series": "prop", "ep": "04", "words": "IT MOVES|WITH YOU"}, "w": 1280, "h": 720, "wait": 500},
