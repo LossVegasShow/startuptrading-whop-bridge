@@ -124,6 +124,7 @@
     <li><span>{% if site.setup_url %}Follow the <a href="{{ site.setup_url }}" target="_blank" rel="noopener">install guide</a> to import the indicators.{% else %}Import the indicators using the install guide in your welcome email.{% endif %}</span></li>
     <li><span>Add them to a chart. If one doesn't appear, restart NinjaTrader once before contacting support.</span></li>
   </ol>
+  {% if site.welcome_video_url %}<p class="muted">Prefer to watch? <a href="{{ site.welcome_video_url }}" target="_blank" rel="noopener" data-video="welcome">Jack walks through the import and Discord steps in under 2 minutes ↗</a></p>{% endif %}
   <div class="actions">
     {% if site.setup_url %}<a class="btn" href="{{ site.setup_url }}" target="_blank" rel="noopener">Open install guide <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
     {% if site.discord_url %}<a class="btn secondary" href="{{ site.discord_url }}" target="_blank" rel="noopener">Join the Discord</a>{% endif %}

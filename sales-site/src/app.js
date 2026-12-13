@@ -141,3 +141,33 @@
     });
   }
 })();
+(function () {
+  // YouTube posters (build.py video_html): load the player only when clicked, so the
+  // page stays fast and nothing is fetched from YouTube until a visitor wants it.
+  var track = function (place, id, how) {
+    if (typeof window.SUT_TRACK === 'function') {
+      window.SUT_TRACK(how, { placement: place, link_url: 'https://youtu.be/' + id, source_page: window.location.pathname });
+    }
+  };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.sut .sut-video-poster[data-yt]');
+    if (b) {
+      var id = b.getAttribute('data-yt');
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var box = document.createElement('div');
+      box.className = 'sut-video-frame';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+      f.title = b.getAttribute('data-yt-title') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(f);
+      b.parentNode.replaceChild(box, b);
+      track(b.getAttribute('data-yt-place') || '', id, 'video_play');
+      return;
+    }
+    var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');
+    if (a) track(a.getAttribute('data-yt-out'), (a.href.split('youtu.be/')[1] || '').slice(0, 11), 'video_outbound');
+  });
+})();

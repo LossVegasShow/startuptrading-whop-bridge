@@ -888,6 +888,25 @@
 /* Tool cards: the secondary link sits above the button so every card's button lines up at the bottom */
 .sut .sut-tool { display: flex; flex-direction: column; }
 .sut .sut-tool .sut-tool-actions { margin-top: auto; padding-top: 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
+/* YouTube videos: a click-to-play poster; app.js swaps in the player on click */
+.sut-video { margin: 0; }
+.sut-video-poster, .sut-video-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); }
+.sut-video-poster { padding: 0; cursor: pointer; color: var(--accent-ink); font: inherit; }
+.sut-video-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; opacity: .92; }
+.sut-video-poster:hover img, .sut-video-poster:focus-visible img { transform: scale(1.02); opacity: 1; }
+.sut-video-poster:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sut-video-play { position: absolute; left: 50%; top: 50%; width: 74px; height: 74px; margin: -37px 0 0 -37px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); box-shadow: 0 10px 40px -8px rgba(255,106,26,.6); transition: transform .25s; }
+.sut-video-play svg { margin-left: 4px; }
+.sut-video-poster:hover .sut-video-play { transform: scale(1.06); }
+.sut-video-len { position: absolute; right: 12px; bottom: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.75); color: var(--text); font: 500 12.5px var(--mono); }
+.sut-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sut-video figcaption { margin-top: 12px; font-size: 14px; }
+.sut-video figcaption a { color: var(--muted); text-decoration: none; }
+.sut-video figcaption a:hover { color: var(--text); }
+.sut-video-band .sut-head { margin-bottom: 40px; }
+.sut-video-band .sut-video { max-width: 960px; }
+.sut .sut-demo-video { margin-top: 40px; }
+@media (max-width: 760px) { .sut-video-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
 
 </style>
 <div class="sut sut-fx" id="top" data-page="setup">
@@ -913,7 +932,18 @@
     <p class="sut-eyebrow">Install guide</p>
     <h1>Set up your tools.<br><span class="sut-dim">About 5 minutes.</span></h1>
     <p class="sut-lead">Your licenses are already on your NinjaTrader account. Now download the tools, import them into NinjaTrader&nbsp;8 and add them to a chart.</p>
-    <p class="sut-fine">Haven't activated yet? <a href="https://activate.startuptrading.com/">Activate your trading tools first</a>.</p>
+    <p class="sut-fine">Haven't activated yet? <a href="https://activate.startuptrading.com/">Activate your trading tools first</a>. Prefer to watch? <a href="#walkthrough">Jack walks through it in under 2 minutes</a>.</p>
+  </div>
+</section>
+
+<section class="sut-section sut-video-band" id="walkthrough">
+  <div class="sut-wrap">
+    <div class="sut-head">
+      <p class="sut-eyebrow">Video walkthrough · 1:55</p>
+      <h2 class="sut-display">Prefer to watch?</h2>
+      <p class="sut-lead">Jack activates, imports both tools into NinjaTrader&nbsp;8 and connects Discord, start to finish. The written steps follow below.</p>
+    </div>
+    <figure class="sut-video" data-reveal><button type="button" class="sut-video-poster" data-yt="z9Fv6GDmtVI" data-yt-place="setup_walkthrough" data-yt-title="Jack&#x27;s setup walkthrough: activate, install, connect Discord" aria-label="Play video: Jack&#x27;s setup walkthrough: activate, install, connect Discord (1:55)"><img src="https://i.ytimg.com/vi/z9Fv6GDmtVI/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/z9Fv6GDmtVI/hqdefault.jpg'"><span class="sut-video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span><span class="sut-video-len" aria-hidden="true">1:55</span></button><figcaption><a href="https://youtu.be/z9Fv6GDmtVI" target="_blank" rel="noopener" data-yt-out="setup_walkthrough">Watch on YouTube <span aria-hidden="true">↗</span></a></figcaption></figure>
   </div>
 </section>
 
@@ -1705,6 +1735,36 @@ function sutSizerHeight(data, iframeId) {
       Array.prototype.forEach.call(empties, function (p) { p.hidden = !(shown === 0 && p.getAttribute('data-empty-for') === key); });
     });
   }
+})();
+(function () {
+  // YouTube posters (build.py video_html): load the player only when clicked, so the
+  // page stays fast and nothing is fetched from YouTube until a visitor wants it.
+  var track = function (place, id, how) {
+    if (typeof window.SUT_TRACK === 'function') {
+      window.SUT_TRACK(how, { placement: place, link_url: 'https://youtu.be/' + id, source_page: window.location.pathname });
+    }
+  };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.sut .sut-video-poster[data-yt]');
+    if (b) {
+      var id = b.getAttribute('data-yt');
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var box = document.createElement('div');
+      box.className = 'sut-video-frame';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+      f.title = b.getAttribute('data-yt-title') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(f);
+      b.parentNode.replaceChild(box, b);
+      track(b.getAttribute('data-yt-place') || '', id, 'video_play');
+      return;
+    }
+    var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');
+    if (a) track(a.getAttribute('data-yt-out'), (a.href.split('youtu.be/')[1] || '').slice(0, 11), 'video_outbound');
+  });
 })();
 
 (function () {

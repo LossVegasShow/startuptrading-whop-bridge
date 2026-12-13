@@ -3,6 +3,7 @@
 Email clients ignore stylesheets, so everything is inline and table-based.
 Plain-text versions are always sent alongside these.
 """
+import re
 from html import escape
 
 BG = '#050505'
@@ -48,7 +49,7 @@ font:700 32px {MONO};letter-spacing:.35em;color:{TEXT}">{digits}</div>
     return _shell(f'Your code is {code}. It expires in 10 minutes.', body, support_email)
 
 
-def activation_email(nt_email, indicator_names, setup_url, discord_url='', support_email=''):
+def activation_email(nt_email, indicator_names, setup_url, discord_url='', support_email='', video_url=''):
     rows = ''.join(
         f'<tr><td style="padding:12px 14px;border-top:1px solid {LINE};font:600 14.5px {SANS};color:{TEXT}">{escape(n)}</td>'
         f'<td align="right" style="padding:12px 14px;border-top:1px solid {LINE};font:600 11.5px {MONO};color:{OK}">&#9679; ACTIVE</td></tr>'
@@ -64,7 +65,7 @@ def activation_email(nt_email, indicator_names, setup_url, discord_url='', suppo
 <tr><td colspan="2" style="padding:10px 14px;font:600 11px {MONO};letter-spacing:.06em;color:{MUTED}">YOUR INDICATORS</td></tr>
 {rows}</table>
 <p style="margin:26px 0 8px;font:650 15px {SANS};color:{TEXT}">Finish setup in NinjaTrader</p>
-<ol style="margin:0 0 24px;padding-left:20px;color:#b4b4b0">
+{video_block(video_url, "Watch Jack import the tools and connect Discord", "1:55")}<ol style="margin:0 0 24px;padding-left:20px;color:#b4b4b0">
 <li style="margin-bottom:6px">Open NinjaTrader and sign in with {escape(nt_email)}.</li>
 <li style="margin-bottom:6px">Follow the install guide to import the indicators.</li>
 <li>Add them to a chart. If one doesn't show up, restart NinjaTrader once before contacting support.</li></ol>
@@ -75,19 +76,41 @@ Please contact support before buying a second subscription if anything looks wro
     return _shell('Your indicators are licensed to your NinjaTrader account.', body, support_email)
 
 
+YT_URL = re.compile(r'(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})')
+
+
+def youtube_id(url):
+    m = YT_URL.search(url or '')
+    return m.group(1) if m else ''
+
+
+def video_block(url, label, length):
+    """A YouTube thumbnail that links to the video (email clients can't play video).
+    Empty when the URL isn't a YouTube link."""
+    vid = youtube_id(url)
+    if not vid:
+        return ''
+    u = escape(url)
+    return (f'<a href="{u}" style="display:block;margin:0 0 8px;text-decoration:none">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/maxresdefault.jpg" width="504" alt="Play video: {escape(label)} ({escape(length)})" '
+            f'style="display:block;width:100%;max-width:504px;height:auto;border:1px solid {LINE};border-radius:8px"></a>'
+            f'<p style="margin:0 0 22px;font:600 14px {SANS}"><a href="{u}" style="color:{ACCENT};text-decoration:none">'
+            f'&#9654;&nbsp; {escape(label)} &middot; {escape(length)}</a></p>')
+
+
 def _button(url, label):
     return (f'<a href="{escape(url)}" style="display:inline-block;padding:13px 20px;background:{ACCENT};border-radius:999px;'
             f'color:#0a0a0a;font:600 14.5px {SANS};text-decoration:none">{escape(label)} &rarr;</a>')
 
 
-def _body(eyebrow, color, title, paragraphs, button=None):
+def _body(eyebrow, color, title, paragraphs, button=None, after=''):
     ps = ''.join(f'<p style="margin:0 0 14px;color:#b4b4b0">{p}</p>' for p in paragraphs)
     return (f'<p style="margin:0 0 6px;font:600 11.5px {MONO};letter-spacing:.08em;color:{color}">{escape(eyebrow)}</p>'
             f'<h1 style="margin:0 0 16px;font:650 22px/1.3 {SANS};color:{TEXT}">{escape(title)}</h1>{ps}'
-            + (f'<div style="margin-top:22px">{button}</div>' if button else ''))
+            + (f'<div style="margin-top:22px">{button}</div>' if button else '') + after)
 
 
-def reminder_email(first, activation_url, support_email=''):
+def reminder_email(first, activation_url, support_email='', video_url=''):
     """Activation reminder (24 h, then 72 h). Returns (text, html)."""
     if first:
         title = 'Your indicators are waiting'
@@ -100,10 +123,15 @@ def reminder_email(first, activation_url, support_email=''):
         lines = ["Your StartUpTrading membership is active, but your indicators aren't connected to NinjaTrader yet.",
                  'If something got in the way (a missing code, a different email on your NinjaTrader account, '
                  'or no account yet), reply to this email and we\'ll sort it out with you.']
+    video = video_block(video_url, "Watch Jack do all three steps", "1:55")
     text = '\n\n'.join([title] + lines + [f'Activate: {activation_url}'] +
+                        ([f"Watch Jack do it (1:55): {video_url}"] if video else []) +
                         ([f'Support: {support_email}'] if support_email else []))
     html = _shell(lines[0], _body('ACTIVATION', ACCENT, title, [escape(l) for l in lines],
-                                  _button(activation_url, 'Activate my indicators')), support_email)
+                                  _button(activation_url, 'Activate my indicators'),
+                                  after=(f'<p style="margin:26px 0 10px;color:#b4b4b0">Rather watch first? Jack walks through '
+                                         f'activation, install and Discord in under two minutes.</p>{video}') if video else ''),
+                  support_email)
     return text, html
 
 
@@ -149,15 +177,21 @@ def with_reply_to(payload, cfg):
     return payload
 
 
-def winback_email(rejoin_url, support_email=''):
+def winback_email(rejoin_url, support_email='', video_url=''):
     """Sent once, 10 days after access ended. Returns (text, html)."""
     title = 'Quick question before you go'
     lines = ["It's Jack. Your StartUpTrading membership ended a little while back, and I'd like to know why.",
              "Was it the tools, the price, the timing, or just not the right fit for how you trade? Hit reply and "
              "tell me in a sentence. I read every one, and it shapes what I build next.",
              "If you want back in, rejoin with the same NinjaTrader account and your indicators come straight back."]
+    video = video_block(video_url, "Both tools in 30 seconds", "0:30")
     text = '\n\n'.join([title] + lines + [f'Rejoin: {rejoin_url}'] +
+                        ([f"Both tools in 30 seconds: {video_url}"] if video else []) +
                         ([f'Support: {support_email}'] if support_email else []))
     html = _shell(lines[0], _body('FROM JACK', ACCENT, title, [escape(l) for l in lines],
-                                  _button(rejoin_url, 'Rejoin StartUpTrading')), support_email)
+                                  _button(rejoin_url, 'Rejoin StartUpTrading'),
+                                  after=(f'<p style="margin:26px 0 10px;color:#b4b4b0">Here are the scanner and ATR Order '
+                                         f'Automation working together on one chart, in case you never saw them side by side.</p>{video}')
+                                  if video else ''),
+                  support_email)
     return text, html

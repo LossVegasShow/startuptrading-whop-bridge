@@ -110,6 +110,10 @@ class Config:
     discord_url: str = os.getenv('DISCORD_URL','')
     checkout_url: str = os.getenv('CHECKOUT_URL','')
     whop_hub_url: str = os.getenv('WHOP_HUB_URL','')
+    # Jack's YouTube videos, linked from the activation page and the app's emails.
+    # Set the variable to an empty string to hide one.
+    welcome_video_url: str = os.getenv('WELCOME_VIDEO_URL','https://youtu.be/z9Fv6GDmtVI')
+    demo_video_url: str = os.getenv('DEMO_VIDEO_URL','https://youtu.be/AdMlHqvsOvM')
     # Internal QA accounts, excluded from marketing reports (comma-separated).
     marketing_exclude_memberships: str = os.getenv('MARKETING_EXCLUDE_MEMBERSHIPS','')
     marketing_exclude_emails: str = os.getenv('MARKETING_EXCLUDE_EMAILS','')

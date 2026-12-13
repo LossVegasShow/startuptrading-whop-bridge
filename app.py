@@ -130,6 +130,7 @@ def check_csrf(request,token,provided):
 def site_links():
     return {'support_email':cfg.support_email,'discord_url':cfg.discord_url,'checkout_url':cfg.checkout_url,
             'whop_hub_url':cfg.whop_hub_url,'setup_url':cfg.indicator_setup_url,
+            'welcome_video_url':getattr(cfg,'welcome_video_url',''),
             'affiliate':cfg.affiliate_url or 'https://ninjatrader.com/'}
 
 def page(request,template,status_code=200,**kw):
