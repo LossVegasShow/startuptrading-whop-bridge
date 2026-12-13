@@ -9,12 +9,17 @@ for each page in PAGES:
   dist/<name>-embed.html  the block to paste into a GoHighLevel "Code" element
 
   sales page:     dist/index.html   + dist/ghl-embed.html     (GHL path /)
+  join page:      dist/join.html    + dist/join-embed.html    (GHL path /join; Jack's method)
   thank-you page: dist/welcome.html + dist/welcome-embed.html (GHL path /welcome)
   install guide:  dist/setup.html   + dist/setup-embed.html   (GHL path /setup)
   calculator:     dist/calculator.html + dist/calculator-embed.html
                   (GHL path /futures-position-size-calculator)
 
 Everything is scoped under `.sut` so GoHighLevel's own styles can't clash.
+
+The copy matches what is live on startuptrading.com, much of it written in the
+production project. Before changing a page here, check it against the live page,
+so a rebuild never puts older copy back.
 """
 import base64
 import html
@@ -57,6 +62,11 @@ PAGES = {
               "Jack Gleason's NinjaTrader Futures Tools | StartUpTrading",
               "ATR position sizing and trend scanning indicators for NinjaTrader 8, licensed automatically. "
               "Every new tool, plus Jack's live squawk while he trades. ${price_monthly}/mo."),
+    # /join: the same offer told through Jack's method (Scan. Select. Size.).
+    'join': ('join.html', 'join.html', 'join-embed.html',
+             "Trade what's moving: Jack Gleason's NinjaTrader Tools",
+             "Scan every market, select what's moving, size it from ATR: the NinjaTrader 8 tools Jack Gleason "
+             "built to trade that way, plus his live squawk. ${price_monthly}/mo."),
     'welcome': ('welcome.html', 'welcome.html', 'welcome-embed.html',
                 "You're in: activate your tools | StartUpTrading",
                 'Your StartUpTrading membership: next steps to activate your indicators.'),
@@ -84,6 +94,9 @@ PAGES = {
               "Jack Gleason's NinjaTrader tools, live trading squawk and free futures risk calculators in one place."),
 }
 
+
+# Pages that sell the membership in full: on-page nav anchors, offers and FAQ in the JSON-LD.
+SALES_PAGES = ('sales', 'join')
 
 # Where the free-indicator offer appears; each link is tagged so free signups
 # from the sales page (and which spot) show up in analytics.
@@ -214,7 +227,7 @@ def render(cfg, name='sales'):
     values['tool_filters'], values['tool_cards'] = directory_html(cfg)
     values['subscribe'] = subscribe_html(cfg, name)
     values['indicator_form'] = indicator_form_html(cfg, name)
-    values['membership_note'] = membership_note_html(cfg)
+    values['membership_note'] = membership_note_html(cfg, name)
     values['community_note'] = community_note_html(cfg, name)
     # Jack's hero portrait is embedded in the page itself (about 28 KB), so it shows
     # with the HTML: no second server, no wait for the licensing app to wake up.
@@ -303,7 +316,7 @@ def social_meta(cfg, name, title, description):
 
 def canonical_url(cfg, name):
     """The one URL search engines should index for each page (members-only pages: none)."""
-    return {'sales': cfg['site_url'] + '/', 'free_tools': cfg['free_tools_url'], 'tv_atr': cfg['tv_atr_page_url'],
+    return {'sales': cfg['site_url'] + '/', 'join': cfg['site_url'] + '/join', 'free_tools': cfg['free_tools_url'], 'tv_atr': cfg['tv_atr_page_url'],
             'calculator': cfg['calculator_url'], 'indicators': cfg['free_indicator_url']}.get(name, '')
 
 
@@ -332,7 +345,7 @@ def structured_data(name, cfg, body):
     if jack_same:
         jack['sameAs'] = jack_same
     org['founder'] = {'@id': site + '/#jack'}
-    if name == 'sales':
+    if name in SALES_PAGES:
         offers = [{'@type': 'Offer', 'name': label, 'price': price, 'priceCurrency': 'USD', 'url': site + '/#pricing',
                    'availability': 'https://schema.org/InStock',
                    'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': price, 'priceCurrency': 'USD',
@@ -414,7 +427,7 @@ def nav_html(cfg, name):
     Education appears only when learn_url is set (there are no classes on the
     sales page), so there are never links to pages that don't exist."""
     e = lambda v: html.escape(v, quote=True)
-    on_sales = name == 'sales'
+    on_sales = name in SALES_PAGES
     sales = '' if on_sales else cfg['sales_page_url']
     show_sales = on_sales or membership_open(cfg)
     links = []
@@ -568,14 +581,27 @@ def community_note_html(cfg, name):
             'Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a></div></aside>')
 
 
-def membership_note_html(cfg):
+# Free sizing pages that pitch the membership as the other two steps of Jack's
+# method (Scan. Select. Size.), as the production site has them.
+METHOD_NOTE_PAGES = ('indicators', 'tv_atr')
+
+
+def membership_note_html(cfg, name=''):
     """Secondary membership introduction on free pages: a link only once the
     membership is open; until then, an optional 'get notified'."""
     e = lambda v: html.escape(str(v), quote=True)
-    head = ('<p class="sut-eyebrow muted">Trade on NinjaTrader?</p>'
-            '<h3>The membership does this for you.</h3>'
-            '<p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, '
-            'alongside the Trend Scanner &amp; Market Selector and Jack\'s live squawk while he trades. Every new tool is included.</p>')
+    if name in METHOD_NOTE_PAGES:
+        head = ('<p class="sut-eyebrow muted">Sizing is step 3</p>'
+                '<h3>Get the other two steps.</h3>'
+                '<p>Jack\'s method is <b>Scan. Select. Size.</b> These free tools do the sizing. The membership adds the '
+                'Trend Scanner &amp; Market Selector, which Jack uses to find the market that\'s actually moving before he '
+                'trades, and ATR Order Automation, which sizes the trade and places the stop and target in NinjaTrader 8 '
+                'as you enter. Plus his live squawk while he trades, and every new tool.</p>')
+    else:
+        head = ('<p class="sut-eyebrow muted">Trade on NinjaTrader?</p>'
+                '<h3>The membership does this for you.</h3>'
+                '<p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, '
+                'alongside the Trend Scanner &amp; Market Selector and Jack\'s live squawk while he trades. Every new tool is included.</p>')
     if membership_open(cfg):
         link = (f'<a class="sut-btn sut-btn-ghost" href="{e(cfg["sales_page_url"])}" data-member-cta="free_page">'
                 f'See the membership <span class="sut-arrow" aria-hidden="true">→</span></a>')

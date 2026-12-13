@@ -2,13 +2,17 @@
 
 > **New, 13 December 2026: the free Discord door.** Everyone who joins the Discord now gets the free channels with no sign-up, so the site's "Join the free Discord" links go straight to Discord (through a tracked invite) instead of the Whop free plan, and the homepage shows the live member count ("Join 300+ futures traders", plus how many are online). About 10 minutes:
 >
-> 1. **Deploy the activation app first.** The live count comes from its new `/discord/stats` address, and the tracked invites now land in #market-talk. Until it's deployed, the pages show "300+" and no online count, which is fine.
-> 2. **Pages:** paste all 8 files (1 to 8) the same way as below. Every page's script changed; 1, 3, 4, 5, 6 and 7 also changed their Discord links.
+> 1. **Deploy the activation app first.** Done: it's live, and the count comes from its `/discord/stats` address.
+> 2. **Pages:** paste these files the same way as below. They keep the copy that was live on 13 December 2026 (from the production project) and add only the Discord changes. One small fix on Join: the last step under "After you join" now says the tools open from **New → StartupTrading**, as on the homepage, instead of "add them to a chart".
+>    - `1-homepage.html` into **Home** only ("Jack's tools. Your charts. Always evolving.").
+>    - `1b-join.html` into **Join** ("Trade what's moving."). Join has its own copy now, so don't paste the homepage file there.
+>    - `3-start.html`, `5-indicators.html`, `6-calculator.html` and `7-tradingview-planner.html` into their pages, and `8-setup.html` into Setup.
+>    - `2-welcome.html` and `4-free-tools.html` are already pasted; leave them.
 > 3. Nothing to change in the emails or in Whop. The free Whop plan stays: it's now how we collect emails, offered inside Discord.
 
 > **New, 13 December 2026: Jack's videos, and where the tools live.** Both tools now open from **New → StartupTrading** in the NinjaTrader Control Center (as Jack shows in the welcome video), and the pages and emails say so. If the earlier update below is already done, this is all you need (about 10 minutes):
 >
-> 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional.
+> 1. **Pages:** paste `1-homepage.html` (Home; Join has its own file, `1b-join.html`), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional.
 > 2. **Emails:** paste `emails/D-ATR-Nurture-E3.html` and `emails/J-reply-LIST.html` into their templates again (each now links the 30-second demo).
 > 3. **Discord:** once the app has deployed, open `activate.startuptrading.com/admin/discord` and click **Update pinned posts from the repo**. The concierge bot corrects the #start-here guide and posts and pins the welcome video.
 >
@@ -38,7 +42,8 @@ that's already there.
 
 | File | Page on startuptrading.com |
 |---|---|
-| `1-homepage.html` | **Home** and **Join** (paste the same file into both) |
+| `1-homepage.html` | **Home** |
+| `1b-join.html` | **Join** (its own copy: "Trade what's moving.") |
 | `2-welcome.html` | **Welcome** (the page buyers land on after paying) |
 | `3-start.html` | **Start** |
 | `4-free-tools.html` | **Free Tools** |

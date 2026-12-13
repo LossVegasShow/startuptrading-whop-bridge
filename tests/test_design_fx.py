@@ -16,7 +16,7 @@ def render(name='sales', **kw):
     return load_build().render(dict(CFG, **kw), name)[0]
 
 
-PAGES = ('sales', 'free_tools', 'calculator', 'tv_atr', 'welcome', 'setup')
+PAGES = ('sales', 'join', 'free_tools', 'calculator', 'tv_atr', 'welcome', 'setup')
 
 
 def test_one_visual_system_on_every_page_and_switchable():
@@ -29,7 +29,7 @@ def test_one_visual_system_on_every_page_and_switchable():
         assert 'class="sut-tape"' not in off and 'Market.prototype' not in off and 'gsap@' not in off, page
     on, off = render(), render(design_fx='')
     # Checkout, tracking and the approved hero copy are identical either way.
-    for marker in ('data-whop-checkout-plan-id', 'data-member-cta="hero"', "Every trade starts with the risk.", 'sutAttribution'):
+    for marker in ('data-whop-checkout-plan-id', 'data-member-cta="hero"', "Jack's tools.<br>Your charts.<br>Always evolving.", 'sutAttribution'):
         assert marker in on and marker in off
 
 
@@ -101,3 +101,19 @@ def test_atr_demo_math_and_canvas_in_browser(tmp_path):
         assert r['atr24'] == ['1', '36.00 pts', '$180', '$180'], motion
         assert r['zero'][0] == '0' and 'Skip the trade' in r['note'], motion
         assert r['drawn'], motion
+
+
+def test_live_copy_from_the_production_site_is_kept():
+    """The pages carry the copy that is live on startuptrading.com (written in the
+    production project). A rebuild here must not put older copy back."""
+    sales, join, start = render(), render('join'), render('start')
+    assert "<h1>Jack's tools.<br>Your charts.<br>Always evolving.</h1>" in sales
+    assert 'data-play-video="demo"' in sales and 'Two tools today. Every tool Jack builds next.' in sales
+    assert "<h1>Trade what's moving.</h1>" in join and '<h2 class="sut-display">Scan. Select. Size.</h2>' in join
+    assert 'id="demo"' not in join and 'Always evolving' not in join
+    assert "I trade what's moving." in start
+    for page in ('indicators', 'tv_atr'):
+        assert 'Sizing is step 3' in render(page), page
+    assert 'Trade on NinjaTrader?' in render('calculator') and 'sut-calc-cta-form' in render('calculator')
+    for old in ('Every trade starts with the risk.', 'Risk first, every trade.'):
+        assert all(old not in render(p) for p in PAGES + ('start', 'indicators')), old
