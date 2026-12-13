@@ -75,7 +75,8 @@ and release in batches (`PRODUCTION_LICENSING.md` section 5). Each activation is
 
 ## Gate 4: Promote
 
-Affiliates (`PRODUCTION_LICENSING.md` tests A1–A7), TradingView (below),
+Affiliates (`PRODUCTION_LICENSING.md` tests A1–A7; the recruiting plan is
+`AFFILIATE_PROGRAM_PLAN.md`), TradingView (below),
 YouTube (the `video/` pipeline), and email to the free-indicator list.
 
 ---
