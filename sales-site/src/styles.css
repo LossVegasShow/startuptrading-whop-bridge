@@ -445,6 +445,10 @@
   filter: drop-shadow(0 24px 40px rgba(0,0,0,.55)); pointer-events: none; user-select: none; }
 .sut .sut-hero-community { margin: 18px 0 0; font-size: 14.5px; color: var(--text-2); }
 .sut .sut-hero-community a { font-weight: 600; }
+.sut .sut-online { margin-left: 12px; white-space: nowrap; }
+.sut .sut-online::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px;
+  border-radius: 50%; background: #3ba55d; vertical-align: 1px; }
+.sut .sut-server-cta { padding: 14px 18px 18px; }
 @media (max-width: 980px) {
   .sut-hero-portrait { min-height: 380px; }
 }

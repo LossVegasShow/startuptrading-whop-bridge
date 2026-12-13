@@ -19,7 +19,7 @@
       <ul class="sut-assure">
         <li>Cancel anytime</li><li>Secure checkout by Whop</li><li>Licensed in about 3 minutes</li>
       </ul>
-      <!--if:community_join_url--><p class="sut-hero-community">Not ready to join? <a href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="hero">Join the free Discord <span aria-hidden="true">↗</span></a></p><!--endif:community_join_url-->
+      <!--if:community_join_url--><p class="sut-hero-community" data-discord-stats="{{activation_url}}discord/stats">Not ready to join? <a href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="hero">Join <span data-discord-members>{{discord_members_label}}</span> futures traders in the free Discord <span aria-hidden="true">↗</span></a><span class="sut-online" data-discord-online hidden></span></p><!--endif:community_join_url-->
     </div>
 
     <figure class="sut-hero-portrait">
@@ -136,15 +136,17 @@
         <p class="sut-server-group">Members only</p>
         <ul>
           <li><b>🔊 live-squawk</b><span>Real-time audio from Jack while he's actively trading</span><i class="sut-lockchip">Members</i></li>
-          <li><b># chart-reviews</b><span>Post your chart, talk it through with traders on the same tools</span><i class="sut-lockchip">Members</i></li>
-          <li><b># tool-releases</b><span>New tools, updates and how to use them</span><i class="sut-lockchip">Members</i></li>
+          <li><b># main-trading-chatroom</b><span>Members and Jack talking through the session</span><i class="sut-lockchip">Members</i></li>
+          <li><b># tradeplan-videos</b><span>Jack's trade-plan videos</span><i class="sut-lockchip">Members</i></li>
         </ul>
-        <p class="sut-server-group">Free community</p>
+        <p class="sut-server-group">Free for everyone, no sign-up</p>
         <ul>
-          <li><b># free-tools-help</b><span>Questions about the free indicator and calculators</span><i class="sut-openchip">Free</i></li>
-          <li><b># market-talk</b><span>General futures discussion and announcements</span><i class="sut-openchip">Free</i></li>
+          <li><b># market-talk</b><span>Futures markets, setups and risk</span><i class="sut-openchip">Free</i></li>
+          <li><b># questions</b><span>Questions about the free tools and the membership</span><i class="sut-openchip">Free</i></li>
+          <li><b># tool-releases</b><span>Sneak peeks of the tools Jack is building</span><i class="sut-openchip">Free</i></li>
         </ul>
-      </div>
+    </div>
+    <!--if:community_join_url--><div class="sut-server-cta"><a class="sut-btn sut-btn-ghost" href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="channel_preview"><span>Join <span data-discord-members>{{discord_members_label}}</span> traders free</span> <span class="sut-arrow" aria-hidden="true">↗</span></a></div><!--endif:community_join_url-->
     </figure>
   </div>
 </section>
@@ -293,7 +295,7 @@
       <details><summary>Do new tools cost extra?</summary><p>No. When Jack releases a new tool, it's licensed to every active member's NinjaTrader account automatically.</p></details>
       <details><summary>I already bought ATR Order Automation or the Trend Scanner. Can I join?</summary><p>Yes. You keep the license you bought. The tools you don't own yet are licensed to the same NinjaTrader account.</p></details>
       <details><summary>What happens if I cancel?</summary><p>You keep everything to the end of the period you've paid for. Then the tools deactivate and the live squawk and members-only channels close. Rejoin anytime.</p></details>
-      <!--if:community_join_url--><details><summary>Is there a free community?</summary><p>Yes. The <a href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="faq">free StartUpTrading Discord</a> has help with Jack's free tools, market talk and announcements. Members get the live squawk on top.</p></details><!--endif:community_join_url-->
+      <!--if:community_join_url--><details><summary>Is there a free community?</summary><p>Yes. The <a href="{{community_join_url}}" target="_blank" rel="noopener" data-community-cta="faq">free StartUpTrading Discord</a> is open to everyone, with no sign-up: chat in #market-talk, ask in #questions, and see announcements and sneak peeks of new tools. Members get the live squawk and the members' channels on top.</p></details><!--endif:community_join_url-->
       <!--if:free_indicator_url--><details><summary>Can I try something before I pay?</summary><p>Yes. Jack's {{free_indicator_name}} is free. <a href="{{free_url_faq}}" data-free="faq">Get it here</a>, use it on your charts, and join when you want the full toolkit.</p></details><!--endif:free_indicator_url-->
       <details><summary>What is the live squawk?</summary><p>A real-time audio broadcast. While Jack is actively trading, he talks through what he sees and what he's doing, and members can listen in live. It runs during his trading sessions, so it's on when he's trading, not around the clock.</p></details>
       <details><summary>Is any of this financial advice?</summary><p>No. They're analysis and order-management tools, and the live squawk is Jack talking through his own trading for education. It isn't a recommendation to take any trade. You make your own trading decisions, and your results depend on them and on the market.</p></details>

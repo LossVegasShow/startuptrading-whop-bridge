@@ -1,5 +1,11 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
+> **New, 13 December 2026: the free Discord door.** Everyone who joins the Discord now gets the free channels with no sign-up, so the site's "Join the free Discord" links go straight to Discord (through a tracked invite) instead of the Whop free plan, and the homepage shows the live member count ("Join 300+ futures traders", plus how many are online). About 10 minutes:
+>
+> 1. **Deploy the activation app first.** The live count comes from its new `/discord/stats` address, and the tracked invites now land in #market-talk. Until it's deployed, the pages show "300+" and no online count, which is fine.
+> 2. **Pages:** paste all 8 files (1 to 8) the same way as below. Every page's script changed; 1, 3, 4, 5, 6 and 7 also changed their Discord links.
+> 3. Nothing to change in the emails or in Whop. The free Whop plan stays: it's now how we collect emails, offered inside Discord.
+
 > **New, 13 December 2026: Jack's videos, and where the tools live.** Both tools now open from **New → StartupTrading** in the NinjaTrader Control Center (as Jack shows in the welcome video), and the pages and emails say so. If the earlier update below is already done, this is all you need (about 10 minutes):
 >
 > 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional.

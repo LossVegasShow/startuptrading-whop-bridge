@@ -313,3 +313,61 @@ def test_tracked_invite_links_count_clicks(app_env, db):
     assert ops.usage_summary(db, 1)['click_youtube'] == 1
     r = tc.get('/discord/join/nope', follow_redirects=False)
     assert r.status_code == 302 and 'startuptrading.com/join' in r.headers['location']
+
+
+# ---------- public server size for the website ----------
+
+class CountsClient:
+    def __init__(self, status=200, body=None, boom=False):
+        self.status, self.body, self.boom, self.calls = status, body or {}, boom, []
+
+    async def get(self, url, params=None, headers=None):
+        self.calls.append((url, params, headers))
+        if self.boom:
+            raise RuntimeError('network down')
+
+        class Resp:
+            status_code, _b = self.status, self.body
+
+            def json(s):
+                return s._b
+        return Resp()
+
+
+def test_public_counts_cached_and_kept_on_failure(app_env):
+    import asyncio
+    web, _, _ = app_env
+    ok = CountsClient(body={'approximate_member_count': 308, 'approximate_presence_count': 39})
+    n = asyncio.run(ops.public_counts(web.cfg, web.connect, ok, now=1000))
+    assert n['members'] == 308 and n['online'] == 39
+    url, params, headers = ok.calls[0]
+    assert url.endswith('/invites/' + srv.INVITES['website']) and params == {'with_counts': 'true'}
+    assert 'Authorization' not in headers                       # public data: the bot token is never sent
+    asyncio.run(ops.public_counts(web.cfg, web.connect, ok, now=1300))
+    assert len(ok.calls) == 1                                    # served from the 10-minute cache
+    down = CountsClient(boom=True)
+    assert asyncio.run(ops.public_counts(web.cfg, web.connect, down, now=5000))['members'] == 308   # last good numbers
+    bad = CountsClient(status=429)
+    assert asyncio.run(ops.public_counts(web.cfg, web.connect, bad, now=9000))['members'] == 308
+
+
+def test_public_counts_none_before_any_success(app_env):
+    import asyncio
+    web, _, _ = app_env
+    assert asyncio.run(ops.public_counts(web.cfg, web.connect, CountsClient(boom=True), now=1000)) is None
+
+
+def test_stats_endpoint_is_public_json_with_cors(app_env, monkeypatch):
+    web, tc, _ = app_env
+
+    async def fake(cfg, connect, client, now=None, max_age=600):
+        return {'members': 312, 'online': 41, 'at': 1}
+    monkeypatch.setattr(ops, 'public_counts', fake)
+    r = tc.get('/discord/stats')
+    assert r.status_code == 200 and r.json() == {'members': 312, 'online': 41}
+    assert r.headers['access-control-allow-origin'] == '*'
+
+    async def none(cfg, connect, client, now=None, max_age=600):
+        return None
+    monkeypatch.setattr(ops, 'public_counts', none)
+    assert tc.get('/discord/stats').json() == {}

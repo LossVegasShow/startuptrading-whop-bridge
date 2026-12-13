@@ -477,6 +477,10 @@
   filter: drop-shadow(0 24px 40px rgba(0,0,0,.55)); pointer-events: none; user-select: none; }
 .sut .sut-hero-community { margin: 18px 0 0; font-size: 14.5px; color: var(--text-2); }
 .sut .sut-hero-community a { font-weight: 600; }
+.sut .sut-online { margin-left: 12px; white-space: nowrap; }
+.sut .sut-online::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px;
+  border-radius: 50%; background: #3ba55d; vertical-align: 1px; }
+.sut .sut-server-cta { padding: 14px 18px 18px; }
 @media (max-width: 980px) {
   .sut-hero-portrait { min-height: 380px; }
 }
@@ -1064,7 +1068,7 @@
       <li><a href="https://startuptrading.com/indicators"><b>ATR Expansion Bar Indicator</b><span>Jack's free ATR indicator for NinjaTrader&nbsp;8.</span></a></li>
       <li><a href="https://startuptrading.com/free-tools"><b>All free tools</b><span>Everything in one place, by platform.</span></a></li>
     </ul>
-    <div class="sut-notes"><aside class="sut-free sut-member-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Trade on NinjaTrader?</p><h3>The membership does this for you.</h3><p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, alongside the Trend Scanner &amp; Market Selector and Jack's live squawk while he trades. Every new tool is included.</p><a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/" data-member-cta="free_page">See the membership <span class="sut-arrow" aria-hidden="true">→</span></a></div></aside><aside class="sut-free sut-community-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Free community</p><h3>Talk risk with other futures traders.</h3><p>Join the free StartUpTrading Discord: help with the free tools, market talk and announcements from Jack. Members get the live squawk and members-only channels on top. Free, through Whop.</p><a class="sut-btn sut-btn-ghost" href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="tv_atr">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a></div></aside></div>
+    <div class="sut-notes"><aside class="sut-free sut-member-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Trade on NinjaTrader?</p><h3>The membership does this for you.</h3><p>ATR Order Automation sets the position size and places the stop and target in NinjaTrader 8 as you enter, alongside the Trend Scanner &amp; Market Selector and Jack's live squawk while he trades. Every new tool is included.</p><a class="sut-btn sut-btn-ghost" href="https://startuptrading.com/" data-member-cta="free_page">See the membership <span class="sut-arrow" aria-hidden="true">→</span></a></div></aside><aside class="sut-free sut-community-note"><div class="sut-free-copy"><p class="sut-eyebrow muted">Free community</p><h3>Talk risk with other futures traders.</h3><p>Join <span data-discord-members>300+</span> futures traders in the free StartUpTrading Discord: market talk, help with the free tools and announcements from Jack. No sign-up: open Discord and you're in. Members get the live squawk and members-only channels on top.</p><a class="sut-btn sut-btn-ghost" href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="tv_atr">Join the free Discord <span class="sut-arrow" aria-hidden="true">↗</span></a></div></aside></div>
   </div>
 </section>
 
@@ -1076,7 +1080,7 @@
       <span class="sut-logo"><svg class="sut-mark" viewBox="5 6.5 38 35" width="26" height="24" aria-hidden="true" focusable="false"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10" fill="none" stroke="#FF6A1A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Jack Gleason</b><i aria-hidden="true">|</i><span>StartUpTrading</span></span>
       <nav aria-label="Footer">
         <a href="https://startuptrading.com/free-tools">Free tools</a>
-        <a href="https://whop.com/checkout/plan_Nzi6M0goKvcWY/" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
+        <a href="https://activate.startuptrading.com/discord/join/website" target="_blank" rel="noopener" data-community-cta="footer">Free Discord community</a>
         <a href="https://activate.startuptrading.com/">Member activation</a>
         <a href="mailto:contact@startuptrading.com">Support</a>
         <a href="https://startuptrading.com/policies-terms">Terms &amp; privacy</a>
@@ -1815,6 +1819,27 @@ function sutSizerHeight(data, iframeId) {
     var a = ev.target.closest && ev.target.closest('.sut a[data-yt-out]');
     if (a) track(a.getAttribute('data-yt-out'), (a.href.split('youtu.be/')[1] || '').slice(0, 11), 'video_outbound');
   });
+})();
+(function () {
+  // Live size of the free Discord: the activation app serves the member and online counts (cached
+  // 10 minutes). Until they arrive, or if they don't, the page keeps the label it was built with.
+  var src = document.querySelector('.sut [data-discord-stats]');
+  if (!src || !window.fetch) return;
+  fetch(src.getAttribute('data-discord-stats'), { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) {
+      if (d && d.members >= 50) {
+        var label = Math.floor(d.members / 50) * 50 + '+';
+        document.querySelectorAll('.sut [data-discord-members]').forEach(function (n) { n.textContent = label; });
+      }
+      if (d && d.online >= 10) {
+        document.querySelectorAll('.sut [data-discord-online]').forEach(function (n) {
+          n.textContent = d.online + ' online now';
+          n.hidden = false;
+        });
+      }
+    })
+    .catch(function () {});
 })();
 
 (function () {

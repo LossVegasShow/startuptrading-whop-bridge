@@ -19,17 +19,18 @@ PAID_ROLES = {'Premium_Member': '898260093416648765', 'Member': '157533820013261
 COMMUNITY_ROLE = '1575337715577266262'
 OPT_IN_ROLES = {'squawk': SQUAWK_ROLE, 'scanner': SCANNER_ROLE, 'prop': PROP_ROLE}
 
-# Channels the post queue may publish to. Announcements is the only one free Community users also see.
+# Channels the post queue may publish to. Everyone who joins sees the first four (the free door); the rest are members-only.
 CHANNELS = {
-    'announcements': ('568054481846009875', '📢 announcements (members + Community)'),
-    'prop-firm-deals': ('1580333637008625770', '🤝 prop-firm-deals (members + Community)'),
-    'education': ('1315888141848281098', '🎓 education (members + Community)'),
+    'announcements': ('568054481846009875', '📢 announcements (everyone)'),
+    'market-talk': ('1581596601443553425', '🗣 market-talk (everyone)'),
+    'prop-firm-deals': ('1580333637008625770', '🤝 prop-firm-deals (everyone)'),
+    'education': ('1315888141848281098', '🎓 education (everyone)'),
     'main-trading-chatroom': ('568054520588795905', '💬 main-trading-chatroom (members)'),
     'scannertrend': ('1569763934095933440', '📡 scannertrend (members)'),
 }
 
-# One permanent invite per source, all landing in #join-membership. Discord counts uses per invite.
-INVITES = {'youtube': 'gs96TH3gTa', 'instagram': '2ESF5S4tF5', 'website': '6B32pJtmQW', 'livestream': 'jkzJHnNc75'}
+# One permanent invite per source, all landing in #market-talk (free for everyone). Discord counts uses per invite.
+INVITES = {'youtube': 'zypEuKAkny', 'instagram': 'EBVqREnTSJ', 'website': '6HuZ7RhZba', 'livestream': 'ZfGa32Ya2G'}
 
 ADMINISTRATOR, MANAGE_GUILD = 1 << 3, 1 << 5
 NOTE_MAX = 200

@@ -68,5 +68,26 @@
   "channel_id": "705823220837777470",
   "message_id": null,
   "pinned": true
+ },
+ {
+  "file": "pin_tool_releases.md",
+  "channel": "tool-releases",
+  "channel_id": "1581569735991107624",
+  "message_id": "1581570479515377837",
+  "pinned": true
+ },
+ {
+  "file": "pin_market_talk.md",
+  "channel": "market-talk",
+  "channel_id": "1581596601443553425",
+  "message_id": "1581596678325010433",
+  "pinned": true
+ },
+ {
+  "file": "join_membership.md",
+  "channel": "join-membership",
+  "channel_id": "1580337501560901752",
+  "message_id": "1580337503527895205",
+  "pinned": true
  }
 ]

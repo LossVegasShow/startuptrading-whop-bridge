@@ -171,3 +171,24 @@
     if (a) track(a.getAttribute('data-yt-out'), (a.href.split('youtu.be/')[1] || '').slice(0, 11), 'video_outbound');
   });
 })();
+(function () {
+  // Live size of the free Discord: the activation app serves the member and online counts (cached
+  // 10 minutes). Until they arrive, or if they don't, the page keeps the label it was built with.
+  var src = document.querySelector('.sut [data-discord-stats]');
+  if (!src || !window.fetch) return;
+  fetch(src.getAttribute('data-discord-stats'), { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (d) {
+      if (d && d.members >= 50) {
+        var label = Math.floor(d.members / 50) * 50 + '+';
+        document.querySelectorAll('.sut [data-discord-members]').forEach(function (n) { n.textContent = label; });
+      }
+      if (d && d.online >= 10) {
+        document.querySelectorAll('.sut [data-discord-online]').forEach(function (n) {
+          n.textContent = d.online + ' online now';
+          n.hidden = false;
+        });
+      }
+    })
+    .catch(function () {});
+})();

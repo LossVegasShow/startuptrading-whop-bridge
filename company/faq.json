@@ -162,12 +162,12 @@
   {"id": "community", "topic": "free community vs members", "popular": true, "q": "What's the difference between the free community and members?",
    "keywords": ["free community", "community", "members only", "member channels", "free discord", "difference", "premium", "free role", "community role", "free access"],
    "examples": ["what do members get in discord", "is the discord free", "community vs membership", "how do i get the free community role", "how do i join the free community"],
-   "a": "The free Community role gives you announcements, free resources, prop-firm offers and #questions, and anyone can use /size and /faq. Claim it free on Whop (no card), then connect your Discord there: https://whop.com/startuptrading/startuptrading-community/. Members also get the live squawk, the members-only channels and the two NinjaTrader tools. Join: https://startuptrading.com/join"},
+   "a": "Everyone who joins the Discord gets the free channels straight away, with no sign-up: #market-talk and #questions to chat, plus announcements, education, PDFs, prop-firm offers and tool sneak peeks. Anyone can use /size and /faq. Want updates by email? Claim the free plan on Whop (no card): https://whop.com/startuptrading/startuptrading-community/. Members also get the live squawk, the members-only channels and the two NinjaTrader tools. Join: https://startuptrading.com/join"},
 
   {"id": "discord_access", "topic": "free community vs members", "q": "I joined but can't see the member channels",
    "keywords": ["cant see", "no access", "member role", "missing role", "channels missing", "discord access", "connect discord"],
    "examples": ["i paid but i don't have the member role", "where is the squawk channel", "my discord role didn't update"],
-   "a": "Discord access comes from Whop: open your StartUpTrading membership on Whop (paid, or the free Community plan at https://whop.com/startuptrading/startuptrading-community/) and connect your Discord account there. If your role still hasn't updated after a few minutes, email contact@startuptrading.com with your Discord username."},
+   "a": "The free channels need nothing: everyone who joins gets them. Member channels come from Whop: open your paid StartUpTrading membership on Whop and connect your Discord account there. If your role still hasn't updated after a few minutes, email contact@startuptrading.com with your Discord username."},
 
   {"id": "advice", "topic": "financial advice", "q": "Is any of this financial advice?",
    "keywords": ["financial advice", "signals", "trade alerts", "trade calls", "tell me what to buy", "copy trade", "recommendation"],
