@@ -16,6 +16,7 @@
      risk=ES:24:1:300                 (market:stop ticks:contracts:planned $ risk)
      prop=Apex Trader Funding|Take Profit Trader   code=SUT   label=Prop firm · affiliate
      alert=Text to show for 60 s       start=2026-12-10T09:15:00-05:00 (countdown on Starting)
+     series=Size it live  ep=1   (show tag in the top bar, matching the live thumbnail)
      cam=0 (hide the webcam frame)     rc=lb (Risk Card bottom-left instead of top-left)
      still=1 (freeze rotation; with h= m= s= picking the item shown, for screenshots)
      api=https://activate.startuptrading.com   poll=0 (never poll)
@@ -186,14 +187,20 @@
     if (showRc) {
       var tick = TICK[r.m];
       $('rc-mkt').textContent = r.m;
-      $('rc-stop').textContent = r.stop + (r.stop === 1 ? ' tick ' : ' ticks ');
-      if (tick) {
-        var pts = document.createElement('small'); pts.textContent = '(' + +(r.stop * tick).toFixed(4) + ' pts)';
-        $('rc-stop').appendChild(pts);
-      }
-      $('rc-qty').textContent = r.qty + (r.qty === 1 ? ' contract' : ' contracts');
+      $('rc-stop').textContent = r.stop;
+      var u = document.createElement('small'); u.textContent = r.stop === 1 ? ' tick' : ' ticks'; $('rc-stop').appendChild(u);
+      $('rc-pts').textContent = tick ? '= ' + +(r.stop * tick).toFixed(4) + ' pts' : '';
+      $('rc-qty').textContent = r.qty;
+      var c = document.createElement('small'); c.textContent = r.qty === 1 ? ' contract' : ' contracts'; $('rc-qty').appendChild(c);
       $('rc-risk-row').hidden = !(r.risk > 0);
       $('rc-risk').textContent = '$' + Math.round(r.risk).toLocaleString('en-US');
+    }
+
+    // Show tag (URL only)
+    $('series').hidden = !q.get('series');
+    if (q.get('series')) {
+      $('series-name').textContent = q.get('series').slice(0, 28);
+      $('series-ep').textContent = q.get('ep') ? 'Ep #' + q.get('ep').replace(/[^0-9]/g, '').slice(0, 4) : '';
     }
 
     // Alert
@@ -225,8 +232,8 @@
 
     var order = propOn ? ['scanner', 'atr', 'squawk', 'membership'] : ['scanner', 'atr', 'membership'];
     var memberItems = e.focus !== 'auto'
-      ? [{ icon: e.focus, eyebrow: e.focus === 'membership' ? 'The membership · $99/month · startuptrading.com/join' : 'On screen now · in the membership · startuptrading.com/join', title: MEMBER[e.focus].title, sub: MEMBER[e.focus].sub }]
-      : order.map(function (k) { return { icon: k, eyebrow: 'In the membership · $99/month · startuptrading.com/join', title: MEMBER[k].title, sub: MEMBER[k].sub }; });
+      ? [{ icon: e.focus, eyebrow: e.focus === 'membership' ? 'The membership · $99/month · ' + state.url : 'On screen now · in the membership · ' + state.url, title: MEMBER[e.focus].title, sub: MEMBER[e.focus].sub }]
+      : order.map(function (k) { return { icon: k, eyebrow: 'In the membership · $99/month · ' + state.url, title: MEMBER[k].title, sub: MEMBER[k].sub }; });
     member.set(memberItems, e.focus + '|' + propOn);
 
     // Ticker (rebuilt only when its text changes, so the scroll doesn't jump)
@@ -263,10 +270,10 @@
     var cd = $('countdown'), left = (state.start_at || 0) - nowS();
     cd.hidden = !(left > 0 && left < 86400);
     if (!cd.hidden) {
-      var mm = Math.floor(left / 60), ss = left % 60;
+      var hh = Math.floor(left / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
       cd.textContent = '';
       var lab = document.createElement('small'); lab.textContent = 'Live in'; cd.appendChild(lab);
-      cd.appendChild(document.createTextNode((mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss));
+      cd.appendChild(document.createTextNode((hh ? hh + ':' : '') + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss));
     }
     if (state.alert && state.alert.text && state.alert.until <= nowS() && !$('alert').hidden) render();
   }

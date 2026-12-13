@@ -90,6 +90,12 @@ Put a token in square brackets in a scene's name and the overlay follows OBS:
 | `Break [brb]` | Be right back |
 | `Ending [ending]` | Ending |
 
+**Scene-change stinger (Higgsfield):** Settings → Scene Transitions → **+** → **Stinger**. Video file
+`youtube/assets/obs-stinger.mp4`, transition point **2500 ms** (time-based). It's a chart line that draws,
+flares and collapses on black; if the black edges show, add a **Screen** blend via a Move/Blend plugin or keep it short.
+Full scenes (Starting / BRB / Ending) play their own 5 s seamless loops from `static/overlay/media/`
+(generated in Higgsfield from real photos of Jack; the still poster shows if video can't play).
+
 Give those scenes hotkeys (Settings → Hotkeys) or Stream Deck buttons, so Jack never has to touch
 the control room while trading.
 
