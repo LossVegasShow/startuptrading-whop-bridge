@@ -59,6 +59,18 @@ a rule. `tests/test_live_overlay.py` checks the built-in copy the same way.
 
 ## 3. OBS setup
 
+**Fastest way: import the ready-made scene collection.** In OBS: **Scene Collection → Import**, pick
+`youtube/obs/StartUpTrading-Live.json`, then **Scene Collection → StartUpTrading Live**. It creates the six
+scenes below, with the overlay already in each one. Two things to pick once: double-click **Chart (NinjaTrader)**
+and choose the NinjaTrader window, then double-click **Camera** and choose the webcam. (Built for OBS 30+ on
+Windows; regenerate with `python youtube/obs/make_scene_collection.py`.)
+
+**Control room inside OBS.** **Docks → Custom Browser Docks…** (older OBS: View → Docks), name `SUT Control`,
+URL `https://activate.startuptrading.com/admin/overlay`, Apply. Log in once inside the dock; OBS remembers it.
+Drag the dock next to the Scenes panel.
+
+**Doing it by hand instead:**
+
 **The overlay source**
 1. Sources → **+** → **Browser**. Name it `SUT Overlay`.
 2. URL `https://activate.startuptrading.com/overlay/live`, width **1920**, height **1080**.
@@ -89,6 +101,12 @@ Put a token in square brackets in a scene's name and the overlay follows OBS:
 | `Chart [scanner]` / `Chart [atr]` / `Chart [squawk]` | Live, middle card pinned to that tool |
 | `Break [brb]` | Be right back |
 | `Ending [ending]` | Ending |
+
+**Scene-change stinger (Higgsfield):** Settings → Scene Transitions → **+** → **Stinger**. Video file
+`youtube/assets/obs-stinger.mp4`, transition point **2500 ms** (time-based). It's a chart line that draws,
+flares and collapses on black; if the black edges show, add a **Screen** blend via a Move/Blend plugin or keep it short.
+Full scenes (Starting / BRB / Ending) play their own 5 s seamless loops from `static/overlay/media/`
+(generated in Higgsfield from real photos of Jack; the still poster shows if video can't play).
 
 Give those scenes hotkeys (Settings → Hotkeys) or Stream Deck buttons, so Jack never has to touch
 the control room while trading.

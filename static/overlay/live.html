@@ -22,7 +22,10 @@
         <span class="sep" aria-hidden="true"></span>
         <span class="org">StartUpTrading</span>
       </div>
-      <div class="live-pill"><i class="dot"></i>Live futures</div>
+      <div class="live-pill"><i class="dot"></i>Live</div>
+      <span class="live-mkts">Futures</span>
+      <!-- Optional show tag, matching the live thumbnail: ?series=Size it live&ep=1 -->
+      <div class="series" id="series" hidden><b id="series-name"></b><span id="series-ep"></span></div>
 
       <div class="trend" id="trend" hidden>
         <span class="trend-label">Today's trend read</span>
@@ -51,9 +54,11 @@
     <!-- Risk Card: the plan only, never results in dollars -->
     <aside class="riskcard" id="riskcard" hidden>
       <div class="rc-head"><span class="rc-title">This trade · plan</span><span class="rc-mkt" id="rc-mkt">ES</span></div>
-      <dl class="rc-rows">
-        <div><dt>Stop</dt><dd id="rc-stop">—</dd></div>
+      <dl class="rc-big">
+        <div><dt>Stop</dt><dd id="rc-stop">—</dd><span class="rc-pts" id="rc-pts"></span></div>
         <div><dt>Size</dt><dd id="rc-qty">—</dd></div>
+      </dl>
+      <dl class="rc-rows">
         <div id="rc-risk-row"><dt>Planned risk</dt><dd id="rc-risk">—</dd></div>
       </dl>
       <p class="rc-rule">Risk first. Stop second. Size last.</p>
@@ -89,7 +94,7 @@
         <div class="side-copy" data-swap>
           <span class="eyebrow" id="side-eyebrow">Live squawk</span>
           <h2 class="side-title" id="side-title">Jack's read in your ear, in real time</h2>
-          <p class="side-sub" id="side-sub">While he trades. In the membership · startuptrading.com/join</p>
+          <p class="side-sub" id="side-sub">While he trades. In the membership · startuptrading.com/live</p>
         </div>
         <span class="code" id="side-code" hidden>Code <b>SUT</b></span>
         <i class="timer" id="side-timer"></i>
@@ -102,8 +107,10 @@
   </section>
 
   <!-- ============ STARTING SOON ============ -->
-  <section class="scene scene-full scene-starting" aria-label="Starting soon">
-    <div class="full-bg" aria-hidden="true"></div>
+  <section class="scene scene-full has-media scene-starting has-face" aria-label="Starting soon">
+    <div class="full-bg" aria-hidden="true"><video class="full-media" src="media/loop-starting.mp4" poster="media/bg-starting.jpg" autoplay muted loop playsinline></video></div>
+    <!-- Jack (real photo, styled in Higgsfield) in a lounge chair -->
+    <img class="full-face chair" src="media/jack-chair.webp" alt="" aria-hidden="true">
     <div class="full-inner">
       <div class="full-brand">
         <svg class="mark" viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10"/></svg>
@@ -112,6 +119,7 @@
       <h1 class="full-title">Starting <em>soon</em></h1>
       <p class="countdown" id="countdown" hidden></p>
       <p class="full-lead">Process over predictions. Risk first, stop second, size last.</p>
+      <p class="full-next"><span class="sched"><i class="dot"></i>Live weekdays 9:00 ET</span></p>
       <div class="full-trend" id="full-trend" hidden><span>Today's trend read</span><ul id="full-trend-chips"></ul></div>
       <div class="full-cta">
         <span class="eyebrow">While you wait · free</span>
@@ -123,8 +131,8 @@
   </section>
 
   <!-- ============ BE RIGHT BACK ============ -->
-  <section class="scene scene-full scene-brb" aria-label="Be right back">
-    <div class="full-bg" aria-hidden="true"></div>
+  <section class="scene scene-full has-media scene-brb" aria-label="Be right back">
+    <div class="full-bg" aria-hidden="true"><video class="full-media" src="media/loop-brb.mp4" poster="media/bg-brb.jpg" autoplay muted loop playsinline></video></div>
     <div class="full-inner">
       <div class="full-brand">
         <svg class="mark" viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10"/></svg>
@@ -135,15 +143,17 @@
       <div class="full-grid">
         <div class="tile"><span class="eyebrow">Free</span><b>ATR indicator + risk calculator</b><span class="url" data-url>startuptrading.com/live</span></div>
         <div class="tile"><span class="eyebrow">Free · any platform</span><b>Prop-firm risk planner</b><span class="url" data-url>startuptrading.com/live</span></div>
-        <div class="tile accent"><span class="eyebrow">Membership</span><b>The tools + the live squawk</b><span class="url">startuptrading.com/join</span></div>
+        <div class="tile accent"><span class="eyebrow">Membership</span><b>The tools + the live squawk</b><span class="url" data-url>startuptrading.com/live</span></div>
       </div>
     </div>
     <p class="full-risk" data-risk></p>
   </section>
 
   <!-- ============ ENDING ============ -->
-  <section class="scene scene-full scene-ending" aria-label="Thanks for watching">
-    <div class="full-bg" aria-hidden="true"></div>
+  <section class="scene scene-full has-media scene-ending has-face" aria-label="Thanks for watching">
+    <div class="full-bg" aria-hidden="true"><video class="full-media" src="media/loop-ending.mp4" poster="media/bg-ending.jpg" autoplay muted loop playsinline></video></div>
+    <!-- Jack (real photo, styled in Higgsfield) in a lounge chair -->
+    <img class="full-face chair noir" src="media/jack-chair.webp" alt="" aria-hidden="true">
     <div class="full-inner">
       <div class="full-brand">
         <svg class="mark" viewBox="5 6.5 38 35" aria-hidden="true"><path d="M11 23 L17 16 C18.8 13.6 21 12 24 12 H38"/><path d="M37 25 L31 32 C29.2 34.4 27 36 24 36 H10"/></svg>
@@ -151,10 +161,11 @@
       </div>
       <h1 class="full-title">That's the <em>session</em></h1>
       <p class="full-lead">I show you my risk, not my profits. Thanks for trading the process with us.</p>
-      <div class="full-grid">
+      <div class="full-next"><span class="sched"><i class="dot"></i>Next live · weekdays 9:00 ET</span><span class="sub">Subscribe and tap the bell so you catch the open</span></div>
+      <div class="full-grid rows">
         <div class="tile"><span class="eyebrow">Start here · free</span><b>The ATR indicator Jack runs on his own charts</b><span class="url" data-url>startuptrading.com/live</span></div>
-        <div class="tile"><span class="eyebrow">Free community</span><b>Questions between sessions? Join the free Discord</b><span class="url">startuptrading.com/free-tools</span></div>
-        <div class="tile accent"><span class="eyebrow">$99/month · cancel anytime</span><b>Both NinjaTrader tools + the live squawk</b><span class="url">startuptrading.com/join</span></div>
+        <div class="tile"><span class="eyebrow">Free community</span><b>Questions between sessions? Join the free Discord</b><span class="url" data-url>startuptrading.com/live</span></div>
+        <div class="tile accent"><span class="eyebrow">$99/month · cancel anytime</span><b>Both NinjaTrader tools + the live squawk</b><span class="url" data-url>startuptrading.com/live</span></div>
       </div>
     </div>
     <p class="full-risk" data-risk></p>
