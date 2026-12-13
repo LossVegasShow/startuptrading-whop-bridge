@@ -900,6 +900,11 @@
 .sut-ind-form h2, .sut-ind-form h3 { font-size: 26px; margin: 10px 0 8px; }
 .sut-ind-frame { margin-top: 16px; min-height: 360px; }
 .sut-ind-frame iframe { width: 100%; border: 0; min-height: 360px; background: transparent; }
+/* Free Tools: the indicator offer under the hero, as compact as the tool cards around it */
+.sut .sut-ft-offer { padding: 72px 0; }
+.sut .sut-ft-offer .sut-ind-hero-grid { padding-bottom: 0; align-items: center; }
+.sut .sut-ft-offer .sut-ind-frame { margin-top: 8px; }
+.sut .sut-ft-offer .sut-ind-frame, .sut .sut-ft-offer .sut-ind-frame iframe { min-height: 280px; }
 .sut .sut-calc-cta-form { align-items: flex-start; }
 .sut .sut-calc-cta-form > div:first-child { flex: 1 1 50%; }
 .sut .sut-calc-cta-form .sut-cta-row { margin-top: 16px; }
@@ -917,7 +922,7 @@
   .sut .sut-ind-hero-grid, .sut .sut-ind-why { grid-template-columns: 1fr; gap: 36px; }
   .sut-ind-platforms { grid-template-columns: 1fr; }
 }
-@media (max-width: 760px) { .sut .sut-ind-form { padding: 22px; } }
+@media (max-width: 760px) { .sut .sut-ind-form { padding: 22px; } .sut .sut-ft-offer { padding: 48px 0; } }
 .sut-ind-hero h1 { font-size: clamp(40px, 5.4vw, 76px); }
 /* Tool cards: the secondary link sits above the button so every card's button lines up at the bottom */
 .sut .sut-tool { display: flex; flex-direction: column; }
