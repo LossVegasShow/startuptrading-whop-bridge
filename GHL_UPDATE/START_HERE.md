@@ -4,9 +4,11 @@
 >
 > 1. **Pages:** paste `1-homepage.html` (Home and Join), `2-welcome.html` (Welcome) and `8-setup.html` (Setup) the same way as below. The other pages only changed behind the scenes, so re-pasting them is optional.
 > 2. **Emails:** paste `emails/D-ATR-Nurture-E3.html` and `emails/J-reply-LIST.html` into their templates again (each now links the 30-second demo).
-> 3. **Discord:** once the app has deployed, open `activate.startuptrading.com/admin/discord` and click **Update pinned posts from the repo**. The concierge bot corrects the #start-here guide and posts and pins the welcome video.
+> 3. **Discord:** the app has already deployed, so open `activate.startuptrading.com/admin/discord` and click **Update pinned posts from the repo**. The concierge bot corrects the #start-here guide and posts and pins the welcome video.
+> 4. **YouTube:** both videos must be **Public** or **Unlisted** (not Private), with embedding allowed (YouTube Studio → the video → **Details** → **Show more** → **Allow embedding** ticked). Otherwise the pages show "Video unavailable" when someone clicks play.
+> 5. **Check it:** open `startuptrading.com/welcome`, `startuptrading.com/setup` and the homepage's "Scan. Select. Size." section. Each should show Jack's thumbnail with an orange play button, and the video should play when you click it.
 >
-> The activation app's emails, its "you're activated" screen and the concierge's /faq answers update by themselves when the app deploys.
+> The activation app's emails, its "you're activated" screen and the concierge's /faq answers update by themselves when the app deploys. That deploy is already live.
 
 About 15 minutes. There are 8 pages in this folder, plus 10 emails in the `emails` folder.
 Do them in order, and if you're short on time, do **1 and 2 first**.
@@ -14,7 +16,7 @@ Those are the pages buyers see.
 
 ---
 
-## Pages (files 1–7)
+## Pages (files 1–8)
 
 Every page works the same way. You're only swapping the code inside a box
 that's already there.
