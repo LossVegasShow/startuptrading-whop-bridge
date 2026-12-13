@@ -11,11 +11,19 @@ class Segment(BaseModel):
 
 
 class StreamPackage(BaseModel):
-    title: str = Field(description='YouTube live title built around one lesson, under 70 characters. No dollar figures.')
-    description: str = Field(description='YouTube description: the lesson, what viewers will see, the free tool link line.')
-    thumbnail_words: str = Field(description='At most 3 words for the thumbnail. Never a dollar figure.')
+    market: str = Field(description='The market this stream will most likely focus on (ES, NQ, RTY, GC, CL, or "ES and NQ"). '
+                                    'Jack decides on the morning; this is the best guess for the packaging.')
+    headline: str = Field(description='The title before the date suffix, 45 characters or fewer. Lead with the market and '
+                                      'the level or idea, promise a takeaway (plan, stop, size), use risk/stop/size/ticks '
+                                      'words. Not a diary note. Never a dollar figure. Example: "NQ 25,300: the level '
+                                      'that decides this week".')
+    takeaway: str = Field(description='First description line: what the viewer gets from this stream, one sentence.')
+    cold_open: str = Field(description='The line Jack opens with: "Today\'s moving market is ..." plus why, one sentence.')
+    plan_focus: str = Field(description='What the plan segment teaches: the one level, how the stop is set in ticks, '
+                                        'how size follows.')
+    thumbnail_words: str = Field(description='At most 3 words for the thumbnail: the market and one number. Never a dollar '
+                                             'figure.')
     lesson: str = Field(description='The one thing this stream teaches.')
-    segments: List[Segment]
     free_tool: Literal['position-size calculator', 'prop-firm planner', 'ATR Expansion Bar indicator',
                        'TradingView ATR planner']
     discord_note: str = Field(description='Two lines for Discord announcing the stream and its lesson.')
@@ -28,7 +36,10 @@ class Chapter(BaseModel):
 
 
 class ReplayPackage(BaseModel):
-    title: str = Field(description='Replay retitle around the clearest lesson, under 70 characters.')
+    market: str = Field(description='The market the stream mostly traded, from the transcript.')
+    headline: str = Field(description='Replay title before the date suffix, 45 characters or fewer: market + level or idea '
+                                      '+ takeaway, built around the clearest lesson. Never a dollar figure.')
+    takeaway: str = Field(description='First description line: what the viewer gets from the replay, one sentence.')
     chapters: List[Chapter]
     description: str
     best_moment: str = Field(description='The single strongest teaching moment, with its timestamp.')
@@ -43,6 +54,10 @@ class MarketRead(BaseModel):
 class MorningScan(BaseModel):
     readable: bool = Field(description='False if the screenshot is not a Market Selector scan or is unreadable.')
     markets: List[MarketRead]
+    lead_market: str = Field('', description='The market with the clearest trend on the screenshot, as its symbol (ES, NQ, GC, '
+                                         'CL...). Empty if unreadable.')
+    key_level: str = Field('', description='A price level shown on the screenshot for the lead market, if one is shown. Empty '
+                                       'otherwise. Never invent one.')
     x_post: str = Field(description='Under 260 characters: which markets lead the trend read this morning. No calls, '
                                     'no entries, no targets.')
     card_text: str = Field(description='Short text for the Morning Scan card: up to 5 lines.')
