@@ -27,25 +27,44 @@ buy, and the code still reaches Whop's checkout.
 
 ### 1. Whop: turn the program on
 
-In **Whop → Dashboard → Marketing → Affiliates**:
+**The structure (decided 13 December 2026):**
 
-1. Turn on the affiliate program for StartUpTrading and set the **global affiliate rate**
-   (Whop's default is 30%). This is the rate the public page states, so decide it first.
-2. Find out whether that rate is paid on **every payment** (recurring) or the **first
-   payment** only. Whop's docs don't say for the global rate. Check the setting or ask
-   Whop support. The page states one or the other.
-3. **Member affiliate rate:** what members earn when they refer. 0% means members get
-   the global rate.
-4. If Whop asks whether affiliates must **apply and be approved**, leave approval off.
-   The page says the program is open to anyone. If you want approval, ask Claude to
-   change the page's wording first.
-5. If Whop has a place for **affiliate instructions**, paste: *Make your
-   startuptrading.com links and read the rules at https://startuptrading.com/affiliates.*
+| Tier | Rate | Paid on | Where it's set |
+|---|---|---|---|
+| Public: anyone who joins | **30%** | every payment | The product commission (below); stated on `/affiliates` |
+| High-performing affiliate | 35% | every payment | Per person, by invitation |
+| Exceptional partner | up to 40% | negotiated | Per person |
+
+At $99 a month, 30% recurring is $29.70 a month for as long as each referred member stays.
+
+Whop's **Affiliates** page has three tabs. On each:
+
+**Creator dashboard**
+1. **Set the affiliate commission for a specific product:** open it for the StartUpTrading
+   membership and make sure it's **30%** on **recurring payments**, not only the first
+   payment. ("All your products have a 30% commission by default" doesn't say which.)
+   If a member affiliate rate is offered, 0% means members get the same 30%.
+2. **Set an affiliate commission for a specific user:** this is how someone moves to 35%
+   or 40%. Choose **Percent** and **Recurring payments**. Their link doesn't change.
+3. **External links:** add `https://startuptrading.com/` (and, if it takes more than one,
+   `https://startuptrading.com/futures-position-size-calculator`). Whop then gives
+   affiliates links to our site with their `?a=` code, which the site already carries to
+   checkout.
+
+**Affiliate portal**
+4. **Waitlist:** turn it **off**. While it's on, people apply and wait for you to approve
+   them in *Affiliate management*, but the page says the program is open to anyone. (To
+   keep it on and screen applicants, ask Claude to change the page's wording first.)
+5. **Portal link:** copy it and give it to Claude: it becomes the page's "Open
+   StartUpTrading on Whop" button (`affiliate_join_url` in `site.config.json`).
+
+**Revenue share:** leave it empty. It pays a partner a share of **every** sale, whoever
+made it. That's for co-owners or partners, not affiliates.
 
 ### 2. Put the rate on the page
 
-Until this is done, the page says "Shown on Whop" and states no number, so it's safe to
-publish before step 1 is finished.
+**Done: the page states 30% on every payment.** Before pasting it, make sure Whop matches
+(step 1.1). With both values blank, the page says "Shown on Whop" and states no number.
 
 In `sales-site/site.config.json` set:
 
@@ -118,10 +137,11 @@ Use a Whop account that isn't a member and isn't yours, and a fresh private wind
   three dots and **Archive**. New sales stop earning commission. By Whop's rules, recurring
   commission on sales they made before keeps paying. For fraud, such as a sudden spike
   of purchases, contact Whop support.
-- **A special deal** (a creator on a higher rate): Whop → Marketing → Affiliates → *Set an
-  affiliate commission for a specific user*: percent or fixed, recurring or first payment.
-  Their code is still their username, so the page's link builder works for them as it is.
-  The public page states only the global rate.
+- **Moving someone up a tier** (35%, or up to 40% by agreement): Whop → Affiliates →
+  Creator dashboard → *Set an affiliate commission for a specific user*: Percent,
+  Recurring payments. Their code is still their username, so their links don't change.
+  The public page states only the 30% public rate, and its FAQ says higher rates exist
+  for affiliates who send members who stay, without promising a number.
 
 ## What doesn't work, and why
 

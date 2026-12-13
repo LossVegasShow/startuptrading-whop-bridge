@@ -47,6 +47,6 @@
   "indicator_form_url": "https://api.leadconnectorhq.com/widget/form/J32qFmAWcDuzhOg4hjVl",
   "affiliates_url": "https://startuptrading.com/affiliates",
   "affiliate_join_url": "https://whop.com/startuptrading/",
-  "affiliate_rate": "",
-  "affiliate_paid_on": ""
+  "affiliate_rate": "30",
+  "affiliate_paid_on": "every_payment"
 }
