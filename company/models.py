@@ -11,11 +11,21 @@ class Segment(BaseModel):
 
 
 class StreamPackage(BaseModel):
-    title: str = Field(description='YouTube live title built around one lesson, under 70 characters. No dollar figures.')
-    description: str = Field(description='YouTube description: the lesson, what viewers will see, the free tool link line.')
-    thumbnail_words: str = Field(description='At most 3 words for the thumbnail. Never a dollar figure.')
+    market: str = Field(description='The market this stream will most likely focus on (ES, NQ, RTY, GC, CL, or "ES and NQ"). '
+                                    'Jack decides on the morning; this is the best guess for the packaging.')
+    headline: str = Field(description='The title before the date suffix, 45 characters or fewer. Lead with the market and '
+                                      'the level or idea, promise a takeaway (plan, stop, size), use risk/stop/size/ticks '
+                                      'words. Not a diary note. Never a dollar figure. Example: "NQ 25,300: the level '
+                                      'that decides this week".')
+    takeaway: str = Field(description='First description line: what the viewer gets from this stream, one sentence.')
+    cold_open: str = Field(description='The line Jack opens with: "Today\'s moving market is ..." plus why, one sentence.')
+    plan_focus: str = Field(description='What the plan segment teaches: the one level, how the stop is set in ticks, '
+                                        'how size follows.')
+    level: str = Field(description='The price level the plan is built around (for example "25,300"), or a two-word idea '
+                                   'if there is no level yet. Goes on the live thumbnail. Never a dollar figure.')
+    thumbnail_words: str = Field(description='At most 3 words for the thumbnail: the market and one number. Never a dollar '
+                                             'figure.')
     lesson: str = Field(description='The one thing this stream teaches.')
-    segments: List[Segment]
     free_tool: Literal['position-size calculator', 'prop-firm planner', 'ATR Expansion Bar indicator',
                        'TradingView ATR planner']
     discord_note: str = Field(description='Two lines for Discord announcing the stream and its lesson.')
@@ -28,7 +38,10 @@ class Chapter(BaseModel):
 
 
 class ReplayPackage(BaseModel):
-    title: str = Field(description='Replay retitle around the clearest lesson, under 70 characters.')
+    market: str = Field(description='The market the stream mostly traded, from the transcript.')
+    headline: str = Field(description='Replay title before the date suffix, 45 characters or fewer: market + level or idea '
+                                      '+ takeaway, built around the clearest lesson. Never a dollar figure.')
+    takeaway: str = Field(description='First description line: what the viewer gets from the replay, one sentence.')
     chapters: List[Chapter]
     description: str
     best_moment: str = Field(description='The single strongest teaching moment, with its timestamp.')
@@ -43,6 +56,10 @@ class MarketRead(BaseModel):
 class MorningScan(BaseModel):
     readable: bool = Field(description='False if the screenshot is not a Market Selector scan or is unreadable.')
     markets: List[MarketRead]
+    lead_market: str = Field('', description='The market with the clearest trend on the screenshot, as its symbol (ES, NQ, GC, '
+                                         'CL...). Empty if unreadable.')
+    key_level: str = Field('', description='A price level shown on the screenshot for the lead market, if one is shown. Empty '
+                                       'otherwise. Never invent one.')
     x_post: str = Field(description='Under 260 characters: which markets lead the trend read this morning. No calls, '
                                     'no entries, no targets.')
     card_text: str = Field(description='Short text for the Morning Scan card: up to 5 lines.')
@@ -53,6 +70,8 @@ class CommentReply(BaseModel):
     reply: str = Field(description='Reply in Jack\'s voice, one to three sentences. Empty string to skip this comment.')
     skip_reason: str = Field(description='Why it was skipped (spam, abuse, distress, asks for a trade call), or empty.')
     question_for_lesson: str = Field(description='If the comment asks a good teaching question, restate it. Else empty.')
+    hold: bool = Field(False, description='True only for spam, scams, impersonation of Jack, or links to paid signals. '
+                                          'It goes to Held for review after a person approves.')
 
 
 class CommentReplies(BaseModel):
@@ -60,8 +79,10 @@ class CommentReplies(BaseModel):
 
 
 class CommunityPost(BaseModel):
-    text: str
-    kind: Literal['poll', 'question', 'tip', 'behind the scenes']
+    text: str = Field(description='The post text. For a poll, the question only.')
+    kind: Literal['sunday poll', 'monday chart', 'size it or skip it', 'stopped-out']
+    poll_options: List[str] = Field(default_factory=list, description='2 to 4 options, polls only. Empty otherwise.')
+    visual: str = Field('', description='What image goes with it (a chart Jack marks up, a Risk Card). Empty if none.')
 
 
 class CommunityPosts(BaseModel):
@@ -251,3 +272,17 @@ class PressAnswer(BaseModel):
 
 class PressAnswers(BaseModel):
     answers: List[PressAnswer]
+
+
+class CatalogRetitle(BaseModel):
+    video_id: str
+    action: Literal['retitle', 'unlist']
+    new_title: str = Field(description='Under 60 characters: market or topic + the takeaway, risk/stop/size/ticks words, '
+                                       'never a dollar figure. Empty when the action is unlist.')
+    first_lines: str = Field(description='Two lines for the top of the description: the takeaway, then the free tools line.')
+    thumbnail_words: str = Field(description='3 words max for a v4 thumbnail. Empty when unlisting.')
+    why: str = Field(description='One line: why this video gets this treatment.')
+
+
+class CatalogWeek(BaseModel):
+    videos: List[CatalogRetitle]

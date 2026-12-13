@@ -16,7 +16,7 @@ from pathlib import Path
 from marketing import agents as mk
 from marketing import compliance, desks
 
-from ..models import MorningScan, ReplayPackage, StreamPackage
+from ..models import Chapter, MorningScan, ReplayPackage, StreamPackage
 from ..runtime import DEEP_MODEL, Result, Skip, agent
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,10 +52,61 @@ def _latest(ctx, agent_id):
         return {'run': None, 'titles': []}
 
 
-STREAM_ROLE = """You are the Stream Producer. Jack streams live at 8:00 CT on trading days and teaches while he trades.
-Package tomorrow's stream around ONE lesson. Results are only ever shown in ticks and planned risk, every trade
-gets the Risk Card, and the stream is commentary-led teaching. Never promise a market, a trade, a result or a
-fixed schedule. Pick the free tool that best fits the lesson."""
+# The YouTube plan (Dec 13): one named daily show, fixed time and five segments; titles that promise one
+# outcome; the free-tools line and /live in the first two description lines; three hashtags.
+SHOW_NAME = 'The Moving Market'
+LIVE_LINK = 'startuptrading.com/live'
+FREE_LINE = f'Free ATR indicator and sizing tools: {LIVE_LINK}'
+TITLE_MAX = 60
+RUN_OF_SHOW = [  # (start minute, chapter title, purpose)
+    (0, 'Cold open: today\'s moving market', 'Hook for live viewers and the replay\'s first 30 seconds'),
+    (5, 'Scanner: ES, NQ, RTY, gold and oil by ATR and trend', 'Shows the scanner; becomes the daily Short'),
+    (15, 'The plan: one level, the stop in ticks, the size', 'Risk first, stop second, size last'),
+    (25, 'Live trading and Q&A', 'Watch time; pin the free ATR indicator link'),
+    (None, 'Recap in ticks and tomorrow\'s level', 'Clean ending for the replay and the end screen'),
+]
+PINNED_COMMENT = f'Free ATR indicator and the position size calculator: {LIVE_LINK}'
+MARKET_TAGS = {'ES': '#ES', 'MES': '#ES', 'NQ': '#NQ', 'MNQ': '#NQ', 'RTY': '#RTY', 'GC': '#gold', 'MGC': '#gold',
+               'GOLD': '#gold', 'CL': '#oil', 'MCL': '#oil', 'OIL': '#oil', 'YM': '#YM'}
+
+STREAM_ROLE = f"""You are the Stream Producer. Jack runs one daily live show, "{SHOW_NAME}", at 8:00 CT (9:00 ET) on
+trading days, and teaches while he trades. Package the next stream around ONE lesson.
+Title rules: lead with the market and the level or idea; promise a takeaway, not a diary entry ("QQQ 640" becomes
+"Is QQQ 640 the floor? My plan, stop and size"); use the brand words risk, stop, size, ticks, "the market that's
+moving"; 45 characters or fewer before the date suffix the code adds. Never a dollar result anywhere: ticks only.
+Every trade gets the Risk Card; the stream is commentary-led teaching. Never promise a market, a trade, a result or a
+fixed schedule beyond the show time."""
+
+
+def hashtags(market):
+    m = (market or '').upper().replace(' ', '')
+    tag = next((t for k, t in MARKET_TAGS.items() if k in m.split('AND') or m.startswith(k)), '#futures')
+    return f'#futurestrading {tag} #daytrading'
+
+
+def full_title(headline, day):
+    return f'{headline.strip()} | {day:%b} {day.day} live'
+
+
+def title_notes(title):
+    notes = []
+    if len(title) > TITLE_MAX:
+        notes.append(f'Title is {len(title)} characters; YouTube cuts it on phones past {TITLE_MAX}. Shorten it.')
+    if '$' in title:
+        notes.append('No dollar figures in titles: ticks only.')
+    return notes
+
+
+def chapters_text(times=None):
+    """Chapter lines for the description. Planned minutes before the stream, real timestamps after."""
+    rows = []
+    for i, (minute, label, _) in enumerate(RUN_OF_SHOW):
+        if times:
+            if i < len(times) and times[i]:
+                rows.append(f'{times[i]} {label}')
+        elif minute is not None:
+            rows.append(f'{minute}:00 {label}')
+    return '\n'.join(rows)
 
 
 @agent('stream-producer', needs=('model',), budget=2, schedule='24 hours before each stream, again after it')
@@ -69,17 +120,27 @@ def stream_producer(ctx):
               'Open Lesson ideas (pick one, or a step from one):\n' + '\n'.join(f'- {i}' for i in open_ideas()) +
               '\nRecent stream packages, do not repeat:\n' + '\n'.join(f'- {t}' for t in recent))
     p = ctx.ask(STREAM_ROLE, prompt, StreamPackage)
-    link = FREE_TOOLS[p.free_tool]
-    desc = compliance.with_risk_line(p.description.rstrip() + f'\n\nFree {p.free_tool}: {link}')
-    run_of_show = '\n'.join(f'{s.minute:>3} min  {s.title}: {s.what_jack_shows}' for s in p.segments)
-    body = (f'STREAM {day:%a %d %b}, 8:00 CT\nLesson: {p.lesson}\n\nTITLE\n{p.title}\n\nTHUMBNAIL (3 words max)\n'
-            f'{p.thumbnail_words}\n\nDESCRIPTION\n{desc}\n\nRUN OF SHOW\n{run_of_show}\n\nRisk Card on every trade.'
+    title = full_title(p.headline, day)
+    desc = '\n'.join([p.takeaway.strip(), FREE_LINE, '', f'{SHOW_NAME}, live at 9:00 ET / 8:00 CT. Today: {p.lesson}',
+                      f'Also free: the {p.free_tool}, {FREE_TOOLS[p.free_tool]}', '', 'Chapters', chapters_text(), '',
+                      hashtags(p.market)])
+    run_of_show = '\n'.join(f'{(str(m) + " min") if m is not None else "Last 5 min":>10}  {label}: {why}'
+                            for m, label, why in RUN_OF_SHOW)
+    body = (f'STREAM {day:%a %d %b}, 8:00 CT ({SHOW_NAME})\nMarket (best guess, Jack decides): {p.market}\n'
+            f'Lesson: {p.lesson}\nTHUMBNAIL MARKET: {p.market}\nTHUMBNAIL LEVEL: {p.level}\n\nTITLE\n{title}\n\nTHUMBNAIL (3 words max)\n{p.thumbnail_words}\n\n'
+            f'DESCRIPTION\n{compliance.with_risk_line(desc)}\n\nRUN OF SHOW\n{run_of_show}\n\nCOLD OPEN\n{p.cold_open}\n\n'
+            f'THE PLAN SEGMENT\n{p.plan_focus}\n\nPINNED COMMENT\n{PINNED_COMMENT}\n\n'
+            f'SETTINGS\nSchedule it now so the Upcoming card and reminders go out. Add it to the "{SHOW_NAME}, live" '
+            'playlist. Live chapters on. Risk Card on every trade.'
             f'\n\nDISCORD\n{compliance.with_risk_line(p.discord_note, short=True)}\n\nX POST\n'
             f'{compliance.with_risk_line(p.x_post, short=True)}')
+    notes = title_notes(title)
     if len(p.thumbnail_words.split()) > 3 or '$' in p.thumbnail_words:
-        body = 'Brand rule: thumbnail must be 3 words or fewer, with no dollar figure.\n\n' + body
-    return Result(f'Packaged the {day:%a %d %b} stream: {p.title}',
-                  [{'kind': 'stream-package', 'title': f'Stream {day:%a %d %b}: {p.title}', 'body': body}])
+        notes.append('Thumbnail must be 3 words or fewer, with no dollar figure.')
+    if notes:
+        body = 'CHECK: ' + ' '.join(notes) + '\n\n' + body
+    return Result(f'Packaged the {day:%a %d %b} stream: {title}',
+                  [{'kind': 'stream-package', 'title': f'Stream {day:%a %d %b}: {title}', 'body': body}])
 
 
 def latest_transcript():
@@ -94,15 +155,31 @@ def _replay(ctx):
         raise Skip('No transcript yet for a replay package')
     text = f.read_text(encoding='utf-8', errors='replace')[:120_000]
     p = ctx.ask(STREAM_ROLE + '\nNow package the REPLAY: retitle it around the clearest lesson and write chapters '
-                'using only timestamps that appear in the transcript.', f'Transcript ({f.name}):\n{text}', ReplayPackage)
+                'using only timestamps that appear in the transcript. Use these chapter names where the stream has '
+                'them: ' + '; '.join(label for _, label, _ in RUN_OF_SHOW) + '.',
+                f'Transcript ({f.stem}):\n{text}', ReplayPackage)
+    day = ctx.day()
+    m = re.match(r'(\d{4}-\d{2}-\d{2})', f.stem)
+    if m:
+        day = dt.date.fromisoformat(m.group(1))
+    title = full_title(p.headline, day)
     stamps = set(re.findall(r'\[(\d+:\d{2}(?::\d{2})?)\]', text))
     bad = [c.timestamp for c in p.chapters if stamps and c.timestamp not in stamps]
+    if p.chapters and p.chapters[0].timestamp not in ('0:00', '00:00', '0:00:00'):
+        p.chapters.insert(0, Chapter(timestamp='0:00', label='Cold open'))
     chapters = '\n'.join(f'{c.timestamp} {c.label}' for c in p.chapters)
-    body = (f'REPLAY of {f.stem}\n\nNEW TITLE\n{p.title}\n\nCHAPTERS\n{chapters}\n\nDESCRIPTION\n'
-            f'{compliance.with_risk_line(p.description)}\n\nBEST MOMENT\n{p.best_moment}')
-    if bad:
-        body = f'Check these chapter times, they are not in the transcript: {", ".join(bad)}\n\n' + body
-    return Result(f'Replay package for {f.stem}', [{'kind': 'replay-package', 'title': f'Replay: {p.title}',
+    desc = '\n'.join([p.takeaway.strip(), FREE_LINE, '', p.description.strip(), '', 'Chapters', chapters, '',
+                      hashtags(p.market)])
+    vid = f.stem[11:] if m else ''
+    body = (f'REPLAY of {f.stem}\nVIDEO ID: {vid}\n\nNEW TITLE\n{title}\n\nDESCRIPTION\n{compliance.with_risk_line(desc)}\n\n'
+            f'PINNED COMMENT\n{PINNED_COMMENT}\n\nBEST MOMENT\n{p.best_moment}\n\n'
+            'BEFORE PUBLISHING\nTrim the dead air at the start so the replay opens on the cold open. Add it to the '
+            f'"{SHOW_NAME}, live" playlist.')
+    notes = title_notes(title) + ([f'Check these chapter times, they are not in the transcript: {", ".join(bad)}']
+                                  if bad else [])
+    if notes:
+        body = 'CHECK: ' + ' '.join(notes) + '\n\n' + body
+    return Result(f'Replay package for {f.stem}', [{'kind': 'replay-package', 'title': f'Replay: {title}',
                                                     'body': body}])
 
 
@@ -129,7 +206,8 @@ def morning_scan(ctx):
             'body': 'The upload did not look like a Market Selector scan. Upload a clearer one.'}])
     reads = '\n'.join(f'- {m.market}: {m.direction}, {m.strength}' for m in s.markets)
     body = (f'MORNING SCAN {day:%a %d %b} (post 7:45 CT)\n\nX POST\n{compliance.with_risk_line(s.x_post, short=True)}'
-            f'\n\nCARD\n{s.card_text}\n\nREAD FROM THE SCREENSHOT\n{reads}')
+            f'\n\nCARD\n{s.card_text}\n\nREAD FROM THE SCREENSHOT\n{reads}\nLEAD MARKET: {s.lead_market}\n'
+            f'KEY LEVEL: {s.key_level}')
     return Result(f'Morning Scan drafted from {len(s.markets)} markets',
                   [{'kind': 'x-post', 'title': f'Morning Scan {day:%a %d %b}', 'body': body}])
 

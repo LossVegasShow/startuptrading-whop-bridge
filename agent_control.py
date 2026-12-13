@@ -51,6 +51,12 @@ _ROSTER = [
     # Studio
     ('stream-producer', 'Stream Producer', 'studio', 'built', 1, '24 hours before each stream, again after', 'L2',
      'Schedules the stream with a lesson title, thumbnail and description. Chapters and retitles the replay.'),
+    ('live-thumbnail', 'Live Thumbnail', 'studio', 'built', 1, 'After the Stream Producer, again after the scan', 'L2',
+     'Fills the market and level into the v4 live thumbnail for each stream. The PNG waits in the control room.'),
+    ('catalog-desk', 'Catalog Desk', 'studio', 'built', 1, 'Sunday night, 20 a week', 'L2',
+     'Retitles 20 old videos a week in the title rules and lists the dollar-win videos to unlist.'),
+    ('yt-analytics', 'YouTube Analyst', 'studio', 'built', 1, 'Sunday night', 'L3',
+     'Weekly YouTube report: views, watch time, retention, subscribers and traffic sources, against the week before.'),
     ('morning-scan', 'Morning Scan Poster', 'studio', 'built', 1, 'Jack\'s screenshot lands at 7:30 CT', 'L2',
      'Turns the Market Selector screenshot into the Morning Scan post for 7:45 CT.'),
     ('transcript-runner', 'Transcript Runner', 'studio', 'built', 1, 'Stream ends', 'L3',
@@ -347,7 +353,7 @@ def snapshots(db, limit=30):
             for r in db.execute('SELECT * FROM agent_snapshots ORDER BY day DESC LIMIT ?', (limit,))]
 
 
-UPLOAD_KINDS = {'morning-scan'}
+UPLOAD_KINDS = {'morning-scan', 'live-thumbnail'}
 UPLOAD_MIMES = {'image/png', 'image/jpeg', 'image/webp'}
 MAX_UPLOAD = 4_000_000
 

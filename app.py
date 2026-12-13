@@ -1077,10 +1077,10 @@ async def api_agents_post_checked(request:Request,item_id:int):
     return JSONResponse({'ok':True})
 
 @app.get('/api/agents/latest')
-def api_agents_latest(request:Request,agent_id:str):
+def api_agents_latest(request:Request,agent_id:str,limit:int=30):
     require_agents_token(request)
     if not agent_control.known(agent_id):raise HTTPException(400,'Unknown agent')
-    with connect(cfg) as db:return JSONResponse(agent_control.latest(db,agent_id))
+    with connect(cfg) as db:return JSONResponse(agent_control.latest(db,agent_id,max(1,min(limit,500))))
 
 @app.get('/api/agents/runs')
 def api_agents_runs(request:Request,hours:int=24,status:str=''):
@@ -1115,14 +1115,29 @@ def api_agents_upload_get(request:Request,kind:str,day:str=''):
     return JSONResponse(row)
 
 @app.post('/api/agents/uploads/{kind}')
-async def api_agents_upload_post(request:Request,kind:str):
-    """Raw image body with its Content-Type, for a phone shortcut."""
+async def api_agents_upload_post(request:Request,kind:str,day:str=''):
+    """Raw image body with its Content-Type (a phone shortcut), or JSON {mime, data: base64} from an agent.
+    ?day=YYYY-MM-DD files it under another day (a thumbnail for tomorrow's stream)."""
     require_agents_token(request)
-    raw=await _small_body(request,agent_control.MAX_UPLOAD)
+    if day and not re.fullmatch(r'\d{4}-\d{2}-\d{2}',day):raise HTTPException(400,'day must be YYYY-MM-DD')
+    raw=await _small_body(request,agent_control.MAX_UPLOAD*4//3+1024)
+    mime=request.headers.get('content-type','').split(';')[0].lower()
+    if mime=='application/json':
+        import base64,binascii
+        try:j=json.loads(raw);mime=str(j.get('mime','')).lower();raw=base64.b64decode(j.get('data',''),validate=True)
+        except (ValueError,binascii.Error,AttributeError):raise HTTPException(400,'Send {"mime":..., "data": base64}')
     try:
-        with connect(cfg) as db:agent_control.save_upload(db,kind,_chicago_day(),request.headers.get('content-type','').split(';')[0].lower(),raw)
+        with connect(cfg) as db:agent_control.save_upload(db,kind,day or _chicago_day(),mime,raw)
     except ValueError as e:raise HTTPException(400,str(e))
     return JSONResponse({'ok':True})
+
+@app.get('/admin/agents/uploads/{kind}')
+def admin_agents_upload_image(request:Request,kind:str,day:str=''):
+    require_admin(request,cfg.admin_password,cfg.public_base_url)
+    import base64
+    with connect(cfg) as db:row=agent_control.get_upload(db,kind,day or _chicago_day())
+    if not row:raise HTTPException(404,'Nothing for that day yet')
+    return Response(base64.b64decode(row['data']),media_type=row['mime'],headers={'Cache-Control':'no-store'})
 
 @app.post('/api/agents/tick')
 async def api_agents_tick(request:Request):
@@ -1308,8 +1323,10 @@ def admin_attention(request:Request):
 async def admin_lifecycle(request:Request,cid:int):
     # Read-only: Whop membership GET + NinjaTrader license-list GET, no writes.
     require_admin(request,cfg.admin_password,cfg.public_base_url)
-    try:return JSONResponse(await lifecycle.snapshot(cfg,engine,cid))
+    try:snap=await lifecycle.snapshot(cfg,engine,cid)
     except IntegrationError as exc:raise HTTPException(404,str(exc))
+    if request.query_params.get('format')=='json':return JSONResponse(snap)
+    return page(request,'admin_lifecycle.html',s=snap)
 
 @app.post('/admin/reconcile/{cid}')
 async def admin_reconcile(request:Request,cid:int):

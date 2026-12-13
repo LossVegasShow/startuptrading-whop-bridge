@@ -1,6 +1,6 @@
 """Wave 1 Reach agents. All draft into the review queue; a person posts.
 
-comment-desk     replies to new YouTube comments, 3 community posts a week, top questions for the next Lesson
+comment-desk     replies to new YouTube comments, 4 community posts a week (drafted Saturday), top questions for the next Lesson
 search-desk      nightly: 3 buy-intent answer pages and one Lesson script from the keyword table
 listening-desk   daily: up to 10 public questions with a reply drafted in Jack's voice (Jack posts, L0)
 """
@@ -68,6 +68,12 @@ def comment_desk(ctx):
                 continue
             if rep.question_for_lesson:
                 questions.append(rep.question_for_lesson)
+            if rep.hold:
+                items.append({'kind': 'hold-comment', 'title': f'Hold comment by {c["author"]} [{c["id"]}]'[:300],
+                              'body': f'VIDEO https://www.youtube.com/watch?v={c["video_id"]}&lc={c["id"]}\n\n'
+                                      f'COMMENT\n{c["text"]}\n\nWHY HOLD\n{rep.skip_reason or "spam"}\n\n'
+                                      'Approving sends it to Held for review in YouTube Studio. Nothing is deleted.'})
+                continue
             if not rep.reply.strip():
                 continue
             items.append({'kind': 'reply', 'title': f'Reply to {c["author"]} [{c["id"]}]'[:300],
@@ -76,17 +82,47 @@ def comment_desk(ctx):
         if questions:
             items.append({'kind': 'index', 'title': f'Comment questions for the next Lesson ({len(questions)})',
                           'body': '\n'.join(f'- {q}' for q in questions)})
-    if ctx.day().weekday() == 0 and ctx.env.get('COMMENT_DESK_WEEKLY', '1') == '1':
-        posts = ctx.ask('You are the Comment Desk. Write three YouTube community posts for this week (a poll, a '
-                        'question, a tip) that start conversations about risk and sizing. ' + VOICE,
-                        'Write this week\'s three community posts.', CommunityPosts)
-        for p in posts.posts[:3]:
-            items.append({'kind': 'community-post', 'title': f'Community post ({p.kind})',
-                          'body': compliance.with_risk_line(p.text, short=True)})
+    if ctx.day().weekday() == 5 and ctx.env.get('COMMENT_DESK_WEEKLY', '1') == '1':
+        items += community_posts(ctx)
     if not items:
         raise Skip('No new comments to answer')
     replies = sum(i['kind'] == 'reply' for i in items)
     return Result(f'{replies} replies drafted from {len(fresh)} new comments', items)
+
+
+# The YouTube plan's weekly rhythm: drafted Saturday night, approved Sunday, posted on the day.
+COMMUNITY_WEEK = [
+    ('sunday poll', 'Sunday', 'A poll: which market are you watching this week (ES, NQ, gold, oil). Two to four options.'),
+    ('monday chart', 'Monday', 'One chart with the level Jack is watching this week and why. Say which chart Jack should '
+                               'mark up. No entry, no target.'),
+    ('size it or skip it', 'Wednesday', 'A sizing scenario: an account size, a stop in ticks, a contract. Ask: size '
+                                        'it or skip it? The answer follows the 1% rule, in ticks.'),
+    ('stopped-out', 'Friday', 'A stopped-out trade told straight: the plan, the stop in ticks, the planned risk, why '
+                              'taking it was still right. Ticks only, never dollars.'),
+]
+
+
+def community_posts(ctx):
+    nxt = ctx.day() + dt.timedelta(days=(6 - ctx.day().weekday()) % 7 or 7)  # the coming Sunday
+    brief = '\n'.join(f'- {k} ({day}): {what}' for k, day, what in COMMUNITY_WEEK)
+    posts = ctx.ask('You are the Comment Desk. Write this week\'s four YouTube community posts, one for each slot, '
+                    'to start conversations about risk and sizing. ' + VOICE,
+                    f'Week starting {nxt:%A %d %B}.\nSlots:\n{brief}', CommunityPosts)
+    by_kind = {p.kind: p for p in posts.posts}
+    out = []
+    for i, (kind, day, _) in enumerate(COMMUNITY_WEEK):
+        p = by_kind.get(kind)
+        if not p:
+            continue
+        when = nxt + dt.timedelta(days=(0, 1, 3, 5)[i])
+        body = p.text.strip()
+        if p.poll_options:
+            body += '\n\nPOLL OPTIONS\n' + '\n'.join(f'- {o}' for o in p.poll_options[:4])
+        if p.visual:
+            body += f'\n\nIMAGE\n{p.visual}'
+        out.append({'kind': 'community-post', 'title': f'Community post, {when:%a %d %b} ({kind})',
+                    'body': f'POST ON {when:%A %d %B}\n\n' + compliance.with_risk_line(body, short=True)})
+    return out
 
 
 # --- Search Desk -------------------------------------------------------------------------

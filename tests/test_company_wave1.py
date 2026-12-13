@@ -207,9 +207,10 @@ def test_admin_can_mark_posted_pause_and_upload(tc):
 # --- studio agents --------------------------------------------------------------------------
 def stream_package(kw):
     return M.StreamPackage(
-        title='The stop goes in before the entry', description='How Jack sizes from ATR.', thumbnail_words='Stop First',
-        lesson='Place the stop from ATR before you size.', free_tool='position-size calculator',
-        segments=[M.Segment(minute=0, title='Scan', what_jack_shows='ES and NQ direction')],
+        market='NQ', headline='NQ 25,300: my plan, stop and size', takeaway='How Jack sizes NQ from ATR.',
+        cold_open="Today's moving market is NQ.", plan_focus='One level, stop in ticks, then size.',
+        level='25,300', thumbnail_words='NQ 25,300', lesson='Place the stop from ATR before you size.',
+        free_tool='position-size calculator',
         discord_note='Live at 8 CT: stop first.', x_post='Live at 8 CT: where the stop goes before the entry.')
 
 
@@ -220,6 +221,19 @@ def test_stream_producer_packages_the_next_trading_day(tc, tmp_path):
     assert r.status == 'done' and 'Mon 07 Dec' in it['title'] and not it['title'].startswith('HELD')
     assert 'futures-position-size-calculator' in it['body'] and 'risk of loss' in it['body']
     assert fake.calls[0]['model'] == 'claude-sonnet-5-5'
+    # Gianni's YouTube plan: show name, dated title under 60, the /live line second, five chapters, 3 hashtags.
+    assert 'NQ 25,300: my plan, stop and size | Dec 7 live' in it['body'] and 'CHECK:' not in it['body']
+    desc = it['body'].split('DESCRIPTION\n')[1]
+    assert desc.splitlines()[1] == 'Free ATR indicator and sizing tools: startuptrading.com/live'
+    assert 'The Moving Market' in it['body'] and '25:00 Live trading and Q&A' in desc
+    assert '#futurestrading #NQ #daytrading' in desc and 'PINNED COMMENT' in it['body']
+
+
+def test_stream_titles_over_60_characters_are_flagged():
+    assert studio.title_notes('x' * 61) and not studio.title_notes('x' * 60)
+    assert studio.title_notes('Made $500 today')
+    assert studio.hashtags('GC') == '#futurestrading #gold #daytrading'
+    assert studio.hashtags('ES and NQ') == '#futurestrading #ES #daytrading'
 
 
 def test_transcript_runner_then_clip_desk_then_replay(tc, tmp_path, monkeypatch):
@@ -239,13 +253,15 @@ def test_transcript_runner_then_clip_desk_then_replay(tc, tmp_path, monkeypatch)
     clip = Clip(source_file='x', start='1:05', end='1:50', hook='Stop first', caption_en='The stop comes first.',
                 caption_es='Primero el stop.', pillar='process', why='clear')
     fake = FakeClient({ClipList: ClipList(clips=[clip]), M.ReplayPackage: M.ReplayPackage(
-        title='Stop first', chapters=[M.Chapter(timestamp='1:05', label='The stop'),
+        market='ES', headline='ES: stop first', takeaway='Where the stop goes.', chapters=[M.Chapter(timestamp='1:05', label='The stop'),
                                       M.Chapter(timestamp='9:99', label='Made up')],
         description='Replay.', best_moment='1:05')})
     assert run_agent('clip-desk', ctx(tc, client=fake, tmp=tmp_path)).summary.startswith('1 clip')
     run_agent('stream-producer', ctx(tc, client=fake, env={'STREAM_MODE': 'replay'}, tmp=tmp_path))
     replay = items(tc, 'stream-producer')[0]
     assert 'not in the transcript: 9:99' in replay['body']
+    assert '0:00 Cold open' in replay['body'] and 'Trim the dead air' in replay['body']
+    assert 'startuptrading.com/live' in replay['body'].split('DESCRIPTION\n')[1].splitlines()[1]
 
 
 def test_morning_scan_reads_the_upload(tc, tmp_path):
@@ -291,6 +307,24 @@ def test_comment_desk_drafts_only_new_unanswered_comments(tc, tmp_path):
     assert 'c1' in prompt and 'c2' not in prompt and 'c3' not in prompt and 'c4' not in prompt
     kinds = sorted(i['kind'] for i in items(tc, 'comment-desk'))
     assert kinds == ['index', 'reply']
+
+
+def test_saturday_drafts_the_four_community_posts_for_next_week(tc, tmp_path):
+    yt = web_ok({'commentThreads': (200, json.dumps({'items': []}))})
+    posts = M.CommunityPosts(posts=[
+        M.CommunityPost(kind='sunday poll', text='Which market are you watching?', poll_options=['ES', 'NQ', 'Gold']),
+        M.CommunityPost(kind='monday chart', text='The NQ level for the week.', visual='NQ daily, level marked'),
+        M.CommunityPost(kind='size it or skip it', text='50k account, 24 tick stop on MES. Size it or skip it?'),
+        M.CommunityPost(kind='stopped-out', text='Stopped out for 16 ticks, the planned risk.')])
+    saturday = NOW + 2 * 86400  # Sat 5 Dec
+    r = run_agent('comment-desk', ctx(tc, client=FakeClient({M.CommunityPosts: posts}),
+                                      env={'YT_API_KEY': 'k', 'YT_CHANNEL_ID': 'CHAN'}, http=yt, now=saturday,
+                                      tmp=tmp_path))
+    assert r.status == 'done'
+    titles = sorted(i['title'] for i in items(tc, 'comment-desk'))
+    assert titles == ['Community post, Fri 11 Dec (stopped-out)', 'Community post, Mon 07 Dec (monday chart)',
+                      'Community post, Sun 06 Dec (sunday poll)', 'Community post, Wed 09 Dec (size it or skip it)']
+    assert 'comment-desk' in command.run_night(ctx(tc, now=saturday, tmp=tmp_path))
 
 
 def test_search_desk_rotates_keywords(tc, tmp_path):

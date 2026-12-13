@@ -19,7 +19,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,6 +27,8 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r marketing/requirements.txt
+      - name: Chromium for the live thumbnail
+        run: pip install playwright && python -m playwright install --with-deps chromium
       - name: Run the agents
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -34,9 +36,14 @@ jobs:
           AGENTS_TOKEN: ${{ secrets.AGENTS_TOKEN }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_OWNER_REFRESH_TOKEN: ${{ secrets.YT_OWNER_REFRESH_TOKEN }}
           OPS_ALERT_WEBHOOK: ${{ secrets.OPS_ALERT_WEBHOOK }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python -m company run morning-scan
+        run: |
+          python -m company run morning-scan
+          THUMB_FROM_SCAN=1 python -m company run live-thumbnail || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

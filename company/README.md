@@ -25,12 +25,15 @@ wrong prices, credentials not in the brand brief). A failing item is marked
 | Ops Sentinel | end of the daily and nightly runs | control room (GitHub token is automatic) |
 | Data Plumber | nightly: aggregate totals, never names | control room; YouTube key for channel stats |
 | Fact Keeper | every item via Trust; Sunday night audit of the live pages | nothing |
-| Publisher | daily and nightly: checks posted links are public; posts only through connected accounts (none yet) | control room |
-| Stream Producer | daily: tomorrow's stream package; after the stream: replay title and chapters | API key |
+| Publisher | daily and nightly: checks posted links are public; posts approved YouTube items once the owner sign-in is done (company/YOUTUBE_OWNER.md) | control room |
+| Stream Producer | daily: tomorrow's The Moving Market package (title under 60 with market, level and date, /live line second, five chapters, 3 hashtags); after the stream: replay title and chapters | API key |
+| Live Thumbnail | after the Stream Producer, and after the Morning Scan: the v4 live thumbnail with market and level, at /admin/agents/uploads/live-thumbnail | control room |
 | Morning Scan Poster | 07:36 CT: reads the screenshot uploaded on the control room | API key, control room |
 | Transcript Runner | 11:23 and 14:23 CT, or run by hand with a video ID | YouTube key and channel ID |
 | Clip Desk | right after the Transcript Runner | API key |
-| Comment Desk | hourly in the trading day; 3 community posts on Mondays | API key, YouTube key and channel ID |
+| Comment Desk | hourly in the trading day; Saturday night: the week's 4 community posts (Sunday poll, Monday chart, Wednesday size it or skip it, Friday stopped-out); flags spam to hold | API key, YouTube key and channel ID |
+| Catalog Desk | Sunday night: 20 old videos a week, dollar-win titles first (unlist), then the biggest by views (retitle) | API key, YouTube key and channel ID |
+| YouTube Analyst | Sunday night: the week's views, watch time, retention, subscribers and traffic sources | owner sign-in |
 | Search Desk | nightly: 3 answer pages and a Lesson script from `marketing/keywords.csv` | API key |
 | Listening Desk | daily: up to 10 public questions with drafted replies (Jack posts) | API key |
 
@@ -96,6 +99,7 @@ Secrets:
 - `ANTHROPIC_API_KEY`: turns on every model desk.
 - `AGENTS_TOKEN`: the same long random string as `AGENTS_TOKEN` in Render.
 - `YT_API_KEY`: a YouTube Data API key (Google Cloud console, read-only, public data).
+- `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_OWNER_REFRESH_TOKEN` (optional): the channel owner sign-in, company/YOUTUBE_OWNER.md.
 - `OPS_ALERT_WEBHOOK` (optional): a Discord or Slack webhook for Ops Sentinel alerts.
 
 Variables:

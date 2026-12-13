@@ -29,7 +29,7 @@ from . import brand, facts
 
 RUN_LOG_DIR = Path(__file__).resolve().parent.parent / 'company' / 'runs'
 # Kinds that never leave the building: no Trust check, no risk line needed.
-INTERNAL_KINDS = {'alert', 'brief', 'report', 'ticket', 'index', 'transcript', 'faq-update', 'tool', 'screening',
+INTERNAL_KINDS = {'unlist', 'hold-comment', 'alert', 'brief', 'report', 'ticket', 'index', 'transcript', 'faq-update', 'tool', 'screening',
                   'payout'}
 # One-to-one messages to a member: phrase rules and facts still apply, the marketing risk line doesn't.
 PRIVATE_KINDS = {'support-answer', 'churn-note', 'onboarding-email', 'dm-flow', 'takedown', 'mentorship-reply',
@@ -90,13 +90,28 @@ def _http_get(url, headers=None, timeout=20):
         return 0, str(e)
 
 
+def _http(method, url, body=None, headers=None, timeout=30):
+    """Any method, JSON or form body. Returns (status, text)."""
+    data = body if isinstance(body, (bytes, type(None))) else body.encode()
+    req = urllib.request.Request(url, data=data, method=method,
+                                 headers={'User-Agent': 'startuptrading-agents/1', **(headers or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read(4_000_000).decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(20_000).decode('utf-8', 'replace')
+    except (urllib.error.URLError, OSError) as e:
+        return 0, str(e)
+
+
 class Ctx:
     """What an agent can use. Everything external is injectable for tests."""
 
-    def __init__(self, client=None, env=None, http_get=None, api=None, now=None, run_log_dir=None):
+    def __init__(self, client=None, env=None, http_get=None, api=None, now=None, run_log_dir=None, http=None):
         self.client = client
         self.env = os.environ if env is None else env
         self.http_get = http_get or _http_get
+        self.http = http or _http
         self._api = api
         self.now = now or time.time()
         self.run_log_dir = Path(run_log_dir) if run_log_dir else RUN_LOG_DIR

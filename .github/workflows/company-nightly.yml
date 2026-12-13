@@ -34,6 +34,9 @@ jobs:
           AGENTS_TOKEN: ${{ secrets.AGENTS_TOKEN }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_OWNER_REFRESH_TOKEN: ${{ secrets.YT_OWNER_REFRESH_TOKEN }}
           OPS_ALERT_WEBHOOK: ${{ secrets.OPS_ALERT_WEBHOOK }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m company nightly

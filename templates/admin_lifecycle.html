@@ -1,0 +1,72 @@
+{% extends "_base.html" %}
+{% block title %}Member snapshot{% endblock %}
+{% block brand_sub %}Operations{% endblock %}
+{% block content %}
+{% set c = s.customer %}
+<div class="page-head">
+  <span class="eyebrow">Member snapshot · read only</span>
+  <h1>{{ c.membership_id }}</h1>
+  <p class="lead">What Whop says, what this app recorded, and what NinjaTrader actually has, side by side. Opening this page changes nothing.</p>
+  {% if s.overall == 'consistent' %}
+  <div class="banner ok" role="status"><span class="glyph">✓</span><div><strong>Everything matches</strong><p>NinjaTrader licenses line up with what the Whop membership pays for.</p></div></div>
+  {% elif s.overall == 'mismatch' %}
+  <div class="banner err" role="status"><span class="glyph">!</span><div><strong>Mismatch</strong><p>NinjaTrader does not match what Whop entitles. The rows marked mismatch below say what is off. Reconcile from the dashboard fixes licenses this app manages.</p></div></div>
+  {% else %}
+  <div class="banner" role="status"><span class="glyph">?</span><div><strong>Can't fully check yet</strong><p>Some of this member could not be read. The rows marked unknown say why.</p></div></div>
+  {% endif %}
+</div>
+
+<section class="card">
+  <h2>Member</h2>
+  <div class="scroll"><table>
+    <tr><th>Status here</th><td>{{ c.status }}</td></tr>
+    <tr><th>Plan</th><td>{{ {'plan_qSXeS0xoDapGU':'Monthly','plan_7EUXOdpZt8yy6':'Annual','plan_B84PWlvXemyfX':'Annual (legacy)'}.get(c.plan_id, c.plan_id or 'none') }}</td></tr>
+    <tr><th>Paid through</th><td>{{ c.paid_through[:10] if c.paid_through else 'none' }}</td></tr>
+    <tr><th>NinjaTrader account</th><td>{{ c.nt_email or 'Not linked yet' }}{% if c.nt_email and not c.verified %} (not verified){% endif %}</td></tr>
+    <tr><th>Buyer email verified</th><td>{{ 'Yes' if c.buyer_email_verified else 'No' }}</td></tr>
+    <tr><th>Onboarding</th><td>{{ c.onboarding_path or 'none' }}</td></tr>
+    <tr><th>License writes for this member</th><td>{{ 'Allowed' if s.write_gate.allowed else 'Blocked' }}: {{ s.write_gate.reason }}</td></tr>
+  </table></div>
+</section>
+
+<section class="card" style="margin-top:16px">
+  <h2>Whop</h2>
+  {% if s.whop.error %}<p class="notice">Whop could not be read: {{ s.whop.error }}</p>{% else %}
+  <div class="scroll"><table>
+    <tr><th>Membership status</th><td>{{ s.whop.status }}</td></tr>
+    <tr><th>Entitled to the tools</th><td>{{ 'Yes' if s.whop.entitled else 'No' }}</td></tr>
+    <tr><th>Current period ends</th><td>{{ s.whop.current_period_end or 'none' }}</td></tr>
+    <tr><th>Cancels at period end</th><td>{{ 'Yes' if s.whop.cancel_at_period_end else 'No' }}</td></tr>
+    <tr><th>Same Whop user as recorded</th><td>{{ 'Yes' if s.whop.user_id_matches else 'No' }}</td></tr>
+  </table></div>{% endif %}
+</section>
+
+<section class="card" style="margin-top:16px">
+  <h2>Indicators</h2>
+  {% if not s.ninjatrader.readable %}<p class="muted">NinjaTrader not checked: {{ s.ninjatrader.reason }}</p>{% endif %}
+  <div class="scroll"><table><tr><th>Indicator</th><th>Verdict</th><th>Detail</th></tr>
+  {% for p in s.products %}<tr><td>{{ p.name }}</td><td><span class="status {{ {'ok':'on','mismatch':'off'}.get(p.status,'wait') }}">{{ p.status }}</span></td><td>{{ p.detail }}</td></tr>{% endfor %}
+  {% for p in s.retired_products %}<tr><td>{{ p.name }} (retired)</td><td><span class="status {{ {'ok':'on','mismatch':'off'}.get(p.status,'wait') }}">{{ p.status }}</span></td><td>{{ p.detail }}</td></tr>{% endfor %}
+  </table></div>
+  {% if s.ninjatrader_errors %}<p class="notice">NinjaTrader errors: {% for k, v in s.ninjatrader_errors.items() %}{{ k }}: {{ v }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+</section>
+
+<section class="card" style="margin-top:16px">
+  <h2>Recorded here</h2>
+  <h3>Licenses</h3>
+  {% if s.database.licenses %}<div class="scroll"><table><tr><th>Product</th><th>License</th><th>Expires</th><th>State</th></tr>
+  {% for l in s.database.licenses %}<tr><td>{{ l.product_id }}</td><td>{{ l.license_id or 'none' }}</td><td>{{ l.expiration or 'never' }}</td><td>{{ l.state }}</td></tr>{% endfor %}
+  </table></div>{% else %}<p class="muted">No license rows.</p>{% endif %}
+  <h3>Emails</h3>
+  {% if s.database.emails %}<div class="scroll"><table><tr><th>Email</th><th>Status</th><th>Tries</th><th>Last error</th></tr>
+  {% for e in s.database.emails %}<tr><td>{{ e.kind|replace('_',' ') }}</td><td>{{ e.status }}</td><td>{{ e.attempts }}</td><td>{{ e.last_error or '' }}</td></tr>{% endfor %}
+  </table></div>{% else %}<p class="muted">No emails queued for this member.</p>{% endif %}
+  <h3>Recent history</h3>
+  {% if s.database.recent_audit %}<div class="scroll"><table><tr><th>When (UTC)</th><th>What</th><th>Notes</th></tr>
+  {% for a in s.database.recent_audit %}<tr><td>{{ a.at|utc }}</td><td>{{ a.action|replace('_',' ') }}</td><td>{{ a.details }}</td></tr>{% endfor %}
+  </table></div>{% else %}<p class="muted">Nothing recorded yet.</p>{% endif %}
+</section>
+
+<form method="post" action="/admin/reconcile/{{ c.id }}" style="margin-top:16px"><button class="secondary">Reconcile this member</button></form>
+<p class="hint field"><a href="/admin/attention">← Needs attention</a> · <a href="/admin">Dashboard</a> · <a href="?format=json">Raw data</a></p>
+{% endblock %}

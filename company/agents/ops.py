@@ -199,6 +199,8 @@ def publisher(ctx):
         adapter = ADAPTERS.get(it.get('kind'))
         if adapter and adapter.ready(ctx):
             url = adapter.post(ctx, it)
+            if not url:
+                continue  # not postable yet (for example the stream isn't scheduled): stays approved
             ctx.api('POST', f"/api/agents/items/{it['id']}/posted", {'url': url, 'channel': adapter.name})
             posted += 1
     if not (checked or waiting):

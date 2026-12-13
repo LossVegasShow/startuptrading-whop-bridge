@@ -32,8 +32,8 @@ def bearer(t=TOK):
 
 def test_roster_is_complete_and_consistent():
     ids = [a['id'] for a in agent_control.ROSTER]
-    # The plan: 36 agents in 7 departments, 9 already built, 27 new across three waves.
-    assert len(ids) == len(set(ids)) == 36
+    # The plan: 36 agents in 7 departments, plus the 3 YouTube desks from the Dec 13 YouTube plan.
+    assert len(ids) == len(set(ids)) == 39
     depts = {k for k, _, _ in agent_control.DEPARTMENTS}
     assert len(depts) == 7
     for a in agent_control.ROSTER:
@@ -41,7 +41,7 @@ def test_roster_is_complete_and_consistent():
         assert a['status'] != 'planned' or a['wave'] > 0
     # 9 were built before the plan; waves 1 (12), 2 (10) and 3 (5) are built too: all 36.
     assert all(a['status'] == 'built' for a in agent_control.ROSTER)
-    assert [sum(a['wave'] == w for a in agent_control.ROSTER) for w in (1, 2, 3)] == [12, 10, 5]
+    assert [sum(a['wave'] == w for a in agent_control.ROSTER) for w in (1, 2, 3)] == [15, 10, 5]
     # Every agent the marketing run reports as must exist.
     for aid in ('researcher', 'strategist', 'copywriter', 'compliance', 'analyst', 'outreach', 'clip-desk'):
         assert aid in agent_control.BY_ID
