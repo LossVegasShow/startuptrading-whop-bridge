@@ -21,6 +21,8 @@ class StreamPackage(BaseModel):
     cold_open: str = Field(description='The line Jack opens with: "Today\'s moving market is ..." plus why, one sentence.')
     plan_focus: str = Field(description='What the plan segment teaches: the one level, how the stop is set in ticks, '
                                         'how size follows.')
+    level: str = Field(description='The price level the plan is built around (for example "25,300"), or a two-word idea '
+                                   'if there is no level yet. Goes on the live thumbnail. Never a dollar figure.')
     thumbnail_words: str = Field(description='At most 3 words for the thumbnail: the market and one number. Never a dollar '
                                              'figure.')
     lesson: str = Field(description='The one thing this stream teaches.')
@@ -68,6 +70,8 @@ class CommentReply(BaseModel):
     reply: str = Field(description='Reply in Jack\'s voice, one to three sentences. Empty string to skip this comment.')
     skip_reason: str = Field(description='Why it was skipped (spam, abuse, distress, asks for a trade call), or empty.')
     question_for_lesson: str = Field(description='If the comment asks a good teaching question, restate it. Else empty.')
+    hold: bool = Field(False, description='True only for spam, scams, impersonation of Jack, or links to paid signals. '
+                                          'It goes to Held for review after a person approves.')
 
 
 class CommentReplies(BaseModel):
@@ -268,3 +272,17 @@ class PressAnswer(BaseModel):
 
 class PressAnswers(BaseModel):
     answers: List[PressAnswer]
+
+
+class CatalogRetitle(BaseModel):
+    video_id: str
+    action: Literal['retitle', 'unlist']
+    new_title: str = Field(description='Under 60 characters: market or topic + the takeaway, risk/stop/size/ticks words, '
+                                       'never a dollar figure. Empty when the action is unlist.')
+    first_lines: str = Field(description='Two lines for the top of the description: the takeaway, then the free tools line.')
+    thumbnail_words: str = Field(description='3 words max for a v4 thumbnail. Empty when unlisting.')
+    why: str = Field(description='One line: why this video gets this treatment.')
+
+
+class CatalogWeek(BaseModel):
+    videos: List[CatalogRetitle]

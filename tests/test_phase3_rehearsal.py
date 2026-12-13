@@ -200,7 +200,10 @@ def test_snapshot_route_requires_admin(rig, monkeypatch):
     cfg.admin_password = 'pw-for-tests'
     with TestClient(web.app) as client:
         assert client.get('/admin/lifecycle/1').status_code == 401
-        r = client.get('/admin/lifecycle/1', auth=('admin', 'pw-for-tests'))
+        r = client.get('/admin/lifecycle/1?format=json', auth=('admin', 'pw-for-tests'))
         assert r.status_code == 200 and r.json()['customer']['membership_id'] == MEM
+        html = client.get('/admin/lifecycle/1', auth=('admin', 'pw-for-tests'))
+        assert html.status_code == 200 and 'Member snapshot' in html.text and MEM in html.text
+        assert 'Reconcile this member' in html.text and '{' + "'customer'" not in html.text
         assert client.get('/admin/lifecycle/999', auth=('admin', 'pw-for-tests')).status_code == 404
     assert eng.nt.writes == []      # the route itself never writes

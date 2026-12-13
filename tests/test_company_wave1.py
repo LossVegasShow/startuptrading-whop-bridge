@@ -209,7 +209,7 @@ def stream_package(kw):
     return M.StreamPackage(
         market='NQ', headline='NQ 25,300: my plan, stop and size', takeaway='How Jack sizes NQ from ATR.',
         cold_open="Today's moving market is NQ.", plan_focus='One level, stop in ticks, then size.',
-        thumbnail_words='NQ 25,300', lesson='Place the stop from ATR before you size.',
+        level='25,300', thumbnail_words='NQ 25,300', lesson='Place the stop from ATR before you size.',
         free_tool='position-size calculator',
         discord_note='Live at 8 CT: stop first.', x_post='Live at 8 CT: where the stop goes before the entry.')
 

@@ -68,6 +68,12 @@ def comment_desk(ctx):
                 continue
             if rep.question_for_lesson:
                 questions.append(rep.question_for_lesson)
+            if rep.hold:
+                items.append({'kind': 'hold-comment', 'title': f'Hold comment by {c["author"]} [{c["id"]}]'[:300],
+                              'body': f'VIDEO https://www.youtube.com/watch?v={c["video_id"]}&lc={c["id"]}\n\n'
+                                      f'COMMENT\n{c["text"]}\n\nWHY HOLD\n{rep.skip_reason or "spam"}\n\n'
+                                      'Approving sends it to Held for review in YouTube Studio. Nothing is deleted.'})
+                continue
             if not rep.reply.strip():
                 continue
             items.append({'kind': 'reply', 'title': f'Reply to {c["author"]} [{c["id"]}]'[:300],

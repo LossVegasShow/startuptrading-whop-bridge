@@ -127,7 +127,7 @@ def stream_producer(ctx):
     run_of_show = '\n'.join(f'{(str(m) + " min") if m is not None else "Last 5 min":>10}  {label}: {why}'
                             for m, label, why in RUN_OF_SHOW)
     body = (f'STREAM {day:%a %d %b}, 8:00 CT ({SHOW_NAME})\nMarket (best guess, Jack decides): {p.market}\n'
-            f'Lesson: {p.lesson}\n\nTITLE\n{title}\n\nTHUMBNAIL (3 words max)\n{p.thumbnail_words}\n\n'
+            f'Lesson: {p.lesson}\nTHUMBNAIL MARKET: {p.market}\nTHUMBNAIL LEVEL: {p.level}\n\nTITLE\n{title}\n\nTHUMBNAIL (3 words max)\n{p.thumbnail_words}\n\n'
             f'DESCRIPTION\n{compliance.with_risk_line(desc)}\n\nRUN OF SHOW\n{run_of_show}\n\nCOLD OPEN\n{p.cold_open}\n\n'
             f'THE PLAN SEGMENT\n{p.plan_focus}\n\nPINNED COMMENT\n{PINNED_COMMENT}\n\n'
             f'SETTINGS\nSchedule it now so the Upcoming card and reminders go out. Add it to the "{SHOW_NAME}, live" '
@@ -170,7 +170,8 @@ def _replay(ctx):
     chapters = '\n'.join(f'{c.timestamp} {c.label}' for c in p.chapters)
     desc = '\n'.join([p.takeaway.strip(), FREE_LINE, '', p.description.strip(), '', 'Chapters', chapters, '',
                       hashtags(p.market)])
-    body = (f'REPLAY of {f.stem}\n\nNEW TITLE\n{title}\n\nDESCRIPTION\n{compliance.with_risk_line(desc)}\n\n'
+    vid = f.stem[11:] if m else ''
+    body = (f'REPLAY of {f.stem}\nVIDEO ID: {vid}\n\nNEW TITLE\n{title}\n\nDESCRIPTION\n{compliance.with_risk_line(desc)}\n\n'
             f'PINNED COMMENT\n{PINNED_COMMENT}\n\nBEST MOMENT\n{p.best_moment}\n\n'
             'BEFORE PUBLISHING\nTrim the dead air at the start so the replay opens on the cold open. Add it to the '
             f'"{SHOW_NAME}, live" playlist.')
@@ -205,7 +206,8 @@ def morning_scan(ctx):
             'body': 'The upload did not look like a Market Selector scan. Upload a clearer one.'}])
     reads = '\n'.join(f'- {m.market}: {m.direction}, {m.strength}' for m in s.markets)
     body = (f'MORNING SCAN {day:%a %d %b} (post 7:45 CT)\n\nX POST\n{compliance.with_risk_line(s.x_post, short=True)}'
-            f'\n\nCARD\n{s.card_text}\n\nREAD FROM THE SCREENSHOT\n{reads}')
+            f'\n\nCARD\n{s.card_text}\n\nREAD FROM THE SCREENSHOT\n{reads}\nLEAD MARKET: {s.lead_market}\n'
+            f'KEY LEVEL: {s.key_level}')
     return Result(f'Morning Scan drafted from {len(s.markets)} markets',
                   [{'kind': 'x-post', 'title': f'Morning Scan {day:%a %d %b}', 'body': body}])
 
