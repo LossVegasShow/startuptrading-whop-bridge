@@ -4,9 +4,9 @@
 {% block content %}
 {% set c = s.customer %}
 <div class="page-head">
-  <span class="eyebrow">Member snapshot · read only</span>
+  <span class="eyebrow">Member snapshot</span>
   <h1>{{ c.membership_id }}</h1>
-  <p class="lead">What Whop says, what this app recorded, and what NinjaTrader actually has, side by side. Opening this page changes nothing.</p>
+  <p class="lead">What Whop says, what we recorded, and what NinjaTrader has, side by side.</p>
   {% if s.overall == 'consistent' %}
   <div class="banner ok" role="status"><span class="glyph">✓</span><div><strong>Everything matches</strong><p>NinjaTrader licenses line up with what the Whop membership pays for.</p></div></div>
   {% elif s.overall == 'mismatch' %}
@@ -68,5 +68,5 @@
 </section>
 
 <form method="post" action="/admin/reconcile/{{ c.id }}" style="margin-top:16px"><button class="secondary">Reconcile this member</button></form>
-<p class="hint field"><a href="/admin/attention">← Needs attention</a> · <a href="/admin">Dashboard</a> · <a href="?format=json">Raw data</a></p>
+<p class="hint field"><a href="/admin/attention">← Needs attention</a> · <a href="/admin">Dashboard</a></p>
 {% endblock %}
