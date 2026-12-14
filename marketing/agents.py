@@ -31,18 +31,22 @@ def brand_brief():
     return BRIEF_PATH.read_text(encoding='utf-8')
 
 
-def _system(role):
-    # Brand brief first and cached: every call in a run shares this prefix.
+def _system(role, brand=True):
+    # Brand brief first and cached: every call in a run shares this prefix. brand=False leaves it out, for work
+    # that is not StartUpTrading's (the pet channel), so nothing about trading reaches that prompt.
+    own = {'type': 'text', 'text': role + ('\n\n' + LESSONS if LESSONS else '')}
+    if not brand:
+        return [own]
     return [
         {'type': 'text', 'text': 'You are part of the in-house marketing team for StartUpTrading.\n\n' + brand_brief(),
          'cache_control': {'type': 'ephemeral'}},
-        {'type': 'text', 'text': role + ('\n\n' + LESSONS if LESSONS else '')},
+        own,
     ]
 
 
-def _ask(client, role, prompt, output_format, effort='medium', tools=None, max_turns=4, model=None):
+def _ask(client, role, prompt, output_format, effort='medium', tools=None, max_turns=4, model=None, brand=True):
     messages = [{'role': 'user', 'content': prompt}]
-    kwargs = dict(model=model or MODEL, max_tokens=MAX_TOKENS, system=_system(role),
+    kwargs = dict(model=model or MODEL, max_tokens=MAX_TOKENS, system=_system(role, brand),
                   output_config={'effort': effort}, output_format=output_format)
     if tools:
         kwargs['tools'] = tools

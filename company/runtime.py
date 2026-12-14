@@ -29,11 +29,15 @@ from . import brand, facts
 
 RUN_LOG_DIR = Path(__file__).resolve().parent.parent / 'company' / 'runs'
 # Kinds that never leave the building: no Trust check, no risk line needed.
-INTERNAL_KINDS = {'unlist', 'hold-comment', 'alert', 'brief', 'report', 'ticket', 'index', 'transcript', 'faq-update', 'tool', 'screening',
+INTERNAL_KINDS = {'unlist', 'hold-comment', 'pet-hold-comment', 'alert', 'brief', 'report', 'ticket', 'index', 'transcript', 'faq-update', 'tool', 'screening',
                   'payout'}
 # One-to-one messages to a member: phrase rules and facts still apply, the marketing risk line doesn't.
 PRIVATE_KINDS = {'support-answer', 'churn-note', 'onboarding-email', 'dm-flow', 'takedown', 'mentorship-reply',
                  'press-answer', 'affiliate-email'}
+# Public posts for a channel outside the trading business (the pet channel, company/agents/pet.py). The trading
+# phrase rules, Fact Keeper and risk line are written for trading content and don't apply; a person still
+# approves every one.
+OTHER_BRAND_KINDS = {'pet-reply'}
 DEFAULT_MODEL = 'claude-sonnet-5-5'      # most desks; cheaper for a daily company
 DEEP_MODEL = mk.MODEL                     # strategy-grade work
 
@@ -141,14 +145,15 @@ class Ctx:
             return self._api(method, path, payload)
         return control_room.api(method, path, payload)
 
-    def ask(self, role, prompt, output_format, model=None, effort='low', tools=None):
+    def ask(self, role, prompt, output_format, model=None, effort='low', tools=None, brand=True):
+        """brand=False: no StartUpTrading brand brief in the prompt (for the pet channel)."""
         if self.client is None:
             raise RuntimeError('No model client')
         if self.calls >= self.budget:
             raise BudgetExceeded(f'{self.agent_id} hit its budget of {self.budget} model calls')
         self.calls += 1
         return mk._ask(self.client, role, prompt, output_format, effort=effort, tools=tools,
-                       model=model or DEFAULT_MODEL)
+                       model=model or DEFAULT_MODEL, brand=brand)
 
     def day(self):
         """Today's trading date in Chicago."""
@@ -162,7 +167,7 @@ class Ctx:
 # --- Trust: the two keys ------------------------------------------------------------------
 def trust_review(item):
     """Compliance phrase rules + Fact Keeper. Returns (held: bool, notes: [str])."""
-    if item.get('kind') in INTERNAL_KINDS:
+    if item.get('kind') in INTERNAL_KINDS or item.get('kind') in OTHER_BRAND_KINDS:
         return False, []
     body = item.get('body', '')
     text = body if isinstance(body, str) else json.dumps(body)
