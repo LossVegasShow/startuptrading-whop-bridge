@@ -224,6 +224,157 @@ def test_ga4_connector_summarizes_and_caches(tmp_path):
     assert again['totals']['users'] == 1200            # served from the cache, no API call
 
 
+SA = '{"client_email":"dash@proj.iam.gserviceaccount.com","private_key":"y"}'
+NO_ACCESS = {'error': {'code': 403, 'status': 'PERMISSION_DENIED', 'message': 'User does not have sufficient permissions '
+                       'for this property. To learn more about Property ID, see https://developers.google.com/analytics/'}}
+API_OFF = {'error': {'code': 403, 'status': 'PERMISSION_DENIED',
+                     'message': 'Google Analytics Data API has not been used in project 812345678901 before or it is disabled.',
+                     'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'SERVICE_DISABLED',
+                                  'metadata': {'consumer': 'projects/812345678901',
+                                               'service': 'analyticsdata.googleapis.com'}}]}}
+NO_DIMENSION = {'error': {'code': 400, 'status': 'INVALID_ARGUMENT',
+                          'message': 'Field customUser:first_channel is not a valid dimension.'}}
+
+
+def failing_post(fail, calls):
+    """Every report answers with `fail` (code, body), except names in fail's third item."""
+    code, body, ok = fail
+
+    def post(url, req):
+        name = next(k for k, v in ga4_data._requests('30daysAgo', 'today').items() if v == req)
+        calls.append(name)
+
+        class R:
+            status_code = 200 if name in ok else code
+            def json(self): return FAKE[name] if name in ok else body
+
+        async def go(): return R()
+        return go()
+    return post
+
+
+@pytest.mark.parametrize('body,says', [
+    (NO_ACCESS, ['dash@proj.iam.gserviceaccount.com has no access to GA4 property 565901572',
+                 'Property access management', 'Viewer']),
+    (API_OFF, ['Data API is turned off in Google Cloud project 812345678901', 'Enable']),
+])
+def test_ga4_403_says_what_to_fix_and_stops_early(tmp_path, body, says):
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    calls = []
+    with pytest.raises(ga4_data.GA4Unavailable) as exc:
+        asyncio.run(ga4_data.cached(cfg, connect, '30daysAgo', 'today', post=failing_post((403, body, ()), calls)))
+    msg = str(exc.value)
+    assert all(s in msg for s in says), msg
+    assert calls == ['totals']                       # property-wide: one call, not seven identical 403s
+    with connect(cfg) as db:                         # failures are never cached: fix it, reload, it connects
+        assert db.execute('SELECT COUNT(*) AS n FROM ga4_cache').fetchone()['n'] == 0
+
+
+def test_ga4_unregistered_custom_dimension_is_partial_with_the_fix(tmp_path):
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    ok = ('totals', 'landing', 'devices', 'countries', 'default_channels')
+    data = asyncio.run(ga4_data.fetch(cfg, '30daysAgo', 'today', post=failing_post((400, NO_DIMENSION, ok), [])))
+    assert data['totals']['users'] == 1200 and set(data['errors']) == {'channels', 'channel_events'}
+    assert 'Custom definitions' in data['errors']['channels'] and 'first_channel' in data['errors']['channels']
+
+
+def test_ga4_error_without_json_body_still_reports_the_status(tmp_path):
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    assert ga4_data.explain(cfg, 500, {}) == 'HTTP 500'
+    assert 'quota' in ga4_data.explain(cfg, 429, {})
+
+
+def test_dashboard_shows_the_ga4_fix_in_full(tmp_path, monkeypatch):
+    import app
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    seed(cfg)
+    monkeypatch.setattr(app, 'cfg', cfg)
+
+    real = ga4_data.cached
+
+    async def refused(cfg_, connect_, start, end, post=None, now=None):
+        return await real(cfg_, connect_, start, end, post=failing_post((403, NO_ACCESS, ()), []))
+    monkeypatch.setattr(app.ga4_data, 'cached', refused)
+    with TestClient(app.app, base_url=BASE) as c:
+        html = c.get('/admin/marketing', auth=('admin', PW)).text
+    assert '<b>not connected</b>' in html and 'add dash@proj.iam.gserviceaccount.com as Viewer' in html
+    assert 'use the sign-in instead (scripts/ga4_owner_auth.py' in html   # the whole sentence, not cut at 200 characters
+
+
+# --- Signing in as a person's Google account instead of a service account --------------------
+
+OAUTH = dict(ga4_property_id='565901572', ga4_oauth_client_id='123-abc.apps.googleusercontent.com',
+             ga4_oauth_client_secret='GOCSPX-x', ga4_oauth_refresh_token='1//rt')
+
+
+class TokenClient:
+    def __init__(self, code, body):
+        self.code, self.body, self.sent = code, body, []
+
+    async def post(self, url, data=None, **_):
+        self.sent.append((url, data))
+        code, body = self.code, self.body
+
+        class R:
+            status_code = code
+            def json(self): return body
+        return R()
+
+
+def test_sign_in_alone_is_enough_and_wins_over_a_service_account(tmp_path):
+    assert ga4_data.configured(cfg_for(tmp_path, **OAUTH))
+    assert not ga4_data.configured(cfg_for(tmp_path, **(OAUTH | {'ga4_oauth_refresh_token': ''})))
+    cfg = cfg_for(tmp_path, **OAUTH, ga4_service_account_json=SA)
+    client = TokenClient(200, {'access_token': 'ya29.t', 'expires_in': 3599})
+    assert asyncio.run(ga4_data._token(cfg, client)) == 'ya29.t'
+    (url, data), = client.sent
+    assert url == 'https://oauth2.googleapis.com/token' and data == {
+        'grant_type': 'refresh_token', 'client_id': '123-abc.apps.googleusercontent.com',
+        'client_secret': 'GOCSPX-x', 'refresh_token': '1//rt'}
+
+
+@pytest.mark.parametrize('error,says', [
+    ('invalid_grant', ['Run scripts/ga4_owner_auth.py again', 'In production']),
+    ('invalid_client', ['same OAuth client']),
+])
+def test_sign_in_failure_says_what_to_do(tmp_path, error, says):
+    with pytest.raises(ga4_data.GA4Unavailable) as exc:
+        asyncio.run(ga4_data._token(cfg_for(tmp_path, **OAUTH), TokenClient(400, {'error': error})))
+    assert all(s in str(exc.value) for s in says), str(exc.value)
+    assert '1//rt' not in str(exc.value) and 'GOCSPX' not in str(exc.value)
+
+
+def test_signed_in_403s_point_at_the_sign_in_not_a_service_account(tmp_path):
+    cfg = cfg_for(tmp_path, **OAUTH)
+    denied = ga4_data.explain(cfg, 403, NO_ACCESS['error'])
+    assert 'the Google account that signed in' in denied and 'Property access management' in denied
+    assert 'service account' not in denied
+    off = ga4_data.explain(cfg, 403, API_OFF['error'])
+    assert 'project 812345678901 (the one that owns the OAuth client)' in off
+    assert 'console.cloud.google.com/apis/library/analyticsdata.googleapis.com' in off
+
+
+def test_signed_in_dashboard_connects(tmp_path, monkeypatch):
+    import app
+    cfg = cfg_for(tmp_path, **OAUTH)
+    seed(cfg)
+    monkeypatch.setattr(app, 'cfg', cfg)
+    real = ga4_data.cached
+
+    async def via_sign_in(cfg_, connect_, start, end, post=None, now=None):
+        return await real(cfg_, connect_, start, end, post=fake_post)
+    monkeypatch.setattr(app.ga4_data, 'cached', via_sign_in)
+    with TestClient(app.app, base_url=BASE) as c:
+        html = c.get('/admin/marketing', auth=('admin', PW)).text
+    assert '<b>connected</b>' in html and '1,200' in html
+
+
+def test_sign_in_script_prints_usage_without_google_libraries():
+    import subprocess, sys
+    r = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'ga4_owner_auth.py')], capture_output=True, text=True)
+    assert r.returncode == 2 and 'ga4_owner_auth.py client_secret.json 565901572' in r.stdout
+
+
 def test_ga4_not_configured_is_reported_not_faked(tmp_path, monkeypatch):
     import app
     cfg = cfg_for(tmp_path)
@@ -231,7 +382,7 @@ def test_ga4_not_configured_is_reported_not_faked(tmp_path, monkeypatch):
     monkeypatch.setattr(app, 'cfg', cfg)
     with TestClient(app.app, base_url=BASE) as c:
         html = c.get('/admin/marketing', auth=('admin', PW)).text
-    assert 'not connected' in html and 'GA4_PROPERTY_ID' in html
+    assert 'not connected' in html and 'GA4_PROPERTY_ID' in html and 'GA4_OAUTH_REFRESH_TOKEN' in html
 
 
 def test_dashboard_shows_ga4_numbers_when_connected(tmp_path, monkeypatch):

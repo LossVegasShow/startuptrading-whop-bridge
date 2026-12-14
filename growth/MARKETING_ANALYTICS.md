@@ -165,7 +165,7 @@ anonymous id (GA4 then shows it as unattributed). Nothing is invented.
 |---|---|---|
 | GTM container | **GTM-ML2LKZ7C** | `sales-site/site.config.json` → `site-tracking.html` / `site-tracking-body.html`; `growth/gtm/` container; Render `GTM_CONTAINER_ID` |
 | GA4 measurement ID | **G-S0PT1NK0FK** | GTM container (Google tag, events); Render `GA4_MEASUREMENT_ID` |
-| GA4 property ID | **565901572** | Render `GA4_PROPERTY_ID` (dashboard Data API); the service account gets Viewer on this property |
+| GA4 property ID | **565901572** | Render `GA4_PROPERTY_ID` (dashboard Data API) |
 | GA4 account ID | **417508101** | GA4 Admin (reference only) |
 | GA4 web stream ID | **16417615246** | GA4 Admin → Data streams (Measurement Protocol secret is created here) |
 
@@ -205,7 +205,7 @@ An earlier GTM container ID was discontinued and must not be used anywhere; only
 | `GA4_MEASUREMENT_ID` | `G-S0PT1NK0FK` |
 | `GA4_API_SECRET` | the Measurement Protocol secret from 6.1 step 3 |
 | `GA4_PROPERTY_ID` | `565901572` |
-| `GA4_SERVICE_ACCOUNT_JSON` | see 8.1 (for the dashboard) |
+| `GA4_OAUTH_CLIENT_ID`, `GA4_OAUTH_CLIENT_SECRET`, `GA4_OAUTH_REFRESH_TOKEN` | see 8.1 (for the dashboard; or `GA4_SERVICE_ACCOUNT_JSON`, 8.1 option B) |
 | `GA4_PROPERTY_URL` | optional: your GA4 home URL, linked from the dashboard |
 
 **6.5 Publish:** after section 9 passes in Preview, go to GTM → **Submit** → Version name "v1 GA4 + SUT events" → **Publish**.
@@ -312,20 +312,57 @@ labelled:
 | Source | What it supplies | Needs |
 |---|---|---|
 | Whop + licensing (**verified**, connected) | Subscribers, paying, revenue (initial/renewal), refunds, failed payments, LTV, activation, churn, by first/latest channel, landing page, campaign, affiliate | Nothing more |
-| GA4 Data API (**connected when configured**) | Visitors (new/returning), sessions, leads (`generate_lead`) by first channel, landing pages, devices, countries, funnel event counts; lead→subscriber and visitor→subscriber rates (labelled *Mixed sources*) | `GA4_PROPERTY_ID` + `GA4_SERVICE_ACCOUNT_JSON` (8.1) |
+| GA4 Data API (**connected when configured**) | Visitors (new/returning), sessions, leads (`generate_lead`) by first channel, landing pages, devices, countries, funnel event counts; lead→subscriber and visitor→subscriber rates (labelled *Mixed sources*) | `GA4_PROPERTY_ID` + the sign-in or a service account (8.1) |
 | GA4 Measurement Protocol (server events) | `purchase`, `refund`, `ninjatrader_linked`, `activation_complete`, `subscription_cancel` in GA4 | `GA4_MEASUREMENT_ID` + `GA4_API_SECRET` |
 | Spend | CAC and ROAS | Not available yet (phase 2: a spend form) |
 
 GA4 data is cached for 6 hours. If GA4 fails or isn't configured, those columns read
 "—" with the reason; nothing is estimated in their place.
 
-**8.1 Create the read-only Google credentials (you):**
-1. console.cloud.google.com → create (or pick) a project → APIs & Services → Library → enable **Google Analytics Data API**.
-2. IAM & Admin → Service accounts → Create, named "startuptrading-dashboard", with **no project roles**.
-3. Open it → Keys → Add key → JSON → download.
-4. GA4 → Admin → Property access management → **+** → add the service account's email (`…@….iam.gserviceaccount.com`) with role **Viewer**. Leave "Notify" off.
-5. Render → `GA4_SERVICE_ACCOUNT_JSON` = the whole JSON file contents, or its base64. Set it as a Render **secret** environment variable, never in GitHub. Also set `GA4_PROPERTY_ID`.
-6. Delete the downloaded file from your computer once it's saved in Render.
+**8.1 Let the dashboard read GA4 (you, about 10 minutes, on a computer):**
+
+The dashboard signs in to the Google Analytics Data API as **your own Google account** (the one
+you open Google Analytics with), read-only. There's no service account to add to GA4.
+
+1. **Turn on the Data API.** Use one Google Cloud project for both the API and the OAuth client
+   (startuptrading-agents works). Open
+   https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com, check that project is
+   selected at the top, and click **Enable**. The API Library's *Analytics* category doesn't list
+   this API, and the console's top search bar returns Marketplace results, so use the link.
+2. **Create the OAuth client** (same project), if Credentials shows none under OAuth 2.0 Client IDs:
+   - Credentials → **Configure consent screen** → Get started: app name "StartUpTrading Dashboard",
+     your email as support and contact email, audience **External**, agree, Create. Don't add any
+     scopes under Data Access; the script asks for read-only Analytics at sign-in.
+   - **Audience** → **Publish app** → Confirm. Publishing status must read **In production**:
+     in Testing, the sign-in lapses after 7 days.
+   - **Clients** → Create client → type **Desktop app**, name "GA4 dashboard" → Create →
+     **Download JSON** in that dialog (save it as `client_secret.json`). Google may not show the
+     secret again later.
+3. **Sign in once.** On your computer: `pip install google-auth-oauthlib`, then
+   `python scripts/ga4_owner_auth.py client_secret.json 565901572`. Sign in with your Google
+   Analytics account and allow read access. If Google says the app isn't verified, it's your own
+   app: Advanced → Go to (app name). The script runs a small test report and says **OK**, or says
+   what Google refused.
+4. **Render** → Environment, as secrets: `GA4_OAUTH_CLIENT_ID`, `GA4_OAUTH_CLIENT_SECRET`,
+   `GA4_OAUTH_REFRESH_TOKEN` (the script prints all three). Keep `GA4_PROPERTY_ID` = `565901572`.
+   Save, let it redeploy, reload /admin/marketing.
+5. Delete `client_secret.json` from your computer. To revoke access later: myaccount.google.com →
+   Security → Third-party connections, or delete the Render variables.
+
+*Option B: a service account instead.* Create one in that project (no project roles), add a JSON
+key, add its `…@….iam.gserviceaccount.com` email in GA4 → Admin → Property access management as
+**Viewer**, and set `GA4_SERVICE_ACCOUNT_JSON` to the key file contents in Render. If both are set,
+the sign-in is used.
+
+If the dashboard says **GA4 reports: not connected**, it quotes Google's reason and the fix.
+Failures aren't cached, so after fixing, reload the dashboard to try again. The usual causes:
+- *Data API is turned off in Google Cloud project …*: step 1, in the project the message names.
+- *has no access to GA4 property …*: the sign-in used a Google account that isn't listed under
+  GA4 → Admin → Property access management. Run step 3 again with the right account.
+- *sign-in expired or was removed (invalid_grant)*: run step 3 again. If it lapses every 7 days,
+  publish the consent screen to In production.
+- *a user-scoped custom dimension is missing* (only the channel reports fail): register
+  `first_channel` and `last_channel` as User-scoped custom dimensions (6.1 step 5).
 
 ## 9. Live testing checklist (GTM Preview, Tag Assistant, GA4 DebugView)
 
@@ -383,8 +420,8 @@ dashboard: `tests/test_ga4.py`, `test_attribution.py`, `test_marketing.py`.
 | 2 | GTM | 6.2: import the container, enable Consent Overview (don't publish yet) |
 | 3 | GoHighLevel → Settings → Tracking code | 6.3: header = `site-tracking.html`, body = `site-tracking-body.html`, in every website/funnel |
 | 4 | GoHighLevel pages | Re-paste the embeds: `/free-tools`, calculator, TradingView page, `/welcome`, `/join` (`ghl-embed.html`). `/setup` waits for the product download links |
-| 5 | Render | 6.4 + 8.1: `GTM_CONTAINER_ID`, `GA4_MEASUREMENT_ID`, `GA4_API_SECRET`, `GA4_PROPERTY_ID`, `GA4_SERVICE_ACCOUNT_JSON`; `MARKETING_EXCLUDE_MEMBERSHIPS` / `_EMAILS` |
-| 6 | Google Cloud + GA4 | 8.1: service account with Viewer on the property |
+| 5 | Render | 6.4 + 8.1: `GTM_CONTAINER_ID`, `GA4_MEASUREMENT_ID`, `GA4_API_SECRET`, `GA4_PROPERTY_ID`, `GA4_OAUTH_*` (8.1); `MARKETING_EXCLUDE_MEMBERSHIPS` / `_EMAILS` |
+| 6 | Google Cloud + GA4 | 8.1: Data API on, one-time sign-in with your Analytics account |
 | 7 | Whop | Webhook subscribed to **payment.succeeded, payment.failed, payment.created, payment.pending** (+ the membership events); API key has **payment:basic:read** |
 | 8 | GoHighLevel → Form 7 and workflows | Section 7 (hidden fields `first_channel`, `last_channel`; Original fields; workflow; subscriber workflow; `GHL_CUSTOM_FIELDS_JSON` keys `acquisition_first_channel`, `acquisition_last_channel`) |
 | 9 | Testing | Section 9, then publish GTM |
@@ -394,7 +431,7 @@ dashboard: `tests/test_ga4.py`, `test_attribution.py`, `test_marketing.py`.
 ## 11. Blockers and limitations
 
 - **Nothing collected before GTM is published.** No historical visitor data exists.
-- **Server events need `GA4_API_SECRET`**, and the dashboard's GA4 columns need the service account (8.1).
+- **Server events need `GA4_API_SECRET`**, and the dashboard's GA4 columns need the 8.1 sign-in.
 - **Unattributed buyers:** anyone who buys on Whop's store page or activates on another device is counted after 72 h but unattributed. Phase 2 (Whop checkout metadata) would fix this, but it changes the checkout and needs your approval.
 - **Whop:** payment webhooks need `webhook_receive:payments`; the refund refresh needs `payment:basic:read`. There's no refund webhook (refunds are seen within about 12 h), and `billing_reason` values aren't documented, so initial vs renewal is decided by payment order.
 - **Consent:** no banner yet, so EEA, UK and Swiss visitors are measured with cookieless pings only, until a Consent Mode v2 banner is added.

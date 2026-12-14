@@ -1,10 +1,15 @@
 """GA4 Data API for the marketing dashboard (read-only).
 
-Needs, in Render:
-  GA4_PROPERTY_ID            the numeric property ID (GA4 Admin -> Property details)
-  GA4_SERVICE_ACCOUNT_JSON   a Google Cloud service account key (JSON, raw or base64)
-                             whose email has the Viewer role on the GA4 property,
-                             with the Google Analytics Data API enabled in its project.
+Needs, in Render, GA4_PROPERTY_ID (GA4 Admin -> Property details) and one way to sign in:
+
+  Sign in as a Google account that already has access to the property (no service account):
+    GA4_OAUTH_CLIENT_ID, GA4_OAUTH_CLIENT_SECRET   a Desktop OAuth client (the YouTube jobs' one works)
+    GA4_OAUTH_REFRESH_TOKEN                        printed by scripts/ga4_owner_auth.py
+  or a service account:
+    GA4_SERVICE_ACCOUNT_JSON   its key (JSON, raw or base64); its email needs Viewer on the property.
+
+Either way, the Google Analytics Data API must be enabled in the Cloud project that owns
+the OAuth client or the service account. When both are set, the sign-in is used.
 
 Results are cached for 6 hours (ga4_cache), so the dashboard stays fast and well
 within the API quota. Every failure is reported, never papered over: the dashboard
@@ -28,8 +33,19 @@ class GA4Unavailable(Exception):
     pass
 
 
+TOKEN_URI = 'https://oauth2.googleapis.com/token'
+NOT_CONFIGURED = ('GA4 Data API not configured: set GA4_PROPERTY_ID, and either GA4_OAUTH_CLIENT_ID, '
+                  'GA4_OAUTH_CLIENT_SECRET and GA4_OAUTH_REFRESH_TOKEN, or GA4_SERVICE_ACCOUNT_JSON')
+
+
+def signed_in(cfg):
+    """True when the dashboard signs in as a person's Google account rather than a service account."""
+    return bool(cfg.ga4_oauth_client_id and cfg.ga4_oauth_client_secret and cfg.ga4_oauth_refresh_token)
+
+
 def configured(cfg):
-    return bool(cfg.ga4_property_id and cfg.ga4_property_id.isdigit() and cfg.ga4_service_account_json.strip())
+    return bool(cfg.ga4_property_id and cfg.ga4_property_id.isdigit()
+                and (signed_in(cfg) or cfg.ga4_service_account_json.strip()))
 
 
 def _credentials(cfg):
@@ -60,12 +76,91 @@ def _jwt(email, key_pem, aud, now):
 
 
 async def _token(cfg, client):
+    if signed_in(cfg):
+        return await _refresh(cfg, client)
     email, key, uri = _credentials(cfg)
     assertion = _jwt(email, key, uri, int(time.time()))
     r = await client.post(uri, data={'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': assertion})
     if r.status_code != 200:
         raise GA4Unavailable(f'Google sign-in failed (HTTP {r.status_code}); check the service account key')
     return r.json()['access_token']
+
+
+async def _refresh(cfg, client):
+    r = await client.post(TOKEN_URI, data={'grant_type': 'refresh_token', 'client_id': cfg.ga4_oauth_client_id,
+                                           'client_secret': cfg.ga4_oauth_client_secret,
+                                           'refresh_token': cfg.ga4_oauth_refresh_token})
+    if r.status_code == 200:
+        return r.json()['access_token']
+    try:
+        code = str(r.json().get('error', ''))
+    except (ValueError, AttributeError):
+        code = ''
+    if code == 'invalid_grant':
+        raise GA4Unavailable('Google sign-in expired or was removed (invalid_grant). Run scripts/ga4_owner_auth.py again '
+                             'and replace GA4_OAUTH_REFRESH_TOKEN. If it lapses again after 7 days, the OAuth consent '
+                             'screen is still in Testing: publish it to In production')
+    if code in ('invalid_client', 'unauthorized_client'):
+        raise GA4Unavailable(f'Google sign-in failed ({code}): GA4_OAUTH_CLIENT_ID and GA4_OAUTH_CLIENT_SECRET must be '
+                             'the same OAuth client that scripts/ga4_owner_auth.py used')
+    raise GA4Unavailable(f'Google sign-in failed (HTTP {r.status_code}{", " + code if code else ""})')
+
+
+def _who(cfg):
+    """Who the dashboard reads GA4 as, for error messages."""
+    if signed_in(cfg):
+        return 'the Google account that signed in (GA4_OAUTH_REFRESH_TOKEN)'
+    return _service_account_email(cfg)
+
+
+def _service_account_email(cfg):
+    try:
+        return _credentials(cfg)[0]
+    except GA4Unavailable:
+        return 'the service account'
+
+
+def _error_body(r):
+    try:
+        body = r.json()
+    except ValueError:
+        return {}
+    err = body.get('error') if isinstance(body, dict) else None
+    return err if isinstance(err, dict) else {}
+
+
+def explain(cfg, status, err):
+    """Google's error for a runReport call -> one plain sentence saying what to fix.
+
+    Google's reply names the cause (API turned off, no access to the property,
+    unregistered custom dimension); a bare "HTTP 403" doesn't."""
+    msg = ' '.join(str(err.get('message') or '').split())
+    details = [d for d in err.get('details') or [] if isinstance(d, dict)]
+    reasons = {d.get('reason') for d in details}
+    pid, who, oauth = cfg.ga4_property_id, _who(cfg), signed_in(cfg)
+    if 'SERVICE_DISABLED' in reasons or 'has not been used in project' in msg or 'it is disabled' in msg:
+        project = next((d.get('metadata', {}).get('consumer', '') for d in details if d.get('metadata')), '')
+        owner = 'the OAuth client' if oauth else 'the service account'
+        project = project.replace('projects/', '') or f'that owns {owner}'
+        return (f'HTTP {status}: the Google Analytics Data API is turned off in Google Cloud project {project} '
+                f'(the one that owns {owner}). Fix: open console.cloud.google.com/apis/library/analyticsdata.googleapis.com '
+                'with that project selected at the top, click Enable, wait 5 minutes and reload')
+    if status == 403 and oauth:
+        return (f'HTTP 403: {who} has no access to GA4 property {pid}. Fix: run scripts/ga4_owner_auth.py again and '
+                'sign in with a Google account listed under GA4, Admin, Property access management for this property')
+    if status == 403:
+        return (f'HTTP 403: {who} has no access to GA4 property {pid}. Fix: GA4, Admin, Property access management, '
+                f'add {who} as Viewer (property level, not only the Cloud project). If GA4 will not accept that '
+                'address, use the sign-in instead (scripts/ga4_owner_auth.py, GA4_OAUTH_* in Render)')
+    if status == 401:
+        fix = 'run scripts/ga4_owner_auth.py again' if oauth else 'replace GA4_SERVICE_ACCOUNT_JSON with a fresh key'
+        return f'HTTP 401: Google rejected the access token; {fix}'
+    if status == 400 and 'customUser:' in msg:
+        return (f'HTTP 400: a user-scoped custom dimension is missing ({msg[:120]}). Fix: GA4, Admin, Custom definitions, '
+                'Create custom dimension, scope User, user property first_channel (and last_channel)')
+    if status == 429:
+        return 'HTTP 429: GA4 API quota used up for now; it resets within the hour'
+    return f'HTTP {status}' + (f': {msg[:200]}' if msg else '')
 
 
 def _rows(resp):
@@ -121,7 +216,7 @@ def summarize(results):
 async def fetch(cfg, start, end, post=None):
     """Run every report for a date range. start/end: 'YYYY-MM-DD' or GA's '30daysAgo'/'today'."""
     if not configured(cfg):
-        raise GA4Unavailable('GA4 Data API not configured (GA4_PROPERTY_ID, GA4_SERVICE_ACCOUNT_JSON)')
+        raise GA4Unavailable(NOT_CONFIGURED)
     results, errors = {}, {}
     async with httpx.AsyncClient(timeout=20) as client:
         token = await _token(cfg, client) if post is None else 'test'
@@ -130,10 +225,12 @@ async def fetch(cfg, start, end, post=None):
             r = await (post(url, body) if post else client.post(url, json=body, headers={'Authorization': 'Bearer ' + token}))
             if r.status_code == 200:
                 results[name] = r.json()
-            else:
-                errors[name] = f'HTTP {r.status_code}'
+                continue
+            errors[name] = explain(cfg, r.status_code, _error_body(r))
+            if r.status_code in (401, 403):
+                break       # property-wide: every other report would fail the same way
     if not results:
-        raise GA4Unavailable('GA4 returned no reports: ' + ', '.join(f'{k} {v}' for k, v in errors.items()))
+        raise GA4Unavailable('GA4 returned no reports. ' + ' · '.join(dict.fromkeys(errors.values())))
     out = summarize(results)
     out['errors'] = errors
     return out
