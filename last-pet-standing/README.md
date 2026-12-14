@@ -21,7 +21,7 @@ One command does the morning: `python run.py produce 4`. Everything else is in `
 ## Setup on your computer
 
 ```bash
-git clone <this repo> && cd last-pet-standing
+git clone https://github.com/LossVegasShow/last-pet-standing && cd last-pet-standing
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python run.py setup-voice                             # free narrator voice, ~350 MB, once

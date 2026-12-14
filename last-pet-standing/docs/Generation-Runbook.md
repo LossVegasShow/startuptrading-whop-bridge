@@ -5,7 +5,7 @@ Goal: keep Higgsfield's two job slots busy until the free window ends (2026-12-1
 note it in the queue and move on.
 
 Each wake-up:
-1. `cd last-pet-standing && git pull` (the branch: `claude/dreamy-mccarthy-wic17f`).
+1. `git pull` in the checkout of `LossVegasShow/last-pet-standing` (branch `main`).
 2. `jobs_wait` on every queue item with status `submitted` (job ids in `library/queue.json`).
    - Completed: set `status: completed`, `url`. Refs: also `library.json > refs.<pet> = {job_id, url, model, status}`.
      Sets: `library.json > sets.<id>.job_id/url/status`.
