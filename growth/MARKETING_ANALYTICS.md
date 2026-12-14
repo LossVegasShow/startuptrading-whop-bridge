@@ -324,14 +324,20 @@ GA4 data is cached for 6 hours. If GA4 fails or isn't configured, those columns 
 The dashboard signs in to the Google Analytics Data API as **your own Google account** (the one
 you open Google Analytics with), read-only. There's no service account to add to GA4.
 
-1. **Turn on the Data API.** Use the Google Cloud project that holds the YouTube jobs' OAuth client
-   (video/UPLOAD.md; its `project_id` is in the client JSON). Open
+1. **Turn on the Data API.** Use one Google Cloud project for both the API and the OAuth client
+   (startuptrading-agents works). Open
    https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com, check that project is
    selected at the top, and click **Enable**. The API Library's *Analytics* category doesn't list
    this API, and the console's top search bar returns Marketplace results, so use the link.
-2. **Get the OAuth client file.** APIs & Services → Credentials → the **Desktop** OAuth client →
-   download JSON (`client_secret.json`). Its consent screen must be **In production**, not Testing
-   (video/UPLOAD.md step 3). In Testing, the sign-in lapses after 7 days.
+2. **Create the OAuth client** (same project), if Credentials shows none under OAuth 2.0 Client IDs:
+   - Credentials → **Configure consent screen** → Get started: app name "StartUpTrading Dashboard",
+     your email as support and contact email, audience **External**, agree, Create. Don't add any
+     scopes under Data Access; the script asks for read-only Analytics at sign-in.
+   - **Audience** → **Publish app** → Confirm. Publishing status must read **In production**:
+     in Testing, the sign-in lapses after 7 days.
+   - **Clients** → Create client → type **Desktop app**, name "GA4 dashboard" → Create →
+     **Download JSON** in that dialog (save it as `client_secret.json`). Google may not show the
+     secret again later.
 3. **Sign in once.** On your computer: `pip install google-auth-oauthlib`, then
    `python scripts/ga4_owner_auth.py client_secret.json 565901572`. Sign in with your Google
    Analytics account and allow read access. If Google says the app isn't verified, it's your own
