@@ -37,6 +37,10 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_OWNER_REFRESH_TOKEN: ${{ secrets.YT_OWNER_REFRESH_TOKEN }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_HANDLE: ${{ vars.X_HANDLE || secrets.X_HANDLE }}
           OPS_ALERT_WEBHOOK: ${{ secrets.OPS_ALERT_WEBHOOK }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m company nightly

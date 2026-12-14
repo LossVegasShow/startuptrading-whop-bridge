@@ -336,12 +336,13 @@ def structured_data(name, cfg, body):
     config and copy as the page, so it can't drift from what visitors see."""
     site = cfg['site_url'].rstrip('/')
     org = {'@type': 'Organization', '@id': site + '/#org', 'name': 'StartUpTrading', 'url': site + '/'}
-    same = [u for u in (cfg.get('youtube_url'), cfg.get('x_url'), cfg.get('tv_profile_url')) if u]
+    same = [u for u in (cfg.get('youtube_url'), cfg.get('x_url'), cfg.get('instagram_url'), cfg.get('tiktok_url'),
+                        cfg.get('tv_profile_url')) if u]
     if same:
         org['sameAs'] = same
     jack = {'@type': 'Person', '@id': site + '/#jack', 'name': 'Jack Gleason', 'jobTitle': 'Futures trader',
             'worksFor': {'@id': site + '/#org'}, 'url': site + '/'}
-    jack_same = [u for u in (cfg.get('x_url'), cfg.get('tv_profile_url')) if u]
+    jack_same = [u for u in (cfg.get('x_url'), cfg.get('instagram_url'), cfg.get('tiktok_url'), cfg.get('tv_profile_url')) if u]
     if jack_same:
         jack['sameAs'] = jack_same
     org['founder'] = {'@id': site + '/#jack'}

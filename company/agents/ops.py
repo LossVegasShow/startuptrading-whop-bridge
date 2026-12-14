@@ -194,17 +194,24 @@ def publisher(ctx):
     if status['publishing_paused']:
         return Result(f'Publishing is paused by the stop switch; checked {checked} posted link(s)')
     waiting = ctx.api('GET', '/api/agents/items?status=approved')['items']
-    posted = 0
+    posted, errors = 0, []
     for it in waiting:
         adapter = ADAPTERS.get(it.get('kind'))
         if adapter and adapter.ready(ctx):
-            url = adapter.post(ctx, it)
+            try:
+                url = adapter.post(ctx, it)
+            except Exception as e:  # one channel failing must not stop the rest; the item stays approved
+                errors.append(f'{it.get("title", "item")[:80]}: {e}')
+                continue
             if not url:
                 continue  # not postable yet (for example the stream isn't scheduled): stays approved
             ctx.api('POST', f"/api/agents/items/{it['id']}/posted", {'url': url, 'channel': adapter.name})
             posted += 1
     if not (checked or waiting):
         raise Skip('Nothing approved and nothing to check')
-    by_hand = len(waiting) - posted
-    return Result(f'Posted {posted}; {by_hand} approved item(s) waiting for a person to post (no channel accounts '
-                  f'connected); {public} of {checked} posted link(s) confirmed public')
+    by_hand = len(waiting) - posted - len(errors)
+    summary = (f'Posted {posted}; {by_hand} approved item(s) waiting (to post by hand, or for their channel); '
+               f'{public} of {checked} posted link(s) confirmed public')
+    if errors:
+        return Result(summary + f'; {len(errors)} could not post: ' + ' | '.join(errors), status='failed')
+    return Result(summary)

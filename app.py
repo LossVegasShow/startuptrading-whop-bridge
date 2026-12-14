@@ -1107,6 +1107,24 @@ def api_agents_snapshots(request:Request,days:int=14):
     require_agents_token(request)
     with connect(cfg) as db:return JSONResponse({'snapshots':agent_control.snapshots(db,max(1,min(days,90)))})
 
+VAULT_KEYS={'x_refresh_token'}  # rotating tokens the agents must keep between runs; never shown on a page
+
+@app.get('/api/agents/vault/{key}')
+def api_agents_vault_get(request:Request,key:str):
+    require_agents_token(request)
+    if key not in VAULT_KEYS:raise HTTPException(404,'Unknown key')
+    with connect(cfg) as db:return JSONResponse({'value':agent_control.get_setting(db,'vault:'+key,'')})
+
+@app.put('/api/agents/vault/{key}')
+async def api_agents_vault_put(request:Request,key:str):
+    require_agents_token(request)
+    if key not in VAULT_KEYS:raise HTTPException(404,'Unknown key')
+    try:value=str((json.loads(await _small_body(request,8192)) or {}).get('value',''))
+    except (ValueError,AttributeError):raise HTTPException(400,'Send {"value": ...}')
+    if not value or len(value)>2000:raise HTTPException(400,'Bad value')
+    with connect(cfg) as db:agent_control.set_setting(db,'vault:'+key,value)
+    return JSONResponse({'ok':True})
+
 @app.get('/api/agents/uploads/{kind}')
 def api_agents_upload_get(request:Request,kind:str,day:str=''):
     require_agents_token(request)

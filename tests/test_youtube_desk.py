@@ -204,3 +204,103 @@ def test_weekly_youtube_report(tc, tmp_path):
 def test_yt_analytics_skips_without_the_owner_sign_in(tc, tmp_path):
     r = run_agent('yt-analytics', ctx(tc, tmp=tmp_path))
     assert r.status == 'skipped' and 'YT_OWNER_REFRESH_TOKEN' in r.summary
+
+
+# --- X ----------------------------------------------------------------------------------------
+from company import xpost  # noqa: E402
+from company.agents import x_desk  # noqa: E402
+
+XENV = {'X_CLIENT_ID': 'xc', 'X_CLIENT_SECRET': 'xs', 'X_REFRESH_TOKEN': 'seed-rt', 'X_HANDLE': '@jackgleason'}
+
+
+class FakeX:
+    def __init__(self, username='jackgleason'):
+        self.username, self.calls, self.refresh_seen = username, [], []
+
+    def __call__(self, method, url, body=None, headers=None, timeout=30):
+        self.calls.append((method, url, body))
+        if url.endswith('oauth2/token'):
+            self.refresh_seen.append(dict(p.split('=') for p in body.split('&'))['refresh_token'])
+            return 200, json.dumps({'access_token': 'xat', 'refresh_token': f'rt{len(self.refresh_seen)}'})
+        if url.endswith('users/me'):
+            return 200, json.dumps({'data': {'id': '1', 'username': self.username}})
+        if url.endswith('media/upload'):
+            return 200, json.dumps({'data': {'id': 'm1'}})
+        if url.endswith('tweets'):
+            return 201, json.dumps({'data': {'id': '99'}})
+        return 404, ''
+
+
+def test_x_post_keeps_the_rotated_token_and_checks_the_account(tc):
+    fx = FakeX()
+    url = xpost.post(ctx(tc, env=XENV, http=fx), 'NQ leads the trend read this morning.\n\nFutures trading involves '
+                     'substantial risk of loss. Education only, not financial advice.')
+    assert url == 'https://x.com/jackgleason/status/99' and fx.refresh_seen == ['seed-rt']
+    # The next run signs in with the token X handed back, not the original secret.
+    xpost.post(ctx(tc, env=XENV, http=fx), 'Second post.')
+    assert fx.refresh_seen == ['seed-rt', 'rt1']
+    h = {'authorization': 'Bearer agents-token-for-tests-0123456789'}
+    assert tc.get('/api/agents/vault/x_refresh_token', headers=h).json()['value'] == 'rt2'
+    assert tc.get('/api/agents/vault/x_refresh_token').status_code in (401, 403)
+    assert tc.get('/api/agents/vault/other', headers=h).status_code == 404
+
+
+def test_x_refuses_another_account(tc):
+    fx = FakeX(username='someoneelse')
+    try:
+        xpost.post(ctx(tc, env=XENV, http=fx), 'hello')
+        raise AssertionError('should refuse')
+    except xpost.XError as e:
+        assert '@jackgleason' in str(e)
+    assert not any(u.endswith('tweets') for _, u, _ in fx.calls)
+
+
+def test_long_post_drops_the_second_risk_sentence_only(monkeypatch):
+    from marketing import compliance
+    long = compliance.with_risk_line('x' * 210, short=True)
+    assert len(long) > 280
+    sent = {}
+    monkeypatch.setattr(xpost, 'call', lambda ctx, m, path, body=None: sent.update(b=body) or {'data': {'id': '1'}})
+
+    class C:
+        _x_ok, _x_user = True, 'jackgleason'
+    xpost.post(C(), long)
+    assert sent['b']['text'].endswith('substantial risk of loss.') and len(sent['b']['text']) <= 280
+
+
+def test_morning_scan_posts_with_the_screenshot_and_no_links(tc):
+    h = {'authorization': 'Bearer agents-token-for-tests-0123456789'}
+    tc.post('/api/agents/uploads/morning-scan?day=2026-12-07', headers=h,
+            json={'mime': 'image/png', 'data': base64.b64encode(b'png').decode()})
+    fx = FakeX()
+    it = {'title': 'Morning Scan Mon 07 Dec', 'body': 'MORNING SCAN Mon 07 Dec (post 7:45 CT)\n\nX POST\nNQ leads. '
+          'startuptrading.com/live\n\nFutures trading involves substantial risk of loss.\n\nCARD\nx'}
+    c = ctx(tc, env=XENV, http=fx, now=1796572800 + 86400)
+    assert x_desk.MorningScanX().post(c, it).endswith('/99')
+    tweet = [json.loads(b) for m, u, b in fx.calls if u.endswith('tweets')][0]
+    assert tweet['media'] == {'media_ids': ['m1']} and 'startuptrading.com' not in tweet['text']
+    assert 'risk of loss' in tweet['text']
+
+
+def test_stream_package_goes_to_x_when_only_x_is_connected(tc):
+    fx = FakeX()
+    body = 'STREAM Mon 07 Dec, 8:00 CT\n\nTITLE\nNQ plan | Dec 7 live\n\nX POST\nLive at 8:00 CT: NQ plan.'
+    url = x_desk.StreamEverywhere().post(ctx(tc, env=XENV, http=fx), {'title': 'Stream Mon 07 Dec: x', 'body': body})
+    assert url.endswith('/99')
+    assert yd.ops.ADAPTERS['stream-package'].ready(ctx(tc, env=XENV))
+    assert not yd.ops.ADAPTERS['x-post'].ready(ctx(tc))
+
+
+def test_publisher_keeps_going_when_one_channel_fails(tc, tmp_path, monkeypatch):
+    with web.connect(web.cfg) as db:
+        agent_control.record_run(db, 'morning-scan', 's', [{'kind': 'x-post', 'title': 'Morning Scan Mon 07 Dec',
+                                                            'body': 'X POST\nhello'}])
+        iid = db.execute("SELECT id FROM agent_items WHERE kind='x-post'").fetchone()['id']
+        agent_control.decide(db, iid, 'approved') if hasattr(agent_control, 'decide') else \
+            db.execute("UPDATE agent_items SET status='approved' WHERE id=?", (iid,))
+
+    def boom(ctx, it):
+        raise xpost.XError('X down')
+    monkeypatch.setattr(yd.ops.ADAPTERS['x-post'], 'post', boom)
+    r = run_agent('publisher', ctx(tc, env=XENV, tmp=tmp_path))
+    assert r.status == 'failed' and 'X down' in r.summary
