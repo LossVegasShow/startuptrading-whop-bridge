@@ -167,7 +167,7 @@ def support_desk(ctx):
             items.append({'kind': 'support-answer', 'title': f'Answer to ticket {t["id"]}', 'body': body})
     for t in tickets:
         ctx.api('POST', f'/api/agents/tickets/{t["id"]}/drafted', {})
-    from_docs = sum(1 for i in items if i['body'].startswith('QUESTION'))
+    from_docs = sum(1 for i in items if i['title'].startswith('Answer') and i['body'].startswith('QUESTION'))
     for_person = len(tickets) - from_docs - len(researched)
     return Result(f'{len(tickets)} ticket(s): {from_docs} answered from the docs, {len(researched)} researched on the '
                   f'web, {for_person} for a person', items)
