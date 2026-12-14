@@ -2,6 +2,7 @@
 GA client id hand-off, verified server events (Measurement Protocol) and the GA4
 Data API connector for the dashboard."""
 import asyncio
+import datetime as dt
 import json
 import re
 import time
@@ -203,8 +204,14 @@ FAKE = {
 }
 
 
+def report_name(body):
+    """Which of ga4_data's reports a request is, whatever its dates."""
+    same = lambda a, b: {**a, 'dateRanges': None} == {**b, 'dateRanges': None}
+    return next(k for k, v in ga4_data._requests('30daysAgo', 'today').items() if same(v, body))
+
+
 def fake_post(url, body):
-    name = next(k for k, v in ga4_data._requests('30daysAgo', 'today').items() if v == body)
+    name = report_name(body)
 
     class R:
         status_code = 200
@@ -241,7 +248,7 @@ def failing_post(fail, calls):
     code, body, ok = fail
 
     def post(url, req):
-        name = next(k for k, v in ga4_data._requests('30daysAgo', 'today').items() if v == req)
+        name = report_name(req)
         calls.append(name)
 
         class R:
@@ -398,6 +405,42 @@ def test_dashboard_shows_ga4_numbers_when_connected(tmp_path, monkeypatch):
         html = c.get('/admin/marketing', auth=('admin', PW)).text
     assert '<b>connected</b>' in html and '1,200' in html and 'Mixed sources' in html
     assert '/futures-position-size-calculator' in html and 'mobile 700' in html
+
+
+def test_whop_and_ga4_always_cover_the_same_dates(tmp_path, monkeypatch):
+    """Rates that divide subscribers by GA4 counts must not divide all-time subscribers by 30 days of GA4."""
+    import app
+    cfg = cfg_for(tmp_path, ga4_property_id='123456789', ga4_service_account_json=SA)
+    seed(cfg)                                    # these subscribers were first seen in Nov 2025
+    with connect(cfg) as db:                     # and one an hour ago
+        db.execute('INSERT INTO customers(id,membership_id,whop_user_id,buyer_email,nt_email,verified,status,updated_at) '
+                   "VALUES(99,'mem_recent','u','r@example.com','r@example.com',1,'eligible',1)")
+        db.execute("INSERT INTO audit(at,customer_id,action,details) VALUES(?,99,'seen','')", (int(time.time()) - 3600,))
+    monkeypatch.setattr(app, 'cfg', cfg)
+    asked = []
+
+    async def fake_cached(cfg_, connect_, start, end, post=None, now=None):
+        asked.append((start, end))
+        return ga4_data.summarize(FAKE) | {'errors': {}, 'fetched_at': 1}
+    monkeypatch.setattr(app.ga4_data, 'cached', fake_cached)
+    today = dt.datetime.now(dt.timezone.utc).date()
+    month = ((today - dt.timedelta(days=29)).isoformat(), today.isoformat())
+    with TestClient(app.app, base_url=BASE) as c:
+        get = lambda q='': c.get('/admin/marketing' + q, auth=('admin', PW)).text
+        html = get()
+        assert asked == [month]                                  # no dates chosen: the last 30 days, for both
+        assert f'value="{month[0]}"' in html and f'value="{month[1]}"' in html and f'{month[0]} to {month[1]}' in html
+        # 1 subscriber in those 30 days, against GA4's 25 leads and 1,200 visitors over the same days
+        assert '<b>4.0%</b>' in html and '<b>0.08%</b>' in html
+        html = get('?period=all')
+        assert asked[-1] == ('2015-08-14', 'today')
+        assert '<b>4.0%</b>' not in html and 'pick dates to see them' in html and 'all time' in html
+        get('?period=7')
+        assert asked[-1] == ((today - dt.timedelta(days=6)).isoformat(), today.isoformat())
+        get('?start=2026-11-01&end=2026-11-30')
+        assert asked[-1] == ('2026-11-01', '2026-11-30')
+        get('?start=2026-11-01&end=bad')
+        assert asked[-1] == ('2026-11-01', today.isoformat())
 
 
 def test_service_account_jwt_is_signed_rs256():

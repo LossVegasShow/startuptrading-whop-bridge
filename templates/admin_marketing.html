@@ -28,10 +28,13 @@
   <label>Traffic
     <select name="traffic"><option value="">All</option><option value="organic" {% if f.traffic == 'organic' %}selected{% endif %}>Organic</option><option value="paid" {% if f.traffic == 'paid' %}selected{% endif %}>Paid</option></select></label>
   <button>Apply</button> <a class="btn secondary" href="/admin/marketing">Reset</a>
+  <span class="muted">Quick: <a href="/admin/marketing?period=7">7 days</a> · <a href="/admin/marketing?period=30">30 days</a> ·
+    <a href="/admin/marketing?period=90">90 days</a> · <a href="/admin/marketing?period=all">All time</a></span>
 </form>
 
 {% set t = data.totals %}
-<p class="notice mk-status"><b>Data sources:</b>
+<p class="notice mk-status"><b>Dates:</b> {% if all_time %}all time{% else %}{{ f.start }} to {{ f.end }}, Whop and GA4 alike{% endif %}. ·
+  <b>Data sources:</b>
   Whop + licensing: <b>connected</b> (verified). ·
   GA4 reports: {% if ga %}<b>connected</b>{% if ga.errors %} (partial: {{ ga.errors|join(', ') }} failed: {{ ga.errors.values()|unique|join(' · ') }}){% endif %}, cached up to 6 h{% else %}<b>not connected</b>: {{ ga_error }}{% endif %}. ·
   GA4 server events (purchase, activation): {% if ga_mp %}<b>on</b>{% else %}<b>off</b> (set GA4_MEASUREMENT_ID and GA4_API_SECRET){% endif %}.</p>
@@ -40,8 +43,8 @@
   <div class="mk-grid">
     <div><span class="mk-tag {{ 'ok' if ga else 'na' }}">GA4</span><b>{{ '{:,.0f}'.format(ga.totals.users) if ga else '—' }}</b><span>Website visitors{% if ga %} ({{ '{:,.0f}'.format(ga.totals.new_users) }} new, {{ '{:,.0f}'.format(ga.returning_users) }} returning){% endif %}</span></div>
     <div><span class="mk-tag {{ 'ok' if ga else 'na' }}">GA4</span><b>{{ '{:,.0f}'.format(ga.leads) if ga else '—' }}</b><span>New leads (successful Form 7 submissions)</span></div>
-    <div><span class="mk-tag {{ 'est' if ga else 'na' }}">{{ 'Mixed sources' if ga else 'GA4' }}</span><b>{{ '%.1f%%'|format(100 * t.subscribers / ga.leads) if ga and ga.leads else '—' }}</b><span>Lead-to-subscriber (subscribers ÷ GA4 leads)</span></div>
-    <div><span class="mk-tag {{ 'est' if ga else 'na' }}">{{ 'Mixed sources' if ga else 'GA4' }}</span><b>{{ '%.2f%%'|format(100 * t.subscribers / ga.totals.users) if ga and ga.totals.users else '—' }}</b><span>Visitor-to-subscriber (subscribers ÷ GA4 visitors)</span></div>
+    <div><span class="mk-tag {{ 'est' if ga else 'na' }}">{{ 'Mixed sources' if ga else 'GA4' }}</span><b>{{ '%.1f%%'|format(100 * t.subscribers / ga.leads) if ga and ga.leads and not all_time else '—' }}</b><span>Lead-to-subscriber (subscribers ÷ GA4 leads)</span></div>
+    <div><span class="mk-tag {{ 'est' if ga else 'na' }}">{{ 'Mixed sources' if ga else 'GA4' }}</span><b>{{ '%.2f%%'|format(100 * t.subscribers / ga.totals.users) if ga and ga.totals.users and not all_time else '—' }}</b><span>Visitor-to-subscriber (subscribers ÷ GA4 visitors)</span></div>
     <div><span class="mk-tag ok">Verified</span><b>{{ t.subscribers }}</b><span>Subscribers (memberships seen)</span></div>
     <div><span class="mk-tag ok">Verified</span><b>{{ t.paying }}</b><span>Paying subscribers</span></div>
     <div><span class="mk-tag ok">Verified</span><b>${{ '%.2f'|format(t.net_revenue) }}</b><span>Net revenue (paid − refunds)</span></div>
@@ -55,7 +58,7 @@
   </div>
   <p class="muted">Revenue: initial ${{ '%.2f'|format(t.initial_revenue) }} · renewals ${{ '%.2f'|format(t.renewal_revenue) }} · refunds ${{ '%.2f'|format(t.refunds) }} ({{ t.refunded_payments }} payments) · failed payment attempts {{ t.failed_payments }} · free or promo-only members {{ t.promo_only }} (never counted as revenue).
     {% if ga %}GA4 sessions {{ '{:,.0f}'.format(ga.totals.sessions) }} ({{ '{:,.0f}'.format(ga.totals.engaged_sessions) }} engaged). Devices: {% for k, v in ga.devices.items() %}{{ k }} {{ '{:,.0f}'.format(v) }}{{ ', ' if not loop.last }}{% endfor %}. Top countries: {% for k, v in ga.countries %}{{ k }} {{ '{:,.0f}'.format(v) }}{{ ', ' if not loop.last }}{% endfor %}.{% endif %}
-    "Mixed sources" rates divide verified subscribers by GA4 counts for the same dates; GA4 undercounts visitors who decline consent.</p>
+    {% if all_time %}All time: GA4 only counts visitors since tracking began, so the "Mixed sources" rates are hidden; pick dates to see them.{% else %}"Mixed sources" rates divide verified subscribers by GA4 counts for the same dates.{% endif %} GA4 undercounts visitors who decline consent.</p>
 </section>
 
 <section class="card">
@@ -65,7 +68,7 @@
     <tr><th>Channel</th><th>Visitors (GA4)</th><th>Leads (GA4)</th><th>Subscribers</th><th>Lead → sub</th><th>Paying</th><th>Activated</th><th>Activation</th><th>Net revenue</th><th>LTV</th><th>Churned</th><th>Spend · CAC · ROAS</th></tr>
     {% for r in data.channels %}{% set g = ga.channels.get(r.channel) if ga else none %}<tr><td>{{ r.label }}</td>
       <td>{{ '{:,.0f}'.format(g.users) if g else '—' }}</td><td>{{ '{:,.0f}'.format(g.leads) if g else '—' }}</td><td>{{ r.subscribers }}</td>
-      <td>{{ '%.1f%%'|format(100 * r.subscribers / g.leads) if g and g.leads else '—' }}</td><td>{{ r.paying }}</td><td>{{ r.activated }}</td>
+      <td>{{ '%.1f%%'|format(100 * r.subscribers / g.leads) if g and g.leads and not all_time else '—' }}</td><td>{{ r.paying }}</td><td>{{ r.activated }}</td>
       <td>{{ '%s%%'|format(r.activation_rate) if r.activation_rate is not none else '—' }}</td><td>${{ '%.2f'|format(r.net_revenue) }}</td>
       <td>{{ '$%.2f'|format(r.ltv) if r.ltv is not none else '—' }}</td><td>{{ r.churned }}</td><td class="muted">No spend data</td></tr>{% endfor %}
   </table></div>

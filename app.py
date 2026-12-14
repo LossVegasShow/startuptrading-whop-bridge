@@ -1308,12 +1308,26 @@ def _day(v,default=None):
     try:return int(dt.datetime.strptime(v,'%Y-%m-%d').replace(tzinfo=dt.timezone.utc).timestamp()) if v else default
     except ValueError:return default
 
+GA4_EARLIEST='2015-08-14'   # the Data API's first allowed date: "since GA4 tracking began"
+
+def _window(start,end,period,today):
+    """The one date window every number on the marketing page covers, Whop and GA4 alike, so rates that divide
+    one by the other compare the same days. No dates: the last 30 days. period=7/30/90: that many days to today.
+    period=all: all time (start/end empty)."""
+    if period=='all':return '','',None,None
+    if period in ('7','30','90'):start=end=''
+    days=int(period) if period in ('7','90') else 30
+    if _day(end) is None:end=today.isoformat()
+    if _day(start) is None:start=(dt.date.fromisoformat(end)-dt.timedelta(days=days-1)).isoformat()
+    return start,end,_day(start),_day(end)
+
 @app.get('/admin/marketing',response_class=HTMLResponse)
 async def admin_marketing(request:Request,start:str='',end:str='',basis:str='first',channel:str='',campaign:str='',
-                    landing:str='',affiliate:str='',traffic:str=''):
+                    landing:str='',affiliate:str='',traffic:str='',period:str=''):
     require_admin(request,cfg.admin_password,cfg.public_base_url)
     basis='last' if basis=='last' else 'first'
-    s0=_day(start);e0=_day(end)
+    all_time=period=='all'
+    start,end,s0,e0=_window(start,end,period,dt.datetime.now(dt.timezone.utc).date())
     with connect(cfg) as db:
         data=acquisition.report(cfg,db,start=s0,end=(e0+86400 if e0 else None),basis=basis,
                               channel=channel if channel in acquisition.CHANNELS else '',campaign=campaign[:120],
@@ -1322,12 +1336,12 @@ async def admin_marketing(request:Request,start:str='',end:str='',basis:str='fir
     # GA4 (visitors, leads, funnel): only when connected, cached; never estimated.
     ga=None;ga_error=ga4_data.NOT_CONFIGURED
     if ga4_data.configured(cfg):
-        try:ga=await ga4_data.cached(cfg,connect,start if s0 else '30daysAgo',end if e0 else 'today');ga_error=''
+        try:ga=await ga4_data.cached(cfg,connect,GA4_EARLIEST if all_time else start,'today' if all_time else end);ga_error=''
         except ga4_data.GA4Unavailable as exc:ga_error=str(exc)[:900]
         except Exception as exc:ga_error='GA4 request failed: '+type(exc).__name__
     return page(request,'admin_marketing.html',data=data,community=community,channels=acquisition.CHANNELS,ga=ga,ga_error=ga_error,
                 f={'start':start,'end':end,'basis':basis,'channel':channel,'campaign':campaign,'landing':landing,
-                   'affiliate':affiliate,'traffic':traffic},ga4=cfg.ga4_property_url,
+                   'affiliate':affiliate,'traffic':traffic},all_time=all_time,ga4=cfg.ga4_property_url,
                 ga_mp=bool(cfg.ga4_measurement_id and cfg.ga4_api_secret))
 
 @app.get('/admin/campaign-links',response_class=HTMLResponse)
