@@ -128,6 +128,12 @@ class Config:
     # account (JSON, raw or base64) with Viewer access on the property.
     ga4_property_id: str = os.getenv('GA4_PROPERTY_ID','').strip()
     ga4_service_account_json: str = os.getenv('GA4_SERVICE_ACCOUNT_JSON','')
+    # ...or, instead of a service account, a one-time sign-in by a Google account that
+    # already has access to the property (scripts/ga4_owner_auth.py prints these).
+    # When both are set, the sign-in is used.
+    ga4_oauth_client_id: str = os.getenv('GA4_OAUTH_CLIENT_ID','').strip()
+    ga4_oauth_client_secret: str = os.getenv('GA4_OAUTH_CLIENT_SECRET','').strip()
+    ga4_oauth_refresh_token: str = os.getenv('GA4_OAUTH_REFRESH_TOKEN','').strip()
 
     def write_allowlist(self):
         """Set of (membership_id, casefolded email) pairs that may receive license writes."""

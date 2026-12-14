@@ -1320,7 +1320,7 @@ async def admin_marketing(request:Request,start:str='',end:str='',basis:str='fir
                               landing=landing[:120],affiliate=affiliate[:64],traffic=traffic if traffic in ('paid','organic') else '')
         community=acquisition.community_report(db,start=s0,end=(e0+86400 if e0 else None))
     # GA4 (visitors, leads, funnel): only when connected, cached; never estimated.
-    ga=None;ga_error='GA4 Data API not configured (GA4_PROPERTY_ID, GA4_SERVICE_ACCOUNT_JSON)'
+    ga=None;ga_error=ga4_data.NOT_CONFIGURED
     if ga4_data.configured(cfg):
         try:ga=await ga4_data.cached(cfg,connect,start if s0 else '30daysAgo',end if e0 else 'today');ga_error=''
         except ga4_data.GA4Unavailable as exc:ga_error=str(exc)[:900]
