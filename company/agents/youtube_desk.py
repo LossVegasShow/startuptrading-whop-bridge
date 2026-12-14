@@ -122,7 +122,7 @@ SHOW_LABEL = 'The Moving Market'
 
 
 def thumbnail_params(market, level):
-    market = (market or 'ES').upper()[:7]
+    market = re.sub(r'\s+AND\s+|\s*/\s*|\s*,\s*', ' & ', (market or 'ES').upper().strip())[:9].strip()
     level = (level or '').upper().strip()
     second = (f'AT {level}' if level[:1].isdigit() else level) if level else 'LIVE TODAY'
     words = f'MY {market} PLAN|{second}'
@@ -163,7 +163,7 @@ def _stream_item(ctx, day):
     tag = f'Stream {day:%a %d %b}:'
     for status in ('approved', 'pending'):
         for it in ctx.api('GET', f'/api/agents/items?status={status}&agent_id=stream-producer')['items']:
-            if it['title'].startswith(tag):
+            if it['title'].removeprefix('HELD: ').startswith(tag):  # a held package still gets its thumbnail
                 return it
     return None
 
@@ -177,10 +177,9 @@ def live_thumbnail(ctx):
     if scan and _field(scan['body'], 'LEAD MARKET'):
         day, market, level, source = today, _field(scan['body'], 'LEAD MARKET'), _field(scan['body'], 'KEY LEVEL'), \
             "this morning's scan"
-    elif ctx.env.get('THUMB_FROM_SCAN'):
-        raise Skip("This morning's scan named no lead market; the thumbnail from the stream package stands")
     else:
-        day = next_stream_day(today)
+        # Morning run without a scan read: today's package (fills in if yesterday's run missed it).
+        day = today if ctx.env.get('THUMB_FROM_SCAN') else next_stream_day(today)
         it = _stream_item(ctx, day)
         if not it:
             raise Skip(f'No stream package for {day:%a %d %b} yet')

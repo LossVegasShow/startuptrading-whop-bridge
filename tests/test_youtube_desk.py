@@ -103,7 +103,7 @@ def test_live_thumbnail_uses_the_stream_package_market_and_level(tc, tmp_path, m
     monkeypatch.setattr(yd, 'render_png', lambda page, params: rendered.append((page, params)) or b'\x89PNG fake')
     with web.connect(web.cfg) as db:
         agent_control.record_run(db, 'stream-producer', 's', [{
-            'kind': 'stream-package', 'title': 'Stream Mon 07 Dec: NQ 25,300 | Dec 7 live',
+            'kind': 'stream-package', 'title': 'HELD: Stream Mon 07 Dec: NQ 25,300 | Dec 7 live',
             'body': 'STREAM Mon 07 Dec, 8:00 CT\nTHUMBNAIL MARKET: NQ\nTHUMBNAIL LEVEL: 25,300\n\nTITLE\nx'}])
     r = run_agent('live-thumbnail', ctx(tc, now=1796572800, tmp=tmp_path))  # Sun 6 Dec -> Mon 7 Dec
     assert r.status == 'done' and 'MY NQ PLAN' in r.summary and 'AT 25,300' in r.summary
@@ -116,6 +116,7 @@ def test_live_thumbnail_uses_the_stream_package_market_and_level(tc, tmp_path, m
 def test_thumbnail_template_falls_back_until_v4_is_merged():
     page, params = yd.thumbnail_params('nq', '25,300')
     assert params['words'].replace('|', ' ') == 'MY NQ PLAN AT 25,300'
+    assert yd.thumbnail_params('ES and NQ', '')[1]['words'] == 'MY ES & NQ PLAN|LIVE TODAY'
     assert yd.thumbnail_params('ES', '')[1]['words'].replace('|', ' ') == 'MY ES PLAN LIVE TODAY'
     assert yd.thumbnail_params('GC', 'opening range')[1]['words'].replace('|', ' ') == 'MY GC PLAN OPENING RANGE'
     assert page in ('thumb-v3.html', 'thumbnail.html')
