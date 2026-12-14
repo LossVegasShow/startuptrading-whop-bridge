@@ -29,10 +29,18 @@ says that, in this order of priority:
 | **Under the camera** | **Jack Gleason · Trading futures since 2008**. Optional: "Members hear this on the live squawk" | Recognition is the growth plan (`growth/AWARENESS_FIRST_PLAN.md`). His name wasn't on the old overlay |
 | **Top bar** | Today's trend read (from the Trend Scanner), New York clock and session | Replaces fixed ES/NQ/CL/GC chips, which promised markets Jack doesn't always trade. It also advertises the scanner |
 | **Risk Card (when a trade is planned)** | Market, stop in ticks, size, planned dollar risk. "Risk first. Stop second. Size last." Never P&L | "I show you my risk, not my profits," made visual. Teaches, and stays inside the compliance rules |
-| **Ticker** | The full risk line, the affiliate disclosure (only when the prop slot is on), the free link, "nothing here is a recommendation to trade", chat commands | The brand brief requires the risk line everywhere; the FTC expects affiliate disclosure next to the pitch |
+| **Ticker** | The full risk line, the affiliate disclosure (only when the prop slot is on), the free link, "nothing here is a recommendation to trade", the free Discord (discord.gg/startuptrading), chat commands | The brand brief requires the risk line everywhere; the FTC expects affiliate disclosure next to the pitch |
 
 **Full-screen scenes:** *Starting soon* (countdown, trend read, the free offer), *Be right back*
 (three offers: two free, one membership) and *Ending* (free indicator, free Discord, membership).
+
+**The stream and the Discord.** The stream is the biggest daily audience, and it runs at 9:00 ET, inside the
+Discord's busiest hours. The overlay sends viewers to the free Discord so the conversation carries on after the
+stream: the ticker and the Ending scene show **discord.gg/startuptrading** (the vanity link, the one Discord
+address people can type), and `!discord` and the video description give the tracked livestream invite
+(`activate.startuptrading.com/discord/join/livestream`). Keep the vanity link for the stream screen only, so
+its count on `/admin/discord` stays "typed from the stream". Before pointing viewers there, make sure someone
+greets new people in #market-talk while Jack streams: a viewer who arrives in an empty room doesn't come back.
 
 **What the overlay never says:** profits, P&L, win rates, "get funded", fake urgency, or anything
 the brand brief doesn't confirm. Alerts and prop-firm names typed in the control room are checked
@@ -125,7 +133,8 @@ on Enter. The preview at the top is the real overlay.
 | When Jack states a trade plan | Fill and show the Risk Card; hide it when the trade's done |
 | Middle of the session | One alert at most every 15–20 min. Alternate the free indicator and the prop planner |
 | Breaks | Scene **Be right back** |
-| Last 2–3 minutes | Scene **Ending**. Jack: "Free indicator's at the link. If you want the tools and the squawk, that's startuptrading.com/join." |
+| During the session | Whoever runs the control room also welcomes new arrivals in #market-talk, and opens the day's plan thread there if it isn't up |
+| Last 2–3 minutes | Scene **Ending**. Jack: "Free indicator's at the link. Keep talking markets in the free Discord: post your plan for tomorrow in #market-talk. If you want the tools and the squawk, that's startuptrading.com/join." |
 
 The rule of thumb: **one ask at a time, and the free one most often.** The overlay already
 carries the membership quietly; Jack's spoken call to action should almost always be the free tool.
@@ -154,13 +163,15 @@ Prop-firm rules change often: check the firm's current rules page before naming 
 | `!planner` | Free prop-firm risk planner, any platform: https://startuptrading.com/futures-position-size-calculator?utm_source=youtube&utm_medium=social&utm_campaign=live_stream&utm_content=chat |
 | `!join` | Both NinjaTrader tools + the live squawk, $99/month, cancel anytime: https://startuptrading.com/join?utm_source=youtube&utm_medium=social&utm_campaign=live_stream&utm_content=chat |
 | `!squawk` | The live squawk is Jack's real-time audio while he trades, in the membership: https://startuptrading.com/join?utm_source=youtube&utm_medium=social&utm_campaign=live_stream&utm_content=chat_squawk |
+| `!discord` | Keep talking markets after the stream, in the free Discord (no sign-up): https://activate.startuptrading.com/discord/join/livestream |
 | `!risk` | Futures trading involves substantial risk of loss and is not suitable for every investor. Education only, not financial advice. |
 
-**Pinned message:** "Free ATR indicator + risk calculator: !free · Tools + live squawk: !join ·
+**Pinned message:** "Free ATR indicator + risk calculator: !free · Free Discord: !discord · Tools + live squawk: !join ·
 Education only, not financial advice."
 
 **Stream description:** free tools link first (`utm_content=description`), membership second,
-the risk line last. Build links with `/admin/campaign-links` (campaign `live_stream`).
+the risk line last. Build links with `/admin/campaign-links` (campaign `live_stream`). The Stream Producer's
+draft (and the replay's) adds the free Discord line with the tracked livestream invite.
 
 ## 8. Measuring it
 
@@ -170,7 +181,10 @@ Everything from the stream arrives as campaign **`live_stream`**; `utm_content` 
 Every week, compare per stream hour:
 - free sign-ups (GA4 `generate_lead` / the GoHighLevel form) by `utm_content`;
 - new members and revenue by campaign (the acquisition panel in `/admin/marketing` already splits by campaign);
-- prop affiliate revenue (the firm's dashboard; easiest with a stream-only code).
+- prop affiliate revenue (the firm's dashboard; easiest with a stream-only code);
+- Discord joins on `/admin/discord`: **Joins via livestream invite** (clicked from `!discord` or the description)
+  and **Joins typed from the stream screen** (discord.gg/startuptrading). Then check how many of them post in
+  #market-talk: a join that never speaks is a greeting problem, not a traffic problem.
 
 After four weeks, keep what pays. If the prop slot earns less than its share of the screen, leave
 it off and give the right-hand card to the squawk full-time.
@@ -181,7 +195,9 @@ it off and give the right-hand card to the squawk full-time.
 - [ ] The free ATR indicator is what's on his chart (the ending scene says "the ATR indicator Jack runs on his own charts", per `/indicators`).
 - [ ] When the squawk runs during a stream, and who flips the "on the squawk now" switch.
 - [ ] Which prop firms, if any, have active affiliate deals, and whether he actually trades with them.
-- [ ] Spoken calls to action (§5) in his own words.
+- [ ] Spoken calls to action (§5) in his own words, including the free Discord line at the end.
+- [ ] Who greets new people in #market-talk during the stream.
+- [ ] Add `!discord` to Nightbot / StreamElements (§7).
 
 ## 10. Troubleshooting
 

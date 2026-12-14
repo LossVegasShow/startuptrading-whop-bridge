@@ -7,7 +7,7 @@ measured. The admin page is **/admin/discord** on the activation app.
 
 | Step | What happens | Measured by |
 |---|---|---|
-| **Discover** | YouTube, Instagram, the website and live streams each link to their own tracked invite: `https://activate.startuptrading.com/discord/join/<source>` (youtube, instagram, website, livestream) | Clicks (app) and joins (Discord counts uses per invite), per source |
+| **Discover** | YouTube, Instagram, the website and live streams each link to their own tracked invite: `https://activate.startuptrading.com/discord/join/<source>` (youtube, instagram, website, livestream). The live stream's screen shows the vanity link discord.gg/startuptrading instead, because viewers type it; keep the vanity for the stream screen only | Clicks (app) and joins (Discord counts uses per invite, and vanity uses separately), per source |
 | **Join** | The invite lands in #market-talk. Everyone who joins gets the free channels straight away (no sign-up): #market-talk and #questions to chat, announcements, free resources, prop-firm offers, tool sneak peeks, and the squawk channel they can see but not join (open to all once a month). Onboarding asks what they trade and which pings they want | Joins per source; opt-in role counts |
 | **Email** | The free Whop plan (Community role) is kept to collect emails: it gives no extra channels. Offered in #market-talk and #join-membership | Free Community claims (Whop, verified) |
 | **See the product** | Up to one **member sample** a week in #announcements: a real piece of member content an admin chooses to share, with a join link. Plus `/golive` pings, scheduled squawk events and the #join-membership post | Sample posts published; join-link clicks (`utm_campaign=demo_post`) on Marketing |

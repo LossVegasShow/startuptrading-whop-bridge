@@ -31,6 +31,11 @@ CHANNELS = {
 
 # One permanent invite per source, all landing in #market-talk (free for everyone). Discord counts uses per invite.
 INVITES = {'youtube': 'zypEuKAkny', 'instagram': 'EBVqREnTSJ', 'website': '6HuZ7RhZba', 'livestream': 'ZfGa32Ya2G'}
+# The live stream: clickable places (chat commands, the video description) use the tracked livestream invite; the
+# screen shows the vanity link, the one Discord address viewers can type. Keep the vanity for the stream screen
+# only, so its use count stays "typed from the stream".
+STREAM_JOIN = 'https://activate.startuptrading.com/discord/join/livestream'
+VANITY = 'startuptrading'                                                       # discord.gg/startuptrading
 
 ADMINISTRATOR, MANAGE_GUILD = 1 << 3, 1 << 5
 NOTE_MAX = 200

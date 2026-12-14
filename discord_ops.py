@@ -429,8 +429,14 @@ async def live_numbers(cfg, connect, client, now=None, max_age=600):
     invites = (await client.get(f'{API}/guilds/{srv.GUILD}/invites', headers=h)).json()
     counts = (await client.get(f'{API}/guilds/{srv.GUILD}/roles/member-counts', headers=h)).json()
     uses = {i.get('code'): i.get('uses', 0) for i in invites if isinstance(i, dict)}
+    try:  # the vanity link is shown on the live stream's screen; its uses are "typed from the stream"
+        v = (await client.get(f'{API}/guilds/{srv.GUILD}/vanity-url', headers=h)).json()
+        vanity = int(v['uses']) if isinstance(v, dict) and v.get('code') == srv.VANITY else None
+    except Exception:
+        vanity = None
     out = {'at': now,
            'invites': {src: uses.get(code) for src, code in srv.INVITES.items()},
+           'vanity': vanity,
            'paid': sum(int(counts.get(r, 0)) for r in srv.PAID_ROLES.values()),
            'community': int(counts.get(srv.COMMUNITY_ROLE, 0)),
            'opt_in': {k: int(counts.get(r, 0)) for k, r in srv.OPT_IN_ROLES.items()}}

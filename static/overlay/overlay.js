@@ -234,7 +234,8 @@
     if (propOn) items.push('Affiliate disclosure: we earn a commission when you use the prop-firm links and codes shown here.');
     items.push('Free tools and the prop-firm risk planner: ' + state.url);
     items.push('Jack talks through his own trading for education. Nothing on this stream is a recommendation to trade.');
-    items.push('In chat: !free  ·  !join  ·  !squawk');
+    items.push('Free Discord, no sign-up: discord.gg/startuptrading');
+    items.push('In chat: !free  ·  !discord  ·  !join  ·  !squawk');
     var track = $('ticker-track'), key = items.join('|');
     if (track.dataset.key !== key) {
       track.dataset.key = key; track.textContent = '';

@@ -16,6 +16,7 @@ from pathlib import Path
 from marketing import agents as mk
 from marketing import compliance, desks
 
+from .. import discord_server
 from ..models import Chapter, MorningScan, ReplayPackage, StreamPackage
 from ..runtime import DEEP_MODEL, Result, Skip, agent
 
@@ -57,6 +58,7 @@ def _latest(ctx, agent_id):
 SHOW_NAME = 'The Moving Market'
 LIVE_LINK = 'startuptrading.com/live'
 FREE_LINE = f'Free ATR indicator and sizing tools: {LIVE_LINK}'
+DISCORD_LINE = f'Keep talking markets after the stream, in the free Discord: {discord_server.STREAM_JOIN}'
 TITLE_MAX = 60
 RUN_OF_SHOW = [  # (start minute, chapter title, purpose)
     (0, 'Cold open: today\'s moving market', 'Hook for live viewers and the replay\'s first 30 seconds'),
@@ -122,7 +124,8 @@ def stream_producer(ctx):
     p = ctx.ask(STREAM_ROLE, prompt, StreamPackage)
     title = full_title(p.headline, day)
     desc = '\n'.join([p.takeaway.strip(), FREE_LINE, '', f'{SHOW_NAME}, live at 9:00 ET / 8:00 CT. Today: {p.lesson}',
-                      f'Also free: the {p.free_tool}, {FREE_TOOLS[p.free_tool]}', '', 'Chapters', chapters_text(), '',
+                      f'Also free: the {p.free_tool}, {FREE_TOOLS[p.free_tool]}', DISCORD_LINE, '', 'Chapters',
+                      chapters_text(), '',
                       hashtags(p.market)])
     run_of_show = '\n'.join(f'{(str(m) + " min") if m is not None else "Last 5 min":>10}  {label}: {why}'
                             for m, label, why in RUN_OF_SHOW)
@@ -168,7 +171,7 @@ def _replay(ctx):
     if p.chapters and p.chapters[0].timestamp not in ('0:00', '00:00', '0:00:00'):
         p.chapters.insert(0, Chapter(timestamp='0:00', label='Cold open'))
     chapters = '\n'.join(f'{c.timestamp} {c.label}' for c in p.chapters)
-    desc = '\n'.join([p.takeaway.strip(), FREE_LINE, '', p.description.strip(), '', 'Chapters', chapters, '',
+    desc = '\n'.join([p.takeaway.strip(), FREE_LINE, '', p.description.strip(), DISCORD_LINE, '', 'Chapters', chapters, '',
                       hashtags(p.market)])
     vid = f.stem[11:] if m else ''
     body = (f'REPLAY of {f.stem}\nVIDEO ID: {vid}\n\nNEW TITLE\n{title}\n\nDESCRIPTION\n{compliance.with_risk_line(desc)}\n\n'

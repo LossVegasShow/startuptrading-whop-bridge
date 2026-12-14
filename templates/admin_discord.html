@@ -22,8 +22,11 @@
     <h1>{{ live.invites[src] if live and live.invites[src] is not none else '—' }}</h1>
     <span class="muted small">{{ stats.usage30.get('click_' ~ src, 0) }} link clicks in 30 days · share /discord/join/{{ src }}</span></div>
   {% endfor %}
+  <div class="card"><span class="muted">Joins typed from the stream screen</span>
+    <h1>{{ live.vanity if live and live.vanity is not none else '—' }}</h1>
+    <span class="muted small">discord.gg/startuptrading, on the overlay only (the livestream invite counts chat and description clicks)</span></div>
 </div>
-<p class="muted">Joins counted by Discord per invite link (all land in #join-membership). Website visits and checkouts tagged
+<p class="muted">Joins counted by Discord per invite link (they land in #market-talk). Website visits and checkouts tagged
   <code>utm_source=discord</code> appear on <a href="/admin/marketing?channel=discord">Marketing → Discord</a>.</p>
 
 <h2>Conversion</h2>

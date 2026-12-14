@@ -371,3 +371,51 @@ def test_stats_endpoint_is_public_json_with_cors(app_env, monkeypatch):
         return None
     monkeypatch.setattr(ops, 'public_counts', none)
     assert tc.get('/discord/stats').json() == {}
+
+
+# ---------- live numbers: invites and the stream's vanity link ----------
+
+class LiveClient:
+    def __init__(self, vanity=None, vanity_boom=False):
+        self.vanity, self.vanity_boom, self.urls = vanity, vanity_boom, []
+
+    async def get(self, url, params=None, headers=None):
+        self.urls.append(url)
+        if url.endswith('/vanity-url'):
+            if self.vanity_boom:
+                raise RuntimeError('network down')
+            body = self.vanity
+        elif url.endswith('/invites'):
+            body = [{'code': srv.INVITES['livestream'], 'uses': 3}, {'code': 'other', 'uses': 9}]
+        else:
+            body = {srv.PAID_ROLES['Premium_Member']: 33, srv.COMMUNITY_ROLE: 19}
+
+        class Resp:
+            status_code, _b = 200, body
+
+            def json(s):
+                return s._b
+        return Resp()
+
+
+def test_live_numbers_count_joins_typed_from_the_stream_screen(app_env, monkeypatch):
+    import asyncio
+    web, _, _ = app_env
+    monkeypatch.setattr(web.cfg, 'discord_bot_token', 'test-token')
+    n = asyncio.run(ops.live_numbers(web.cfg, web.connect, LiveClient({'code': srv.VANITY, 'uses': 5}), now=1000))
+    assert n['invites']['livestream'] == 3 and n['vanity'] == 5 and n['paid'] == 33
+
+
+@pytest.mark.parametrize('client', [LiveClient(vanity_boom=True), LiveClient({'code': 'someone-else', 'uses': 5}),
+                                    LiveClient({'message': 'Missing Access', 'code': 50001})])
+def test_vanity_count_is_blank_when_discord_cant_say(app_env, monkeypatch, client):
+    import asyncio
+    web, _, _ = app_env
+    monkeypatch.setattr(web.cfg, 'discord_bot_token', 'test-token')
+    n = asyncio.run(ops.live_numbers(web.cfg, web.connect, client, now=1000))
+    assert n['vanity'] is None and n['invites']['livestream'] == 3       # the rest of the numbers still arrive
+
+
+def test_stream_links_point_at_the_livestream_invite_and_the_vanity():
+    assert srv.STREAM_JOIN.endswith('/discord/join/livestream') and 'livestream' in srv.INVITES
+    assert srv.VANITY == 'startuptrading'

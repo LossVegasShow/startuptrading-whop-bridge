@@ -200,3 +200,14 @@ def test_overlay_page_is_csp_clean():
     assert '<style' not in html and ' style=' not in html and not re.search(r'\son[a-z]+=', html)
     tpl = (ROOT / 'templates' / 'admin_overlay.html').read_text()
     assert not re.search(r'<script(?![^>]*\bsrc=)', tpl) and ' style=' not in tpl
+
+
+def test_stream_sends_viewers_to_the_free_discord():
+    # Typed from the screen: the vanity link, at the end and in the ticker; chat gets the tracked invite via !discord.
+    html = _visible_html_text()
+    ending = html.split('That\'s the')[1]
+    assert 'discord.gg/startuptrading' in ending and 'free-tools' not in ending.split('Free Discord')[1].split('$99')[0]
+    js = ' '.join(_js_strings())
+    assert 'discord.gg/startuptrading' in js and '!discord' in js
+    guide = (ROOT / 'youtube' / 'LIVE_OVERLAY.md').read_text()
+    assert '| `!discord` |' in guide and '/discord/join/livestream' in guide

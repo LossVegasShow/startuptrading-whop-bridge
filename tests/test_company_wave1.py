@@ -227,6 +227,7 @@ def test_stream_producer_packages_the_next_trading_day(tc, tmp_path):
     assert desc.splitlines()[1] == 'Free ATR indicator and sizing tools: startuptrading.com/live'
     assert 'The Moving Market' in it['body'] and '25:00 Live trading and Q&A' in desc
     assert '#futurestrading #NQ #daytrading' in desc and 'PINNED COMMENT' in it['body']
+    assert studio.DISCORD_LINE in desc and desc.index(studio.DISCORD_LINE) < desc.index('Chapters')
 
 
 def test_stream_titles_over_60_characters_are_flagged():
@@ -261,6 +262,7 @@ def test_transcript_runner_then_clip_desk_then_replay(tc, tmp_path, monkeypatch)
     replay = items(tc, 'stream-producer')[0]
     assert 'not in the transcript: 9:99' in replay['body']
     assert '0:00 Cold open' in replay['body'] and 'Trim the dead air' in replay['body']
+    assert studio.DISCORD_LINE in replay['body']                       # the replay keeps the Discord line
     assert 'startuptrading.com/live' in replay['body'].split('DESCRIPTION\n')[1].splitlines()[1]
 
 
