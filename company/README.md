@@ -100,6 +100,7 @@ Secrets:
 - `AGENTS_TOKEN`: the same long random string as `AGENTS_TOKEN` in Render.
 - `YT_API_KEY`: a YouTube Data API key (Google Cloud console, read-only, public data).
 - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_OWNER_REFRESH_TOKEN` (optional): the channel owner sign-in, company/YOUTUBE_OWNER.md.
+- `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REFRESH_TOKEN`, `X_HANDLE` (optional): Jack's X sign-in, company/X_OWNER.md. Approved Morning Scan and stream X posts then go out on their own.
 - `OPS_ALERT_WEBHOOK` (optional): a Discord or Slack webhook for Ops Sentinel alerts.
 
 Variables:

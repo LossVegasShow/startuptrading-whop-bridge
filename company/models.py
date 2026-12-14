@@ -29,7 +29,8 @@ class StreamPackage(BaseModel):
     free_tool: Literal['position-size calculator', 'prop-firm planner', 'ATR Expansion Bar indicator',
                        'TradingView ATR planner']
     discord_note: str = Field(description='Two lines for Discord announcing the stream and its lesson.')
-    x_post: str = Field(description='Under 240 characters announcing the stream.')
+    x_post: str = Field(description='Under 180 characters announcing the stream (the risk line is added after). '
+                                    'No links.')
 
 
 class Chapter(BaseModel):
@@ -60,7 +61,8 @@ class MorningScan(BaseModel):
                                          'CL...). Empty if unreadable.')
     key_level: str = Field('', description='A price level shown on the screenshot for the lead market, if one is shown. Empty '
                                        'otherwise. Never invent one.')
-    x_post: str = Field(description='Under 260 characters: which markets lead the trend read this morning. No calls, '
+    x_post: str = Field(description='Under 180 characters (the risk line is added after): which markets lead the trend '
+                                    'read this morning. No links, no calls, '
                                     'no entries, no targets.')
     card_text: str = Field(description='Short text for the Morning Scan card: up to 5 lines.')
 

@@ -1,6 +1,7 @@
 name: company-comments
 
-# Comment Desk: replies to new YouTube comments, hourly through the trading day.
+# Comment Desk: replies to new YouTube comments, hourly through the trading day. The Publisher runs
+# after it, so items approved during the day go out within the hour once their channel is connected.
 # Started on time by the app's clock (scheduler.py) through workflow_dispatch; GitHub's own
 # cron ran hours late, so there is no schedule here. Part of the agent company (company/README.md). Every desk drafts into the control room
 # at /admin/agents; nothing is posted without a person's approval. Desks whose keys are
@@ -34,10 +35,17 @@ jobs:
           AGENTS_TOKEN: ${{ secrets.AGENTS_TOKEN }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_OWNER_REFRESH_TOKEN: ${{ secrets.YT_OWNER_REFRESH_TOKEN }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_HANDLE: ${{ vars.X_HANDLE || secrets.X_HANDLE }}
           OPS_ALERT_WEBHOOK: ${{ secrets.OPS_ALERT_WEBHOOK }}
           GITHUB_TOKEN: ${{ github.token }}
           COMMENT_DESK_WEEKLY: '0'
-        run: python -m company run comment-desk
+        run: python -m company run comment-desk publisher
       - uses: actions/upload-artifact@v4
         if: always()
         with:
