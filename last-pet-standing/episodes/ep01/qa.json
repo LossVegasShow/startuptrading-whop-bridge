@@ -58,6 +58,11 @@
       "detail": ""
     },
     {
+      "check": "no unfilled {TOKENS} in captions",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "check": "no placeholder shots left",
       "ok": false,
       "detail": "15 placeholders"
