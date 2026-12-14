@@ -1,0 +1,235 @@
+{
+  "episode": 2,
+  "title": "The Proposal",
+  "logline": "Cheeto keeps the last bed. Biscuit gives Duchess his flip-flop; she pushes it into the pool.",
+  "shots": [
+    {
+      "beat": "hook",
+      "pets": [
+        "duchess",
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "action": "Duchess holds eye contact with the camera while slowly pushing a pink flip-flop off the edge of the pool with one paw; it drops into the water with a splash, and Biscuit, behind her, watches it sink.",
+      "camera": "Static close-up at pool height.",
+      "seconds": 2.2,
+      "narration": "Biscuit brought a gift.",
+      "caption": "HE BROUGHT HER A SHOE.",
+      "reuse": null,
+      "id": "s01"
+    },
+    {
+      "beat": "previously",
+      "pets": [],
+      "set": "island_aerial",
+      "action": "A quick aerial sweep over the island in the morning light toward the lawn.",
+      "camera": "Fast aerial push-in.",
+      "seconds": 3.5,
+      "narration": "Previously, on Last Pet Standing. Seven beds. Eight pets. You decided.",
+      "caption": "",
+      "reuse": null,
+      "id": "s02"
+    },
+    {
+      "beat": "result",
+      "pets": [
+        "cheeto"
+      ],
+      "set": "villa_lawn",
+      "action": "Cheeto sits upright in the butter-yellow bed like a king on a throne, eyes half closed, tail curled around his paws.",
+      "camera": "Slow push-in.",
+      "seconds": 3.5,
+      "narration": "You voted. Cheeto keeps the bed.",
+      "caption": "{RESULT}",
+      "reuse": null,
+      "id": "s03"
+    },
+    {
+      "beat": "result",
+      "pets": [
+        "tank"
+      ],
+      "set": "villa_lawn",
+      "action": "Tank sleeps flat on the grass next to the bed, snoring, completely happy, a leaf stuck to his nose.",
+      "camera": "Static medium shot.",
+      "seconds": 3.5,
+      "narration": "Tank sleeps on the grass. Tank has never minded anything.",
+      "caption": "{THANKS}",
+      "reuse": null,
+      "id": "s04"
+    },
+    {
+      "beat": "setup",
+      "pets": [
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "action": "Biscuit trots across the lawn with the pink flip-flop in his mouth, tail wagging, looking left and right for someone.",
+      "camera": "Tracking shot at his height.",
+      "seconds": 3.5,
+      "narration": "Biscuit has carried this flip-flop for nine hours.",
+      "caption": "",
+      "reuse": null,
+      "id": "s05"
+    },
+    {
+      "beat": "setup",
+      "pets": [
+        "duchess"
+      ],
+      "set": "villa_lawn",
+      "action": "Duchess sits on a pink cushion in a patch of sun, licking one paw and smoothing her face, ignoring everything around her.",
+      "camera": "Static medium shot.",
+      "seconds": 3.0,
+      "narration": "Duchess is busy. Duchess is always busy.",
+      "caption": "",
+      "reuse": null,
+      "id": "s06"
+    },
+    {
+      "beat": "escalation",
+      "pets": [
+        "biscuit",
+        "duchess"
+      ],
+      "set": "villa_lawn",
+      "action": "Biscuit places the flip-flop gently at Duchess's paws, sits down very straight and stares at her, tail sweeping the grass.",
+      "camera": "Slow push-in on the flip-flop.",
+      "seconds": 3.5,
+      "narration": "He places it at her feet. This is a proposal.",
+      "caption": "",
+      "reuse": null,
+      "id": "s07"
+    },
+    {
+      "beat": "escalation",
+      "pets": [
+        "duchess",
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "action": "Duchess looks at the flip-flop, then at Biscuit, then slowly pushes it over the edge of the pool with one paw while keeping eye contact with him.",
+      "camera": "Static wide shot.",
+      "seconds": 3.5,
+      "narration": "She has read the proposal.",
+      "caption": "",
+      "reuse": null,
+      "id": "s08"
+    },
+    {
+      "beat": "confessional",
+      "pets": [
+        "biscuit"
+      ],
+      "set": "confessional",
+      "action": "Biscuit sits in the teal velvet chair with a soaking wet pink flip-flop at his paws, tail still wagging, smiling at the camera.",
+      "camera": "Static frontal medium shot.",
+      "seconds": 3.5,
+      "narration": "We asked Biscuit how it went.",
+      "caption": "\"She's playing hard to get.\"",
+      "reuse": null,
+      "id": "s09"
+    },
+    {
+      "beat": "turn",
+      "pets": [
+        "mango"
+      ],
+      "set": "villa_lawn",
+      "action": "Mango stands on the roof of a pastel cabin, flaps his wings and bobs his head up and down, crest raised.",
+      "camera": "Low angle, quick push-in.",
+      "seconds": 3.0,
+      "narration": "Mango was there.",
+      "caption": "Mango: \"Pool! Into the pool!\"",
+      "reuse": null,
+      "id": "s10"
+    },
+    {
+      "beat": "turn",
+      "pets": [
+        "waddles",
+        "hazel"
+      ],
+      "set": "villa_lawn",
+      "action": "Sir Waddles and Hazel peek out from behind a palm tree, watching; Sir Waddles nods slowly, Hazel sits perfectly still with huge innocent eyes.",
+      "camera": "Static medium shot from behind the palm.",
+      "seconds": 4.0,
+      "narration": "Sir Waddles saw everything. He has a plan. Hazel also has a plan. Hers is better.",
+      "caption": "",
+      "reuse": null,
+      "id": "s11"
+    },
+    {
+      "beat": "turn",
+      "pets": [
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "action": "Biscuit leaps into the bone-shaped pool with a big splash and paddles happily to the floating flip-flop, grabbing it in his mouth.",
+      "camera": "Static wide shot.",
+      "seconds": 3.5,
+      "narration": "Biscuit does not give up. Biscuit has never given up on anything.",
+      "caption": "",
+      "reuse": null,
+      "id": "s12"
+    },
+    {
+      "beat": "cliffhanger",
+      "pets": [
+        "biscuit",
+        "duchess"
+      ],
+      "set": "villa_lawn",
+      "action": "Biscuit climbs out of the pool dripping wet with the flip-flop in his mouth and looks across the lawn at Duchess; Duchess turns her head away.",
+      "camera": "Static wide shot.",
+      "seconds": 4.0,
+      "narration": "So. Should he try again? You decide.",
+      "caption": "",
+      "reuse": null,
+      "id": "s13"
+    },
+    {
+      "beat": "vote",
+      "pets": [
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "action": "Biscuit sits dripping on the grass with the flip-flop at his paws, looking straight into the camera with hopeful eyes.",
+      "camera": "Static medium shot, centred.",
+      "seconds": 5.0,
+      "narration": "Should Biscuit try again with Duchess? Comment YES, or NO.",
+      "caption": "vote",
+      "reuse": null,
+      "id": "s14"
+    },
+    {
+      "beat": "end_card",
+      "pets": [],
+      "set": null,
+      "action": "The show's title card.",
+      "camera": "Static.",
+      "seconds": 4.0,
+      "narration": "New episodes Monday, Wednesday and Friday.",
+      "caption": "New episodes Mon, Wed, Fri. Audition your pet: link in bio.",
+      "reuse": null,
+      "id": "s15"
+    }
+  ],
+  "mango_line": "Pool! Into the pool!",
+  "vote": {
+    "type": "story",
+    "question": "Should Biscuit try again with Duchess?",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "spoken": "Should Biscuit try again with Duchess? Comment YES, or NO."
+  },
+  "canon_facts": [
+    "Cheeto won the last bed (episode 1 vote). Tank sleeps outside.",
+    "Duchess pushed Biscuit's flip-flop into the pool. Biscuit fetched it back."
+  ],
+  "relationship_changes": [
+    "Biscuit's crush on Duchess is now public. Mango told everyone."
+  ]
+}

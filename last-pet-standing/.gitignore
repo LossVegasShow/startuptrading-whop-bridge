@@ -1,0 +1,16 @@
+# secrets and local-only files: never commit
+secrets/
+.env
+*.token.json
+models/
+__pycache__/
+.pytest_cache/
+# big media stays out of git (library.json keeps the job ids and URLs)
+library/media/
+episodes/*/build/
+episodes/*/*.mp4
+episodes/*/voice/*.wav
+episodes/*/voice/auto/
+episodes/*/media/
+episodes/*/*.jpg
+season.ics

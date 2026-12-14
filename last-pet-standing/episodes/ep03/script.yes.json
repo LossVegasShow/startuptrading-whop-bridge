@@ -1,0 +1,217 @@
+{
+  "episode": 3,
+  "title": "The Coconut",
+  "logline": "The love story takes a turn, Pepper starts morning drills, and Hazel frames Sir Waddles. First save vote.",
+  "shots": [
+    {
+      "beat": "hook",
+      "pets": [
+        "pepper",
+        "waddles"
+      ],
+      "set": "villa_lawn",
+      "action": "Pepper and Sir Waddles stand nose to nose on the lawn, both frozen, glaring, while the whole island watches from their beds.",
+      "camera": "Static symmetrical close-up.",
+      "seconds": 2.2,
+      "narration": "Somebody goes home.",
+      "caption": "ONE OF THEM GOES HOME.",
+      "reuse": null,
+      "id": "s01"
+    },
+    {
+      "beat": "previously",
+      "pets": [
+        "biscuit",
+        "duchess"
+      ],
+      "set": "villa_lawn",
+      "action": "Biscuit, dripping wet, holds the pink flip-flop and looks at Duchess, who turns away.",
+      "camera": "Static wide shot.",
+      "seconds": 3.0,
+      "narration": "Previously. A flip-flop. A pool. A broken heart.",
+      "caption": "",
+      "reuse": null,
+      "id": "s02"
+    },
+    {
+      "beat": "result",
+      "pets": [
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "action": "Biscuit rolls a big brown coconut across the lawn with his nose, tail wagging, very proud of himself.",
+      "camera": "Tracking shot at ground level.",
+      "seconds": 3.5,
+      "narration": "You said yes. So Biscuit has found a bigger gift.",
+      "caption": "{RESULT}",
+      "reuse": null,
+      "id": "s03"
+    },
+    {
+      "beat": "escalation",
+      "pets": [
+        "duchess",
+        "biscuit"
+      ],
+      "set": "sunset_beach",
+      "action": "Biscuit pushes the coconut up to Duchess on her cushion; Duchess looks at it, then, very slowly, sits down next to it instead of pushing it away.",
+      "camera": "Slow push-in.",
+      "seconds": 4.0,
+      "narration": "She did not push it into the pool. In this relationship, that is a wedding.",
+      "caption": "{THANKS}",
+      "reuse": null,
+      "id": "s04"
+    },
+    {
+      "beat": "turn",
+      "pets": [
+        "mango"
+      ],
+      "set": "villa_lawn",
+      "action": "Mango flies a lap over the lawn and lands on the fountain, bobbing his head with his crest straight up.",
+      "camera": "Quick whip pan, then static.",
+      "seconds": 3.0,
+      "narration": "Mango will tell everyone.",
+      "caption": "Mango: \"She likes him! Likes him!\"",
+      "reuse": null,
+      "id": "s05"
+    },
+    {
+      "beat": "setup",
+      "pets": [
+        "pepper",
+        "tank",
+        "cheeto",
+        "hazel"
+      ],
+      "set": "villa_lawn",
+      "action": "At dawn Pepper runs in tight circles around the sleeping pets, crouching and darting to herd them into a line; Tank does not wake up.",
+      "camera": "Static wide shot.",
+      "seconds": 4.0,
+      "narration": "Meanwhile, Pepper has started morning drills. At five a.m. Nobody signed up.",
+      "caption": "",
+      "reuse": null,
+      "id": "s06"
+    },
+    {
+      "beat": "escalation",
+      "pets": [
+        "waddles",
+        "hazel"
+      ],
+      "set": "villa_lawn",
+      "action": "Behind a palm tree, Sir Waddles and Hazel huddle together; Sir Waddles paws at the sand as if drawing a plan, Hazel watches him with huge innocent eyes.",
+      "camera": "Slow push-in.",
+      "seconds": 4.0,
+      "narration": "Sir Waddles has a plan to stop the drills. He has explained it to Hazel. Twice.",
+      "caption": "",
+      "reuse": null,
+      "id": "s07"
+    },
+    {
+      "beat": "escalation",
+      "pets": [
+        "hazel",
+        "pepper"
+      ],
+      "set": "villa_lawn",
+      "action": "While Pepper is busy herding, Hazel quietly hops past her bed, picks up Pepper's silver whistle charm in her mouth and hops away without a sound.",
+      "camera": "Static medium shot.",
+      "seconds": 4.0,
+      "narration": "Then the whistle disappears.",
+      "caption": "",
+      "reuse": null,
+      "id": "s08"
+    },
+    {
+      "beat": "turn",
+      "pets": [
+        "pepper",
+        "waddles"
+      ],
+      "set": "villa_lawn",
+      "action": "Pepper finds the silver whistle charm lying in Sir Waddles's bed; Sir Waddles stands next to it looking shocked, and Pepper stares at him.",
+      "camera": "Quick push-in on the whistle.",
+      "seconds": 3.5,
+      "narration": "It turns up in Sir Waddles's bed.",
+      "caption": "",
+      "reuse": null,
+      "id": "s09"
+    },
+    {
+      "beat": "confessional",
+      "pets": [
+        "hazel"
+      ],
+      "set": "confessional",
+      "action": "Hazel sits in the teal velvet chair, perfectly still, nose twitching, staring sweetly into the camera.",
+      "camera": "Very slow push-in.",
+      "seconds": 3.5,
+      "narration": "We asked Hazel if she knew anything.",
+      "caption": "\"Who, me?\"",
+      "reuse": null,
+      "id": "s10"
+    },
+    {
+      "beat": "cliffhanger",
+      "pets": [
+        "pepper",
+        "waddles"
+      ],
+      "set": "ceremony_night",
+      "action": "Night at the fire pit: Pepper and Sir Waddles sit on two cushions side by side in the torchlight, the golden bowl gleaming between them.",
+      "camera": "Slow push-in.",
+      "seconds": 4.5,
+      "narration": "Every third night, two pets face the Bowl Ceremony. Tonight, it's Pepper and Sir Waddles. Only you can save them.",
+      "caption": "",
+      "reuse": null,
+      "id": "s11"
+    },
+    {
+      "beat": "vote",
+      "pets": [
+        "pepper",
+        "waddles"
+      ],
+      "set": "ceremony_night",
+      "action": "Pepper and Sir Waddles sit side by side in the torchlight, both looking straight into the camera.",
+      "camera": "Static medium shot, centred.",
+      "seconds": 5.0,
+      "narration": "Who do you save? Comment Pepper, or Sir Waddles.",
+      "caption": "vote",
+      "reuse": null,
+      "id": "s12"
+    },
+    {
+      "beat": "end_card",
+      "pets": [],
+      "set": null,
+      "action": "The show's title card.",
+      "camera": "Static.",
+      "seconds": 4.0,
+      "narration": "New episodes Monday, Wednesday and Friday.",
+      "caption": "New episodes Mon, Wed, Fri. Audition your pet: link in bio.",
+      "reuse": null,
+      "id": "s13"
+    }
+  ],
+  "mango_line": "She likes him! Likes him!",
+  "vote": {
+    "type": "save",
+    "question": "Who do you save?",
+    "options": [
+      "pepper",
+      "waddles"
+    ],
+    "spoken": "Who do you save? Comment Pepper, or Sir Waddles."
+  },
+  "canon_facts": [
+    "Biscuit gave Duchess a coconut. She sat next to it. Progress.",
+    "Pepper started 5 a.m. morning drills.",
+    "Hazel stole Pepper's whistle charm and left it in Sir Waddles's bed. Only the viewers know."
+  ],
+  "relationship_changes": [
+    "Pepper believes Sir Waddles stole her whistle.",
+    "Hazel is playing Sir Waddles. Their alliance is one-sided."
+  ]
+}

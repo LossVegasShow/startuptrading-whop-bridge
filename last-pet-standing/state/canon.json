@@ -1,0 +1,36 @@
+{
+  "_about": "The season so far. The writer reads it before every episode and the pipeline updates it after every vote. Edit by hand if something went wrong.",
+  "season": 1,
+  "last_episode": 0,
+  "next_episode": 1,
+  "launch_date": "2026-12-16",
+  "roster": [
+    "biscuit",
+    "duchess",
+    "cheeto",
+    "waddles",
+    "tank",
+    "pepper",
+    "mango",
+    "hazel"
+  ],
+  "gone_home": [],
+  "immunity": null,
+  "beds": {
+    "total": 7,
+    "note": "Eight pets, seven beds: the bed war of episodes 1-3."
+  },
+  "relationships": [
+    "Biscuit has a crush on Duchess. Duchess has noticed and does not care.",
+    "Duchess and Cheeto: the cat rivalry. She thinks he is beneath her. He does not know she exists.",
+    "Sir Waddles forms an alliance with Hazel. He thinks he is using her. She is using him.",
+    "Pepper tries to organise everyone. Nobody asked her to.",
+    "Tank and Cheeto are nap buddies.",
+    "Mango hears everything."
+  ],
+  "facts": [],
+  "open_vote": null,
+  "history": [],
+  "arrivals": [],
+  "posts": {}
+}

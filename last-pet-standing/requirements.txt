@@ -1,0 +1,9 @@
+anthropic>=2.21
+pydantic>=2
+numpy
+soundfile
+kokoro-onnx            # free local narrator voice (run: python run.py setup-voice)
+imageio-ffmpeg         # ffmpeg, if it is not installed on your system
+google-api-python-client
+google-auth-oauthlib
+pytest
