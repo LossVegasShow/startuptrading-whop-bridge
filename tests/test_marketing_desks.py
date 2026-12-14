@@ -133,6 +133,16 @@ def test_missing_transcript_folder_is_fine(tmp_path):
 def test_brand_tagline_allowed_but_profit_claims_still_caught():
     assert compliance.check_text('I show you my risk, not my profits.') == []
     assert compliance.check_text('Show your risk, not your profits') == []
+
+
+def test_footer_disclaimer_is_exempt_only_in_page_audits():
+    disclaimer = ('Hypothetical or simulated performance results have certain limitations; unlike an actual '
+                  'performance record, simulated results do not represent actual trading and may have under- or '
+                  'over-compensated for the impact of certain market factors, such as lack of liquidity.')
+    assert compliance.check_text(compliance.strip_disclosures(disclaimer)) == []
+    # In marketing copy the disclaimer means simulated results are being shown: still held.
+    assert compliance.check_text(disclaimer)
+    assert compliance.check_text(compliance.strip_disclosures('Simulated results look great. ' + disclaimer))
     assert compliance.check_text('My profits this week were great')
     assert compliance.check_text('not my profits, but yours will grow')  # no "risk," before it
 

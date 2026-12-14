@@ -48,6 +48,24 @@ _COMPILED = [(rid, re.compile(p, re.IGNORECASE), why) for rid, p, why in BANNED]
 ALLOWED = re.compile(r'\brisk,?\s+not\s+(?:my\s+|your\s+|the\s+)?profits\b', re.IGNORECASE)
 
 
+# Required legal disclosures that repeat banned words in order to warn about them: the
+# standard hypothetical-performance disclaimer in the site footer. Page audits remove
+# these sentences before checking. check_text does not, because marketing copy has no
+# reason to carry this disclaimer: in a draft it signals simulated results.
+DISCLOSURES = [
+    re.compile(r'\bhypothetical or simulated performance results have certain limitations\b[^.]*\.', re.IGNORECASE),
+    re.compile(r'\bunlike an actual performance record, simulated results do not represent actual trading\b[^.]*\.',
+               re.IGNORECASE),
+]
+
+
+def strip_disclosures(text):
+    """Remove the required disclaimer sentences from a page's text before a phrase check."""
+    for rx in DISCLOSURES:
+        text = rx.sub(' ', text or '')
+    return text
+
+
 def check_text(text):
     """Return a list of {rule, match, why} hits for one piece of text."""
     hits = []

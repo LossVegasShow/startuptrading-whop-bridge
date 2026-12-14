@@ -167,6 +167,23 @@ def test_fact_keeper_audits_live_pages(tc, tmp_path):
     assert '10,000 students' in items(tc, 'fact-keeper')[0]['body']
 
 
+FOOTER_DISCLAIMER = ('<footer><p>Hypothetical or simulated performance results have certain limitations; unlike an '
+                     'actual performance record, simulated results do not represent actual trading and may have '
+                     'under- or over-compensated for the impact of certain market factors, such as lack of '
+                     'liquidity.</p></footer>')
+
+
+def test_fact_keeper_reads_the_footer_disclaimer_as_a_disclaimer(tc, tmp_path):
+    clean = web_ok({'startuptrading.com': (200, '<p>Size every trade from your risk.</p>' + FOOTER_DISCLAIMER)})
+    r = run_agent('fact-keeper', ctx(tc, http=clean, tmp=tmp_path))
+    assert 'every fact matches' in r.summary and items(tc, 'fact-keeper') == []
+    # The disclaimer doesn't cover for a real claim elsewhere on the page.
+    claim = web_ok({'/welcome': (200, '<p>Our backtested results speak for themselves.</p>' + FOOTER_DISCLAIMER)})
+    run_agent('fact-keeper', ctx(tc, http=claim, tmp=tmp_path))
+    body = items(tc, 'fact-keeper')[0]['body']
+    assert '"backtested"' in body and 'Hypothetical' not in body
+
+
 def test_publisher_checks_links_and_respects_the_stop_switch(tc, tmp_path):
     with web.connect(web.cfg) as db:
         _, _ = agent_control.record_run(db, 'copywriter', 's', [{'kind': 'x-post', 'title': 'A', 'body': RISK}])
