@@ -13,6 +13,8 @@
   python run.py posted 2 [--youtube ID] mark episode 2 as posted: opens its vote
   python run.py queue [list|next|sheet|done ID FILE|fail ID]
   python run.py calendar 2026-12-16     the season calendar (season.ics) from the launch date
+  python run.py fetch                   download finished generations and cut multi-shot clips into shots
+  python run.py cast-intros             'Meet the cast' shorts for pre-launch, one per pet
   python run.py setup-voice             download the free narrator voice once
   python run.py youtube-connect | youtube-upload 2 | youtube-comments 1
 """
@@ -285,6 +287,50 @@ def cmd_calendar(a):
     print(out, "and docs/Schedule.md")
 
 
+def cmd_cast_intros(a):
+    from pipeline import intros
+    for line in intros.build_all(a.text):
+        print(line)
+
+
+def _download(url: str, dest: Path) -> Path:
+    import urllib.request
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": "lps-pipeline/1.0"})
+    with urllib.request.urlopen(req, timeout=120) as r, dest.open("wb") as f:
+        shutil.copyfileobj(r, f)
+    return dest
+
+
+def cmd_fetch(a):
+    """Download every finished generation that has a URL but no local file."""
+    lib, q = bible.library(), genqueue.load()
+    media = config.LIBRARY / "media"
+    got = 0
+    for group, items in (("refs", lib["refs"]), ("sets", lib["sets"])):
+        for key, v in items.items():
+            if v.get("url") and not (v.get("file") and (config.ROOT / v["file"]).exists()):
+                ext = Path(v["url"].split("?")[0]).suffix or ".png"
+                dest = _download(v["url"], media / group / f"{key}{ext}")
+                v["file"] = str(dest.relative_to(config.ROOT))
+                got += 1
+    for c in lib["clips"]:
+        if c.get("url") and not (c.get("file") and (config.ROOT / c["file"]).exists()):
+            dest = _download(c["url"], media / "clips" / f"{c['id']}.mp4")
+            c["file"] = str(dest.relative_to(config.ROOT))
+            got += 1
+    for item in q["items"]:
+        if item["kind"] == "shot" and item.get("url") and item["status"] in ("completed", "approved"):
+            dest = media / "shots" / f"{item['id']}.mp4"
+            if not dest.exists():
+                _download(item["url"], dest)
+                got += 1
+            split_result(item, dest)
+    bible.save_library(lib)
+    genqueue.save(q)
+    print(f"downloaded {got} files")
+
+
 def cmd_setup_voice(a):
     import urllib.request
     base = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -343,13 +389,16 @@ def main():
     s = sub.add_parser("queue"); s.add_argument("action", nargs="?", default="list", choices=["list", "next", "sheet", "done", "fail"]); s.add_argument("args", nargs="*")
     s = sub.add_parser("calendar"); s.add_argument("start"); s.add_argument("--count", type=int, default=24)
     sub.add_parser("setup-voice")
+    s = sub.add_parser("cast-intros"); s.add_argument("--text", default="Episode 1: Wednesday 6pm ET. You decide who goes home.")
+    sub.add_parser("fetch")
     sub.add_parser("youtube-connect")
     s = sub.add_parser("youtube-upload"); s.add_argument("episode", type=int)
     s = sub.add_parser("youtube-comments"); s.add_argument("episode", type=int)
     a = p.parse_args()
     handler = {"status": cmd_status, "tally": cmd_tally, "write": cmd_write, "pick": cmd_pick, "direct": cmd_direct,
                "cut": cmd_cut, "qa": cmd_qa, "package": cmd_package, "posted": cmd_posted, "produce": cmd_produce,
-               "queue": cmd_queue, "calendar": cmd_calendar, "setup-voice": cmd_setup_voice}.get(a.cmd, cmd_youtube)
+               "queue": cmd_queue, "calendar": cmd_calendar, "setup-voice": cmd_setup_voice,
+               "cast-intros": cmd_cast_intros, "fetch": cmd_fetch}.get(a.cmd, cmd_youtube)
     handler(a)
 
 

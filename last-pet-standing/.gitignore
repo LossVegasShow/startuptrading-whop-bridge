@@ -14,3 +14,6 @@ episodes/*/voice/auto/
 episodes/*/media/
 episodes/*/*.jpg
 season.ics
+episodes/cast/*/*.mp4
+episodes/cast/*/build/
+library/generation-sheet.md

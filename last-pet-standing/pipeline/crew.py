@@ -27,6 +27,7 @@ def _stable_context() -> str:
         "<show_bible>\n" + bible.show_bible_text() + "\n</show_bible>",
         "<cast>\n" + json.dumps(cast, ensure_ascii=False, indent=1) + "\n</cast>",
         "<sets>\n" + json.dumps(sets, indent=1) + "\n</sets>",
+        "<what_works>\n" + (config.DOCS / "What-Works.md").read_text(encoding="utf-8") + "\n</what_works>",
     ])
 
 

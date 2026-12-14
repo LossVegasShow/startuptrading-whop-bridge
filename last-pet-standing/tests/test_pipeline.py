@@ -74,6 +74,9 @@ def test_post_kit_template_has_label_vote_and_hashtags():
     assert yt["title"].endswith("#Shorts") and len(yt["title"]) <= 95
     assert "AI-animated" in yt["caption"] and "Comment Tank" in yt["caption"]
     assert yt["hashtags"][:3] == ["#LastPetStanding", "#frenchbulldog", "#orangecat"]
+    assert yt["title"].startswith("One bed. Two pets.")
+    tt = next(p for p in kit["posts"] if p["platform"] == "tiktok")
+    assert "#petsoftiktok" in tt["hashtags"] and "#petsoftiktok" not in yt["hashtags"]
 
 
 def test_caption_chunks_cover_the_line_in_order():

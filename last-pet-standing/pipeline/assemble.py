@@ -39,6 +39,8 @@ def _find(folder: Path, stem: str) -> Path | None:
 
 
 def media_for(shot: dict, ep_dir: Path, lib: dict) -> tuple[Path | None, str]:
+    if shot.get("image") and (config.ROOT / shot["image"]).exists():
+        return config.ROOT / shot["image"], "image"
     own = _find(ep_dir / "media", shot["id"])
     if own:
         return own, "shot"
@@ -61,7 +63,7 @@ def _fit() -> str:
     return f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
 
 
-def render_segment(src: Path | None, kind: str, seconds: float, out: Path, label: str = "") -> None:
+def render_segment(src: Path | None, kind: str, seconds: float, out: Path, label: str = "", contain: bool = False) -> None:
     frames = max(1, round(seconds * FPS))
     enc = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
     if src is None:
@@ -77,6 +79,13 @@ def render_segment(src: Path | None, kind: str, seconds: float, out: Path, label
         # take exactly `seconds`; if the clip is shorter, hold its last frame (never loop: a repeat is obvious)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", f"{_fit()},fps={FPS},tpad=stop_mode=clone:stop_duration=30",
              "-frames:v", str(frames), *enc, str(out)])
+        return
+    if contain:
+        # the whole image (e.g. a 16:9 character reference) over a blurred, darker copy of itself, slow push-in
+        fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:4,eq=brightness=-0.12[bg];"
+              f"[0:v]scale={W - 60}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-120,"
+              f"zoompan=z='min(1.0+0.0007*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},setsar=1")
+        run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(src), "-filter_complex", fc, "-frames:v", str(frames), *enc, str(out)])
         return
     # still: slow push-in (Ken Burns), centred
     zoom = f"zoompan=z='min(1.0+0.0009*on,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}"
@@ -233,8 +242,9 @@ def mix_audio(timeline: list[dict], voices: dict, total: float, out: Path, music
 
 # ---------- the whole cut ----------
 
-def build(n: int, music: Path | None = None, voice: bool = True) -> dict:
-    ep_dir = config.ep_dir(n)
+def build(n: int, music: Path | None = None, voice: bool = True, ep_dir: Path | None = None,
+          out_name: str | None = None) -> dict:
+    ep_dir = ep_dir or config.ep_dir(n)
     ep = json.loads((ep_dir / "script.json").read_text(encoding="utf-8"))
     lib = bible.library()
     build_dir = ep_dir / "build"
@@ -276,7 +286,8 @@ def build(n: int, music: Path | None = None, voice: bool = True) -> dict:
             src, kind = media_for(s, ep_dir, lib)
             sources[s["id"]] = {"kind": kind, "file": str(src) if src else None}
             out = build_dir / f"seg{i:02d}.mp4"
-            render_segment(src, kind, seg["seconds"], out, label=f"{s['id']} ({s['beat']}): {s['action']}")
+            render_segment(src, kind, seg["seconds"], out, label=f"{s['id']} ({s['beat']}): {s['action']}",
+                           contain=bool(s.get("contain")))
             f.write(f"file '{out.name}'\n")
     silent = build_dir / "video.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(silent)])
@@ -286,11 +297,11 @@ def build(n: int, music: Path | None = None, voice: bool = True) -> dict:
     audio = build_dir / "audio.wav"
     mix_audio(timeline, voices, total, audio, music)
 
-    final = ep_dir / f"ep{n:02d}_final.mp4"
+    final = ep_dir / (out_name or f"ep{n:02d}_final.mp4")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(audio),
          "-vf", f"ass={ass}:fontsdir={FONTS_DIR}", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(final)])
-    cover = ep_dir / f"ep{n:02d}_cover.jpg"
+    cover = final.with_name(final.stem.replace("_final", "") + "_cover.jpg")
     run(["ffmpeg", "-y", "-v", "error", "-ss", "1.0", "-i", str(final), "-frames:v", "1", "-q:v", "3", str(cover)])
     report = {"episode": n, "file": str(final.relative_to(config.ROOT)), "seconds": round(total, 2),
               "shots": [{"id": seg["shot"]["id"], "start": round(seg["start"], 2), "seconds": seg["seconds"],

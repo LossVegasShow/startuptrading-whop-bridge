@@ -9,7 +9,15 @@ import json
 
 from . import bible, config
 
-BROAD = ["#petsoftiktok", "#animation"]
+BROAD = {"youtube": ["#animation", "#funnypets"], "tiktok": ["#petsoftiktok", "#animation"],
+         "instagram": ["#petsofinstagram", "#animation"], "facebook": ["#funnypets", "#animation"]}
+NAMES = {"youtube": "YouTube Shorts", "tiktok": "TikTok", "instagram": "Instagram Reels", "facebook": "Facebook Reels"}
+
+
+def _sentence(text: str) -> str:
+    """'ONE BED. TWO PETS.' -> 'One bed. Two pets.'"""
+    import re
+    return re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), text.lower())
 
 
 def _label(vote: dict) -> tuple[str, str]:
@@ -19,11 +27,11 @@ def _label(vote: dict) -> tuple[str, str]:
     return f"{a['name']} {a['emoji']}", f"{b['name']} {b['emoji']}"
 
 
-def _tags(vote: dict, n: int = 5) -> list[str]:
+def _tags(vote: dict, platform: str = "tiktok", featured: list[str] | None = None, n: int = 5) -> list[str]:
     tags = [config.SHOW_TAG]
-    if vote["type"] != "story":
-        tags += [bible.pet(x)["community"] for x in vote["options"]]
-    return (tags + BROAD)[:n]
+    pets = vote["options"] if vote["type"] != "story" else (featured or [])
+    tags += [bible.pet(x)["community"] for x in pets if x not in ("yes", "no")][:2]
+    return (tags + BROAD[platform])[:n]
 
 
 def template(ep: dict, closes: str, human_voice: bool) -> dict:
@@ -31,10 +39,11 @@ def template(ep: dict, closes: str, human_voice: bool) -> dict:
     a, b = _label(v)
     label = "AI-animated. Narrated by a real human." if human_voice else "AI-animated."
     ask = f"{v['question']} Comment {a} or {b}. Voting closes {closes}."
-    tags = _tags(v)
-    hook = ep["shots"][0].get("caption", "").capitalize() or ep["title"]
+    featured = list(dict.fromkeys(p for sh in ep["shots"] if sh["beat"] in ("hook", "vote") for p in sh["pets"]))
+    hook = _sentence(ep["shots"][0].get("caption", "")) or ep["title"]
     posts = []
     for platform in ("youtube", "tiktok", "instagram", "facebook"):
+        tags = _tags(v, platform, featured)
         title = f"{hook} | Last Pet Standing Ep {ep['episode']} #Shorts" if platform == "youtube" else hook
         caption = f"Episode {ep['episode']}: {ep['logline']}\n\n{ask}\n\n{label}\n{' '.join(tags)}"
         posts.append({"platform": platform, "title": title[:95], "caption": caption, "hashtags": tags,
@@ -53,7 +62,7 @@ def markdown(ep: dict, kit: dict, schedule: dict | None = None) -> str:
             "altered or synthetic content = yes; Instagram and Facebook: AI info label). Labelled AI keeps its reach.", "",
             f"**Cover text:** {kit['thumbnail_text']}", ""]
     for p in kit["posts"]:
-        out += [f"## {p['platform'].capitalize()}", ""]
+        out += [f"## {NAMES.get(p['platform'], p['platform'])}", ""]
         if p["platform"] == "youtube":
             out += ["**Title**", "", "```text", p["title"], "```", ""]
         out += ["**Caption**", "", "```text", p["caption"], "```", "", "**Pin this comment**", "", "```text",
