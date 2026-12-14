@@ -101,8 +101,10 @@
 
 <section class="card ag-section" id="support">
   <div class="panel-head"><h2>Support inbox</h2><span class="pill">{{ tickets_open }} open</span></div>
-  <p class="muted small">Paste a member's question, a mentorship application or a journalist's request. The right desk drafts
-    a reply. Email addresses are stripped before any agent sees it, and anything about money is handed back to a person.</p>
+  <p class="muted small">Paste a member's question and the Support Desk drafts a reply into the approval queue within a few
+    minutes. Nothing is sent to the member: copy the approved reply and send it yourself. Email addresses are removed first,
+    and anything about money comes back as a note for a person. Mentorship applications and journalist requests wait until
+    their desks are switched on.</p>
   <form method="post" action="/admin/agents/tickets" class="ag-decide">
     <label for="ticket-source">Goes to</label>
     <select id="ticket-source" name="source"><option value="support">Support Desk (member question)</option>

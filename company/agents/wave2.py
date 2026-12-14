@@ -118,7 +118,7 @@ def onboarding(ctx):
     return Result(summary + ' Drafted the missing emails for review.', items)
 
 
-@agent('support-desk', needs=('wave2', 'model', 'control_room'), budget=1, schedule='when a ticket arrives')
+@agent('support-desk', needs=('model', 'control_room'), budget=1, schedule='when a ticket arrives')
 def support_desk(ctx):
     tickets = ctx.api('GET', '/api/agents/tickets?source=support')['tickets']
     if not tickets:

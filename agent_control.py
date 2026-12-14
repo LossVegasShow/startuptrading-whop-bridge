@@ -98,7 +98,7 @@ _ROSTER = [
     # Retain and Expand
     ('onboarding', 'Onboarding Agent', 'retain', 'built', 2, 'A member or trial starts', 'L3',
      'The 5 steps: minute 0 welcome, hour 2 video, hour 24 nudge, day 3 invite, day 6 trial note.'),
-    ('support-desk', 'Support Desk', 'retain', 'built', 2, 'A ticket or DM arrives', 'L2',
+    ('support-desk', 'Support Desk', 'retain', 'built', 1, 'A ticket or DM arrives', 'L2',
      'First answer on licensing and install, from the docs. Anything about money goes to a person.'),
     ('churn-watch', 'Churn Watch', 'retain', 'built', 2, 'Daily', 'L1',
      'Members whose tools have not loaded in 7 days, each with a drafted personal note. Logs cancel reasons.'),

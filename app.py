@@ -1179,8 +1179,13 @@ async def admin_agents_ticket(request:Request):
     require_admin(request,cfg.admin_password,cfg.public_base_url)
     form=await request.form()
     try:
-        with connect(cfg) as db:agent_control.add_ticket(db,str(form.get('text','')),str(form.get('source','') or 'support'))
+        source=str(form.get('source','') or 'support')
+        with connect(cfg) as db:agent_control.add_ticket(db,str(form.get('text','')),source)
     except ValueError as e:raise HTTPException(400,str(e))
+    if source=='support' and cfg.github_dispatch_token:  # draft it now, not at tomorrow's morning run
+        import scheduler
+        try:await asyncio.to_thread(scheduler.dispatch,cfg.github_repo,cfg.github_dispatch_token,'company-support.yml')
+        except Exception:pass  # the weekday morning run picks it up anyway
     return RedirectResponse('/admin/agents#support',303)
 
 @app.get('/api/agents/tickets')
