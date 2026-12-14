@@ -179,7 +179,8 @@ def write_reviewed(n: int, last_vote: dict | None, rounds: int = 2) -> tuple[Epi
     return ep, rev, check(ep)
 
 
-def direct(ep: Episode, queue: dict, max_shots: int = 3, max_seconds: int = 15) -> list[dict]:
+def direct(ep: Episode, queue: dict, max_shots: int = 3, max_seconds: int = 15, branch: str | None = None,
+           only: set[str] | None = None) -> list[dict]:
     """Turn shots into reuse picks or generation-queue items. Code only.
 
     New shots in the same set are packed 2-3 to a generation (one multi-shot clip, cut apart afterwards):
@@ -194,7 +195,7 @@ def direct(ep: Episode, queue: dict, max_shots: int = 3, max_seconds: int = 15) 
             plan.append({"shot": s.id, "source": "title_card"})
         elif s.reuse and s.reuse in clip_ids:
             plan.append({"shot": s.id, "source": "reuse", "clip": s.reuse})
-        else:
+        elif only is None or s.id in only:
             todo.append(s.model_dump())
     groups: list[list[dict]] = []
     for s in todo:
@@ -205,7 +206,7 @@ def direct(ep: Episode, queue: dict, max_shots: int = 3, max_seconds: int = 15) 
         else:
             g.append(s)
     for g in groups:
-        item_id = f"ep{ep.episode:02d}_" + "-".join(s["id"] for s in g)
+        item_id = f"ep{ep.episode:02d}{('.' + branch) if branch else ''}_" + "-".join(s["id"] for s in g)
         pets = list(dict.fromkeys(p for s in g for p in s["pets"]))
         if len(g) == 1:
             s = g[0]
@@ -216,13 +217,29 @@ def direct(ep: Episode, queue: dict, max_shots: int = 3, max_seconds: int = 15) 
         duration = max(4, min(30, sum(x["seconds"] for x in segs)))
         genqueue.add(queue, {
             "id": item_id, "kind": "shot", "episode": ep.episode, "pets": pets, "set": g[0]["set"],
-            "model": "seedance_2_5", "aspect_ratio": "9:16", "segments": segs,
+            "model": "seedance_2_5", "aspect_ratio": "9:16", "segments": segs, "branch": branch,
             "params": {"mode": "omni_reference", "duration": duration, "resolution": "720p", "generate_audio": False},
             "prompt": prompt, "medias": prompts.shot_medias(pets, g[0]["set"]),
         })
         plan += [{"shot": x["shot"], "source": "queue", "item": item_id, "start": x["start"]} for x in segs]
     order = {s.id: i for i, s in enumerate(ep.shots)}
     return sorted(plan, key=lambda p: order[p["shot"]])
+
+
+def direct_branches(n: int, queue: dict) -> dict:
+    """Queue a pre-written episode's branches: shots identical in every branch once, the rest per branch."""
+    folder = config.ep_dir(n)
+    branches = {f.name.split(".")[1]: Episode.model_validate_json(f.read_text(encoding="utf-8"))
+                for f in sorted(folder.glob("script.*.json"))}
+    if not branches:
+        return {}
+    first = next(iter(branches.values()))
+    shared = {s.id for s in first.shots
+              if all(any(o.id == s.id and o.model_dump() == s.model_dump() for o in b.shots) for b in branches.values())}
+    out = {"shared": direct(first, queue, only=shared)}
+    for name, ep in branches.items():
+        out[name] = direct(ep, queue, branch=name, only={s.id for s in ep.shots} - shared)
+    return out
 
 
 PACKAGER_BRIEF = """Write the posts for episode {n} on YouTube Shorts, TikTok, Instagram Reels and Facebook Reels.

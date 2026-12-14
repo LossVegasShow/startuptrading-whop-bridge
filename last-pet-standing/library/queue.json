@@ -556,6 +556,570 @@
         }
       ],
       "prompt": "Tank and Cheeto sit side by side in front of the butter-yellow bed, both looking straight into the camera, Cheeto's tail twitching. Tank is a stocky fawn French bulldog with a black mask and a navy-blue harness. Cheeto is a lanky orange tabby cat with huge green-gold eyes and a sky-blue collar with a brass bell. Setting: wide shot of a sunny pet-sized villa lawn on a tropical island. Static medium shot, centred. Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 13,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02_s01-s05-s06",
+      "kind": "shot",
+      "pets": [
+        "duchess",
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s01",
+          "start": 0,
+          "seconds": 4
+        },
+        {
+          "shot": "s05",
+          "start": 4,
+          "seconds": 5
+        },
+        {
+          "shot": "s06",
+          "start": 9,
+          "seconds": 4
+        }
+      ],
+      "branch": null,
+      "prompt": "A sequence of 3 separate shots with a hard cut between each, 13 seconds in total, each shot exactly as long as listed. Shot 1 (0-4s): Duchess holds eye contact with the camera while slowly pushing a pink flip-flop off the edge of the pool with one paw; it drops into the water with a splash, and Biscuit, behind her, watches it sink. Static close-up at pool height. Shot 2 (4-9s): Biscuit trots across the lawn with the pink flip-flop in his mouth, tail wagging, looking left and right for someone. Tracking shot at his height. Shot 3 (9-13s): Duchess sits on a pink cushion in a patch of sun, licking one paw and smoothing her face, ignoring everything around her. Static medium shot. Duchess is a fluffy white Persian cat with copper eyes and a strand of cream pearls. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02_s02",
+      "kind": "shot",
+      "pets": [],
+      "set": "island_aerial",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s02",
+          "start": 0,
+          "seconds": 5
+        }
+      ],
+      "branch": null,
+      "prompt": "A quick aerial sweep over the island in the morning light toward the lawn. Setting: aerial establishing shot of a small lush tropical island at golden hour. Fast aerial push-in. Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 14,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02_s07-s08-s10",
+      "kind": "shot",
+      "pets": [
+        "biscuit",
+        "duchess",
+        "mango"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s07",
+          "start": 0,
+          "seconds": 5
+        },
+        {
+          "shot": "s08",
+          "start": 5,
+          "seconds": 5
+        },
+        {
+          "shot": "s10",
+          "start": 10,
+          "seconds": 4
+        }
+      ],
+      "branch": null,
+      "prompt": "A sequence of 3 separate shots with a hard cut between each, 14 seconds in total, each shot exactly as long as listed. Shot 1 (0-5s): Biscuit places the flip-flop gently at Duchess's paws, sits down very straight and stares at her, tail sweeping the grass. Slow push-in on the flip-flop. Shot 2 (5-10s): Duchess looks at the flip-flop, then at Biscuit, then slowly pushes it over the edge of the pool with one paw while keeping eye contact with him. Static wide shot. Shot 3 (10-14s): Mango stands on the roof of a pastel cabin, flaps his wings and bobs his head up and down, crest raised. Low angle, quick push-in. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Duchess is a fluffy white Persian cat with copper eyes and a strand of cream pearls. Mango is a dove-grey cockatiel with a lemon-yellow crest and coral cheek patches. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02_s09",
+      "kind": "shot",
+      "pets": [
+        "biscuit"
+      ],
+      "set": "confessional",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s09",
+          "start": 0,
+          "seconds": 5
+        }
+      ],
+      "branch": null,
+      "prompt": "Biscuit sits in the teal velvet chair with a soaking wet pink flip-flop at his paws, tail still wagging, smiling at the camera. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Setting: frontal shot of a cozy reality-show confessional room sized for a pet. Static frontal medium shot. Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 15,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02_s11-s12-s13",
+      "kind": "shot",
+      "pets": [
+        "waddles",
+        "hazel",
+        "biscuit",
+        "duchess"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s11",
+          "start": 0,
+          "seconds": 5
+        },
+        {
+          "shot": "s12",
+          "start": 5,
+          "seconds": 5
+        },
+        {
+          "shot": "s13",
+          "start": 10,
+          "seconds": 5
+        }
+      ],
+      "branch": null,
+      "prompt": "A sequence of 3 separate shots with a hard cut between each, 15 seconds in total, each shot exactly as long as listed. Shot 1 (0-5s): Sir Waddles and Hazel peek out from behind a palm tree, watching; Sir Waddles nods slowly, Hazel sits perfectly still with huge innocent eyes. Static medium shot from behind the palm. Shot 2 (5-10s): Biscuit leaps into the bone-shaped pool with a big splash and paddles happily to the floating flip-flop, grabbing it in his mouth. Static wide shot. Shot 3 (10-15s): Biscuit climbs out of the pool dripping wet with the flip-flop in his mouth and looks across the lawn at Duchess; Duchess turns her head away. Static wide shot. Sir Waddles is a black-and-tan dachshund with a burgundy velvet bow tie. Hazel is a chocolate-brown Holland lop rabbit with a sage-green ribbon on the left ear. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Duchess is a fluffy white Persian cat with copper eyes and a strand of cream pearls. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 6,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02_s14",
+      "kind": "shot",
+      "pets": [
+        "biscuit"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s14",
+          "start": 0,
+          "seconds": 6
+        }
+      ],
+      "branch": null,
+      "prompt": "Biscuit sits dripping on the grass with the flip-flop at his paws, looking straight into the camera with hopeful eyes. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Setting: wide shot of a sunny pet-sized villa lawn on a tropical island. Static medium shot, centred. Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 10,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02.cheeto_s03-s04",
+      "kind": "shot",
+      "pets": [
+        "cheeto",
+        "tank"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s03",
+          "start": 0,
+          "seconds": 5
+        },
+        {
+          "shot": "s04",
+          "start": 5,
+          "seconds": 5
+        }
+      ],
+      "branch": "cheeto",
+      "prompt": "A sequence of 2 separate shots with a hard cut between each, 10 seconds in total, each shot exactly as long as listed. Shot 1 (0-5s): Cheeto sits upright in the butter-yellow bed like a king on a throne, eyes half closed, tail curled around his paws. Slow push-in. Shot 2 (5-10s): Tank sleeps flat on the grass next to the bed, snoring, completely happy, a leaf stuck to his nose. Static medium shot. Cheeto is a lanky orange tabby cat with huge green-gold eyes and a sky-blue collar with a brass bell. Tank is a stocky fawn French bulldog with a black mask and a navy-blue harness. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 10,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 2,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep02.tank_s03-s04",
+      "kind": "shot",
+      "pets": [
+        "tank",
+        "cheeto"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s03",
+          "start": 0,
+          "seconds": 5
+        },
+        {
+          "shot": "s04",
+          "start": 5,
+          "seconds": 5
+        }
+      ],
+      "branch": "tank",
+      "prompt": "A sequence of 2 separate shots with a hard cut between each, 10 seconds in total, each shot exactly as long as listed. Shot 1 (0-5s): Tank lies spread out on his back in the butter-yellow bed, all four paws in the air, snoring happily in the morning sun. Slow push-in. Shot 2 (5-10s): Cheeto is curled up inside a small cardboard box on the lawn, far too small for him, his legs sticking out, looking completely content. Static medium shot. Tank is a stocky fawn French bulldog with a black mask and a navy-blue harness. Cheeto is a lanky orange tabby cat with huge green-gold eyes and a sky-blue collar with a brass bell. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 13,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 3,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep03_s01-s02-s06",
+      "kind": "shot",
+      "pets": [
+        "pepper",
+        "waddles",
+        "biscuit",
+        "duchess",
+        "tank",
+        "cheeto",
+        "hazel"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s01",
+          "start": 0,
+          "seconds": 4
+        },
+        {
+          "shot": "s02",
+          "start": 4,
+          "seconds": 4
+        },
+        {
+          "shot": "s06",
+          "start": 8,
+          "seconds": 5
+        }
+      ],
+      "branch": null,
+      "prompt": "A sequence of 3 separate shots with a hard cut between each, 13 seconds in total, each shot exactly as long as listed. Shot 1 (0-4s): Pepper and Sir Waddles stand nose to nose on the lawn, both frozen, glaring, while the whole island watches from their beds. Static symmetrical close-up. Shot 2 (4-8s): Biscuit, dripping wet, holds the pink flip-flop and looks at Duchess, who turns away. Static wide shot. Shot 3 (8-13s): At dawn Pepper runs in tight circles around the sleeping pets, crouching and darting to herd them into a line; Tank does not wake up. Static wide shot. Pepper is a black-and-white border collie with intense amber eyes and a violet collar. Sir Waddles is a black-and-tan dachshund with a burgundy velvet bow tie. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Duchess is a fluffy white Persian cat with copper eyes and a strand of cream pearls. Tank is a stocky fawn French bulldog with a black mask and a navy-blue harness. Cheeto is a lanky orange tabby cat with huge green-gold eyes and a sky-blue collar with a brass bell. Hazel is a chocolate-brown Holland lop rabbit with a sage-green ribbon on the left ear. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 15,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 3,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep03_s07-s08-s09",
+      "kind": "shot",
+      "pets": [
+        "waddles",
+        "hazel",
+        "pepper"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s07",
+          "start": 0,
+          "seconds": 5
+        },
+        {
+          "shot": "s08",
+          "start": 5,
+          "seconds": 5
+        },
+        {
+          "shot": "s09",
+          "start": 10,
+          "seconds": 5
+        }
+      ],
+      "branch": null,
+      "prompt": "A sequence of 3 separate shots with a hard cut between each, 15 seconds in total, each shot exactly as long as listed. Shot 1 (0-5s): Behind a palm tree, Sir Waddles and Hazel huddle together; Sir Waddles paws at the sand as if drawing a plan, Hazel watches him with huge innocent eyes. Slow push-in. Shot 2 (5-10s): While Pepper is busy herding, Hazel quietly hops past her bed, picks up Pepper's silver whistle charm in her mouth and hops away without a sound. Static medium shot. Shot 3 (10-15s): Pepper finds the silver whistle charm lying in Sir Waddles's bed; Sir Waddles stands next to it looking shocked, and Pepper stares at him. Quick push-in on the whistle. Sir Waddles is a black-and-tan dachshund with a burgundy velvet bow tie. Hazel is a chocolate-brown Holland lop rabbit with a sage-green ribbon on the left ear. Pepper is a black-and-white border collie with intense amber eyes and a violet collar. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 3,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep03_s10",
+      "kind": "shot",
+      "pets": [
+        "hazel"
+      ],
+      "set": "confessional",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s10",
+          "start": 0,
+          "seconds": 5
+        }
+      ],
+      "branch": null,
+      "prompt": "Hazel sits in the teal velvet chair, perfectly still, nose twitching, staring sweetly into the camera. Hazel is a chocolate-brown Holland lop rabbit with a sage-green ribbon on the left ear. Setting: frontal shot of a cozy reality-show confessional room sized for a pet. Very slow push-in. Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 12,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 3,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep03_s11-s12",
+      "kind": "shot",
+      "pets": [
+        "pepper",
+        "waddles"
+      ],
+      "set": "ceremony_night",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s11",
+          "start": 0,
+          "seconds": 6
+        },
+        {
+          "shot": "s12",
+          "start": 6,
+          "seconds": 6
+        }
+      ],
+      "branch": null,
+      "prompt": "A sequence of 2 separate shots with a hard cut between each, 12 seconds in total, each shot exactly as long as listed. Shot 1 (0-6s): Night at the fire pit: Pepper and Sir Waddles sit on two cushions side by side in the torchlight, the golden bowl gleaming between them. Slow push-in. Shot 2 (6-12s): Pepper and Sir Waddles sit side by side in the torchlight, both looking straight into the camera. Static medium shot, centred. Pepper is a black-and-white border collie with intense amber eyes and a violet collar. Sir Waddles is a black-and-tan dachshund with a burgundy velvet bow tie. All shots take place in the same location as the set reference image (ceremony night). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 14,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 3,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep03.no_s03-s04-s05",
+      "kind": "shot",
+      "pets": [
+        "biscuit",
+        "duchess",
+        "mango"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s03",
+          "start": 0,
+          "seconds": 5
+        },
+        {
+          "shot": "s04",
+          "start": 5,
+          "seconds": 5
+        },
+        {
+          "shot": "s05",
+          "start": 10,
+          "seconds": 4
+        }
+      ],
+      "branch": "no",
+      "prompt": "A sequence of 3 separate shots with a hard cut between each, 14 seconds in total, each shot exactly as long as listed. Shot 1 (0-5s): Biscuit lies on the lawn with his chin resting on a big brown coconut, gazing at it lovingly, tail thumping the grass. Slow push-in. Shot 2 (5-10s): Duchess, on her pink cushion, slowly turns her head to stare at Biscuit and the coconut, her tail flicking sharply from side to side. Slow push-in on her face. Shot 3 (10-14s): Mango lands on top of the coconut next to Biscuit and bobs his head at Duchess, crest raised. Quick push-in. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Duchess is a fluffy white Persian cat with copper eyes and a strand of cream pearls. Mango is a dove-grey cockatiel with a lemon-yellow crest and coral cheek patches. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 9,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 3,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep03.yes_s03-s05",
+      "kind": "shot",
+      "pets": [
+        "biscuit",
+        "mango"
+      ],
+      "set": "villa_lawn",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s03",
+          "start": 0,
+          "seconds": 5
+        },
+        {
+          "shot": "s05",
+          "start": 5,
+          "seconds": 4
+        }
+      ],
+      "branch": "yes",
+      "prompt": "A sequence of 2 separate shots with a hard cut between each, 9 seconds in total, each shot exactly as long as listed. Shot 1 (0-5s): Biscuit rolls a big brown coconut across the lawn with his nose, tail wagging, very proud of himself. Tracking shot at ground level. Shot 2 (5-9s): Mango flies a lap over the lawn and lands on the fountain, bobbing his head with his crest straight up. Quick whip pan, then static. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Mango is a dove-grey cockatiel with a lemon-yellow crest and coral cheek patches. All shots take place in the same location as the set reference image (villa lawn). Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
+    },
+    {
+      "status": "pending",
+      "job_id": null,
+      "url": null,
+      "params": {
+        "mode": "omni_reference",
+        "duration": 5,
+        "resolution": "720p",
+        "generate_audio": false
+      },
+      "medias": [],
+      "episode": 3,
+      "added": "2026-12-14T23:30:12+00:00",
+      "id": "ep03.yes_s04",
+      "kind": "shot",
+      "pets": [
+        "duchess",
+        "biscuit"
+      ],
+      "set": "sunset_beach",
+      "model": "seedance_2_5",
+      "aspect_ratio": "9:16",
+      "segments": [
+        {
+          "shot": "s04",
+          "start": 0,
+          "seconds": 5
+        }
+      ],
+      "branch": "yes",
+      "prompt": "Biscuit pushes the coconut up to Duchess on her cushion; Duchess looks at it, then, very slowly, sits down next to it instead of pushing it away. Duchess is a fluffy white Persian cat with copper eyes and a strand of cream pearls. Biscuit is a golden retriever with a honey-gold coat and a tomato-red bandana. Setting: romantic shot of a quiet beach corner at sunset on a tropical island. Slow push-in. Stylized 3D animated feature-film look, sculpted simplified forms, soft global illumination, clean slightly saturated colours, appealing caricatured animals with large expressive eyes, smooth gentle camera, vertical 9:16 framing. The animals behave like real animals and never talk. No text, captions or logos in the image."
     }
   ]
 }

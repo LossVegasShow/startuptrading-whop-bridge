@@ -145,6 +145,10 @@ def cmd_pick(a):
     if not src.exists():
         sys.exit(f"no branch {src.name}; branches here: {[p.name for p in ep_dir.glob('script.*.json')]}")
     script = json.loads(src.read_text(encoding="utf-8"))
+    branch_media = ep_dir / "media" / a.branch
+    if branch_media.exists():
+        for f in branch_media.iterdir():
+            shutil.copy(f, ep_dir / "media" / f.name)
     res = _last_vote(a.episode) or {}
     fill = {"{RESULT}": res.get("caption", ""), "{THANKS}": res.get("thanks", "")}
     for s in script["shots"]:
@@ -158,6 +162,12 @@ def cmd_pick(a):
 def cmd_direct(a):
     from pipeline import crew
     from pipeline.schema import Episode
+    if not (config.ep_dir(a.episode) / "script.json").exists():
+        q = genqueue.load()
+        out = crew.direct_branches(a.episode, q)
+        genqueue.save(q)
+        print({k: sum(1 for p in v if p["source"] == "queue") for k, v in out.items()}, "shots queued")
+        return
     ep = Episode.model_validate_json((config.ep_dir(a.episode) / "script.json").read_text(encoding="utf-8"))
     q = genqueue.load()
     plan = crew.direct(ep, q)
@@ -235,6 +245,8 @@ def split_result(item: dict, file: Path) -> list[Path]:
     """Cut a finished multi-shot clip into one file per shot: episodes/epNN/media/sNN.mp4."""
     import subprocess
     media = config.ep_dir(item["episode"]) / "media"
+    if item.get("branch"):
+        media = media / item["branch"]   # copied into media/ when the vote picks this branch
     media.mkdir(parents=True, exist_ok=True)
     outs = []
     for seg in item.get("segments") or [{"shot": item["id"].split("_", 1)[1], "start": 0, "seconds": 30}]:
