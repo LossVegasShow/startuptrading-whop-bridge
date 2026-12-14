@@ -12,7 +12,7 @@ from company import youtube
 from company.agents import youtube_desk as yd
 from company.runtime import Ctx, run_agent
 
-from test_company_wave1 import NOW, PW, FakeClient, api_for, items, tc, web_ok  # noqa: F401
+from test_company_wave1 import BASE, NOW, PW, FakeClient, api_for, items, tc, web_ok  # noqa: F401
 
 CHAN = 'UCCQo0l7BSMQbMV6WfftV-YQ'
 OWNER = {'YT_CLIENT_ID': 'cid', 'YT_CLIENT_SECRET': 'sec', 'YT_OWNER_REFRESH_TOKEN': 'rt', 'YT_CHANNEL_ID': CHAN}
@@ -304,3 +304,29 @@ def test_publisher_keeps_going_when_one_channel_fails(tc, tmp_path, monkeypatch)
     monkeypatch.setattr(yd.ops.ADAPTERS['x-post'], 'post', boom)
     r = run_agent('publisher', ctx(tc, env=XENV, tmp=tmp_path))
     assert r.status == 'failed' and 'X down' in r.summary
+
+
+# --- Support inbox: a pasted question starts the Support Desk right away ---------------------
+def test_support_ticket_starts_the_support_desk_now(tc, monkeypatch):
+    import scheduler
+    started = []
+    monkeypatch.setattr(web.cfg, 'github_dispatch_token', 'gh-token')
+    monkeypatch.setattr(scheduler, 'dispatch', lambda repo, token, wf, **k: started.append(wf))
+    r = tc.post('/admin/agents/tickets', data={'source': 'support', 'text': 'My scanner shows a license error'},
+                auth=('admin', PW), headers={'origin': BASE}, follow_redirects=False)
+    assert r.status_code == 303 and started == ['company-support.yml']
+    tc.post('/admin/agents/tickets', data={'source': 'mentorship', 'text': 'Application'}, auth=('admin', PW), headers={'origin': BASE},
+            follow_redirects=False)
+    assert started == ['company-support.yml']  # only support questions start it
+
+    def down(*a, **k):
+        raise RuntimeError('GitHub down')
+    monkeypatch.setattr(scheduler, 'dispatch', down)
+    r = tc.post('/admin/agents/tickets', data={'source': 'support', 'text': 'Another question'}, auth=('admin', PW), headers={'origin': BASE},
+                follow_redirects=False)
+    assert r.status_code == 303  # still saved; the morning run picks it up
+
+
+def test_support_desk_runs_without_the_wave_2_switch():
+    from company.runtime import REGISTRY
+    assert 'wave2' not in REGISTRY['support-desk'].needs

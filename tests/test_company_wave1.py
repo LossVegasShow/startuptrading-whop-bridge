@@ -363,7 +363,8 @@ def test_listening_desk_never_links_to_someone_in_distress(tc, tmp_path):
 def test_daily_run_without_keys_still_runs_and_briefs(tc, tmp_path):
     results = command.run_day(ctx(tc, tmp=tmp_path))
     assert list(results) == command.day_plan(ctx(tc, tmp=tmp_path)) + ['chief-of-staff']
-    assert results['support-desk'].status == 'skipped' and 'wave 2' in results['support-desk'].summary
+    assert results['support-desk'].status == 'skipped' and 'wave 2' not in results['support-desk'].summary
+    assert results['churn-watch'].status == 'skipped' and 'wave 2' in results['churn-watch'].summary
     assert results['comment-desk'].status == 'skipped' and results['funnel-watch'].status == 'done'
     brief = items(tc, 'chief-of-staff')[0]
     assert 'Waiting on keys or accounts' in brief['body'] and 'comment-desk' in brief['body']
