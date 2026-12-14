@@ -110,13 +110,38 @@ def test_support_desk_answers_strips_emails_and_routes_money(on, tmp_path):
     ans = M.SupportAnswers(answers=[M.SupportAnswer(ticket_id=first, answer='Restart NinjaTrader once.', confident=True)])
     fake = FakeClient({M.SupportAnswers: ans})
     r = run_agent('support-desk', ctx(on, client=fake, tmp=tmp_path))
-    assert '1 answered' in r.summary and '1 handed to a person' in r.summary
+    assert '1 answered from the docs' in r.summary and '1 for a person' in r.summary
     prompt = fake.calls[0]['messages'][0]['content']
     assert 'bob@example.com' not in prompt and 'refund' not in prompt
     titles = [i['title'] for i in items(on, 'support-desk')]
     assert any('Needs a person' in t for t in titles) and not any(t.startswith('HELD') for t in titles)
     with web.connect(web.cfg) as db:
         assert agent_control.open_tickets(db) == []
+
+
+def test_support_desk_researches_market_questions_the_docs_miss(on, tmp_path):
+    with web.connect(web.cfg) as db:
+        agent_control.add_ticket(db, 'anyone heard anything about the CME changes coming in 2027 with fees?')
+        agent_control.add_ticket(db, 'my scanner says license expired')
+        agent_control.add_ticket(db, 'how do I import the indicator?')
+    with web.connect(web.cfg) as db:
+        cme, lic, imp = [t['id'] for t in agent_control.open_tickets(db)]
+    docs = M.SupportAnswers(answers=[
+        M.SupportAnswer(ticket_id=cme, answer='A person will follow up.', confident=False),
+        M.SupportAnswer(ticket_id=lic, answer='A person will follow up.', confident=False),
+        M.SupportAnswer(ticket_id=imp, answer='Tools, Import, NinjaScript Add-On.', confident=True)])
+    web_ans = M.ResearchedAnswers(answers=[
+        M.ResearchedAnswer(ticket_id=cme, answer='CME announced new exchange fees effective Feb 1.',
+                           sources=['https://www.cmegroup.com/notices/fees.html'], account_specific=False),
+        M.ResearchedAnswer(ticket_id=lic, answer='', sources=[], account_specific=True)])
+    fake = FakeClient({M.SupportAnswers: docs, M.ResearchedAnswers: web_ans})
+    r = run_agent('support-desk', ctx(on, client=fake, tmp=tmp_path))
+    assert r.summary == '3 ticket(s): 1 answered from the docs, 1 researched on the web, 1 for a person'
+    assert fake.calls[1]['tools'][0]['name'] == 'web_search'
+    bodies = {i['title']: i['body'] for i in items(on, 'support-desk')}
+    assert 'cmegroup.com' in bodies[f'Answer to ticket {cme}'] and 'Researched on the web' in bodies[f'Answer to ticket {cme}']
+    assert bodies[f'Answer to ticket {lic}'].startswith('Not covered by the docs')
+    assert bodies[f'Answer to ticket {imp}'].startswith('QUESTION')
 
 
 def test_churn_watch_uses_ids_never_emails(on, tmp_path):

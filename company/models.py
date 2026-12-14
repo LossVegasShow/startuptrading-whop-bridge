@@ -183,6 +183,21 @@ class SupportAnswers(BaseModel):
     answers: List[SupportAnswer]
 
 
+class ResearchedAnswer(BaseModel):
+    ticket_id: int
+    answer: str = Field(description='A short, plain answer from what the search found, in Jack\'s team\'s voice. Dates '
+                                    'and figures exactly as the sources state them. If the sources do not settle it, say '
+                                    'what is known and what is not. Empty when the question is about the member\'s own '
+                                    'account, license, install or billing.')
+    sources: List[str] = Field(description='The URLs the answer rests on, official ones first (cmegroup.com, '
+                                           'ninjatrader.com, the prop firm\'s own site).')
+    account_specific: bool = Field(description='True when only a person looking at the member\'s account can answer.')
+
+
+class ResearchedAnswers(BaseModel):
+    answers: List[ResearchedAnswer]
+
+
 class WebResult(BaseModel):
     url: str
     title: str
