@@ -68,6 +68,52 @@ async def _token(cfg, client):
     return r.json()['access_token']
 
 
+def _service_account_email(cfg):
+    try:
+        return _credentials(cfg)[0]
+    except GA4Unavailable:
+        return 'the service account'
+
+
+def _error_body(r):
+    try:
+        body = r.json()
+    except ValueError:
+        return {}
+    err = body.get('error') if isinstance(body, dict) else None
+    return err if isinstance(err, dict) else {}
+
+
+def explain(cfg, status, err):
+    """Google's error for a runReport call -> one plain sentence saying what to fix.
+
+    Google's reply names the cause (API turned off, no access to the property,
+    unregistered custom dimension); a bare "HTTP 403" doesn't."""
+    msg = ' '.join(str(err.get('message') or '').split())
+    details = [d for d in err.get('details') or [] if isinstance(d, dict)]
+    reasons = {d.get('reason') for d in details}
+    pid, email = cfg.ga4_property_id, _service_account_email(cfg)
+    if 'SERVICE_DISABLED' in reasons or 'has not been used in project' in msg or 'it is disabled' in msg:
+        project = next((d.get('metadata', {}).get('consumer', '') for d in details if d.get('metadata')), '')
+        project = project.replace('projects/', '') or 'that owns the service account'
+        return (f'HTTP {status}: the Google Analytics Data API is turned off in Google Cloud project {project}. '
+                'Fix: console.cloud.google.com, pick that project, APIs & Services, Library, '
+                '"Google Analytics Data API", Enable; wait 5 minutes and reload')
+    if status == 403:
+        return (f'HTTP 403: {email} has no access to GA4 property {pid}. Fix: GA4, Admin, Property access management, '
+                f'add {email} as Viewer (property level, not only the Cloud project). If it is already there, check '
+                f'GA4_PROPERTY_ID: it must be the number under Admin, Property details of the property that holds '
+                f'{cfg.ga4_measurement_id or "your G-... measurement ID"}, not the account ID or measurement ID')
+    if status == 401:
+        return 'HTTP 401: Google rejected the access token; replace GA4_SERVICE_ACCOUNT_JSON with a fresh key'
+    if status == 400 and 'customUser:' in msg:
+        return (f'HTTP 400: a user-scoped custom dimension is missing ({msg[:120]}). Fix: GA4, Admin, Custom definitions, '
+                'Create custom dimension, scope User, user property first_channel (and last_channel)')
+    if status == 429:
+        return 'HTTP 429: GA4 API quota used up for now; it resets within the hour'
+    return f'HTTP {status}' + (f': {msg[:200]}' if msg else '')
+
+
 def _rows(resp):
     out = []
     for row in resp.get('rows', []):
@@ -130,10 +176,12 @@ async def fetch(cfg, start, end, post=None):
             r = await (post(url, body) if post else client.post(url, json=body, headers={'Authorization': 'Bearer ' + token}))
             if r.status_code == 200:
                 results[name] = r.json()
-            else:
-                errors[name] = f'HTTP {r.status_code}'
+                continue
+            errors[name] = explain(cfg, r.status_code, _error_body(r))
+            if r.status_code in (401, 403):
+                break       # property-wide: every other report would fail the same way
     if not results:
-        raise GA4Unavailable('GA4 returned no reports: ' + ', '.join(f'{k} {v}' for k, v in errors.items()))
+        raise GA4Unavailable('GA4 returned no reports. ' + ' · '.join(dict.fromkeys(errors.values())))
     out = summarize(results)
     out['errors'] = errors
     return out

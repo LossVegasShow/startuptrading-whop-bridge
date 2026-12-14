@@ -327,6 +327,16 @@ GA4 data is cached for 6 hours. If GA4 fails or isn't configured, those columns 
 5. Render → `GA4_SERVICE_ACCOUNT_JSON` = the whole JSON file contents, or its base64. Set it as a Render **secret** environment variable, never in GitHub. Also set `GA4_PROPERTY_ID`.
 6. Delete the downloaded file from your computer once it's saved in Render.
 
+If the dashboard says **GA4 reports: not connected**, it quotes Google's reason and the fix.
+Failures aren't cached, so after fixing, reload the dashboard to try again. The usual causes:
+- *has no access to GA4 property …*: step 4 is missing, or the email was added to the Cloud
+  project's IAM rather than to GA4's Property access management. Or `GA4_PROPERTY_ID` is not
+  the property ID (Admin → Property details) of the property holding G-S0PT1NK0FK.
+- *Data API is turned off in Google Cloud project …*: step 1 was done in a different project
+  from the one the service account belongs to. Enable the API in that project.
+- *a user-scoped custom dimension is missing* (only the channel reports fail): register
+  `first_channel` and `last_channel` as User-scoped custom dimensions (6.1 step 5).
+
 ## 9. Live testing checklist (GTM Preview, Tag Assistant, GA4 DebugView)
 
 **Before testing: check that every live page runs the current scripts.** GoHighLevel

@@ -224,6 +224,83 @@ def test_ga4_connector_summarizes_and_caches(tmp_path):
     assert again['totals']['users'] == 1200            # served from the cache, no API call
 
 
+SA = '{"client_email":"dash@proj.iam.gserviceaccount.com","private_key":"y"}'
+NO_ACCESS = {'error': {'code': 403, 'status': 'PERMISSION_DENIED', 'message': 'User does not have sufficient permissions '
+                       'for this property. To learn more about Property ID, see https://developers.google.com/analytics/'}}
+API_OFF = {'error': {'code': 403, 'status': 'PERMISSION_DENIED',
+                     'message': 'Google Analytics Data API has not been used in project 812345678901 before or it is disabled.',
+                     'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'SERVICE_DISABLED',
+                                  'metadata': {'consumer': 'projects/812345678901',
+                                               'service': 'analyticsdata.googleapis.com'}}]}}
+NO_DIMENSION = {'error': {'code': 400, 'status': 'INVALID_ARGUMENT',
+                          'message': 'Field customUser:first_channel is not a valid dimension.'}}
+
+
+def failing_post(fail, calls):
+    """Every report answers with `fail` (code, body), except names in fail's third item."""
+    code, body, ok = fail
+
+    def post(url, req):
+        name = next(k for k, v in ga4_data._requests('30daysAgo', 'today').items() if v == req)
+        calls.append(name)
+
+        class R:
+            status_code = 200 if name in ok else code
+            def json(self): return FAKE[name] if name in ok else body
+
+        async def go(): return R()
+        return go()
+    return post
+
+
+@pytest.mark.parametrize('body,says', [
+    (NO_ACCESS, ['dash@proj.iam.gserviceaccount.com has no access to GA4 property 565901572',
+                 'Property access management', 'Viewer']),
+    (API_OFF, ['Data API is turned off in Google Cloud project 812345678901', 'Enable']),
+])
+def test_ga4_403_says_what_to_fix_and_stops_early(tmp_path, body, says):
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    calls = []
+    with pytest.raises(ga4_data.GA4Unavailable) as exc:
+        asyncio.run(ga4_data.cached(cfg, connect, '30daysAgo', 'today', post=failing_post((403, body, ()), calls)))
+    msg = str(exc.value)
+    assert all(s in msg for s in says), msg
+    assert calls == ['totals']                       # property-wide: one call, not seven identical 403s
+    with connect(cfg) as db:                         # failures are never cached: fix it, reload, it connects
+        assert db.execute('SELECT COUNT(*) AS n FROM ga4_cache').fetchone()['n'] == 0
+
+
+def test_ga4_unregistered_custom_dimension_is_partial_with_the_fix(tmp_path):
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    ok = ('totals', 'landing', 'devices', 'countries', 'default_channels')
+    data = asyncio.run(ga4_data.fetch(cfg, '30daysAgo', 'today', post=failing_post((400, NO_DIMENSION, ok), [])))
+    assert data['totals']['users'] == 1200 and set(data['errors']) == {'channels', 'channel_events'}
+    assert 'Custom definitions' in data['errors']['channels'] and 'first_channel' in data['errors']['channels']
+
+
+def test_ga4_error_without_json_body_still_reports_the_status(tmp_path):
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    assert ga4_data.explain(cfg, 500, {}) == 'HTTP 500'
+    assert 'quota' in ga4_data.explain(cfg, 429, {})
+
+
+def test_dashboard_shows_the_ga4_fix_in_full(tmp_path, monkeypatch):
+    import app
+    cfg = cfg_for(tmp_path, ga4_property_id='565901572', ga4_service_account_json=SA)
+    seed(cfg)
+    monkeypatch.setattr(app, 'cfg', cfg)
+
+    real = ga4_data.cached
+
+    async def refused(cfg_, connect_, start, end, post=None, now=None):
+        return await real(cfg_, connect_, start, end, post=failing_post((403, NO_ACCESS, ()), []))
+    monkeypatch.setattr(app.ga4_data, 'cached', refused)
+    with TestClient(app.app, base_url=BASE) as c:
+        html = c.get('/admin/marketing', auth=('admin', PW)).text
+    assert '<b>not connected</b>' in html and 'add dash@proj.iam.gserviceaccount.com as Viewer' in html
+    assert 'not the account ID or measurement ID' in html        # the whole sentence, not cut at 200 characters
+
+
 def test_ga4_not_configured_is_reported_not_faked(tmp_path, monkeypatch):
     import app
     cfg = cfg_for(tmp_path)

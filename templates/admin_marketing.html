@@ -33,7 +33,7 @@
 {% set t = data.totals %}
 <p class="notice mk-status"><b>Data sources:</b>
   Whop + licensing: <b>connected</b> (verified). ·
-  GA4 reports: {% if ga %}<b>connected</b>{% if ga.errors %} (partial: {{ ga.errors|join(', ') }}){% endif %}, cached up to 6 h{% else %}<b>not connected</b>: {{ ga_error }}{% endif %}. ·
+  GA4 reports: {% if ga %}<b>connected</b>{% if ga.errors %} (partial: {{ ga.errors|join(', ') }} failed: {{ ga.errors.values()|unique|join(' · ') }}){% endif %}, cached up to 6 h{% else %}<b>not connected</b>: {{ ga_error }}{% endif %}. ·
   GA4 server events (purchase, activation): {% if ga_mp %}<b>on</b>{% else %}<b>off</b> (set GA4_MEASUREMENT_ID and GA4_API_SECRET){% endif %}.</p>
 <section class="card">
   <h2>Executive overview</h2>

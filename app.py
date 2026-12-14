@@ -1323,7 +1323,7 @@ async def admin_marketing(request:Request,start:str='',end:str='',basis:str='fir
     ga=None;ga_error='GA4 Data API not configured (GA4_PROPERTY_ID, GA4_SERVICE_ACCOUNT_JSON)'
     if ga4_data.configured(cfg):
         try:ga=await ga4_data.cached(cfg,connect,start if s0 else '30daysAgo',end if e0 else 'today');ga_error=''
-        except ga4_data.GA4Unavailable as exc:ga_error=str(exc)[:200]
+        except ga4_data.GA4Unavailable as exc:ga_error=str(exc)[:900]
         except Exception as exc:ga_error='GA4 request failed: '+type(exc).__name__
     return page(request,'admin_marketing.html',data=data,community=community,channels=acquisition.CHANNELS,ga=ga,ga_error=ga_error,
                 f={'start':start,'end':end,'basis':basis,'channel':channel,'campaign':campaign,'landing':landing,
