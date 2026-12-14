@@ -20,7 +20,7 @@ from marketing import compliance
 
 from .. import brand, faq
 from ..models import (DMFlows, FaqUpdates, MemberStoriesKit, Newsletter, OnboardingEmails, ReputationReport,
-                      SupportAnswers, ToolSpec)
+                      ResearchedAnswers, SupportAnswers, ToolSpec)
 from ..runtime import Result, Skip, agent
 from .reach import VOICE
 from .studio import FREE_TOOLS, _latest
@@ -118,7 +118,16 @@ def onboarding(ctx):
     return Result(summary + ' Drafted the missing emails for review.', items)
 
 
-@agent('support-desk', needs=('model', 'control_room'), budget=1, schedule='when a ticket arrives')
+RESEARCH_ROLE = ('You are the Support Desk for StartUpTrading (Jack Gleason\'s NinjaTrader tools and live squawk for '
+                 'futures traders). Members asked these questions and our docs do not cover them. Search the web and '
+                 'answer each one that is about the markets or the industry (exchange fees and rule changes, contract '
+                 'specs, trading hours, NinjaTrader releases, prop firm rules). Prefer official sources. Keep each answer '
+                 'under 120 words, factual, no predictions, no trade advice, no profit talk. If the question is about '
+                 'the member\'s own account, license, install or billing, leave the answer empty and mark it account '
+                 'specific: a person handles those.')
+
+
+@agent('support-desk', needs=('model', 'control_room'), budget=2, schedule='when a ticket arrives')
 def support_desk(ctx):
     tickets = ctx.api('GET', '/api/agents/tickets?source=support')['tickets']
     if not tickets:
@@ -128,21 +137,40 @@ def support_desk(ctx):
     items = [{'kind': 'support-answer', 'title': f'Needs a person (billing): ticket {t["id"]}',
               'body': f'QUESTION\n{t["text"]}\n\nThis is about money, so the Support Desk does not answer it.'}
              for t in money]
+    researched = {}
     if rest:
         a = ctx.ask('You are the Support Desk. Answer each member question using only the FAQ below. If it does not '
                     'cover the question, say a person will follow up. Never discuss money or refunds.\n\nFAQ\n' +
                     json.dumps(faq.load(), indent=1),
                     '\n\n'.join(f'[{t["id"]}] {t["text"]}' for t in rest), SupportAnswers)
         by_id = {t['id']: t for t in rest}
+        unsure = [ans for ans in a.answers if not ans.confident and ans.ticket_id in by_id]
+        researched = {}
+        if unsure:  # general market or industry questions get a sourced answer from a web search
+            r = ctx.ask(RESEARCH_ROLE, '\n\n'.join(f'[{ans.ticket_id}] {by_id[ans.ticket_id]["text"]}' for ans in unsure),
+                        ResearchedAnswers, effort='medium', tools=[mk.WEB_SEARCH])
+            researched = {x.ticket_id: x for x in r.answers
+                          if x.answer.strip() and x.sources and not x.account_specific}
         for ans in a.answers:
             t = by_id.get(ans.ticket_id)
-            if t:
-                flag = '' if ans.confident else 'Not covered by the docs: check before sending.\n\n'
-                items.append({'kind': 'support-answer', 'title': f'Answer to ticket {t["id"]}',
-                              'body': f'{flag}QUESTION\n{t["text"]}\n\nANSWER\n{ans.answer}'})
+            if not t:
+                continue
+            if ans.confident:
+                body = f'QUESTION\n{t["text"]}\n\nANSWER\n{ans.answer}'
+            elif ans.ticket_id in researched:
+                x = researched[ans.ticket_id]
+                body = ('Researched on the web, not from our docs: check the sources before sending.\n\n'
+                        f'QUESTION\n{t["text"]}\n\nANSWER\n{x.answer}\n\nSOURCES\n' +
+                        '\n'.join(f'- {u}' for u in x.sources[:5]))
+            else:
+                body = f'Not covered by the docs: check before sending.\n\nQUESTION\n{t["text"]}\n\nANSWER\n{ans.answer}'
+            items.append({'kind': 'support-answer', 'title': f'Answer to ticket {t["id"]}', 'body': body})
     for t in tickets:
         ctx.api('POST', f'/api/agents/tickets/{t["id"]}/drafted', {})
-    return Result(f'{len(tickets)} ticket(s): {len(rest)} answered from the docs, {len(money)} handed to a person', items)
+    from_docs = sum(1 for i in items if i['body'].startswith('QUESTION'))
+    for_person = len(tickets) - from_docs - len(researched)
+    return Result(f'{len(tickets)} ticket(s): {from_docs} answered from the docs, {len(researched)} researched on the '
+                  f'web, {for_person} for a person', items)
 
 
 NOTES = {
