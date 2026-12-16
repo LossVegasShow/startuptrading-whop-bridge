@@ -226,6 +226,17 @@ def test_calculator_copy_passes_marketing_compliance():
     assert compliance.check_text(text) == []
 
 
+def test_every_page_passes_the_fact_keepers_compliance_check():
+    """The weekly Fact Keeper reads the whole live page, footer disclaimer included."""
+    from company.agents.ops import page_text
+    from marketing import compliance
+    cfg = json.loads((SITE / 'site.config.json').read_text())
+    build = load_build()
+    for name in build.PAGES:
+        embed, _ = build.render(cfg, name)
+        assert compliance.check_text(compliance.strip_disclosures(page_text(embed))) == [], name
+
+
 def test_calculator_math(tmp_path):
     import shutil
     import subprocess

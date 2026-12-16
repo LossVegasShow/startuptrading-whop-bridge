@@ -1,5 +1,7 @@
 # Updating GoHighLevel: masterclass out, live squawk in
 
+> **New, 14 December 2026: one wording fix, about 5 minutes, no rush.** In the Discord channel preview, the #market-talk line now reads "Futures markets, risk and setups" instead of "...setups and risk", so it no longer runs into the "Free" badge as "risk Free" when the page is read as plain text (screen readers, search snippets, the weekly page audit). Paste `1-homepage.html` into **Home** and `1b-join.html` into **Join** the same way as below. Nothing else changed.
+
 > **New, 13 December 2026: the free Discord door.** Everyone who joins the Discord now gets the free channels with no sign-up, so the site's "Join the free Discord" links go straight to Discord (through a tracked invite) instead of the Whop free plan, and the homepage shows the live member count ("Join 300+ futures traders", plus how many are online). About 10 minutes:
 >
 > 1. **Deploy the activation app first.** Done: it's live, and the count comes from its `/discord/stats` address.

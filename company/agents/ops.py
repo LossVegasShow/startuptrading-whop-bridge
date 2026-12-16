@@ -164,7 +164,7 @@ def fact_keeper(ctx):
         for h in facts.check(text):
             if h['severity'] == 'hold':
                 findings.append(f'{url}: "{h["match"]}": {h["why"]}')
-        for h in compliance.check_text(text):
+        for h in compliance.check_text(compliance.strip_disclosures(text)):
             findings.append(f'{url}: "{h["match"]}": {h["why"]}')
     if not loaded:
         return Result('Could not load any live page to audit', status='failed')
