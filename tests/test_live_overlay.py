@@ -150,6 +150,28 @@ def test_overlay_url_points_at_the_page_and_keeps_parameters(client):
     assert page.status_code == 200 and 'overlay.js' in page.text
 
 
+def test_overlay_url_keeps_the_side_layout(client):
+    r = client.get('/overlay/live?layout=side', follow_redirects=False)
+    assert r.headers['location'] == '/static/overlay/live.html?layout=side'
+
+
+def test_control_room_preview_can_show_either_layout(client):
+    page = client.get('/admin/overlay', auth=('admin', PW)).text
+    assert 'id="ov-layout"' in page and 'data-layout="side"' in page and 'id="ov-obs-url"' in page
+
+
+def test_side_layout_is_built_in_and_documented():
+    js = (ROOT / 'static' / 'overlay' / 'overlay.js').read_text()
+    css = (ROOT / 'static' / 'overlay' / 'overlay.css').read_text()
+    html = (ROOT / 'static' / 'overlay' / 'live.html').read_text()
+    assert 'layout=side' in js and "classList.add('layout-side')" in js
+    assert '.stage.layout-side .scene-live' in css
+    assert 'id="rundown"' in html and 'id="rd-head"' in html
+    # The ticker carries the risk line in both layouts: the side layout restyles it, never hides it.
+    assert not re.search(r'\.layout-side \.ticker[^{]*\{[^}]*display:\s*none', css)
+    assert '?layout=side' in (ROOT / 'youtube' / 'LIVE_OVERLAY.md').read_text()
+
+
 def test_only_the_overlay_page_may_be_framed_and_only_by_us(client):
     page = client.get('/static/overlay/live.html')
     assert page.headers['x-frame-options'] == 'SAMEORIGIN'

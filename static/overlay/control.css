@@ -6,7 +6,8 @@
 .ov h2 { display: flex; align-items: baseline; gap: 10px; font-size: 19px; margin-bottom: 10px; }
 .ov h2 small { font-size: 13px; font-weight: 500; }
 .ov-preview { grid-column: 1 / -1; }
-.ov-preview-head { display: flex; justify-content: space-between; align-items: center; }
+.ov-preview-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ov-preview-head .seg { margin: 0; }
 .ov-frame { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--line-2, #2a2a2a);
   background: repeating-conic-gradient(#161616 0% 25%, #101010 0% 50%) 0 0 / 24px 24px; margin: 6px 0 10px; }
 .ov-frame iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; }
