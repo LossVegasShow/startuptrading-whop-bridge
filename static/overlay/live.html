@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- StartUpTrading live overlay. OBS → Sources → Browser, 1920x1080, transparent.
      Online:  https://activate.startuptrading.com/overlay/live   (driven from /admin/overlay)
+     Side layout (chart left, camera and info in a column on the right): add ?layout=side
      Offline: open this file directly; configure with URL parameters (see overlay.js header).
      Setup, layout and the messaging plan: youtube/LIVE_OVERLAY.md -->
 <html lang="en">
@@ -75,12 +76,16 @@
 
       <!-- 2. The membership, matched to what's on screen -->
       <article class="card member" id="member">
+        <!-- Side layout only: the membership rundown, the tool on screen lit -->
+        <div class="rd-head"><span id="rd-head">In the membership</span><span class="rd-price">$99/month</span></div>
+        <ul class="rundown" id="rundown"></ul>
         <div class="tool-icon" id="member-icon" aria-hidden="true"></div>
         <div class="member-copy" data-swap>
           <span class="eyebrow" id="member-eyebrow">On screen now · in the membership</span>
           <h2 class="member-title" id="member-title">Trend Scanner &amp; Market Selector</h2>
           <p class="member-sub" id="member-sub">Daily trend strength and direction for every market on the watchlist.</p>
         </div>
+        <p class="member-join">startuptrading.com/join</p>
                 <i class="timer" id="member-timer"></i>
       </article>
 

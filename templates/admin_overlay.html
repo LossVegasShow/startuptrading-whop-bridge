@@ -15,10 +15,14 @@
   <section class="ov-preview card">
     <div class="ov-preview-head">
       <h2>Preview</h2>
+      <div class="seg" id="ov-layout" role="group" aria-label="Layout of the OBS source">
+        <button type="button" data-layout="bottom">Bottom bar</button>
+        <button type="button" data-layout="side">Right column</button>
+      </div>
       <span class="ov-status" id="ov-status" role="status">Loaded</span>
     </div>
     <div class="ov-frame"><iframe id="ov-iframe" src="/static/overlay/live.html" title="Overlay preview" tabindex="-1"></iframe></div>
-    <p class="muted small">OBS source: <code>{{ request.base_url }}overlay/live</code> · 1920×1080</p>
+    <p class="muted small">OBS source: <code id="ov-obs-url">{{ request.base_url }}overlay/live</code> · 1920×1080 · the layout switch only changes this preview and the address; set the same address in OBS</p>
   </section>
 
   <section class="card">

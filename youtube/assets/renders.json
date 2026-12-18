@@ -41,5 +41,8 @@
   {"out": "live-overlay-prop-slot.png", "page": "../../static/overlay/live.html", "params": {"still": 1, "poll": 0, "trend": "ES:up:strong,NQ:up:moderate,CL:down:weak", "prop": "Example Prop Firm", "code": "SUT", "h": 1, "m": 1}, "w": 1920, "h": 1080, "transparent": true, "wait": 1500},
   {"out": "live-overlay-starting.png", "page": "../../static/overlay/live.html", "params": {"still": 1, "poll": 0, "trend": "ES:up:strong,NQ:up:moderate,CL:down:weak", "scene": "starting"}, "w": 1920, "h": 1080, "wait": 1500},
   {"out": "live-overlay-brb.png", "page": "../../static/overlay/live.html", "params": {"still": 1, "poll": 0, "scene": "brb"}, "w": 1920, "h": 1080, "wait": 1500},
-  {"out": "live-overlay-ending.png", "page": "../../static/overlay/live.html", "params": {"still": 1, "poll": 0, "scene": "ending"}, "w": 1920, "h": 1080, "wait": 1500}
+  {"out": "live-overlay-ending.png", "page": "../../static/overlay/live.html", "params": {"still": 1, "poll": 0, "scene": "ending"}, "w": 1920, "h": 1080, "wait": 1500},
+  {"out": "live-overlay-side-live.png", "page": "../../static/overlay/live.html", "params": {"layout": "side", "still": 1, "poll": 0, "trend": "ES:up:strong,NQ:up:moderate,CL:down:weak", "focus": "scanner"}, "w": 1920, "h": 1080, "transparent": true, "wait": 1500},
+  {"out": "live-overlay-side-trade.png", "page": "../../static/overlay/live.html", "params": {"layout": "side", "still": 1, "poll": 0, "trend": "ES:up:strong,NQ:up:moderate,CL:down:weak", "risk": "ES:24:1:300", "squawk": 1, "focus": "atr"}, "w": 1920, "h": 1080, "transparent": true, "wait": 1500},
+  {"out": "live-overlay-side-alert.png", "page": "../../static/overlay/live.html", "params": {"layout": "side", "still": 1, "poll": 0, "trend": "ES:up:strong,NQ:up:moderate,CL:down:weak", "alert": "Grab the free ATR indicator: startuptrading.com/live", "prop": "Example Prop Firm", "code": "SUT", "s": 0}, "w": 1920, "h": 1080, "transparent": true, "wait": 1500}
 ]

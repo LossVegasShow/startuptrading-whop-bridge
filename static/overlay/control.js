@@ -33,7 +33,7 @@
   }
 
   // ---------- segmented buttons ----------
-  Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (seg) {
+  Array.prototype.forEach.call(document.querySelectorAll('.seg[data-field]'), function (seg) {
     seg.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       state[seg.dataset.field] = b.dataset.v; paint(); save();
@@ -114,7 +114,7 @@
 
   // ---------- paint the form from state ----------
   function paint() {
-    Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (seg) {
+    Array.prototype.forEach.call(document.querySelectorAll('.seg[data-field]'), function (seg) {
       Array.prototype.forEach.call(seg.children, function (b) { b.classList.toggle('on', b.dataset.v === state[seg.dataset.field]); });
     });
     $('rc-show').classList.toggle('on', !!(state.risk && state.risk.show));
@@ -144,6 +144,22 @@
   var frame = $('ov-iframe');
   function fit() { var w = frame.parentNode.clientWidth; frame.style.transform = 'scale(' + (w / 1920) + ')'; frame.parentNode.style.height = (w * 1080 / 1920) + 'px'; }
   window.addEventListener('resize', fit); fit();
+
+  // ---------- preview layout ----------
+  // The layout belongs to the OBS source address (?layout=side), not to the saved state: switching it here
+  // only changes this preview and the address shown, and is remembered on this device.
+  var obsUrl = $('ov-obs-url'), obsBase = obsUrl.textContent;
+  function setLayout(l) {
+    var suffix = l === 'side' ? '?layout=side' : '', src = '/static/overlay/live.html' + suffix;
+    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+    obsUrl.textContent = obsBase + suffix;
+    Array.prototype.forEach.call($('ov-layout').children, function (b) { b.classList.toggle('on', b.dataset.layout === l); });
+    try { localStorage.setItem('ov-layout', l); } catch (e) { /* private mode: just don't remember */ }
+  }
+  $('ov-layout').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setLayout(b.dataset.layout); });
+  var savedLayout = 'bottom';
+  try { savedLayout = localStorage.getItem('ov-layout') === 'side' ? 'side' : 'bottom'; } catch (e) { /* default */ }
+  setLayout(savedLayout);
 
   fillInputs();
   paint();

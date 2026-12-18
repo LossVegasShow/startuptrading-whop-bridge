@@ -5,12 +5,12 @@ source, driven from a control room in the admin app.
 
 | What | Where |
 |---|---|
-| OBS browser source | `https://activate.startuptrading.com/overlay/live` |
+| OBS browser source | `https://activate.startuptrading.com/overlay/live` (bottom bar) or `…/overlay/live?layout=side` (right column, §3a) |
 | Control room (admin login) | `https://activate.startuptrading.com/admin/overlay` |
 | Short link on screen | `startuptrading.com/live` (GoHighLevel redirect, see §2) |
 | Backup short link (already live once deployed) | `activate.startuptrading.com/live` |
 | Code | `static/overlay/` (page, CSS, JS) · `overlay.py` (state + rules) · routes at the end of `app.py` |
-| Previews | `youtube/assets/out/live-overlay-*.png` (re-render: `NODE_PATH=$(npm root -g) node youtube/assets/render.js live-overlay`) |
+| Previews | `youtube/assets/out/live-overlay-*.png`, right column: `live-overlay-side-*.png` (re-render: `NODE_PATH=$(npm root -g) node youtube/assets/render.js live-overlay`) |
 
 ---
 
@@ -77,6 +77,60 @@ a rule. `tests/test_live_overlay.py` checks the built-in copy the same way.
 
 In NinjaTrader, **hide account P&L, balance and the account name** (Chart Trader and the
 Control Center) before going live. The brand rule is risk, never results.
+
+## 3a. Right-column layout (`?layout=side`)
+
+Jack's preferred layout: the chart fills the left of the screen like a full screen docked there, and
+everything else sits in a broadcast-style column on the right, under his camera. Same control room,
+same copy and rules; only the arrangement changes.
+
+| Area | What's there |
+|---|---|
+| Left, 1440 × 960 | The chart, with nothing drawn over it |
+| Right column, top | Camera (480 × 270), name bar, New York clock and session |
+| Right column, middle | Today's trend read; while a Risk Card is shown it takes this space |
+| Right column, rundown | The membership tools, the one on screen lit in orange (follows **On screen now** and the `[scanner]` / `[atr]` / `[squawk]` scene tokens), $99/month · startuptrading.com/join |
+| Right column, bottom | The squawk / prop-planner / prop-firm card |
+| Bottom strip, orange | The free offer and the link under the chart, the StartUpTrading logo on the right, then a 30 px disclosure ticker. Alerts replace the offer's text; the link stays |
+
+**OBS (canvas 1920×1080)**
+
+| Source | Position | Size |
+|---|---|---|
+| Overlay (Browser) | x 0, y 0 | 1920 × 1080, URL `https://activate.startuptrading.com/overlay/live?layout=side` |
+| Chart (Display Capture, cropped: see below) | x 0, y 0 | 1440 × 960 |
+| Camera | x 1440, y 0 | 480 × 270 |
+
+The overlay goes at the **top** of the source list, as in §3.
+
+**Locking the chart area to the left of Jack's screen.** Capture a fixed region of the monitor, not a
+window: the top-left of Jack's monitor *is* the chart area, so whatever he puts there is what viewers see,
+and nothing else on his screen is.
+
+1. Sources → **+** → **Display Capture**, Jack's trading monitor. Name it `Chart area`.
+2. Right-click it → Transform → **Edit Transform** (Ctrl+E):
+   - Position **0, 0**.
+   - Crop **Right** = a quarter of the monitor's width, **Bottom** = a ninth of its height
+     (1920×1080 monitor: Right **480**, Bottom **120**; 2560×1440: Right **640**, Bottom **160**).
+   - Bounding Box Type **Scale to inner bounds**, size **1440 × 960** (on a 1080p monitor this is 1:1).
+3. Click the **padlock** next to `Chart area` in the Sources list, so it can't be dragged or resized by accident.
+   Lock the camera and the overlay the same way.
+
+On Jack's monitor, the captured region is the top-left three-quarters across by eight-ninths down
+(1440 × 960 on a 1080p screen). Keep NinjaTrader's chart in it; the strip on the right and along the bottom
+stay off-stream, a good place for chat, OBS or the control room. To snap NinjaTrader into exactly that
+region every time, use **PowerToys → FancyZones** (free, from Microsoft): make a custom layout with a
+zone at 0, 0, 1440 × 960 (scale for other monitor sizes) and Shift-drag the chart window into it.
+
+Display Capture shows anything that opens in that region, so before going live: account P&L, balance and
+the account name hidden (§3), and Windows **Do not disturb** on so notifications don't pop up over the chart.
+
+*Alternative:* a **Window Capture** of the NinjaTrader chart with the same Edit Transform bounding box
+(Scale to inner bounds, 1440 × 960). It never shows other windows, but the chart only fills the area
+edge to edge if the window is about 3:2.
+
+The control room's preview has a **Bottom bar / Right column** switch. It changes only the preview and
+the address shown under it (remembered on that device); OBS follows whichever address its source has.
 
 **Scenes: switching from OBS without opening the control room**
 

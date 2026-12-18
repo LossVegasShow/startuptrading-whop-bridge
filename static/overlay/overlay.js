@@ -17,8 +17,13 @@
      prop=Apex Trader Funding|Take Profit Trader   code=SUT   label=Prop firm · affiliate
      alert=Text to show for 60 s       start=2026-12-10T09:15:00-05:00 (countdown on Starting)
      cam=0 (hide the webcam frame)     rc=lb (Risk Card bottom-left instead of top-left)
+     layout=side (chart fills the left 1440x960; camera, clock, trend read, Risk Card and the
+                  membership rundown in a column on the right; the free offer as a banner under the chart)
      still=1 (freeze rotation; with h= m= s= picking the item shown, for screenshots)
      api=https://activate.startuptrading.com   poll=0 (never poll)
+
+   A saved copy of this page (e.g. an OBS "Local file" source, which can't take URL parameters) can
+   set defaults before this script loads: window.SUT_OVERLAY = { layout: 'side', api: 'https://…' }.
 
    Copy rules: this is public marketing. Nothing here may state results, P&L, win rates or
    income, and every view carries the risk line (marketing/compliance.py). */
@@ -63,6 +68,10 @@
   var obsScene = '';
   var q = new URLSearchParams(location.search);
   var still = q.get('still') === '1';
+  var defaults = window.SUT_OVERLAY || {};
+  var layout = (q.get('layout') || defaults.layout) === 'side' ? 'side' : 'bottom';
+  // Side layout: the membership tools as a rundown, the one in the member card lit.
+  var RUNDOWN = [['scanner', 'Trend Scanner & Market Selector'], ['atr', 'ATR Order Automation'], ['squawk', 'Live squawk']];
 
   function nowS() { return Math.floor(Date.now() / 1000) + clockSkew; }
   function $(id) { return document.getElementById(id); }
@@ -129,6 +138,8 @@
   var member = new Slot('member', function (it) {
     $('member-eyebrow').textContent = it.eyebrow; $('member-title').textContent = it.title; $('member-sub').textContent = it.sub;
     $('member-icon').innerHTML = ICONS[it.icon];     // constant SVG, never operator text
+    $('rd-head').textContent = it.head;
+    Array.prototype.forEach.call($('rundown').children, function (li) { li.classList.toggle('on', li.dataset.k === it.icon); });
   });
   var side = new Slot('side', function (it) {
     var card = $('side');
@@ -181,6 +192,7 @@
     // Risk Card (plan only)
     var r = state.risk || {}, showRc = !!(r.show && r.stop > 0 && r.qty > 0);
     $('riskcard').hidden = !showRc;
+    stage.classList.toggle('rc-on', showRc);
     stage.classList.toggle('has-rc', showRc && q.get('rc') !== 'lb');
     $('riskcard').classList.toggle('left-bottom', q.get('rc') === 'lb');
     if (showRc) {
@@ -200,8 +212,10 @@
     var a = state.alert || {};
     var showAlert = !!(a.text && a.until > nowS());
     $('alert').hidden = !showAlert;
+    stage.classList.toggle('alert-on', showAlert);
     if (showAlert && $('alert-text').textContent !== a.text) {
       $('alert-text').textContent = a.text;
+      $('alert').classList.toggle('long', a.text.length > 34);
       var al = $('alert'); al.style.animation = 'none'; void al.offsetWidth; al.style.animation = '';
     }
 
@@ -225,8 +239,8 @@
 
     var order = propOn ? ['scanner', 'atr', 'squawk', 'membership'] : ['scanner', 'atr', 'membership'];
     var memberItems = e.focus !== 'auto'
-      ? [{ icon: e.focus, eyebrow: e.focus === 'membership' ? 'The membership · $99/month · startuptrading.com/join' : 'On screen now · in the membership · startuptrading.com/join', title: MEMBER[e.focus].title, sub: MEMBER[e.focus].sub }]
-      : order.map(function (k) { return { icon: k, eyebrow: 'In the membership · $99/month · startuptrading.com/join', title: MEMBER[k].title, sub: MEMBER[k].sub }; });
+      ? [{ icon: e.focus, head: e.focus === 'membership' ? 'The membership' : 'On screen now', eyebrow: e.focus === 'membership' ? 'The membership · $99/month · startuptrading.com/join' : 'On screen now · in the membership · startuptrading.com/join', title: MEMBER[e.focus].title, sub: MEMBER[e.focus].sub }]
+      : order.map(function (k) { return { icon: k, head: 'In the membership', eyebrow: 'In the membership · $99/month · startuptrading.com/join', title: MEMBER[k].title, sub: MEMBER[k].sub }; });
     member.set(memberItems, e.focus + '|' + propOn);
 
     // Ticker (rebuilt only when its text changes, so the scroll doesn't jump)
@@ -292,7 +306,8 @@
   }
 
   // ---------- polling ----------
-  var api = q.get('api') ? q.get('api').replace(/\/$/, '') : (/^https?:$/.test(location.protocol) ? '' : null);
+  var apiBase = q.get('api') || defaults.api;
+  var api = apiBase ? apiBase.replace(/\/$/, '') : (/^https?:$/.test(location.protocol) ? '' : null);
   function poll() {
     if (api === null || q.get('poll') === '0') return;
     fetch(api + '/overlay/state.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
@@ -304,6 +319,10 @@
   }
 
   fromParams();
+  if (layout === 'side') $('stage').classList.add('layout-side');
+  RUNDOWN.forEach(function (r) {
+    var li = document.createElement('li'); li.dataset.k = r[0]; li.textContent = r[1]; $('rundown').appendChild(li);
+  });
   candles();
   render();
   tick();
